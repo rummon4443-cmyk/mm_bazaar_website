@@ -100,7 +100,6 @@ export interface UserProfile {
   email?: string | null;
   phone?: string | null;
   address?: string | null;
-  wallet_balance?: number | null;
   loyalty_points?: number | null;
   is_blocked?: boolean | null;
 }
