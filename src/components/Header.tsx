@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import type { Category } from '../types/store';
 import { localizeCategoryName } from '../utils/format';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface HeaderProps {
   storeName: string;
@@ -335,6 +336,8 @@ export function Header({
                     <span>WhatsApp</span>
                   </a>
                 </div>
+
+                <PWAInstallButton variant="card" />
               </div>
             </div>
 

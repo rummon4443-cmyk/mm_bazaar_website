@@ -201,6 +201,25 @@ export async function fetchCouponByCode(code: string): Promise<Coupon | null> {
   return rows?.[0] ?? null;
 }
 
+export async function fetchActiveCoupons(): Promise<Coupon[]> {
+  try {
+    const rows = await request<Coupon[]>(
+      '/rest/v1/coupons?select=*&is_active=eq.true&order=created_at.desc&limit=8'
+    );
+    const now = Date.now();
+    return (rows || []).filter((c) => {
+      if (!c.code?.trim()) return false;
+      if (c.expires_at && Date.parse(c.expires_at) < now) return false;
+      if (c.usage_limit && Number(c.usage_limit) > 0 && Number(c.used_count ?? 0) >= Number(c.usage_limit)) {
+        return false;
+      }
+      return true;
+    });
+  } catch {
+    return [];
+  }
+}
+
 export async function fetchProductReviews(productId: string): Promise<Review[]> {
   return request<Review[]>(
     `/rest/v1/reviews?select=*&product_id=eq.${encodeURIComponent(productId)}&order=created_at.desc&limit=20`

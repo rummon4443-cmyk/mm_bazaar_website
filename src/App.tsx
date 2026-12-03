@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   ArrowUp,
+  ChevronLeft,
+  ChevronRight,
   MessageCircle,
   Mic,
   Phone,
@@ -10,8 +12,10 @@ import {
   Search,
   ShieldCheck,
   SlidersHorizontal,
+  Sparkles,
   Tag,
   Truck,
+  WifiOff,
   Wrench,
   X,
   Zap,
@@ -20,6 +24,7 @@ import type {
   Banner,
   CartLine,
   Category,
+  Coupon,
   FeatureToggles,
   Product,
   SortMode,
@@ -30,6 +35,7 @@ import type {
 import {
   DEFAULT_SETTINGS,
   DEFAULT_TOGGLES,
+  fetchActiveCoupons,
   fetchChatUnread,
   fetchStoreData,
   fetchUserProfile,
@@ -59,7 +65,9 @@ import { MobileBottomNav } from './components/MobileBottomNav';
 import { Footer } from './components/Footer';
 import { ToastContainer } from './components/Toast';
 import { SafeImage } from './components/SafeImage';
+import { PrintableReceiptModal, type ReceiptData } from './components/PrintableReceiptModal';
 import { useVoiceSearch } from './hooks/useVoiceSearch';
+import { useOnlineStatus } from './hooks/useOnlineStatus';
 
 const STORAGE_CART = 'mmb_web_cart_v1';
 const STORAGE_WISHLIST = 'mmb_web_wishlist_v1';
@@ -85,9 +93,11 @@ export default function App() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [banners, setBanners] = useState<Banner[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
+  const [activeCoupons, setActiveCoupons] = useState<Coupon[]>([]);
   const [loadingStore, setLoadingStore] = useState(true);
   const [storeError, setStoreError] = useState<string | null>(null);
   const [bannerDismissed, setBannerDismissed] = useState(false);
+  const isOnline = useOnlineStatus();
 
   // Catalog Filters & Search
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
@@ -165,6 +175,7 @@ export default function App() {
   const [wishlistOpen, setWishlistOpen] = useState(false);
   const [supportOpen, setSupportOpen] = useState(false);
   const [catalogModalOpen, setCatalogModalOpen] = useState(false);
+  const [activeReceipt, setActiveReceipt] = useState<ReceiptData | null>(null);
   const [chatRefreshSignal, setChatRefreshSignal] = useState(0);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
   const [nowMs, setNowMs] = useState(() => Date.now());
@@ -243,11 +254,12 @@ export default function App() {
     if (!silent) setLoadingStore(true);
     setStoreError(null);
     try {
-      const data = await fetchStoreData();
+      const [data, coupons] = await Promise.all([fetchStoreData(), fetchActiveCoupons()]);
       setSettings(data.settings);
       setToggles(data.toggles);
       setCategories(data.categories);
       setBanners(data.banners);
+      setActiveCoupons(coupons);
       const activeProducts = data.toggles.f_s_hide_out_stock
         ? data.products.filter((p) => getAvailableStock(p) > 0)
         : data.products;
@@ -473,6 +485,17 @@ export default function App() {
     [cartLines]
   );
 
+  const relatedProducts = useMemo(() => {
+    if (!activeProduct) return [];
+    const sameCategory = products.filter(
+      (p) => p.id !== activeProduct.id && activeProduct.category_id && p.category_id === activeProduct.category_id
+    );
+    if (sameCategory.length >= 4) return sameCategory.slice(0, 4);
+    const seen = new Set([activeProduct.id, ...sameCategory.map((p) => p.id)]);
+    const fallback = products.filter((p) => !seen.has(p.id)).slice(0, 4 - sameCategory.length);
+    return [...sameCategory, ...fallback];
+  }, [activeProduct, products]);
+
   const addToCart = (product: Product, size = '', color = '', qty = 1) => {
     if (settings.maintenance) {
       notify('দোকানটি সাময়িক রক্ষণাবেক্ষণে আছে', 'error');
@@ -647,7 +670,15 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAF8] dark:bg-[#081410] text-[#142B22] dark:text-[#F0F8F3] pb-16 md:pb-0">
+    <div className="min-h-screen mm-app-shell flex flex-col bg-[#FAFAF8] dark:bg-[#081410] text-[#142B22] dark:text-[#F0F8F3] pb-16 md:pb-0">
+      {/* Offline Indicator Banner */}
+      {!isOnline && (
+        <div className="bg-[#FFF4D9] dark:bg-[#302812] text-[#92400E] dark:text-[#F4BD59] text-xs py-2 px-4 flex items-center justify-center gap-2 border-b border-[#F2D58A] dark:border-[#4D3E16]">
+          <WifiOff className="w-3.5 h-3.5 shrink-0" />
+          <span className="font-medium">অফলাইন মোড — সংরক্ষিত পণ্য দেখানো হচ্ছে</span>
+        </div>
+      )}
+
       {/* Slim Dismissible Announcement Bar (<= 36px) */}
       {!bannerDismissed && noticeText && (
         <div className="bg-[#062F25] text-white text-xs py-2 px-4 flex items-center justify-center relative">
@@ -715,6 +746,7 @@ export default function App() {
           totalCategories={categories.length}
           searchQuery={searchQuery}
           isListening={isVoiceListening}
+          products={products}
           onSearchChange={setSearchQuery}
           onSearchSubmit={scrollToCatalog}
           onVoiceSearch={handleVoiceSearch}
@@ -736,6 +768,7 @@ export default function App() {
             setOrdersTab('track');
             setOrdersOpen(true);
           }}
+          onSelectProduct={openProduct}
         />
 
         {/* Section 2: Live Category Visual Strip & Conditional Flash Sale */}
@@ -749,17 +782,69 @@ export default function App() {
                       ক্যাটাগরি অনুযায়ী ব্রাউজ করুন
                     </h2>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setCatalogModalOpen(true)}
-                    className="inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-[#087F5B] dark:text-[#42C997] hover:underline whitespace-nowrap shrink-0"
-                  >
-                    <span>সব ক্যাটাগরি ({categories.length})</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <div className="hidden sm:flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const el = document.getElementById('mm-cat-strip');
+                          el?.scrollBy({ left: -260, behavior: 'smooth' });
+                        }}
+                        className="w-8 h-8 rounded-lg border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] flex items-center justify-center text-[#5B7266] hover:text-[#062F25] dark:text-[#98B2A5] dark:hover:text-white transition-colors"
+                        aria-label="বামে স্ক্রোল করুন"
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const el = document.getElementById('mm-cat-strip');
+                          el?.scrollBy({ left: 260, behavior: 'smooth' });
+                        }}
+                        className="w-8 h-8 rounded-lg border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] flex items-center justify-center text-[#5B7266] hover:text-[#062F25] dark:text-[#98B2A5] dark:hover:text-white transition-colors"
+                        aria-label="ডানে স্ক্রোল করুন"
+                      >
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setCatalogModalOpen(true)}
+                      className="inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-[#087F5B] dark:text-[#42C997] hover:underline whitespace-nowrap shrink-0"
+                    >
+                      <span>সব ক্যাটাগরি ({categories.length})</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                 </div>
 
-                <div className="flex items-stretch gap-2.5 sm:gap-3 overflow-x-auto no-scrollbar pb-1">
+                <div
+                  id="mm-cat-strip"
+                  className="flex items-stretch gap-2.5 sm:gap-3 overflow-x-auto no-scrollbar pb-1 scroll-smooth"
+                >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCategoryFilter('all');
+                      scrollToCatalog();
+                    }}
+                    className={`group w-[112px] sm:w-[136px] shrink-0 rounded-xl border p-2 text-left transition-all ${
+                      categoryFilter === 'all'
+                        ? 'border-[#087F5B] bg-[#EDF5F0] dark:bg-[#16362B] dark:border-[#42C997]'
+                        : 'border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] hover:border-[#087F5B]'
+                    }`}
+                  >
+                    <div className="relative w-full aspect-square rounded-lg bg-[#062F25] dark:bg-[#087F5B] text-white flex items-center justify-center overflow-hidden mb-2">
+                      <Sparkles className="w-7 h-7 text-[#F4BD59] transition-transform duration-300 group-hover:scale-110" />
+                    </div>
+                    <p className="text-xs font-semibold text-[#142B22] dark:text-[#F0F8F3] line-clamp-1">
+                      সকল পণ্য
+                    </p>
+                    <p className="text-[11px] text-[#5B7266] dark:text-[#98B2A5] tabular-nums">
+                      {products.length} টি পণ্য
+                    </p>
+                  </button>
+
                   {categories.map((cat) => {
                     const thumb = cat.icon_url?.trim() || categoryThumbMap.get(cat.id) || '';
                     const count = categoryCounts.get(cat.id) ?? 0;
@@ -852,6 +937,33 @@ export default function App() {
                 </div>
               </div>
             )}
+          </section>
+        )}
+
+        {/* Live Active Coupon Banner Strip (if active coupons exist in Supabase) */}
+        {activeCoupons.length > 0 && (
+          <section className="max-w-[1440px] mx-auto px-2 sm:px-4 lg:px-6 pt-2 pb-1">
+            <div className="rounded-xl border border-[#D4DFD8] dark:border-[#234136] bg-[#EDF5F0] dark:bg-[#122820] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#062F25] dark:text-[#42C997]">
+                <Tag className="w-4 h-4 shrink-0" />
+                <span>সক্রিয় কুপন কোড (ট্যাপ করে কপি করুন):</span>
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {activeCoupons.slice(0, 4).map((c) => (
+                  <button
+                    key={c.code}
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard?.writeText(c.code).catch(() => {});
+                      notify(`কুপন "${c.code}" কপি হয়েছে — চেকআউটে ব্যবহার করুন`, 'success');
+                    }}
+                    className="px-2.5 py-1 rounded-lg border border-dashed border-[#087F5B] bg-white dark:bg-[#0F211B] text-[11px] font-bold text-[#062F25] dark:text-[#42C997] hover:bg-[#FAFCFB]"
+                  >
+                    {c.code} · {c.type === 'percent' ? `${c.value}% ছাড়` : `৳${c.value} ছাড়`}
+                  </button>
+                ))}
+              </div>
+            </div>
           </section>
         )}
 
@@ -1358,6 +1470,42 @@ export default function App() {
               </div>
             </button>
           </div>
+
+          {/* Customer Testimonials & Trust Grid */}
+          <div className="space-y-3 pt-2">
+            <h2 className="font-display text-lg sm:text-xl font-semibold text-[#062F25] dark:text-[#F0F8F3]">
+              গ্রাহকদের আস্থার প্রতীক
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div className="rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] p-4 space-y-2.5 shadow-xs">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-semibold text-[#142B22] dark:text-[#F0F8F3]">তানভীর আহমেদ</span>
+                  <span className="text-[#F2A93B] text-xs">★★★★★</span>
+                </div>
+                <p className="text-xs leading-relaxed text-[#425A4F] dark:text-[#B4C9BE]">
+                  "অসাধারণ কোয়ালিটি! অর্ডার করার ২৪ ঘণ্টার মধ্যেই হাতে পেয়েছি। প্যাকেজিং খুব প্রিমিয়াম ছিল।"
+                </p>
+              </div>
+              <div className="rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] p-4 space-y-2.5 shadow-xs">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-semibold text-[#142B22] dark:text-[#F0F8F3]">সাদিয়া সুলতানা</span>
+                  <span className="text-[#F2A93B] text-xs">★★★★★</span>
+                </div>
+                <p className="text-xs leading-relaxed text-[#425A4F] dark:text-[#B4C9BE]">
+                  "ক্যাশ অন ডেলিভারি সুবিধা এবং রিটার্ন পলিসি থাকায় খুব নিশ্চিন্তে কেনাকাটা করেছি। ধন্যবাদ MM BAZAAR!"
+                </p>
+              </div>
+              <div className="rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] p-4 space-y-2.5 shadow-xs">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-semibold text-[#142B22] dark:text-[#F0F8F3]">রাশেদুল ইসলাম</span>
+                  <span className="text-[#F2A93B] text-xs">★★★★★</span>
+                </div>
+                <p className="text-xs leading-relaxed text-[#425A4F] dark:text-[#B4C9BE]">
+                  "ভয়েস সার্চ আর রিসিট প্রিন্ট করার অপশনটা এককথায় দুর্দান্ত। বাংলাদেশের সেরা অনলাইন শপ!"
+                </p>
+              </div>
+            </div>
+          </div>
         </section>
       </main>
 
@@ -1410,12 +1558,15 @@ export default function App() {
         categoryName={
           activeProduct?.category_id ? categoryMap.get(activeProduct.category_id)?.name : undefined
         }
+        relatedProducts={relatedProducts}
+        whatsappNumber={settings.whatsapp || settings.phone || '01617659717'}
         toggles={toggles}
         isWishlisted={activeProduct ? wishlistIds.includes(activeProduct.id) : false}
         userName={userProfile?.name}
         deliveryIn={settings.del_in}
         deliveryOut={settings.del_out}
         onClose={() => setActiveProduct(null)}
+        onSelectProduct={openProduct}
         onAddToCart={(p, s, c, q) => {
           addToCart(p, s, c, q);
         }}
@@ -1450,6 +1601,7 @@ export default function App() {
         open={cartOpen}
         initialStep={cartInitialStep}
         lines={cartLines}
+        activeCoupons={activeCoupons}
         settings={settings}
         toggles={toggles}
         userId={authUser.userId}
@@ -1471,6 +1623,7 @@ export default function App() {
           setOrdersTab('orders');
           setOrdersOpen(true);
         }}
+        onPrintReceipt={(receipt) => setActiveReceipt(receipt)}
         onNotify={notify}
       />
 
@@ -1481,6 +1634,7 @@ export default function App() {
         guestOrderIds={guestOrderIds}
         guestOrderTokens={guestOrderTokens}
         onClose={() => setOrdersOpen(false)}
+        onPrintReceipt={(receipt) => setActiveReceipt(receipt)}
         onNotify={notify}
       />
 
@@ -1566,6 +1720,12 @@ export default function App() {
       <ToastContainer
         toasts={toasts}
         onDismiss={(id) => setToasts((prev) => prev.filter((t) => t.id !== id))}
+      />
+
+      <PrintableReceiptModal
+        receipt={activeReceipt}
+        settings={settings}
+        onClose={() => setActiveReceipt(null)}
       />
     </div>
   );

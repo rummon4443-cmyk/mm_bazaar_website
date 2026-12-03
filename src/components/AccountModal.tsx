@@ -35,6 +35,7 @@ import {
   updateUserProfile,
 } from '../services/supabase';
 import { formatMoney } from '../utils/format';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface AccountModalProps {
   open: boolean;
@@ -576,6 +577,8 @@ export function AccountModal({
                   </span>
                 </button>
               </div>
+
+              <PWAInstallButton variant="card" />
 
               {/* Organized Support & Policies Card */}
               <div className="rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] overflow-hidden divide-y divide-[#EFF3F0] dark:divide-[#1B352B]">

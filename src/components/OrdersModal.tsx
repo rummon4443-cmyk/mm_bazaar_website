@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle2, Copy, Package, RefreshCw, Search, ShieldCheck, Truck, X } from 'lucide-react';
+import { CheckCircle2, Copy, Package, Printer, RefreshCw, Search, ShieldCheck, Truck, X } from 'lucide-react';
 import type { OrderRecord } from '../types/store';
+import type { ReceiptData } from './PrintableReceiptModal';
 import {
   cancelOrder,
   fetchGuestOrder,
@@ -16,6 +17,7 @@ interface OrdersModalProps {
   guestOrderIds: string[];
   guestOrderTokens: Record<string, string>;
   onClose: () => void;
+  onPrintReceipt?: (receipt: ReceiptData) => void;
   onNotify: (text: string, tone?: 'info' | 'success' | 'error') => void;
 }
 
@@ -42,6 +44,7 @@ export function OrdersModal({
   guestOrderIds,
   guestOrderTokens,
   onClose,
+  onPrintReceipt,
   onNotify,
 }: OrdersModalProps) {
   const [tab, setTab] = useState<'orders' | 'track'>(initialTab);
@@ -248,14 +251,38 @@ export function OrdersModal({
           </div>
         )}
 
-        {allowCancel && isPending && (
-          <div className="pt-2 border-t border-[#E8EEEA] dark:border-[#1E3A2F]">
-            {confirmCancelId === order.id ? (
-              <div className="flex items-center justify-between gap-3">
-                <span className="text-xs text-[#D64545] dark:text-[#FF8585]">
-                  অর্ডারটি কি বাতিল করবেন?
-                </span>
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E8EEEA] dark:border-[#1E3A2F]">
+          {onPrintReceipt ? (
+            <button
+              type="button"
+              onClick={() =>
+                onPrintReceipt({
+                  orderId: order.id,
+                  createdAt: order.created_at,
+                  status: order.status,
+                  customerName: order.customer_name,
+                  phone: order.phone,
+                  address: order.address,
+                  paymentMethod: order.payment_method,
+                  items,
+                  deliveryCharge: order.delivery_charge,
+                  totalAmount: order.total_amount,
+                })
+              }
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#0F211B] text-xs font-semibold text-[#062F25] dark:text-[#42C997] hover:bg-[#EDF5F0] dark:hover:bg-[#17352B] transition-colors"
+            >
+              <Printer className="w-3.5 h-3.5" />
+              <span>রিসিট / PDF</span>
+            </button>
+          ) : (
+            <span />
+          )}
+
+          {allowCancel && isPending && (
+            <div>
+              {confirmCancelId === order.id ? (
                 <div className="flex items-center gap-2">
+                  <span className="text-xs text-[#D64545] dark:text-[#FF8585]">বাতিল করবেন?</span>
                   <button
                     type="button"
                     disabled={cancellingId === order.id}
@@ -272,18 +299,18 @@ export function OrdersModal({
                     না
                   </button>
                 </div>
-              </div>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setConfirmCancelId(order.id)}
-                className="text-xs font-medium text-[#D64545] dark:text-[#FF8585] hover:underline"
-              >
-                অর্ডার বাতিল করুন
-              </button>
-            )}
-          </div>
-        )}
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setConfirmCancelId(order.id)}
+                  className="text-xs font-medium text-[#D64545] dark:text-[#FF8585] hover:underline"
+                >
+                  অর্ডার বাতিল করুন
+                </button>
+              )}
+            </div>
+          )}
+        </div>
       </div>
     );
   };

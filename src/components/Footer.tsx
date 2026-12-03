@@ -1,6 +1,7 @@
 import { Phone, MessageCircle, ShieldCheck, X } from 'lucide-react';
 import { useState } from 'react';
 import type { StoreSettings } from '../types/store';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface FooterProps {
   settings: StoreSettings;
@@ -67,6 +68,7 @@ export function Footer({ settings, onOpenTrack, onOpenAccount }: FooterProps) {
                   <MessageCircle className="w-3.5 h-3.5" />
                   <span>WhatsApp</span>
                 </a>
+                <PWAInstallButton variant="compact" />
               </div>
             </div>
 

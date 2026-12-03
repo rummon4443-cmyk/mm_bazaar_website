@@ -7,6 +7,7 @@ import {
   MessageCircle,
   Minus,
   Plus,
+  Printer,
   ShieldCheck,
   ShoppingBag,
   Tag,
@@ -14,7 +15,8 @@ import {
   Truck,
   X,
 } from 'lucide-react';
-import type { CartLine, FeatureToggles, StoreSettings, UserProfile } from '../types/store';
+import type { CartLine, Coupon, FeatureToggles, StoreSettings, UserProfile } from '../types/store';
+import type { ReceiptData } from './PrintableReceiptModal';
 import { fetchCouponByCode, placeOrder } from '../services/supabase';
 import {
   calculateCouponDiscount,
@@ -28,6 +30,7 @@ interface CartDrawerProps {
   open: boolean;
   initialStep?: 'cart' | 'checkout';
   lines: CartLine[];
+  activeCoupons?: Coupon[];
   settings: StoreSettings;
   toggles: FeatureToggles;
   userId: string | null;
@@ -40,6 +43,7 @@ interface CartDrawerProps {
   onOrderSuccess: (orderId: string, accessToken?: string) => void;
   onRequireAuth: () => void;
   onOpenOrders: () => void;
+  onPrintReceipt?: (receipt: ReceiptData) => void;
   onNotify: (text: string, tone?: 'info' | 'success' | 'error') => void;
 }
 
@@ -47,6 +51,7 @@ export function CartDrawer({
   open,
   initialStep = 'cart',
   lines,
+  activeCoupons = [],
   settings,
   toggles,
   userId,
@@ -59,6 +64,7 @@ export function CartDrawer({
   onOrderSuccess,
   onRequireAuth,
   onOpenOrders,
+  onPrintReceipt,
   onNotify,
 }: CartDrawerProps) {
   const [step, setStep] = useState<'cart' | 'checkout' | 'receipt'>('cart');
@@ -79,6 +85,7 @@ export function CartDrawer({
   const [submittingOrder, setSubmittingOrder] = useState(false);
   const [confirmedOrderId, setConfirmedOrderId] = useState('');
   const [confirmedTotal, setConfirmedTotal] = useState(0);
+  const [lastReceipt, setLastReceipt] = useState<ReceiptData | null>(null);
 
   useEffect(() => {
     if (open) {
@@ -137,12 +144,13 @@ export function CartDrawer({
 
   const lineKey = (l: CartLine) => `${l.product.id}|${l.size}|${l.color}`;
 
-  const handleApplyCoupon = async () => {
-    const code = couponInput.trim().toUpperCase();
+  const applyCouponCode = async (rawCode: string) => {
+    const code = rawCode.trim().toUpperCase();
     if (!code) {
       onNotify('কুপন কোড লিখুন', 'error');
       return;
     }
+    setCouponInput(code);
     setApplyingCoupon(true);
     try {
       const coupon = await fetchCouponByCode(code);
@@ -168,6 +176,8 @@ export function CartDrawer({
       setApplyingCoupon(false);
     }
   };
+
+  const handleApplyCoupon = () => applyCouponCode(couponInput);
 
   const handleProceedCheckout = () => {
     if (settings.maintenance) {
@@ -228,6 +238,27 @@ export function CartDrawer({
       });
       setConfirmedOrderId(res.order_id || '');
       setConfirmedTotal(netPayable);
+      setLastReceipt({
+        orderId: res.order_id || '',
+        createdAt: new Date().toISOString(),
+        status: 'pending',
+        customerName: name.trim(),
+        phone: cleanPhone,
+        address: address.trim(),
+        paymentMethod,
+        items: lines.map((l) => ({
+          id: l.product.id,
+          title: l.product.title,
+          qty: l.qty,
+          price: l.product.price,
+          selectedSize: l.size,
+          selectedColor: l.color,
+          image_url: l.product.image_url || undefined,
+        })),
+        deliveryCharge,
+        discountAmount: activeDiscount,
+        totalAmount: netPayable,
+      });
       setAppliedCoupon('');
       setDiscountAmount(0);
       setCouponInput('');
@@ -242,12 +273,9 @@ export function CartDrawer({
     }
   };
 
-  const handleWhatsAppCheckout = () => {
+  const buildWhatsAppCheckoutHref = (): string | null => {
     const num = (settings.whatsapp || settings.phone || '').replace(/\D/g, '');
-    if (!num) {
-      onNotify('WhatsApp নম্বর সেট করা নেই', 'error');
-      return;
-    }
+    if (!num) return null;
     const itemLines = lines.map(
       (l, i) =>
         `${i + 1}. ${l.product.title}${l.size ? ` | সাইজ: ${l.size}` : ''}${l.color ? ` | কালার: ${l.color}` : ''} × ${l.qty} = ৳${formatMoney(l.product.price * l.qty)}`
@@ -274,9 +302,10 @@ export function CartDrawer({
       .join('\n');
 
     const waPhone = num.startsWith('88') ? num : `88${num}`;
-    window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    return `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`;
   };
 
+  const waCheckoutHref = buildWhatsAppCheckoutHref();
   const activePayObj = paymentMethods.find((m) => m.id === paymentMethod);
   const shortOrderCode = confirmedOrderId ? confirmedOrderId.slice(0, 8).toUpperCase() : 'CONFIRMED';
 
@@ -430,24 +459,36 @@ export function CartDrawer({
                   অর্ডার ট্র্যাক করার জন্য এই অর্ডার আইডিটি (#{shortOrderCode}) সংরক্ষণ করে রাখুন।
                 </p>
               </div>
-              <div className="pt-2 flex flex-col sm:flex-row gap-3">
-                <button
-                  type="button"
-                  onClick={() => {
-                    onClose();
-                    onOpenOrders();
-                  }}
-                  className="flex-1 py-3 px-4 rounded-xl bg-[#062F25] dark:bg-[#087F5B] text-white text-sm font-semibold hover:bg-[#084436] transition-colors"
-                >
-                  আমার অর্ডার দেখুন
-                </button>
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="flex-1 py-3 px-4 rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#0F211B] text-sm font-medium hover:bg-[#F3F7F5] dark:hover:bg-[#173229]"
-                >
-                  শপিং চালিয়ে যান
-                </button>
+              <div className="pt-2 space-y-2.5">
+                {lastReceipt && onPrintReceipt && (
+                  <button
+                    type="button"
+                    onClick={() => onPrintReceipt(lastReceipt)}
+                    className="w-full py-2.5 px-4 rounded-xl border border-[#087F5B] bg-[#EDF5F0] dark:bg-[#132E24] text-[#062F25] dark:text-[#42C997] text-sm font-semibold inline-flex items-center justify-center gap-2 hover:bg-[#DFEDE5] dark:hover:bg-[#193B2F] transition-colors"
+                  >
+                    <Printer className="w-4 h-4" />
+                    <span>রিসিট প্রিন্ট / PDF সেভ করুন</span>
+                  </button>
+                )}
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      onOpenOrders();
+                    }}
+                    className="flex-1 py-3 px-4 rounded-xl bg-[#062F25] dark:bg-[#087F5B] text-white text-sm font-semibold hover:bg-[#084436] transition-colors"
+                  >
+                    আমার অর্ডার দেখুন
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="flex-1 py-3 px-4 rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#0F211B] text-sm font-medium hover:bg-[#F3F7F5] dark:hover:bg-[#173229]"
+                  >
+                    শপিং চালিয়ে যান
+                  </button>
+                </div>
               </div>
             </div>
           ) : lines.length === 0 ? (
@@ -618,6 +659,24 @@ export function CartDrawer({
                     </button>
                   )}
                 </div>
+                {activeCoupons.length > 0 && !appliedCoupon && (
+                  <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                    <span className="text-[11px] text-[#5B7266] dark:text-[#98B2A5]">চালু অফার:</span>
+                    {activeCoupons.slice(0, 4).map((c) => (
+                      <button
+                        key={c.code}
+                        type="button"
+                        onClick={() => applyCouponCode(c.code)}
+                        className="px-2.5 py-1 rounded-lg border border-dashed border-[#087F5B] bg-[#EDF5F0] dark:bg-[#132E24] text-[11px] font-semibold text-[#062F25] dark:text-[#42C997] hover:bg-[#DFEDE5] dark:hover:bg-[#193B2F]"
+                      >
+                        {c.code}{' '}
+                        <span className="opacity-80">
+                          ({c.type === 'percent' ? `${c.value}%` : `৳${c.value}`})
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
 
               {/* Delivery Zone Preview */}
@@ -880,15 +939,16 @@ export function CartDrawer({
                 >
                   {submittingOrder ? 'অর্ডার সম্পন্ন হচ্ছে...' : 'অর্ডার কনফার্ম করুন'}
                 </button>
-                {toggles.f_s_wa_checkout && (
-                  <button
-                    type="button"
-                    onClick={handleWhatsAppCheckout}
+                {toggles.f_s_wa_checkout && waCheckoutHref && (
+                  <a
+                    href={waCheckoutHref}
+                    target="_blank"
+                    rel="noreferrer"
                     className="w-full py-2.5 px-4 min-h-[42px] rounded-xl border border-[#087F5B] text-[#087F5B] dark:text-[#42C997] dark:border-[#42C997] text-xs sm:text-sm font-semibold hover:bg-[#EDF5F0] dark:hover:bg-[#17352B] transition-colors flex items-center justify-center gap-2"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>WhatsApp-এ অর্ডার পাঠান</span>
-                  </button>
+                  </a>
                 )}
               </div>
             )}

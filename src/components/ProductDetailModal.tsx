@@ -3,6 +3,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Heart,
+  MessageCircle,
   Minus,
   Plus,
   Share2,
@@ -28,12 +29,15 @@ import { SafeImage } from './SafeImage';
 interface ProductDetailModalProps {
   product: Product | null;
   categoryName?: string;
+  relatedProducts?: Product[];
+  whatsappNumber?: string;
   toggles: FeatureToggles;
   isWishlisted: boolean;
   userName?: string | null;
   deliveryIn?: number;
   deliveryOut?: number;
   onClose: () => void;
+  onSelectProduct?: (product: Product) => void;
   onAddToCart: (product: Product, size: string, color: string, qty: number) => void;
   onBuyNow: (product: Product, size: string, color: string, qty: number) => void;
   onToggleWishlist: (product: Product) => void;
@@ -43,12 +47,15 @@ interface ProductDetailModalProps {
 export function ProductDetailModal({
   product,
   categoryName,
+  relatedProducts = [],
+  whatsappNumber = '01617659717',
   toggles,
   isWishlisted,
   userName,
   deliveryIn = 60,
   deliveryOut = 120,
   onClose,
+  onSelectProduct,
   onAddToCart,
   onBuyNow,
   onToggleWishlist,
@@ -111,6 +118,11 @@ export function ProductDetailModal({
   const discount = toggles.f_p_oldprice ? getDiscountPercent(product) : 0;
   const rating = Number(product.avg_rating ?? 0);
   const reviewCount = Number(product.review_count ?? reviews.length);
+  const cleanWa = (whatsappNumber || '01617659717').replace(/\D/g, '');
+  const waTarget = cleanWa.startsWith('88') ? cleanWa : `88${cleanWa}`;
+  const stockInquiryHref = `https://wa.me/${waTarget}?text=${encodeURIComponent(
+    `আসসালামু আলাইকুম, "${product.title}" পণ্যটি কবে স্টকে আসবে জানাতে পারবেন?`
+  )}`;
 
   const handleShare = async () => {
     const shareUrl = `${window.location.origin}/?p=${encodeURIComponent(product.id)}`;
@@ -389,6 +401,18 @@ export function ProductDetailModal({
               </button>
             </div>
 
+            {!inStock && (
+              <a
+                href={stockInquiryHref}
+                target="_blank"
+                rel="noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-[#087F5B] bg-[#EDF5F0] dark:bg-[#132E24] text-[#062F25] dark:text-[#42C997] text-xs sm:text-sm font-semibold hover:bg-[#DFEDE5] dark:hover:bg-[#193B2F] transition-colors"
+              >
+                <MessageCircle className="w-4 h-4 shrink-0" />
+                <span>স্টক এলে জানাবেন · WhatsApp-এ জিজ্ঞাসা করুন</span>
+              </a>
+            )}
+
             <div className="grid grid-cols-3 gap-2 rounded-xl border border-[#E8EEEA] dark:border-[#1E3A2F] bg-[#FAFCFB] dark:bg-[#12261F] p-3 text-center text-[11px] text-[#425A4F] dark:text-[#B4C9BE]">
               <div>
                 <p className="font-semibold text-[#062F25] dark:text-[#42C997]">দ্রুত ডেলিভারি</p>
@@ -418,9 +442,44 @@ export function ProductDetailModal({
 
             {/* Reviews Section */}
             <div className="pt-5 border-t border-[#E8EEEA] dark:border-[#1E3A2F] space-y-4">
-              <h3 className="text-sm font-semibold text-[#062F25] dark:text-[#F0F8F3]">
-                গ্রাহক রিভিউ ({reviews.length})
-              </h3>
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-sm font-semibold text-[#062F25] dark:text-[#F0F8F3]">
+                  গ্রাহক রিভিউ ({reviews.length})
+                </h3>
+                {reviews.length > 0 && (
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#D98A16] dark:text-[#F4BD59] tabular-nums">
+                    <Star className="w-3.5 h-3.5 fill-current" />
+                    {(
+                      reviews.reduce((sum, r) => sum + Number(r.rating || 5), 0) / reviews.length
+                    ).toFixed(1)}
+                    /5
+                  </span>
+                )}
+              </div>
+
+              {reviews.length > 0 && (
+                <div className="rounded-xl border border-[#E8EEEA] dark:border-[#1E3A2F] bg-[#FAFCFB] dark:bg-[#12261F] p-3 space-y-1.5">
+                  {[5, 4, 3, 2, 1].map((star) => {
+                    const count = reviews.filter((r) => Math.round(r.rating || 5) === star).length;
+                    const pct = Math.round((count / reviews.length) * 100);
+                    return (
+                      <div key={star} className="flex items-center gap-2 text-[11px] tabular-nums">
+                        <span className="w-7 text-[#425A4F] dark:text-[#B4C9BE] font-medium">
+                          {star}★
+                        </span>
+                        <progress
+                          value={pct}
+                          max={100}
+                          className="flex-1 h-1.5 rounded-full overflow-hidden accent-[#F2A93B] [&::-webkit-progress-bar]:bg-[#E2E8E4] dark:[&::-webkit-progress-bar]:bg-[#1C3B31] [&::-webkit-progress-value]:bg-[#F2A93B]"
+                        />
+                        <span className="w-6 text-right text-[#5B7266] dark:text-[#98B2A5]">
+                          {count}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
 
               {loadingReviews ? (
                 <p className="text-xs text-[#5B7266] dark:text-[#98B2A5]">রিভিউ লোড হচ্ছে...</p>
@@ -500,6 +559,42 @@ export function ProductDetailModal({
             </div>
           </div>
         </div>
+
+        {relatedProducts.length > 0 && (
+          <div className="px-5 sm:px-8 pb-6 sm:pb-8 pt-2 border-t border-[#E8EEEA] dark:border-[#1E3A2F] space-y-3">
+            <h3 className="font-display text-base sm:text-lg font-semibold text-[#062F25] dark:text-[#F0F8F3]">
+              একই ধরনের আরও পণ্য
+            </h3>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+              {relatedProducts.slice(0, 4).map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onSelectProduct?.(item)}
+                  className="rounded-xl border border-[#E2E8E4] dark:border-[#234136] bg-[#FAFCFB] dark:bg-[#12261F] overflow-hidden text-left hover:border-[#087F5B] transition-colors"
+                >
+                  <div className="relative w-full aspect-[4/5] bg-white dark:bg-[#0F211B] overflow-hidden">
+                    <span className="absolute inset-1 flex items-center justify-center">
+                      <SafeImage
+                        src={item.image_url}
+                        alt={item.title}
+                        className="w-full h-full object-contain object-center"
+                      />
+                    </span>
+                  </div>
+                  <div className="p-2.5 space-y-0.5 border-t border-[#EFF3F0] dark:border-[#1B352B]">
+                    <p className="text-xs font-semibold text-[#142B22] dark:text-[#F0F8F3] line-clamp-1">
+                      {item.title}
+                    </p>
+                    <p className="text-xs font-bold text-[#062F25] dark:text-[#42C997] tabular-nums">
+                      ৳ {formatMoney(item.price)}
+                    </p>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Lightbox Zoom Overlay */}

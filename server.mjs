@@ -50,6 +50,11 @@ app.use(
   })
 );
 
+app.get(['/sw.js', '/manifest.webmanifest'], (_req, res, next) => {
+  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+  next();
+});
+
 app.use(
   express.static(distDir, {
     index: false,
