@@ -881,7 +881,7 @@ export function CartDrawer({
               <div className="flex justify-between items-baseline text-base font-bold text-[#062F25] dark:text-[#F0F8F3] pt-2 border-t border-[#E8EEEA] dark:border-[#1E3A2F]">
                 <span>সর্বমোট পরিশোধযোগ্য</span>
                 <div className="text-right">
-                  <span>৳ {formatMoney(netPayable)}</span>
+                  <span>৳ {formatMoney(total)}</span>
                   {totalSavings > 0 && (
                     <p className="text-[11px] font-medium text-[#087F5B] dark:text-[#42C997]">
                       আপনি ৳{formatMoney(totalSavings)} সাশ্রয় করছেন!
