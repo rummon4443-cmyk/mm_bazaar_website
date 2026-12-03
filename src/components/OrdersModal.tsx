@@ -6,7 +6,7 @@ import {
   cancelOrder,
   fetchGuestOrder,
   fetchUserOrders,
-  trackOrdersByPhone,
+  trackOrderByPhoneAndCode,
 } from '../services/supabase';
 import { formatMoney, formatOrderDate, statusLabelBn } from '../utils/format';
 
@@ -112,19 +112,14 @@ export function OrdersModal({
       return;
     }
     const cleanOrderCode = orderIdInput.replace(/[#\s-]/g, '').toLowerCase();
-    if (cleanOrderCode.length < 6) {
-      onNotify('নিরাপত্তার জন্য অর্ডার আইডির কমপক্ষে ৬ অক্ষর দিন (যেমন: A1B2C3D4)', 'error');
+    if (cleanOrderCode.length < 8) {
+      onNotify('নিরাপত্তার জন্য অর্ডার আইডির কমপক্ষে ৮ অক্ষর দিন (যেমন: A1B2C3D4)', 'error');
       return;
     }
     setTrackingLoading(true);
     try {
-      const rows = await trackOrdersByPhone(cleanPhone);
-      const matched = (rows || []).filter((o) => {
-        const rawId = (o.id || '').toLowerCase();
-        const compactId = rawId.replace(/-/g, '');
-        return rawId.startsWith(cleanOrderCode) || compactId.startsWith(cleanOrderCode);
-      });
-      setTrackedOrders(matched);
+      const rows = await trackOrderByPhoneAndCode(cleanPhone, cleanOrderCode);
+      setTrackedOrders(rows || []);
     } catch (err) {
       onNotify(err instanceof Error ? err.message : 'অর্ডার খোঁজা যায়নি', 'error');
     } finally {
