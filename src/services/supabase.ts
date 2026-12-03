@@ -263,7 +263,6 @@ export async function placeOrder(payload: {
   zone: 'in' | 'out';
   deliveryCharge: number;
   tax: number;
-  walletUsed: number;
   paymentMethod: string;
   trxId: string;
   couponCode: string;
@@ -281,7 +280,6 @@ export async function placeOrder(payload: {
         p_delivery_zone: payload.zone,
         p_delivery_charge: payload.deliveryCharge,
         p_tax: payload.tax,
-        p_wallet_used: payload.walletUsed,
         p_payment_method: payload.paymentMethod,
         p_trx_id: payload.trxId,
         p_coupon_code: payload.couponCode,
