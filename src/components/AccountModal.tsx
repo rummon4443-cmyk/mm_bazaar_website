@@ -23,7 +23,6 @@ import {
   Truck,
   User,
   UserCheck,
-  Wallet,
   X,
 } from 'lucide-react';
 import type { StoreSettings, UserProfile } from '../types/store';
@@ -246,7 +245,7 @@ export function AccountModal({
             <>
               {userId ? (
                 <div className="space-y-4">
-                  {/* Premium Member Identity + Wallet Card */}
+                  {/* Premium Member Identity Card */}
                   <div className="rounded-2xl bg-gradient-to-br from-[#062F25] via-[#084436] to-[#0B5C47] text-white p-5 shadow-lg space-y-4">
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3.5 min-w-0">
@@ -275,16 +274,7 @@ export function AccountModal({
                       </button>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2.5 pt-3 border-t border-white/15 tabular-nums">
-                      <div className="rounded-xl bg-black/20 px-3.5 py-2.5">
-                        <div className="flex items-center gap-1.5 text-[11px] text-white/75 mb-0.5">
-                          <Wallet className="w-3.5 h-3.5 text-[#6EE7B7]" />
-                          <span>ওয়ালেট ব্যালেন্স</span>
-                        </div>
-                        <p className="text-lg font-bold text-white">
-                          ৳ {formatMoney(profile?.wallet_balance)}
-                        </p>
-                      </div>
+                    <div className="grid grid-cols-1 gap-2.5 pt-3 border-t border-white/15 tabular-nums">
                       <div className="rounded-xl bg-black/20 px-3.5 py-2.5">
                         <div className="flex items-center gap-1.5 text-[11px] text-white/75 mb-0.5">
                           <Award className="w-3.5 h-3.5 text-[#F4BD59]" />
