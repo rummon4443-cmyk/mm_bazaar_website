@@ -1,0 +1,267 @@
+import { useEffect, useRef, useState } from 'react';
+import { MessageCircle, Phone, RefreshCw, Send, X } from 'lucide-react';
+import type { ChatMessage, StoreSettings, UserProfile } from '../types/store';
+import { fetchChatMessages, markChatRead, sendChatMessage } from '../services/supabase';
+import { formatOrderDate } from '../utils/format';
+
+interface SupportChatDrawerProps {
+  open: boolean;
+  userId: string | null;
+  email: string | null;
+  profile: UserProfile | null;
+  settings: StoreSettings;
+  refreshSignal: number;
+  onClose: () => void;
+  onRequireAuth: () => void;
+  onNotify: (text: string, tone?: 'info' | 'success' | 'error') => void;
+}
+
+const QUICK_PROMPTS = [
+  'আমার অর্ডারের বর্তমান অবস্থা কী?',
+  'ডেলিভারি চার্জ ও সময় কত?',
+  'রিটার্ন পলিসি জানতে চাই',
+];
+
+export function SupportChatDrawer({
+  open,
+  userId,
+  email,
+  profile,
+  settings,
+  refreshSignal,
+  onClose,
+  onRequireAuth,
+  onNotify,
+}: SupportChatDrawerProps) {
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [text, setText] = useState('');
+  const [sending, setSending] = useState(false);
+  const bottomRef = useRef<HTMLDivElement | null>(null);
+
+  const loadMessages = async () => {
+    if (!userId) return;
+    setLoading(true);
+    try {
+      const rows = await fetchChatMessages(userId);
+      setMessages(rows || []);
+      await markChatRead(userId).catch(() => {});
+    } catch {
+      // Keep previous messages on transient error
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (open && userId) {
+      loadMessages();
+    }
+  }, [open, userId, refreshSignal]);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages.length, open]);
+
+  if (!open) return null;
+
+  const submitMessage = async (rawText: string) => {
+    if (!userId) return;
+    const clean = rawText.trim();
+    if (!clean) return;
+
+    setSending(true);
+    try {
+      await sendChatMessage({
+        userId,
+        userName: profile?.name || email || 'গ্রাহক',
+        phone: profile?.phone || '',
+        email: email || '',
+        text: clean,
+      });
+      setText('');
+      await loadMessages();
+    } catch (err) {
+      onNotify(err instanceof Error ? err.message : 'মেসেজ পাঠানো যায়নি', 'error');
+    } finally {
+      setSending(false);
+    }
+  };
+
+  const handleSend = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await submitMessage(text);
+  };
+
+  const whatsappNum = (settings.whatsapp || settings.phone || '01617659717').replace(/\D/g, '');
+  const waHref = `https://wa.me/${whatsappNum.startsWith('88') ? whatsappNum : `88${whatsappNum}`}`;
+  const telHref = `tel:${(settings.phone || '01617659717').replace(/\D/g, '')}`;
+
+  return (
+    <div className="fixed inset-0 z-50 flex justify-end">
+      <div className="fixed inset-0 bg-black/50 backdrop-blur-xs" onClick={onClose} />
+
+      <aside className="relative w-full max-w-md bg-white dark:bg-[#0F211B] border-l border-[#E2E8E4] dark:border-[#234136] shadow-2xl flex flex-col h-full">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[#E2E8E4] dark:border-[#234136]">
+          <div>
+            <h2 className="font-display text-lg font-semibold text-[#062F25] dark:text-[#F0F8F3]">
+              কাস্টমার সাপোর্ট
+            </h2>
+            <p className="text-xs text-[#5B7266] dark:text-[#98B2A5]">
+              সরাসরি চ্যাট, WhatsApp অথবা হটলাইন সহায়তা
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            {userId && (
+              <button
+                type="button"
+                onClick={loadMessages}
+                className="w-9 h-9 rounded-lg border border-[#E2E8E4] dark:border-[#234136] flex items-center justify-center text-[#5B7266] dark:text-[#98B2A5]"
+                aria-label="মেসেজ রিফ্রেশ করুন"
+              >
+                <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              className="w-9 h-9 rounded-lg border border-[#E2E8E4] dark:border-[#234136] flex items-center justify-center text-[#5B7266] hover:text-[#142B22] dark:text-[#98B2A5] dark:hover:text-white"
+              aria-label="বন্ধ করুন"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+
+        {/* Direct Quick Contact Bar */}
+        <div className="px-5 py-3 border-b border-[#E8EEEA] dark:border-[#1E3A2F] grid grid-cols-2 gap-2.5 bg-[#FAFCFB] dark:bg-[#12261F]">
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center justify-center gap-2 py-2 px-3 rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#0F211B] text-xs font-semibold text-[#087F5B] dark:text-[#42C997] hover:bg-[#EDF5F0] dark:hover:bg-[#17352B]"
+          >
+            <MessageCircle className="w-4 h-4" />
+            <span>WhatsApp সাপোর্ট</span>
+          </a>
+          <a
+            href={telHref}
+            className="inline-flex items-center justify-center gap-2 py-2 px-3 rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#0F211B] text-xs font-semibold text-[#142B22] dark:text-[#F0F8F3] hover:bg-[#F3F7F5] dark:hover:bg-[#173229]"
+          >
+            <Phone className="w-4 h-4" />
+            <span>হটলাইন কল</span>
+          </a>
+        </div>
+
+        <div className="flex-1 overflow-y-auto p-5 space-y-3">
+          {!userId ? (
+            <div className="py-12 text-center space-y-3">
+              <p className="text-sm font-medium text-[#142B22] dark:text-[#F0F8F3]">
+                লাইভ ইন-অ্যাপ চ্যাট শুরু করতে লগইন করুন
+              </p>
+              <p className="text-xs text-[#5B7266] dark:text-[#98B2A5]">
+                লগইন ছাড়াই উপরের WhatsApp বা হটলাইন বাটনে সরাসরি যোগাযোগ করতে পারবেন।
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onRequireAuth();
+                }}
+                className="px-5 py-2.5 rounded-xl bg-[#062F25] dark:bg-[#087F5B] text-white text-xs font-semibold"
+              >
+                লগইন করুন
+              </button>
+            </div>
+          ) : loading && messages.length === 0 ? (
+            <p className="text-xs text-center py-8 text-[#5B7266] dark:text-[#98B2A5]">
+              চ্যাট লোড হচ্ছে...
+            </p>
+          ) : messages.length === 0 ? (
+            <div className="py-8 text-center space-y-4">
+              <p className="text-xs text-[#5B7266] dark:text-[#98B2A5]">
+                আসসালামু আলাইকুম! আপনার কোনো প্রশ্ন থাকলে নিচে মেসেজ লিখুন বা দ্রুত প্রশ্ন বেছে নিন:
+              </p>
+              <div className="flex flex-wrap justify-center gap-2">
+                {QUICK_PROMPTS.map((q) => (
+                  <button
+                    key={q}
+                    type="button"
+                    disabled={sending}
+                    onClick={() => submitMessage(q)}
+                    className="px-3 py-1.5 rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-[#FAFCFB] dark:bg-[#12261F] text-xs font-medium text-[#062F25] dark:text-[#E2EFE8] hover:border-[#087F5B]"
+                  >
+                    {q}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : (
+            messages.map((msg, idx) => {
+              const isMine = msg.sender_id === userId;
+              return (
+                <div
+                  key={msg.id || `${msg.timestamp}-${idx}`}
+                  className={`flex flex-col ${isMine ? 'items-end' : 'items-start'}`}
+                >
+                  <div
+                    className={`max-w-[82%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
+                      isMine
+                        ? 'bg-[#062F25] dark:bg-[#087F5B] text-white'
+                        : 'bg-[#F3F7F5] dark:bg-[#173229] text-[#142B22] dark:text-[#F0F8F3] border border-[#E2E8E4] dark:border-[#234136]'
+                    }`}
+                  >
+                    <p>{msg.text}</p>
+                  </div>
+                  {msg.timestamp && (
+                    <span className="text-[10px] text-[#7B8E84] mt-1 px-1 tabular-nums">
+                      {formatOrderDate(msg.timestamp)}
+                    </span>
+                  )}
+                </div>
+              );
+            })
+          )}
+          <div ref={bottomRef} />
+        </div>
+
+        {userId && (
+          <div className="border-t border-[#E2E8E4] dark:border-[#234136] bg-[#FAFCFB] dark:bg-[#0C1B15]">
+            {messages.length > 0 && (
+              <div className="px-4 pt-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                {QUICK_PROMPTS.map((q) => (
+                  <button
+                    key={q}
+                    type="button"
+                    disabled={sending}
+                    onClick={() => submitMessage(q)}
+                    className="px-2.5 py-1 rounded-lg border border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#12261F] text-[11px] whitespace-nowrap shrink-0 text-[#425A4F] dark:text-[#B4C9BE] hover:border-[#087F5B]"
+                  >
+                    {q}
+                  </button>
+                ))}
+              </div>
+            )}
+            <form onSubmit={handleSend} className="p-3.5 flex gap-2">
+              <input
+                type="text"
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+                placeholder="আপনার মেসেজ লিখুন..."
+                className="flex-1 rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#12261F] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
+              />
+              <button
+                type="submit"
+                disabled={sending || !text.trim()}
+                className="px-4 py-2.5 min-h-[42px] rounded-xl bg-[#062F25] dark:bg-[#087F5B] text-white flex items-center justify-center disabled:opacity-45"
+                aria-label="পাঠান"
+              >
+                <Send className="w-4 h-4" />
+              </button>
+            </form>
+          </div>
+        )}
+      </aside>
+    </div>
+  );
+}

@@ -1,0 +1,356 @@
+import { useState } from 'react';
+import {
+  ChevronRight,
+  Grid2X2,
+  Heart,
+  Home,
+  Menu,
+  MessageCircle,
+  MessageSquare,
+  Moon,
+  Package,
+  Phone,
+  ShoppingBag,
+  Sparkles,
+  Sun,
+  Truck,
+  User,
+  X,
+} from 'lucide-react';
+import type { Category } from '../types/store';
+import { localizeCategoryName } from '../utils/format';
+
+interface HeaderProps {
+  storeName: string;
+  tagline: string;
+  cartCount: number;
+  wishlistCount: number;
+  showWishlist: boolean;
+  hasUnreadChat: boolean;
+  userName?: string | null;
+  userEmail?: string | null;
+  darkMode: boolean;
+  phone: string;
+  whatsapp: string;
+  categories: Category[];
+  onToggleDarkMode: () => void;
+  onSelectCategory: (categoryId: string) => void;
+  onGoHome: () => void;
+  onGoCatalog: () => void;
+  onGoCategories: () => void;
+  onOpenWishlist: () => void;
+  onOpenOrders: () => void;
+  onOpenTrackOrders: () => void;
+  onOpenSupport: () => void;
+  onOpenAccount: () => void;
+  onOpenCart: () => void;
+}
+
+export function Header({
+  storeName,
+  tagline,
+  cartCount,
+  wishlistCount,
+  showWishlist,
+  hasUnreadChat,
+  userName,
+  userEmail,
+  darkMode,
+  phone,
+  whatsapp,
+  categories,
+  onToggleDarkMode,
+  onSelectCategory,
+  onGoHome,
+  onGoCatalog,
+  onGoCategories,
+  onOpenWishlist,
+  onOpenOrders,
+  onOpenTrackOrders,
+  onOpenSupport,
+  onOpenAccount,
+  onOpenCart,
+}: HeaderProps) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const navItems = [
+    { label: 'সংগ্রহ', action: onGoCatalog },
+    { label: 'ক্যাটাগরি', action: onGoCategories },
+    { label: 'অর্ডার ট্র্যাক', action: onOpenTrackOrders },
+    { label: 'সাপোর্ট', action: onOpenSupport },
+    { label: 'অ্যাকাউন্ট', action: onOpenAccount },
+  ];
+
+  const handleNavClick = (action: () => void) => {
+    setMobileMenuOpen(false);
+    action();
+  };
+
+  const cleanPhone = (phone || '01617659717').replace(/\D/g, '');
+  const cleanWa = (whatsapp || cleanPhone).replace(/\D/g, '');
+  const waHref = `https://wa.me/${cleanWa.startsWith('88') ? cleanWa : `88${cleanWa}`}`;
+
+  const drawerItems = [
+    { label: 'হোম পেজ', icon: Home, action: onGoHome, badge: '' },
+    { label: 'সম্পূর্ণ সংগ্রহ', icon: Sparkles, action: onGoCatalog, badge: '' },
+    {
+      label: 'ক্যাটালগ ও ক্যাটাগরি',
+      icon: Grid2X2,
+      action: onGoCategories,
+      badge: categories.length > 0 ? String(categories.length) : '',
+    },
+    ...(showWishlist
+      ? [
+          {
+            label: 'পছন্দের তালিকা',
+            icon: Heart,
+            action: onOpenWishlist,
+            badge: wishlistCount > 0 ? String(wishlistCount) : '',
+          },
+        ]
+      : []),
+    { label: 'আমার অর্ডারসমূহ', icon: Package, action: onOpenOrders, badge: '' },
+    { label: 'অর্ডার ট্র্যাক করুন', icon: Truck, action: onOpenTrackOrders, badge: '' },
+    {
+      label: 'লাইভ সাপোর্ট চ্যাট',
+      icon: MessageSquare,
+      action: onOpenSupport,
+      badge: hasUnreadChat ? 'নতুন' : '',
+    },
+  ];
+
+  return (
+    <>
+      <header className="md:sticky md:top-0 z-40 border-b border-[#E2E8E4] dark:border-[#234136] bg-[#FAFAF8]/92 dark:bg-[#081410]/92 backdrop-blur-md">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 min-h-[80px] sm:min-h-[92px] py-2.5 flex items-center justify-between gap-6 lg:gap-8">
+          <div className="flex items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              className="md:hidden inline-flex items-center justify-center w-10 h-10 -ml-1.5 rounded-lg text-[#142B22] dark:text-[#F0F8F3] hover:bg-[#EDF3EF] dark:hover:bg-[#132922] transition-colors"
+              aria-label="মেনু খুলুন"
+            >
+              <Menu className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              onClick={onGoHome}
+              className="inline-flex items-center gap-3 sm:gap-3.5 text-left whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#087F5B] rounded"
+            >
+              <img
+                src="/assets/aistudio/ic_mm_logo_b78c54ca.png"
+                alt={storeName || 'MM BAZAAR'}
+                className="w-13 h-13 sm:w-16 sm:h-16 object-contain shrink-0"
+              />
+              <span className="flex flex-col">
+                <span className="font-display text-2xl sm:text-4xl font-bold leading-none tracking-tight text-[#062F25] dark:text-[#F0F8F3]">
+                  {storeName || 'MM BAZAAR'}
+                </span>
+                <span className="text-[11px] sm:text-xs font-medium text-[#087F5B] dark:text-[#42C997] mt-1">
+                  {tagline || 'আপনার বিশ্বস্ত অনলাইন শপ'}
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#425A4F] dark:text-[#B4C9BE]">
+            {navItems.map((item) => (
+              <button
+                key={item.label}
+                type="button"
+                onClick={item.action}
+                className="relative py-1 hover:text-[#062F25] dark:hover:text-white transition-colors whitespace-nowrap shrink-0 after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:w-0 hover:after:w-full after:bg-[#087F5B] dark:after:bg-[#42C997] after:transition-all after:duration-200 focus-visible:outline-2 focus-visible:outline-[#087F5B] rounded"
+              >
+                {item.label}
+              </button>
+            ))}
+          </nav>
+
+          <div className="flex items-center shrink-0">
+            <button
+              type="button"
+              onClick={onOpenCart}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[40px] rounded-lg bg-[#062F25] dark:bg-[#087F5B] text-white text-sm font-medium hover:bg-[#084436] dark:hover:bg-[#099268] transition-colors whitespace-nowrap shrink-0 tabular-nums focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087F5B]"
+            >
+              <ShoppingBag className="w-4 h-4 shrink-0" />
+              <span>ব্যাগ ({cartCount})</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Upgraded Mobile Slide-Out Menu Drawer */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-50 md:hidden">
+          <div
+            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
+            onClick={() => setMobileMenuOpen(false)}
+          />
+          <aside className="fixed inset-y-0 left-0 w-[86vw] max-w-sm bg-white dark:bg-[#0F211B] border-r border-[#E2E8E4] dark:border-[#234136] flex flex-col shadow-2xl">
+            {/* Drawer Brand Header */}
+            <div className="flex items-center justify-between px-4 py-3.5 border-b border-[#E2E8E4] dark:border-[#234136]">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <img
+                  src="/assets/aistudio/ic_mm_logo_b78c54ca.png"
+                  alt={storeName || 'MM BAZAAR'}
+                  className="w-11 h-11 object-contain shrink-0"
+                />
+                <div className="flex flex-col min-w-0">
+                  <span className="font-display text-xl font-bold leading-none text-[#062F25] dark:text-[#F0F8F3] truncate">
+                    {storeName || 'MM BAZAAR'}
+                  </span>
+                  <span className="text-[11px] font-medium text-[#087F5B] dark:text-[#42C997] mt-1 truncate">
+                    {tagline || 'আপনার বিশ্বস্ত অনলাইন শপ'}
+                  </span>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-9 h-9 flex items-center justify-center rounded-lg border border-[#E2E8E4] dark:border-[#234136] text-[#5B7266] dark:text-[#A5B9AE] hover:bg-[#F3F7F5] dark:hover:bg-[#173229] shrink-0"
+                aria-label="মেনু বন্ধ করুন"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto px-4 py-4 space-y-5">
+              {/* Account Status Card */}
+              <button
+                type="button"
+                onClick={() => handleNavClick(onOpenAccount)}
+                className="w-full flex items-center justify-between gap-3 rounded-xl border border-[#D4DFD8] dark:border-[#234136] bg-[#F4F9F6] dark:bg-[#132922] p-3 text-left hover:border-[#087F5B] transition-colors"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-full bg-[#062F25] dark:bg-[#087F5B] text-white flex items-center justify-center shrink-0">
+                    <User className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-[#062F25] dark:text-[#F0F8F3] truncate">
+                      {userName || userEmail || 'স্বাগতম! অ্যাকাউন্টে প্রবেশ করুন'}
+                    </p>
+                    <p className="text-[11px] text-[#5B7266] dark:text-[#98B2A5] truncate">
+                      {userEmail || 'লগইন, ওয়ালেট ও প্রোফাইল দেখুন'}
+                    </p>
+                  </div>
+                </div>
+                <ChevronRight className="w-4 h-4 text-[#5B7266] shrink-0" />
+              </button>
+
+              {/* Main Navigation Links */}
+              <div className="space-y-1">
+                <p className="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#5B7266] dark:text-[#98B2A5]">
+                  দ্রুত মেনু
+                </p>
+                {drawerItems.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <button
+                      key={item.label}
+                      type="button"
+                      onClick={() => handleNavClick(item.action)}
+                      className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-[#142B22] dark:text-[#F0F8F3] hover:bg-[#F3F7F5] dark:hover:bg-[#173229] transition-colors"
+                    >
+                      <span className="inline-flex items-center gap-3">
+                        <Icon className="w-4 h-4 text-[#087F5B] dark:text-[#42C997] shrink-0" />
+                        <span>{item.label}</span>
+                      </span>
+                      {item.badge ? (
+                        <span className="px-2 py-0.5 rounded-md bg-[#EDF5F0] dark:bg-[#1A3B2F] text-[#087F5B] dark:text-[#42C997] text-[11px] font-semibold tabular-nums">
+                          {item.badge}
+                        </span>
+                      ) : (
+                        <ChevronRight className="w-4 h-4 opacity-40" />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Popular Categories Shortcut */}
+              {categories.length > 0 && (
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between px-2">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5B7266] dark:text-[#98B2A5]">
+                      জনপ্রিয় ক্যাটাগরি
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => handleNavClick(onGoCategories)}
+                      className="text-[11px] font-medium text-[#087F5B] dark:text-[#42C997] hover:underline"
+                    >
+                      সব দেখুন
+                    </button>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {categories.slice(0, 8).map((cat) => (
+                      <button
+                        key={cat.id}
+                        type="button"
+                        onClick={() => handleNavClick(() => onSelectCategory(cat.id))}
+                        className="px-2.5 py-1.5 rounded-lg border border-[#E2E8E4] dark:border-[#234136] bg-[#FAFCFB] dark:bg-[#12261F] text-xs font-medium text-[#142B22] dark:text-[#E2EFE8] hover:border-[#087F5B] transition-colors"
+                      >
+                        {localizeCategoryName(cat.name)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Appearance & Direct Contact */}
+              <div className="pt-2 border-t border-[#E8EEEA] dark:border-[#1E3A2F] space-y-2.5">
+                <button
+                  type="button"
+                  onClick={onToggleDarkMode}
+                  className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl border border-[#E2E8E4] dark:border-[#234136] text-xs font-semibold text-[#142B22] dark:text-[#F0F8F3] hover:bg-[#F3F7F5] dark:hover:bg-[#173229]"
+                >
+                  <span className="inline-flex items-center gap-2.5">
+                    {darkMode ? (
+                      <Sun className="w-4 h-4 text-[#F2A93B]" />
+                    ) : (
+                      <Moon className="w-4 h-4 text-[#087F5B]" />
+                    )}
+                    <span>{darkMode ? 'লাইট থিম চালু করুন' : 'ডার্ক থিম চালু করুন'}</span>
+                  </span>
+                  <span className="text-[11px] text-[#5B7266] dark:text-[#98B2A5]">
+                    {darkMode ? 'ডার্ক' : 'লাইট'}
+                  </span>
+                </button>
+
+                <div className="grid grid-cols-2 gap-2">
+                  <a
+                    href={`tel:${cleanPhone}`}
+                    className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] text-xs font-semibold text-[#142B22] dark:text-[#F0F8F3] hover:bg-[#F3F7F5] dark:hover:bg-[#173229]"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-[#087F5B] dark:text-[#42C997]" />
+                    <span>হটলাইন</span>
+                  </a>
+                  <a
+                    href={waHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] text-xs font-semibold text-[#087F5B] dark:text-[#42C997] hover:bg-[#EDF5F0] dark:hover:bg-[#17352B]"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div className="p-4 border-t border-[#E2E8E4] dark:border-[#234136] bg-[#FAFCFB] dark:bg-[#0C1B15]">
+              <button
+                type="button"
+                onClick={() => handleNavClick(onOpenCart)}
+                className="w-full py-3 px-4 rounded-xl bg-[#062F25] dark:bg-[#087F5B] text-white font-semibold text-sm flex items-center justify-center gap-2 tabular-nums"
+              >
+                <ShoppingBag className="w-4 h-4" />
+                <span>আমার ব্যাগ দেখুন ({cartCount})</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+      )}
+    </>
+  );
+}

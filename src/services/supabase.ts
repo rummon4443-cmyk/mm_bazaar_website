@@ -1,0 +1,545 @@
+import type {
+  Banner,
+  Category,
+  ChatMessage,
+  Coupon,
+  FeatureToggles,
+  OrderRecord,
+  Product,
+  Review,
+  StoreSettings,
+  UserProfile,
+} from '../types/store';
+
+export const SUPABASE_URL = 'https://xayxwilczioscmldqxxj.supabase.co';
+export const SUPABASE_KEY = 'sb_publishable_piXc0n81QxyGhd-N2VPpvg_47MLQX41';
+
+const SESSION_KEY = 'mmb_web_session_v1';
+
+interface StoredSession {
+  access_token: string;
+  refresh_token: string;
+  expires_at: number;
+  user_id: string;
+  email: string;
+}
+
+export const DEFAULT_SETTINGS: StoreSettings = {
+  store_name: 'MM BAZAAR',
+  tagline: 'আপনার বিশ্বস্ত অনলাইন শপ',
+  phone: '01617659717',
+  whatsapp: '01617659717',
+  marquee: 'MM BAZAAR — সাশ্রয়ী মূল্যে প্রিমিয়াম পণ্য, ৩ দিনের সহজ রিটার্ন ও সারাদেশে দ্রুত ডেলিভারি',
+  del_in: 60,
+  del_out: 120,
+  tax: 0,
+  min_order: 0,
+  free_delivery_threshold: 0,
+  bkash: '01966789199',
+  nagad: '01966789199',
+  bkash_on: true,
+  nagad_on: true,
+  cod_on: true,
+  maintenance: false,
+  offer1_icon: '🚚',
+  offer1_title: 'ফ্রি ডেলিভারি',
+  offer1_sub: '৳৩০০০+ অর্ডারে',
+  offer2_icon: '🎁',
+  offer2_title: '৫% ছাড়',
+  offer2_sub: 'প্রথম অর্ডারে',
+  offer3_icon: '⚡',
+  offer3_title: 'ফ্ল্যাশ সেল',
+  offer3_sub: 'সীমিত সময়ের অফার',
+};
+
+export const DEFAULT_TOGGLES: FeatureToggles = {
+  f_p_brand: true,
+  f_p_size: true,
+  f_p_color: true,
+  f_p_oldprice: true,
+  f_s_flash_sale: true,
+  f_s_wishlist: true,
+  f_s_hide_out_stock: false,
+  f_s_banners: true,
+  f_s_marquee_notice: true,
+  f_s_guest_checkout: true,
+  f_s_wa_checkout: true,
+};
+
+function readSession(): StoredSession | null {
+  try {
+    const raw = localStorage.getItem(SESSION_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as StoredSession;
+    return parsed?.access_token ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeSession(session: StoredSession | null): void {
+  try {
+    if (!session) localStorage.removeItem(SESSION_KEY);
+    else localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+  } catch {
+    // Ignore storage quota issues
+  }
+}
+
+export function getStoredAuthUser(): { userId: string | null; email: string | null; token: string | null } {
+  const s = readSession();
+  return {
+    userId: s?.user_id ?? null,
+    email: s?.email ?? null,
+    token: s?.access_token ?? null,
+  };
+}
+
+async function getValidToken(): Promise<string> {
+  const s = readSession();
+  if (!s) return SUPABASE_KEY;
+  const nowSec = Math.floor(Date.now() / 1000);
+  if (nowSec < s.expires_at - 90) return s.access_token;
+  if (!s.refresh_token) return s.access_token;
+  try {
+    const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`, {
+      method: 'POST',
+      headers: {
+        apikey: SUPABASE_KEY,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ refresh_token: s.refresh_token }),
+    });
+    if (!res.ok) return s.access_token;
+    const data = await res.json();
+    const next: StoredSession = {
+      access_token: data.access_token || s.access_token,
+      refresh_token: data.refresh_token || s.refresh_token,
+      expires_at: Math.floor(Date.now() / 1000) + Number(data.expires_in || 3600),
+      user_id: data.user?.id || s.user_id,
+      email: data.user?.email || s.email,
+    };
+    writeSession(next);
+    return next.access_token;
+  } catch {
+    return s.access_token;
+  }
+}
+
+async function request<T>(
+  path: string,
+  options: { method?: string; body?: unknown; prefer?: string; useAnon?: boolean } = {}
+): Promise<T> {
+  const token = options.useAnon ? SUPABASE_KEY : await getValidToken();
+  const headers: Record<string, string> = {
+    apikey: SUPABASE_KEY,
+    Authorization: `Bearer ${token}`,
+    'Content-Type': 'application/json',
+  };
+  if (options.prefer) headers.Prefer = options.prefer;
+
+  const res = await fetch(`${SUPABASE_URL}${path}`, {
+    method: options.method || 'GET',
+    headers,
+    body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+  });
+
+  const text = await res.text();
+  if (!res.ok) {
+    let message = `অনুরোধ সম্পন্ন হয়নি (${res.status})`;
+    try {
+      const errObj = JSON.parse(text);
+      message = errObj.message || errObj.msg || errObj.error_description || message;
+    } catch {
+      if (text) message = text;
+    }
+    throw new Error(message);
+  }
+
+  if (!text) return null as T;
+  return JSON.parse(text) as T;
+}
+
+export async function fetchStoreData(): Promise<{
+  settings: StoreSettings;
+  toggles: FeatureToggles;
+  categories: Category[];
+  banners: Banner[];
+  products: Product[];
+}> {
+  const [settingsRows, categories, banners, products] = await Promise.all([
+    request<Array<{ id: string; data: Record<string, unknown> }>>('/rest/v1/settings?select=*'),
+    request<Category[]>('/rest/v1/categories?select=*&order=sort_order.asc'),
+    request<Banner[]>('/rest/v1/banners?select=*&order=sort_order.asc'),
+    request<Product[]>('/rest/v1/products?select=*&order=created_at.desc&limit=600'),
+  ]);
+
+  let settings: StoreSettings = { ...DEFAULT_SETTINGS };
+  let toggles: FeatureToggles = { ...DEFAULT_TOGGLES };
+
+  for (const row of settingsRows || []) {
+    if (row.id === 'global_config' && row.data) {
+      settings = { ...settings, ...(row.data as Partial<StoreSettings>) };
+    } else if (row.id === 'feature_toggles' && row.data) {
+      toggles = { ...toggles, ...(row.data as Partial<FeatureToggles>) };
+    }
+  }
+
+  return {
+    settings,
+    toggles,
+    categories: (categories || []).filter((c) => c.is_active !== false),
+    banners: (banners || []).filter((b) => b.is_active !== false),
+    products: (products || []).filter((p) => p.is_active !== false),
+  };
+}
+
+export async function fetchCouponByCode(code: string): Promise<Coupon | null> {
+  const rows = await request<Coupon[]>(
+    `/rest/v1/coupons?select=*&code=eq.${encodeURIComponent(code.trim().toUpperCase())}&is_active=eq.true`
+  );
+  return rows?.[0] ?? null;
+}
+
+export async function fetchProductReviews(productId: string): Promise<Review[]> {
+  return request<Review[]>(
+    `/rest/v1/reviews?select=*&product_id=eq.${encodeURIComponent(productId)}&order=created_at.desc&limit=20`
+  );
+}
+
+export async function submitProductReview(payload: {
+  productId: string;
+  userName: string;
+  rating: number;
+  text: string;
+}): Promise<void> {
+  await request('/rest/v1/rpc/submit_review_atomic', {
+    method: 'POST',
+    body: {
+      p_product_id: payload.productId,
+      p_user_name: payload.userName,
+      p_rating: payload.rating,
+      p_text: payload.text,
+    },
+  });
+}
+
+export async function placeOrder(payload: {
+  customerName: string;
+  phone: string;
+  address: string;
+  notes: string;
+  zone: 'in' | 'out';
+  deliveryCharge: number;
+  tax: number;
+  walletUsed: number;
+  paymentMethod: string;
+  trxId: string;
+  couponCode: string;
+  items: Array<{ id: string; qty: number; selectedSize: string; selectedColor: string }>;
+}): Promise<{ order_id: string; access_token?: string }> {
+  return request<{ order_id: string; access_token?: string }>(
+    '/rest/v1/rpc/place_order_with_guest_token',
+    {
+      method: 'POST',
+      body: {
+        p_customer_name: payload.customerName,
+        p_phone: payload.phone,
+        p_address: payload.address,
+        p_notes: payload.notes,
+        p_delivery_zone: payload.zone,
+        p_delivery_charge: payload.deliveryCharge,
+        p_tax: payload.tax,
+        p_wallet_used: payload.walletUsed,
+        p_payment_method: payload.paymentMethod,
+        p_trx_id: payload.trxId,
+        p_coupon_code: payload.couponCode,
+        p_items: payload.items,
+      },
+    }
+  );
+}
+
+export async function fetchUserOrders(userId: string): Promise<OrderRecord[]> {
+  return request<OrderRecord[]>(
+    `/rest/v1/orders?select=*&user_id=eq.${encodeURIComponent(userId)}&order=created_at.desc`
+  );
+}
+
+export async function fetchGuestOrder(orderId: string, token: string): Promise<OrderRecord[]> {
+  return request<OrderRecord[]>('/rest/v1/rpc/get_guest_orders_with_token', {
+    method: 'POST',
+    body: { p_order_id: orderId, p_access_token: token },
+  });
+}
+
+export async function cancelOrder(orderId: string, guestToken?: string | null): Promise<void> {
+  await request('/rest/v1/rpc/cancel_guest_order_with_token', {
+    method: 'POST',
+    body: { p_order_id: orderId, p_access_token: guestToken || null },
+  });
+}
+
+export async function trackOrdersByPhone(phone: string): Promise<OrderRecord[]> {
+  return request<OrderRecord[]>('/rest/v1/rpc/track_orders_by_phone', {
+    method: 'POST',
+    body: { p_phone: phone },
+  });
+}
+
+export async function signInWithEmail(email: string, password: string): Promise<StoredSession> {
+  const data = await request<{
+    access_token: string;
+    refresh_token: string;
+    expires_in: number;
+    user: { id: string; email: string };
+  }>('/auth/v1/token?grant_type=password', {
+    method: 'POST',
+    useAnon: true,
+    body: { email, password },
+  });
+
+  const session: StoredSession = {
+    access_token: data.access_token,
+    refresh_token: data.refresh_token,
+    expires_at: Math.floor(Date.now() / 1000) + Number(data.expires_in || 3600),
+    user_id: data.user?.id || '',
+    email: data.user?.email || email,
+  };
+  writeSession(session);
+  return session;
+}
+
+export async function signUpWithEmail(params: {
+  email: string;
+  password: string;
+  name: string;
+  phone: string;
+}): Promise<{ session: StoredSession | null; needsConfirmation: boolean }> {
+  const data = await request<{
+    access_token?: string;
+    refresh_token?: string;
+    expires_in?: number;
+    user?: { id: string; email: string };
+  }>('/auth/v1/signup', {
+    method: 'POST',
+    useAnon: true,
+    body: {
+      email: params.email,
+      password: params.password,
+      data: { name: params.name, phone: params.phone },
+    },
+  });
+
+  if (data.access_token && data.user?.id) {
+    const session: StoredSession = {
+      access_token: data.access_token,
+      refresh_token: data.refresh_token || '',
+      expires_at: Math.floor(Date.now() / 1000) + Number(data.expires_in || 3600),
+      user_id: data.user.id,
+      email: data.user.email || params.email,
+    };
+    writeSession(session);
+    return { session, needsConfirmation: false };
+  }
+  return { session: null, needsConfirmation: true };
+}
+
+export async function resetPassword(email: string): Promise<void> {
+  await request('/auth/v1/recover', {
+    method: 'POST',
+    useAnon: true,
+    body: { email },
+  });
+}
+
+export function signOutSession(): void {
+  writeSession(null);
+}
+
+export async function fetchUserProfile(userId: string): Promise<UserProfile | null> {
+  const rows = await request<UserProfile[]>(
+    `/rest/v1/users?select=*&id=eq.${encodeURIComponent(userId)}`
+  );
+  return rows?.[0] ?? null;
+}
+
+export async function updateUserProfile(
+  userId: string,
+  payload: { name: string; phone: string; address: string }
+): Promise<void> {
+  await request(`/rest/v1/users?id=eq.${encodeURIComponent(userId)}`, {
+    method: 'PATCH',
+    prefer: 'return=representation',
+    body: payload,
+  });
+}
+
+export async function fetchChatUnread(userId: string): Promise<boolean> {
+  const rows = await request<Array<{ unread_for_user?: boolean }>>(
+    `/rest/v1/chats?select=unread_for_user&id=eq.${encodeURIComponent(userId)}&limit=1`
+  );
+  return Boolean(rows?.[0]?.unread_for_user);
+}
+
+export async function markChatRead(userId: string): Promise<void> {
+  await request(`/rest/v1/chats?id=eq.${encodeURIComponent(userId)}`, {
+    method: 'PATCH',
+    prefer: 'return=representation',
+    body: { unread_for_user: false },
+  });
+}
+
+export async function fetchChatMessages(userId: string): Promise<ChatMessage[]> {
+  return request<ChatMessage[]>(
+    `/rest/v1/chat_messages?select=*&chat_id=eq.${encodeURIComponent(userId)}&order=timestamp.asc`
+  );
+}
+
+export async function sendChatMessage(params: {
+  userId: string;
+  userName: string;
+  phone: string;
+  email: string;
+  text: string;
+}): Promise<void> {
+  const now = new Date().toISOString();
+  await request('/rest/v1/chats', {
+    method: 'POST',
+    prefer: 'resolution=merge-duplicates,return=representation',
+    body: {
+      id: params.userId,
+      user_id: params.userId,
+      user_name: params.userName,
+      phone: params.phone,
+      email: params.email,
+      last_message: params.text,
+      unread_for_admin: true,
+      unread_for_user: false,
+      updated_at: now,
+    },
+  });
+  await request('/rest/v1/chat_messages', {
+    method: 'POST',
+    prefer: 'return=representation',
+    body: {
+      chat_id: params.userId,
+      sender_id: params.userId,
+      text: params.text,
+      timestamp: now,
+    },
+  });
+}
+
+export function subscribeStoreRealtime(
+  userId: string | null,
+  token: string | null,
+  onTableChange: (table: string) => void
+): () => void {
+  let socket: WebSocket | null = null;
+  let closed = false;
+  let ref = 0;
+  let heartbeatTimer: number | null = null;
+  let reconnectTimer: number | null = null;
+  let attempt = 0;
+
+  const connect = () => {
+    if (closed) return;
+    const wsUrl = `${SUPABASE_URL.replace('https://', 'wss://')}/realtime/v1/websocket?apikey=${SUPABASE_KEY}&vsn=1.0.0`;
+    try {
+      socket = new WebSocket(wsUrl);
+    } catch {
+      return;
+    }
+
+    socket.onopen = () => {
+      attempt = 0;
+      const changes: Array<Record<string, string>> = [
+        'products',
+        'categories',
+        'banners',
+        'coupons',
+        'settings',
+        'reviews',
+      ].map((table) => ({ event: '*', schema: 'public', table }));
+
+      if (userId) {
+        changes.push({ event: '*', schema: 'public', table: 'users', filter: `id=eq.${userId}` });
+        changes.push({ event: '*', schema: 'public', table: 'chats', filter: `id=eq.${userId}` });
+        changes.push({ event: '*', schema: 'public', table: 'chat_messages', filter: `chat_id=eq.${userId}` });
+      }
+
+      socket?.send(
+        JSON.stringify({
+          topic: 'realtime:public:mm-bazaar-web',
+          event: 'phx_join',
+          payload: {
+            config: {
+              broadcast: { ack: false, self: false },
+              presence: { key: '' },
+              postgres_changes: changes,
+            },
+            access_token: token || SUPABASE_KEY,
+          },
+          ref: String(++ref),
+        })
+      );
+
+      if (heartbeatTimer) window.clearInterval(heartbeatTimer);
+      heartbeatTimer = window.setInterval(() => {
+        if (socket?.readyState === WebSocket.OPEN) {
+          socket.send(
+            JSON.stringify({
+              topic: 'phoenix',
+              event: 'heartbeat',
+              payload: {},
+              ref: String(++ref),
+            })
+          );
+        }
+      }, 25000);
+    };
+
+    socket.onmessage = (event) => {
+      try {
+        const msg = JSON.parse(event.data);
+        if (msg.event === 'phx_error' || msg.event === 'phx_close') {
+          scheduleReconnect();
+          return;
+        }
+        const table = msg.payload?.data?.table || msg.payload?.data?.record?.table || '';
+        if (table) onTableChange(table);
+      } catch {
+        // Ignore non-JSON heartbeat frames
+      }
+    };
+
+    socket.onclose = () => {
+      if (heartbeatTimer) window.clearInterval(heartbeatTimer);
+      if (!closed) scheduleReconnect();
+    };
+  };
+
+  const scheduleReconnect = () => {
+    if (closed || reconnectTimer) return;
+    const delay = Math.min(30000, 1000 * Math.pow(2, Math.min(attempt, 5)));
+    attempt += 1;
+    reconnectTimer = window.setTimeout(() => {
+      reconnectTimer = null;
+      connect();
+    }, delay);
+  };
+
+  connect();
+
+  return () => {
+    closed = true;
+    if (heartbeatTimer) window.clearInterval(heartbeatTimer);
+    if (reconnectTimer) window.clearTimeout(reconnectTimer);
+    try {
+      socket?.close(1000, 'unmounted');
+    } catch {
+      // Ignore close error
+    }
+  };
+}

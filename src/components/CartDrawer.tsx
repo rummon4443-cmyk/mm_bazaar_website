@@ -1,0 +1,900 @@
+import { useEffect, useState } from 'react';
+import {
+  ArrowLeft,
+  Check,
+  CheckCircle2,
+  Copy,
+  MessageCircle,
+  Minus,
+  Plus,
+  ShieldCheck,
+  ShoppingBag,
+  Tag,
+  Trash2,
+  Truck,
+  X,
+} from 'lucide-react';
+import type { CartLine, FeatureToggles, StoreSettings, UserProfile } from '../types/store';
+import { fetchCouponByCode, placeOrder } from '../services/supabase';
+import {
+  calculateCouponDiscount,
+  formatMoney,
+  getAvailableStock,
+  getOldPrice,
+} from '../utils/format';
+import { SafeImage } from './SafeImage';
+
+interface CartDrawerProps {
+  open: boolean;
+  initialStep?: 'cart' | 'checkout';
+  lines: CartLine[];
+  settings: StoreSettings;
+  toggles: FeatureToggles;
+  userId: string | null;
+  userProfile: UserProfile | null;
+  onClose: () => void;
+  onUpdateQty: (key: string, delta: number) => void;
+  onRemoveLine: (key: string) => void;
+  onClearCart?: () => void;
+  onBrowseCatalog?: () => void;
+  onOrderSuccess: (orderId: string, accessToken?: string) => void;
+  onRequireAuth: () => void;
+  onOpenOrders: () => void;
+  onNotify: (text: string, tone?: 'info' | 'success' | 'error') => void;
+}
+
+export function CartDrawer({
+  open,
+  initialStep = 'cart',
+  lines,
+  settings,
+  toggles,
+  userId,
+  userProfile,
+  onClose,
+  onUpdateQty,
+  onRemoveLine,
+  onClearCart,
+  onBrowseCatalog,
+  onOrderSuccess,
+  onRequireAuth,
+  onOpenOrders,
+  onNotify,
+}: CartDrawerProps) {
+  const [step, setStep] = useState<'cart' | 'checkout' | 'receipt'>('cart');
+  const [zone, setZone] = useState<'in' | 'out'>('in');
+  const [couponInput, setCouponInput] = useState('');
+  const [appliedCoupon, setAppliedCoupon] = useState('');
+  const [discountAmount, setDiscountAmount] = useState(0);
+  const [applyingCoupon, setApplyingCoupon] = useState(false);
+  const [confirmClear, setConfirmClear] = useState(false);
+
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [address, setAddress] = useState('');
+  const [notes, setNotes] = useState('');
+  const [paymentMethod, setPaymentMethod] = useState<'cod' | 'bkash' | 'nagad'>('cod');
+  const [trxId, setTrxId] = useState('');
+  const [useWallet, setUseWallet] = useState(false);
+  const [submittingOrder, setSubmittingOrder] = useState(false);
+  const [confirmedOrderId, setConfirmedOrderId] = useState('');
+  const [confirmedTotal, setConfirmedTotal] = useState(0);
+
+  useEffect(() => {
+    if (open) {
+      setStep(initialStep === 'checkout' && lines.length > 0 ? 'checkout' : 'cart');
+      setConfirmClear(false);
+    }
+  }, [open, initialStep, lines.length]);
+
+  useEffect(() => {
+    if (userProfile) {
+      if (!name && userProfile.name) setName(userProfile.name);
+      if (!phone && userProfile.phone) setPhone(userProfile.phone);
+      if (!address && userProfile.address) setAddress(userProfile.address);
+    }
+  }, [userProfile, name, phone, address]);
+
+  const paymentMethods: Array<{ id: 'cod' | 'bkash' | 'nagad'; label: string; number?: string }> = [];
+  if (settings.cod_on !== false) paymentMethods.push({ id: 'cod', label: 'ক্যাশ অন ডেলিভারি' });
+  if (settings.bkash_on && settings.bkash?.trim()) {
+    paymentMethods.push({ id: 'bkash', label: 'বিকাশ (bKash)', number: settings.bkash.trim() });
+  }
+  if (settings.nagad_on && settings.nagad?.trim()) {
+    paymentMethods.push({ id: 'nagad', label: 'নগদ (Nagad)', number: settings.nagad.trim() });
+  }
+
+  useEffect(() => {
+    if (paymentMethods.length > 0 && !paymentMethods.some((m) => m.id === paymentMethod)) {
+      setPaymentMethod(paymentMethods[0].id);
+    }
+  }, [paymentMethod, settings.cod_on, settings.bkash_on, settings.nagad_on]);
+
+  if (!open) return null;
+
+  const subtotal = lines.reduce((sum, l) => sum + Number(l.product.price ?? 0) * l.qty, 0);
+  const productSavings = lines.reduce((sum, l) => {
+    const oldP = getOldPrice(l.product);
+    const price = Number(l.product.price ?? 0);
+    return sum + (oldP > price ? (oldP - price) * l.qty : 0);
+  }, 0);
+  const activeDiscount = appliedCoupon ? Math.min(discountAmount, subtotal) : 0;
+  const totalSavings = productSavings + activeDiscount;
+  const afterDiscount = Math.max(0, subtotal - activeDiscount);
+  const freeThreshold = Number(settings.free_delivery_threshold ?? 0);
+  const isFreeDelivery = freeThreshold > 0 && afterDiscount >= freeThreshold;
+  const deliveryCharge =
+    lines.length === 0
+      ? 0
+      : isFreeDelivery
+        ? 0
+        : Number(zone === 'in' ? settings.del_in ?? 60 : settings.del_out ?? 120);
+  const tax = Math.round((afterDiscount * Number(settings.tax ?? 0)) / 100);
+  const total = afterDiscount + deliveryCharge + tax;
+  const walletBalance = Number(userProfile?.wallet_balance ?? 0);
+  const walletUsed = useWallet && userId ? Math.min(walletBalance, total) : 0;
+  const netPayable = Math.max(0, total - walletUsed);
+
+  const lineKey = (l: CartLine) => `${l.product.id}|${l.size}|${l.color}`;
+
+  const handleApplyCoupon = async () => {
+    const code = couponInput.trim().toUpperCase();
+    if (!code) {
+      onNotify('কুপন কোড লিখুন', 'error');
+      return;
+    }
+    setApplyingCoupon(true);
+    try {
+      const coupon = await fetchCouponByCode(code);
+      if (!coupon) throw new Error('অবৈধ বা মেয়াদোত্তীর্ণ কুপন কোড');
+      if (coupon.expires_at && Date.parse(coupon.expires_at) < Date.now()) {
+        throw new Error('এই কুপনের মেয়াদ শেষ হয়ে গেছে');
+      }
+      if (coupon.usage_limit && Number(coupon.usage_limit) > 0 && Number(coupon.used_count ?? 0) >= Number(coupon.usage_limit)) {
+        throw new Error('কুপনটির ব্যবহার সীমা শেষ');
+      }
+      if (coupon.min_order && subtotal < Number(coupon.min_order)) {
+        throw new Error(`ন্যূনতম অর্ডার ৳${formatMoney(coupon.min_order)} হতে হবে`);
+      }
+      const disc = calculateCouponDiscount(subtotal, coupon);
+      setAppliedCoupon(code);
+      setDiscountAmount(disc);
+      onNotify(`কুপন "${code}" প্রয়োগ হয়েছে (−৳${formatMoney(disc)})`, 'success');
+    } catch (err) {
+      setAppliedCoupon('');
+      setDiscountAmount(0);
+      onNotify(err instanceof Error ? err.message : 'কুপন যাচাই করা যায়নি', 'error');
+    } finally {
+      setApplyingCoupon(false);
+    }
+  };
+
+  const handleProceedCheckout = () => {
+    if (settings.maintenance) {
+      onNotify('দোকানটি সাময়িক রক্ষণাবেক্ষণে আছে', 'error');
+      return;
+    }
+    if (!toggles.f_s_guest_checkout && !userId) {
+      onRequireAuth();
+      return;
+    }
+    if (settings.min_order > 0 && subtotal < settings.min_order) {
+      onNotify(`ন্যূনতম অর্ডার ৳${formatMoney(settings.min_order)}`, 'error');
+      return;
+    }
+    setStep('checkout');
+  };
+
+  const handleSubmitOrder = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleanPhone = phone.replace(/\D/g, '');
+    if (!name.trim()) {
+      onNotify('আপনার নাম লিখুন', 'error');
+      return;
+    }
+    if (!/^01[3-9][0-9]{8}$/.test(cleanPhone)) {
+      onNotify('সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (01XXXXXXXXX)', 'error');
+      return;
+    }
+    if (!address.trim()) {
+      onNotify('সম্পূর্ণ ডেলিভারি ঠিকানা লিখুন', 'error');
+      return;
+    }
+    if ((paymentMethod === 'bkash' || paymentMethod === 'nagad') && !trxId.trim()) {
+      onNotify('অনলাইন পেমেন্টের TrxID লিখুন', 'error');
+      return;
+    }
+
+    setSubmittingOrder(true);
+    try {
+      const res = await placeOrder({
+        customerName: name.trim(),
+        phone: cleanPhone,
+        address: address.trim(),
+        notes: notes.trim(),
+        zone,
+        deliveryCharge,
+        tax,
+        walletUsed,
+        paymentMethod,
+        trxId: trxId.trim(),
+        couponCode: appliedCoupon,
+        items: lines.map((l) => ({
+          id: l.product.id,
+          qty: l.qty,
+          selectedSize: l.size,
+          selectedColor: l.color,
+        })),
+      });
+      setConfirmedOrderId(res.order_id || '');
+      setConfirmedTotal(netPayable);
+      setAppliedCoupon('');
+      setDiscountAmount(0);
+      setCouponInput('');
+      setTrxId('');
+      setUseWallet(false);
+      setStep('receipt');
+      onOrderSuccess(res.order_id, res.access_token);
+    } catch (err) {
+      onNotify(err instanceof Error ? err.message : 'অর্ডার সম্পন্ন করা যায়নি', 'error');
+    } finally {
+      setSubmittingOrder(false);
+    }
+  };
+
+  const handleWhatsAppCheckout = () => {
+    const num = (settings.whatsapp || settings.phone || '').replace(/\D/g, '');
+    if (!num) {
+      onNotify('WhatsApp নম্বর সেট করা নেই', 'error');
+      return;
+    }
+    const itemLines = lines.map(
+      (l, i) =>
+        `${i + 1}. ${l.product.title}${l.size ? ` | সাইজ: ${l.size}` : ''}${l.color ? ` | কালার: ${l.color}` : ''} × ${l.qty} = ৳${formatMoney(l.product.price * l.qty)}`
+    );
+    const payLabel =
+      paymentMethod === 'bkash' ? 'বিকাশ' : paymentMethod === 'nagad' ? 'নগদ' : 'ক্যাশ অন ডেলিভারি';
+    const msg = [
+      `নতুন অর্ডার — ${settings.store_name || 'MM BAZAAR'}`,
+      '',
+      ...itemLines,
+      '',
+      `সাবটোটাল: ৳${formatMoney(subtotal)}`,
+      activeDiscount > 0 ? `ডিসকাউন্ট: -৳${formatMoney(activeDiscount)}` : '',
+      `ডেলিভারি: ${isFreeDelivery ? 'ফ্রি' : `৳${formatMoney(deliveryCharge)}`}`,
+      `সর্বমোট: ৳${formatMoney(netPayable)}`,
+      '',
+      `নাম: ${name.trim() || '—'}`,
+      `মোবাইল: ${phone.trim() || '—'}`,
+      `ঠিকানা: ${address.trim() || '—'}`,
+      notes.trim() ? `নোট: ${notes.trim()}` : '',
+      `পেমেন্ট: ${payLabel}`,
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    const waPhone = num.startsWith('88') ? num : `88${num}`;
+    window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  };
+
+  const activePayObj = paymentMethods.find((m) => m.id === paymentMethod);
+  const shortOrderCode = confirmedOrderId ? confirmedOrderId.slice(0, 8).toUpperCase() : 'CONFIRMED';
+
+  return (
+    <div className="fixed inset-0 z-50 flex justify-end">
+      <div className="fixed inset-0 bg-black/50 backdrop-blur-xs" onClick={onClose} />
+
+      <aside className="relative w-full max-w-lg bg-[#FAFAF8] dark:bg-[#0B1914] border-l border-[#E2E8E4] dark:border-[#234136] shadow-2xl flex flex-col h-full">
+        {/* Drawer Header */}
+        <div className="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            {step === 'checkout' && (
+              <button
+                type="button"
+                onClick={() => setStep('cart')}
+                className="w-9 h-9 rounded-lg border border-[#E2E8E4] dark:border-[#234136] flex items-center justify-center hover:bg-[#F3F7F5] dark:hover:bg-[#173229] shrink-0"
+                aria-label="কার্টে ফিরে যান"
+              >
+                <ArrowLeft className="w-4 h-4" />
+              </button>
+            )}
+            <div className="min-w-0">
+              <h2 className="font-display text-lg font-semibold text-[#062F25] dark:text-[#F0F8F3] truncate">
+                {step === 'cart'
+                  ? `আপনার ব্যাগ (${lines.reduce((s, l) => s + l.qty, 0)})`
+                  : step === 'checkout'
+                    ? 'অর্ডার চেকআউট'
+                    : 'অর্ডার কনফার্ম হয়েছে'}
+              </h2>
+              {lines.length > 0 && step !== 'receipt' && (
+                <p className="text-[11px] text-[#5B7266] dark:text-[#98B2A5]">
+                  {step === 'cart' ? 'ধাপ ১/২ · পণ্য যাচাই' : 'ধাপ ২/২ · ডেলিভারি ও পেমেন্ট'}
+                </p>
+              )}
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            {step === 'cart' && lines.length > 1 && onClearCart && (
+              confirmClear ? (
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClearCart();
+                      setConfirmClear(false);
+                    }}
+                    className="px-2.5 py-1.5 rounded-lg bg-[#D64545] text-white text-[11px] font-semibold"
+                  >
+                    নিশ্চিত
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmClear(false)}
+                    className="px-2 py-1.5 rounded-lg border border-[#D4DFD8] dark:border-[#2C4F41] text-[11px]"
+                  >
+                    না
+                  </button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setConfirmClear(true)}
+                  className="px-2.5 py-1.5 rounded-lg border border-[#D4DFD8] dark:border-[#2C4F41] text-[11px] font-medium text-[#D64545] hover:bg-[#D64545]/10"
+                >
+                  সব মুছুন
+                </button>
+              )
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              className="w-9 h-9 rounded-lg border border-[#E2E8E4] dark:border-[#234136] flex items-center justify-center text-[#5B7266] hover:text-[#142B22] dark:text-[#98B2A5] dark:hover:text-white"
+              aria-label="বন্ধ করুন"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+
+        {/* 2-Step Visual Stepper */}
+        {lines.length > 0 && step !== 'receipt' && (
+          <div className="px-5 py-2.5 bg-white dark:bg-[#0F211B] border-b border-[#E8EEEA] dark:border-[#1E3A2F] grid grid-cols-2 gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setStep('cart')}
+              className={`py-1.5 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
+                step === 'cart'
+                  ? 'bg-[#062F25] text-white dark:bg-[#087F5B]'
+                  : 'bg-[#F3F7F5] dark:bg-[#132922] text-[#087F5B] dark:text-[#42C997]'
+              }`}
+            >
+              <span>১. ব্যাগ</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleProceedCheckout}
+              className={`py-1.5 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
+                step === 'checkout'
+                  ? 'bg-[#062F25] text-white dark:bg-[#087F5B]'
+                  : 'bg-[#F3F7F5] dark:bg-[#132922] text-[#5B7266] dark:text-[#98B2A5]'
+              }`}
+            >
+              <span>২. চেকআউট</span>
+            </button>
+          </div>
+        )}
+
+        {/* Drawer Body */}
+        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+          {step === 'receipt' ? (
+            <div className="py-10 text-center space-y-4">
+              <div className="w-14 h-14 rounded-2xl bg-[#EDF5F0] dark:bg-[#17352B] text-[#087F5B] dark:text-[#42C997] flex items-center justify-center mx-auto">
+                <CheckCircle2 className="w-8 h-8" />
+              </div>
+              <h3 className="font-display text-2xl font-semibold text-[#062F25] dark:text-[#F0F8F3]">
+                ধন্যবাদ! অর্ডার গৃহীত হয়েছে
+              </h3>
+              <p className="text-sm text-[#425A4F] dark:text-[#B4C9BE]">
+                আমরা আপনার অর্ডারটি যাচাই করে দ্রুত ডেলিভারির ব্যবস্থা করছি।
+              </p>
+              <div className="rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] p-4 text-sm space-y-2.5 tabular-nums">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[#5B7266] dark:text-[#98B2A5]">অর্ডার আইডি</span>
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono font-bold text-[#062F25] dark:text-[#42C997]">
+                      #{shortOrderCode}
+                    </span>
+                    {confirmedOrderId && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          navigator.clipboard.writeText(shortOrderCode);
+                          onNotify('অর্ডার আইডি কপি হয়েছে', 'success');
+                        }}
+                        className="p-1.5 rounded-lg border border-[#D4DFD8] dark:border-[#2C4F41] text-[#087F5B] dark:text-[#42C997]"
+                        aria-label="অর্ডার আইডি কপি করুন"
+                      >
+                        <Copy className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-[#5B7266] dark:text-[#98B2A5]">মোট পরিমাণ</span>
+                  <span className="font-bold text-[#062F25] dark:text-[#42C997]">
+                    ৳ {formatMoney(confirmedTotal)}
+                  </span>
+                </div>
+                <p className="text-[11px] text-[#5B7266] dark:text-[#98B2A5] pt-2 border-t border-[#E8EEEA] dark:border-[#1E3A2F] text-left">
+                  অর্ডার ট্র্যাক করার জন্য এই অর্ডার আইডিটি (#{shortOrderCode}) সংরক্ষণ করে রাখুন।
+                </p>
+              </div>
+              <div className="pt-2 flex flex-col sm:flex-row gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onOpenOrders();
+                  }}
+                  className="flex-1 py-3 px-4 rounded-xl bg-[#062F25] dark:bg-[#087F5B] text-white text-sm font-semibold hover:bg-[#084436] transition-colors"
+                >
+                  আমার অর্ডার দেখুন
+                </button>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="flex-1 py-3 px-4 rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#0F211B] text-sm font-medium hover:bg-[#F3F7F5] dark:hover:bg-[#173229]"
+                >
+                  শপিং চালিয়ে যান
+                </button>
+              </div>
+            </div>
+          ) : lines.length === 0 ? (
+            <div className="py-16 text-center space-y-3">
+              <div className="w-16 h-16 rounded-2xl bg-[#EDF5F0] dark:bg-[#132922] text-[#087F5B] dark:text-[#42C997] flex items-center justify-center mx-auto">
+                <ShoppingBag className="w-8 h-8" />
+              </div>
+              <p className="text-base font-semibold text-[#142B22] dark:text-[#F0F8F3]">
+                আপনার শপিং ব্যাগটি খালি
+              </p>
+              <p className="text-sm text-[#5B7266] dark:text-[#98B2A5] max-w-xs mx-auto">
+                আমাদের ক্যাটালগ থেকে পছন্দের পণ্য ব্যাগে যোগ করে সহজেই অর্ডার করুন।
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onBrowseCatalog?.();
+                }}
+                className="mt-2 px-6 py-2.5 rounded-xl bg-[#062F25] dark:bg-[#087F5B] text-white text-sm font-semibold"
+              >
+                সংগ্রহ দেখুন
+              </button>
+            </div>
+          ) : step === 'cart' ? (
+            <>
+              {freeThreshold > 0 && (
+                <div className="rounded-xl border border-[#D4DFD8] dark:border-[#234136] bg-[#EDF5F0] dark:bg-[#12261F] p-3 space-y-2">
+                  <div className="flex items-center justify-between gap-2 text-xs font-medium text-[#142B22] dark:text-[#E2EFE8]">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Truck className="w-3.5 h-3.5 text-[#087F5B] dark:text-[#42C997] shrink-0" />
+                      {isFreeDelivery
+                        ? 'অভিনন্দন! আপনার অর্ডারে ফ্রি ডেলিভারি চালু হয়েছে'
+                        : `আর ৳${formatMoney(freeThreshold - afterDiscount)} যোগ করলে ফ্রি ডেলিভারি!`}
+                    </span>
+                    <span className="tabular-nums text-[#087F5B] dark:text-[#42C997] font-semibold shrink-0">
+                      {Math.min(100, Math.round((afterDiscount / freeThreshold) * 100))}%
+                    </span>
+                  </div>
+                  <progress
+                    value={Math.min(freeThreshold, afterDiscount)}
+                    max={freeThreshold}
+                    className="block w-full h-1.5 rounded-full overflow-hidden accent-[#087F5B] [&::-webkit-progress-bar]:bg-[#DCE6E0] dark:[&::-webkit-progress-bar]:bg-[#1D3B30] [&::-webkit-progress-value]:bg-[#087F5B] dark:[&::-webkit-progress-value]:bg-[#42C997]"
+                  />
+                </div>
+              )}
+
+              <div className="space-y-2.5">
+                {lines.map((line) => {
+                  const key = lineKey(line);
+                  const maxStock = getAvailableStock(line.product, line.size, line.color);
+                  const oldP = getOldPrice(line.product);
+                  return (
+                    <div
+                      key={key}
+                      className="flex gap-3 rounded-2xl border border-[#E2E8E4] dark:border-[#234136] p-3 bg-white dark:bg-[#0F211B]"
+                    >
+                      <div className="relative w-20 aspect-[4/5] rounded-xl overflow-hidden bg-[#F8FAF8] dark:bg-[#132922] shrink-0">
+                        <div className="absolute inset-1 flex items-center justify-center">
+                          <SafeImage
+                            src={line.product.image_url}
+                            alt={line.product.title}
+                            className="w-full h-full object-contain object-center"
+                          />
+                        </div>
+                      </div>
+                      <div className="flex-1 min-w-0 flex flex-col justify-between">
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <p className="text-sm font-semibold text-[#142B22] dark:text-[#F0F8F3] line-clamp-2 leading-snug">
+                              {line.product.title}
+                            </p>
+                            {(line.size || line.color) && (
+                              <p className="text-[11px] text-[#5B7266] dark:text-[#98B2A5] mt-0.5">
+                                {[line.size && `সাইজ: ${line.size}`, line.color && `কালার: ${line.color}`]
+                                  .filter(Boolean)
+                                  .join(' · ')}
+                              </p>
+                            )}
+                            <p className="text-[11px] text-[#5B7266] dark:text-[#98B2A5] tabular-nums mt-0.5">
+                              ৳{formatMoney(line.product.price)} × {line.qty}
+                            </p>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => onRemoveLine(key)}
+                            className="p-1.5 rounded-lg text-[#7B8E84] hover:text-[#D64545] transition-colors shrink-0"
+                            aria-label="পণ্য সরান"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+
+                        <div className="flex items-center justify-between mt-2">
+                          <div className="flex items-baseline gap-1.5 tabular-nums">
+                            <span className="text-sm font-bold text-[#062F25] dark:text-[#42C997]">
+                              ৳ {formatMoney(line.product.price * line.qty)}
+                            </span>
+                            {oldP > line.product.price && (
+                              <span className="text-[11px] text-[#7B8E84] line-through">
+                                ৳ {formatMoney(oldP * line.qty)}
+                              </span>
+                            )}
+                          </div>
+                          <div className="inline-flex items-center rounded-lg border border-[#D4DFD8] dark:border-[#2C4F41] bg-[#FAFCFB] dark:bg-[#132922]">
+                            <button
+                              type="button"
+                              onClick={() => onUpdateQty(key, -1)}
+                              className="w-8 h-8 flex items-center justify-center hover:bg-[#EBF2EE] dark:hover:bg-[#1B3A2F] rounded-l-lg"
+                              aria-label="কমান"
+                            >
+                              <Minus className="w-3.5 h-3.5" />
+                            </button>
+                            <span className="w-8 text-center text-xs font-semibold tabular-nums">
+                              {line.qty}
+                            </span>
+                            <button
+                              type="button"
+                              disabled={line.qty >= maxStock}
+                              onClick={() => onUpdateQty(key, 1)}
+                              className="w-8 h-8 flex items-center justify-center hover:bg-[#EBF2EE] dark:hover:bg-[#1B3A2F] rounded-r-lg disabled:opacity-40"
+                              aria-label="বাড়ান"
+                            >
+                              <Plus className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Coupon Box */}
+              <div className="rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] p-3.5 space-y-2">
+                <label className="text-xs font-semibold text-[#425A4F] dark:text-[#B4C9BE] flex items-center gap-1.5">
+                  <Tag className="w-3.5 h-3.5 text-[#087F5B] dark:text-[#42C997]" />
+                  <span>কুপন কোড (যদি থাকে)</span>
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    value={couponInput}
+                    onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
+                    placeholder="যেমন: SAVE10"
+                    className="flex-1 rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-[#F8FBF9] dark:bg-[#12261F] px-3.5 py-2 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
+                  />
+                  {appliedCoupon ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAppliedCoupon('');
+                        setDiscountAmount(0);
+                        setCouponInput('');
+                      }}
+                      className="px-4 py-2 rounded-xl border border-[#D64545] text-[#D64545] text-xs font-semibold whitespace-nowrap"
+                    >
+                      সরান
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled={applyingCoupon}
+                      onClick={handleApplyCoupon}
+                      className="px-4 py-2 rounded-xl bg-[#142B22] dark:bg-[#1B3B30] text-white text-xs font-semibold whitespace-nowrap disabled:opacity-50"
+                    >
+                      {applyingCoupon ? 'যাচাই...' : 'প্রয়োগ'}
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Delivery Zone Preview */}
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setZone('in')}
+                  className={`p-2.5 rounded-xl border text-left transition-colors ${
+                    zone === 'in'
+                      ? 'border-[#062F25] bg-[#062F25] text-white dark:border-[#42C997] dark:bg-[#087F5B]'
+                      : 'border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#0F211B] text-[#142B22] dark:text-[#F0F8F3]'
+                  }`}
+                >
+                  <p className="text-xs font-semibold">ঢাকার ভিতরে (৳{settings.del_in})</p>
+                  <p className="text-[10px] opacity-80 mt-0.5">১-২ দিনে দ্রুত ডেলিভারি</p>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setZone('out')}
+                  className={`p-2.5 rounded-xl border text-left transition-colors ${
+                    zone === 'out'
+                      ? 'border-[#062F25] bg-[#062F25] text-white dark:border-[#42C997] dark:bg-[#087F5B]'
+                      : 'border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#0F211B] text-[#142B22] dark:text-[#F0F8F3]'
+                  }`}
+                >
+                  <p className="text-xs font-semibold">ঢাকার বাইরে (৳{settings.del_out})</p>
+                  <p className="text-[10px] opacity-80 mt-0.5">২-৪ দিনে সারাদেশে</p>
+                </button>
+              </div>
+            </>
+          ) : (
+            /* Checkout Form */
+            <form
+              id="mm-checkout-form"
+              onSubmit={handleSubmitOrder}
+              className="rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] p-4 space-y-3.5"
+            >
+              <div>
+                <label className="block text-xs font-semibold text-[#425A4F] dark:text-[#B4C9BE] mb-1">
+                  আপনার নাম *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="সম্পূর্ণ নাম লিখুন"
+                  className="w-full rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-[#F8FBF9] dark:bg-[#12261F] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#425A4F] dark:text-[#B4C9BE] mb-1">
+                  মোবাইল নম্বর *
+                </label>
+                <input
+                  type="tel"
+                  required
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="01XXXXXXXXX"
+                  className="w-full rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-[#F8FBF9] dark:bg-[#12261F] px-3.5 py-2.5 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#425A4F] dark:text-[#B4C9BE] mb-1">
+                  ডেলিভারি ঠিকানা *
+                </label>
+                <textarea
+                  required
+                  rows={2}
+                  value={address}
+                  onChange={(e) => setAddress(e.target.value)}
+                  placeholder="বাসা/রোড নং, এলাকা, থানা ও জেলা"
+                  className="w-full rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-[#F8FBF9] dark:bg-[#12261F] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#425A4F] dark:text-[#B4C9BE] mb-1">
+                  অর্ডার নোট (ঐচ্ছিক)
+                </label>
+                <input
+                  type="text"
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  placeholder="ডেলিভারি সংক্রান্ত বিশেষ নির্দেশনা"
+                  className="w-full rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-[#F8FBF9] dark:bg-[#12261F] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#425A4F] dark:text-[#B4C9BE] mb-1.5">
+                  ডেলিভারি এলাকা
+                </label>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setZone('in')}
+                    className={`p-2.5 rounded-xl border text-left ${
+                      zone === 'in'
+                        ? 'border-[#062F25] bg-[#062F25] text-white dark:border-[#42C997] dark:bg-[#087F5B]'
+                        : 'border-[#D4DFD8] dark:border-[#2C4F41]'
+                    }`}
+                  >
+                    <p className="text-xs font-semibold">ঢাকার ভিতরে (৳{settings.del_in})</p>
+                    <p className="text-[10px] opacity-80">১-২ দিনে</p>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setZone('out')}
+                    className={`p-2.5 rounded-xl border text-left ${
+                      zone === 'out'
+                        ? 'border-[#062F25] bg-[#062F25] text-white dark:border-[#42C997] dark:bg-[#087F5B]'
+                        : 'border-[#D4DFD8] dark:border-[#2C4F41]'
+                    }`}
+                  >
+                    <p className="text-xs font-semibold">ঢাকার বাইরে (৳{settings.del_out})</p>
+                    <p className="text-[10px] opacity-80">২-৪ দিনে</p>
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#425A4F] dark:text-[#B4C9BE] mb-1.5">
+                  পেমেন্ট পদ্ধতি
+                </label>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  {paymentMethods.map((m) => (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => setPaymentMethod(m.id)}
+                      className={`py-2.5 px-3 rounded-xl border text-xs font-semibold transition-colors ${
+                        paymentMethod === m.id
+                          ? 'border-[#062F25] bg-[#062F25] text-white dark:border-[#42C997] dark:bg-[#087F5B]'
+                          : 'border-[#D4DFD8] dark:border-[#2C4F41]'
+                      }`}
+                    >
+                      {m.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {activePayObj?.number && (
+                <div className="rounded-xl border border-[#E2E8E4] dark:border-[#234136] bg-[#F8FBF9] dark:bg-[#12261F] p-3.5 space-y-2.5 text-xs">
+                  <p className="text-[11px] text-[#5B7266] dark:text-[#98B2A5]">
+                    নিচের নম্বরে <span className="font-semibold text-[#062F25] dark:text-[#F0F8F3]">Send Money</span> করে ট্রানজেকশন আইডি (TrxID) লিখুন:
+                  </p>
+                  <div className="flex items-center justify-between gap-2">
+                    <span>
+                      {activePayObj.label} নম্বর:{' '}
+                      <strong className="font-mono text-sm">{activePayObj.number}</strong>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard.writeText(activePayObj.number || '');
+                        onNotify('নম্বর কপি হয়েছে', 'success');
+                      }}
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#0F211B] font-medium"
+                    >
+                      <Copy className="w-3 h-3" />
+                      কপি
+                    </button>
+                  </div>
+                  <input
+                    type="text"
+                    required
+                    value={trxId}
+                    onChange={(e) => setTrxId(e.target.value)}
+                    placeholder="পেমেন্টের TrxID এখানে লিখুন"
+                    className="w-full rounded-lg border border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#0F211B] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
+                  />
+                </div>
+              )}
+
+              {userId && walletBalance > 0 && (
+                <label className="flex items-center justify-between rounded-xl border border-[#E2E8E4] dark:border-[#234136] px-4 py-3 text-xs cursor-pointer">
+                  <span>ওয়ালেট ব্যালেন্স ব্যবহার করুন (৳{formatMoney(walletBalance)})</span>
+                  <input
+                    type="checkbox"
+                    checked={useWallet}
+                    onChange={(e) => setUseWallet(e.target.checked)}
+                    className="w-4 h-4 accent-[#087F5B]"
+                  />
+                </label>
+              )}
+            </form>
+          )}
+        </div>
+
+        {/* Sticky Drawer Footer Summary */}
+        {lines.length > 0 && step !== 'receipt' && (
+          <div className="border-t border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] p-4 sm:p-5 space-y-3 shrink-0">
+            <div className="space-y-1 text-xs sm:text-sm tabular-nums">
+              <div className="flex justify-between text-[#5B7266] dark:text-[#98B2A5]">
+                <span>সাবটোটাল</span>
+                <span>৳ {formatMoney(subtotal)}</span>
+              </div>
+              {activeDiscount > 0 && (
+                <div className="flex justify-between text-[#087F5B] dark:text-[#42C997]">
+                  <span>কুপন ডিসকাউন্ট ({appliedCoupon})</span>
+                  <span>− ৳ {formatMoney(activeDiscount)}</span>
+                </div>
+              )}
+              <div className="flex justify-between text-[#5B7266] dark:text-[#98B2A5]">
+                <span>ডেলিভারি চার্জ</span>
+                <span>{isFreeDelivery ? 'ফ্রি' : `৳ ${formatMoney(deliveryCharge)}`}</span>
+              </div>
+              {tax > 0 && (
+                <div className="flex justify-between text-[#5B7266] dark:text-[#98B2A5]">
+                  <span>ভ্যাট / ট্যাক্স</span>
+                  <span>৳ {formatMoney(tax)}</span>
+                </div>
+              )}
+              {walletUsed > 0 && (
+                <div className="flex justify-between text-[#087F5B] dark:text-[#42C997]">
+                  <span>ওয়ালেট থেকে সমন্বয়</span>
+                  <span>− ৳ {formatMoney(walletUsed)}</span>
+                </div>
+              )}
+              <div className="flex justify-between items-baseline text-base font-bold text-[#062F25] dark:text-[#F0F8F3] pt-2 border-t border-[#E8EEEA] dark:border-[#1E3A2F]">
+                <span>সর্বমোট পরিশোধযোগ্য</span>
+                <div className="text-right">
+                  <span>৳ {formatMoney(netPayable)}</span>
+                  {totalSavings > 0 && (
+                    <p className="text-[11px] font-medium text-[#087F5B] dark:text-[#42C997]">
+                      আপনি ৳{formatMoney(totalSavings)} সাশ্রয় করছেন!
+                    </p>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {step === 'cart' ? (
+              <div className="space-y-2">
+                <button
+                  type="button"
+                  onClick={handleProceedCheckout}
+                  className="w-full py-3.5 px-5 min-h-[46px] rounded-xl bg-[#062F25] dark:bg-[#087F5B] text-white font-semibold text-sm hover:bg-[#084436] dark:hover:bg-[#099268] transition-colors flex items-center justify-center gap-2"
+                >
+                  <span>চেকআউট করুন</span>
+                  <Check className="w-4 h-4" />
+                </button>
+                <p className="flex items-center justify-center gap-1.5 text-[11px] text-[#5B7266] dark:text-[#98B2A5]">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#087F5B] dark:text-[#42C997]" />
+                  <span>নিরাপদ অর্ডার ও ৩ দিনের সহজ রিটার্ন</span>
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-2">
+                <button
+                  type="submit"
+                  form="mm-checkout-form"
+                  disabled={submittingOrder}
+                  className="w-full py-3.5 px-5 min-h-[46px] rounded-xl bg-[#062F25] dark:bg-[#087F5B] text-white font-semibold text-sm hover:bg-[#084436] dark:hover:bg-[#099268] disabled:opacity-50 transition-colors"
+                >
+                  {submittingOrder ? 'অর্ডার সম্পন্ন হচ্ছে...' : 'অর্ডার কনফার্ম করুন'}
+                </button>
+                {toggles.f_s_wa_checkout && (
+                  <button
+                    type="button"
+                    onClick={handleWhatsAppCheckout}
+                    className="w-full py-2.5 px-4 min-h-[42px] rounded-xl border border-[#087F5B] text-[#087F5B] dark:text-[#42C997] dark:border-[#42C997] text-xs sm:text-sm font-semibold hover:bg-[#EDF5F0] dark:hover:bg-[#17352B] transition-colors flex items-center justify-center gap-2"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>WhatsApp-এ অর্ডার পাঠান</span>
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+      </aside>
+    </div>
+  );
+}

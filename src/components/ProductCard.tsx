@@ -1,0 +1,155 @@
+import { Heart, ShoppingBag, Star, Zap } from 'lucide-react';
+import type { Product } from '../types/store';
+import {
+  formatMoney,
+  getAvailableStock,
+  getDiscountPercent,
+  getOldPrice,
+  localizeCategoryName,
+} from '../utils/format';
+import { SafeImage } from './SafeImage';
+
+interface ProductCardProps {
+  product: Product;
+  categoryName?: string;
+  isWishlisted: boolean;
+  showWishlist: boolean;
+  showBrand: boolean;
+  showOldPrice: boolean;
+  onOpen: (product: Product) => void;
+  onQuickAdd: (product: Product) => void;
+  onBuyNow: (product: Product) => void;
+  onToggleWishlist: (product: Product) => void;
+}
+
+export function ProductCard({
+  product,
+  categoryName,
+  isWishlisted,
+  showWishlist,
+  showBrand,
+  showOldPrice,
+  onOpen,
+  onQuickAdd,
+  onBuyNow,
+  onToggleWishlist,
+}: ProductCardProps) {
+  const stock = getAvailableStock(product);
+  const inStock = stock > 0;
+  const oldPrice = getOldPrice(product);
+  const discount = showOldPrice ? getDiscountPercent(product) : 0;
+  const rating = Number(product.avg_rating ?? 0);
+
+  const metaParts: string[] = [];
+  if (showBrand && product.brand?.trim()) metaParts.push(product.brand.trim());
+  if (categoryName?.trim()) metaParts.push(localizeCategoryName(categoryName));
+
+  return (
+    <article className="group flex flex-col rounded-xl sm:rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg">
+      {/* Strictly Locked 4:5 Studio Frame — Fits Any Uploaded Image Ratio Without Cropping or Shifting */}
+      <div className="relative w-full aspect-[4/5] bg-[#F8FAF8] dark:bg-[#10251E] overflow-hidden shrink-0">
+        <button
+          type="button"
+          onClick={() => onOpen(product)}
+          className="absolute inset-0 w-full h-full p-1.5 sm:p-2 flex items-center justify-center focus-visible:outline-2 focus-visible:outline-[#087F5B]"
+          aria-label={`${product.title} বিস্তারিত দেখুন`}
+        >
+          <SafeImage
+            src={product.image_url}
+            alt={product.title}
+            className="w-full h-full object-contain object-center transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+        </button>
+
+        {showWishlist && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onToggleWishlist(product);
+            }}
+            aria-label={isWishlisted ? 'পছন্দের তালিকা থেকে সরান' : 'পছন্দের তালিকায় যোগ করুন'}
+            className={`absolute top-1.5 right-1.5 sm:top-2 sm:right-2 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center backdrop-blur-md transition-colors ${
+              isWishlisted
+                ? 'bg-[#D64545] text-white'
+                : 'bg-white/90 dark:bg-[#0A1A14]/85 text-[#142B22] dark:text-[#F0F8F3] hover:bg-white dark:hover:bg-[#132C23] border border-[#E2E8E4]/70 dark:border-[#234136]'
+            }`}
+          >
+            <Heart className={`w-3.5 h-3.5 ${isWishlisted ? 'fill-current' : ''}`} />
+          </button>
+        )}
+
+        {discount > 0 && (
+          <span className="absolute top-1.5 left-1.5 sm:top-2 sm:left-2 px-1.5 py-0.5 rounded-md bg-[#FFF4D9] dark:bg-[#302812] text-[#B45309] dark:text-[#F4BD59] text-[10px] sm:text-[11px] font-semibold tabular-nums">
+            -{discount}%
+          </span>
+        )}
+
+        {!inStock && (
+          <div className="absolute inset-x-0 bottom-0 bg-black/65 backdrop-blur-xs py-1 px-2 text-center text-[10px] sm:text-xs font-medium text-white">
+            স্টক নেই
+          </div>
+        )}
+      </div>
+
+      {/* Slim Compact Footer: Title + Price + 2 Side-by-Side Buttons */}
+      <div className="flex-1 px-2 py-2 sm:px-3 sm:py-2.5 flex flex-col gap-1 sm:gap-1.5 border-t border-[#EFF3F0] dark:border-[#1B352B]">
+        <div className="flex items-center justify-between gap-1.5 text-[10px] sm:text-[11px] text-[#5B7266] dark:text-[#98B2A5]">
+          <span className="truncate">
+            {metaParts.length > 0 ? metaParts.join(' · ') : 'MM BAZAAR'}
+          </span>
+          {rating > 0 ? (
+            <span className="inline-flex items-center gap-0.5 shrink-0 tabular-nums font-medium text-[#142B22] dark:text-[#E2EFE8]">
+              <Star className="w-3 h-3 fill-[#F2A93B] text-[#F2A93B]" />
+              {rating.toFixed(1)}
+            </span>
+          ) : inStock && stock <= 5 ? (
+            <span className="shrink-0 tabular-nums font-medium text-[#B45309] dark:text-[#F4BD59]">
+              মাত্র {stock}টি
+            </span>
+          ) : null}
+        </div>
+
+        <button type="button" onClick={() => onOpen(product)} className="text-left w-full">
+          <h3 className="text-xs sm:text-sm font-semibold leading-tight text-[#142B22] dark:text-[#F0F8F3] line-clamp-1 group-hover:text-[#087F5B] dark:group-hover:text-[#42C997] transition-colors">
+            {product.title}
+          </h3>
+        </button>
+
+        <div className="flex items-baseline gap-1.5 tabular-nums">
+          <span className="text-sm sm:text-base font-bold text-[#062F25] dark:text-[#42C997]">
+            ৳ {formatMoney(product.price)}
+          </span>
+          {discount > 0 && (
+            <span className="text-[11px] text-[#7B8E84] dark:text-[#7E988B] line-through">
+              ৳ {formatMoney(oldPrice)}
+            </span>
+          )}
+        </div>
+
+        <div className="grid grid-cols-2 gap-1.5 pt-0.5 mt-auto">
+          <button
+            type="button"
+            disabled={!inStock}
+            onClick={() => onQuickAdd(product)}
+            className="inline-flex items-center justify-center gap-1 px-2 py-1 min-h-[32px] sm:min-h-[34px] rounded-lg border border-[#D4DFD8] dark:border-[#2C4F41] bg-[#F7FAF8] dark:bg-[#132922] text-[#142B22] dark:text-[#F0F8F3] text-[11px] sm:text-xs font-medium hover:bg-[#EBF2EE] dark:hover:bg-[#1A382E] disabled:opacity-45 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
+          >
+            <ShoppingBag className="w-3 h-3 shrink-0" />
+            <span className="sm:hidden">{inStock ? 'কার্ট' : 'নেই'}</span>
+            <span className="hidden sm:inline">{inStock ? 'কার্টে রাখুন' : 'স্টক নেই'}</span>
+          </button>
+          <button
+            type="button"
+            disabled={!inStock}
+            onClick={() => onBuyNow(product)}
+            className="inline-flex items-center justify-center gap-1 px-2 py-1 min-h-[32px] sm:min-h-[34px] rounded-lg bg-[#062F25] dark:bg-[#087F5B] text-white text-[11px] sm:text-xs font-medium hover:bg-[#084436] dark:hover:bg-[#099268] disabled:opacity-45 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
+          >
+            <Zap className="w-3 h-3 shrink-0" />
+            <span className="sm:hidden">কিনুন</span>
+            <span className="hidden sm:inline">এখনই কিনুন</span>
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+}

@@ -1,0 +1,1572 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ArrowRight,
+  ArrowUp,
+  MessageCircle,
+  Mic,
+  Phone,
+  RefreshCw,
+  RotateCcw,
+  Search,
+  ShieldCheck,
+  SlidersHorizontal,
+  Tag,
+  Truck,
+  Wrench,
+  X,
+  Zap,
+} from 'lucide-react';
+import type {
+  Banner,
+  CartLine,
+  Category,
+  FeatureToggles,
+  Product,
+  SortMode,
+  StoreSettings,
+  ToastMessage,
+  UserProfile,
+} from './types/store';
+import {
+  DEFAULT_SETTINGS,
+  DEFAULT_TOGGLES,
+  fetchChatUnread,
+  fetchStoreData,
+  fetchUserProfile,
+  getStoredAuthUser,
+  signOutSession,
+  subscribeStoreRealtime,
+} from './services/supabase';
+import {
+  expandSmartSearchTokens,
+  formatCountdown,
+  formatMoney,
+  getAvailableStock,
+  getDiscountPercent,
+  localizeCategoryName,
+} from './utils/format';
+import { Header } from './components/Header';
+import { HeroShowcase } from './components/HeroShowcase';
+import { ProductCard } from './components/ProductCard';
+import { ProductDetailModal } from './components/ProductDetailModal';
+import { CartDrawer } from './components/CartDrawer';
+import { OrdersModal } from './components/OrdersModal';
+import { AccountModal } from './components/AccountModal';
+import { WishlistDrawer } from './components/WishlistDrawer';
+import { SupportChatDrawer } from './components/SupportChatDrawer';
+import { CategoryExplorerModal } from './components/CategoryExplorerModal';
+import { MobileBottomNav } from './components/MobileBottomNav';
+import { Footer } from './components/Footer';
+import { ToastContainer } from './components/Toast';
+import { SafeImage } from './components/SafeImage';
+import { useVoiceSearch } from './hooks/useVoiceSearch';
+
+const STORAGE_CART = 'mmb_web_cart_v1';
+const STORAGE_WISHLIST = 'mmb_web_wishlist_v1';
+const STORAGE_GUEST_ORDERS = 'mmb_web_guest_orders_v1';
+const STORAGE_GUEST_TOKENS = 'mmb_web_guest_tokens_v1';
+const STORAGE_RECENT_SEARCH = 'mmb_web_recent_searches_v1';
+const STORAGE_RECENT_PRODUCTS = 'mmb_web_recent_products_v1';
+const STORAGE_THEME = 'mmb_web_theme_v1';
+
+const PAGE_SIZE = 12;
+
+export default function App() {
+  const [darkMode, setDarkMode] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(STORAGE_THEME) === 'dark';
+    } catch {
+      return false;
+    }
+  });
+
+  const [settings, setSettings] = useState<StoreSettings>(DEFAULT_SETTINGS);
+  const [toggles, setToggles] = useState<FeatureToggles>(DEFAULT_TOGGLES);
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [banners, setBanners] = useState<Banner[]>([]);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loadingStore, setLoadingStore] = useState(true);
+  const [storeError, setStoreError] = useState<string | null>(null);
+  const [bannerDismissed, setBannerDismissed] = useState(false);
+
+  // Catalog Filters & Search
+  const [categoryFilter, setCategoryFilter] = useState<string>('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchFocused, setSearchFocused] = useState(false);
+  const [recentSearches, setRecentSearches] = useState<string[]>(() => {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_RECENT_SEARCH) || '[]');
+    } catch {
+      return [];
+    }
+  });
+  const [recentProductIds, setRecentProductIds] = useState<string[]>(() => {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(STORAGE_RECENT_PRODUCTS) || '[]');
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  });
+  const [sortMode, setSortMode] = useState<SortMode>('newest');
+  const [minPrice, setMinPrice] = useState<string>('');
+  const [maxPrice, setMaxPrice] = useState<string>('');
+  const [onlyInStock, setOnlyInStock] = useState(false);
+  const [onlyDeals, setOnlyDeals] = useState(false);
+  const [filterBarOpen, setFilterBarOpen] = useState(false);
+  const [visibleLimit, setVisibleLimit] = useState(PAGE_SIZE);
+
+  // Local Persistent State
+  const [cart, setCart] = useState<Record<string, CartLine>>(() => {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(STORAGE_CART) || '{}');
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch {
+      return {};
+    }
+  });
+  const [wishlistIds, setWishlistIds] = useState<string[]>(() => {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(STORAGE_WISHLIST) || '[]');
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  });
+  const [guestOrderIds, setGuestOrderIds] = useState<string[]>(() => {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(STORAGE_GUEST_ORDERS) || '[]');
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  });
+  const [guestOrderTokens, setGuestOrderTokens] = useState<Record<string, string>>(() => {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(STORAGE_GUEST_TOKENS) || '{}');
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch {
+      return {};
+    }
+  });
+
+  // Auth & Profile State
+  const [authUser, setAuthUser] = useState(() => getStoredAuthUser());
+  const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
+  const [hasUnreadChat, setHasUnreadChat] = useState(false);
+
+  // Overlays & Modals
+  const [activeProduct, setActiveProduct] = useState<Product | null>(null);
+  const [cartOpen, setCartOpen] = useState(false);
+  const [cartInitialStep, setCartInitialStep] = useState<'cart' | 'checkout'>('cart');
+  const [ordersOpen, setOrdersOpen] = useState(false);
+  const [ordersTab, setOrdersTab] = useState<'orders' | 'track'>('orders');
+  const [accountOpen, setAccountOpen] = useState(false);
+  const [wishlistOpen, setWishlistOpen] = useState(false);
+  const [supportOpen, setSupportOpen] = useState(false);
+  const [catalogModalOpen, setCatalogModalOpen] = useState(false);
+  const [chatRefreshSignal, setChatRefreshSignal] = useState(0);
+  const [toasts, setToasts] = useState<ToastMessage[]>([]);
+  const [nowMs, setNowMs] = useState(() => Date.now());
+  const [showScrollTop, setShowScrollTop] = useState(false);
+
+  const catalogSectionRef = useRef<HTMLElement | null>(null);
+
+  const notify = useCallback((text: string, tone: 'info' | 'success' | 'error' = 'info') => {
+    const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    setToasts((prev) => [...prev.slice(-3), { id, text, tone }]);
+    window.setTimeout(() => {
+      setToasts((prev) => prev.filter((t) => t.id !== id));
+    }, 3600);
+  }, []);
+
+  // Theme sync
+  useEffect(() => {
+    const root = document.documentElement;
+    if (darkMode) root.classList.add('dark');
+    else root.classList.remove('dark');
+    try {
+      localStorage.setItem(STORAGE_THEME, darkMode ? 'dark' : 'light');
+    } catch {
+      // Ignore storage error
+    }
+  }, [darkMode]);
+
+  // Persist local collections
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_CART, JSON.stringify(cart));
+    } catch {
+      // Ignore
+    }
+  }, [cart]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_WISHLIST, JSON.stringify(wishlistIds));
+    } catch {
+      // Ignore
+    }
+  }, [wishlistIds]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_GUEST_ORDERS, JSON.stringify(guestOrderIds));
+      localStorage.setItem(STORAGE_GUEST_TOKENS, JSON.stringify(guestOrderTokens));
+    } catch {
+      // Ignore
+    }
+  }, [guestOrderIds, guestOrderTokens]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_RECENT_PRODUCTS, JSON.stringify(recentProductIds));
+    } catch {
+      // Ignore
+    }
+  }, [recentProductIds]);
+
+  // Flash sale 1s ticker
+  useEffect(() => {
+    const id = window.setInterval(() => setNowMs(Date.now()), 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  // Scroll-to-top button visibility
+  useEffect(() => {
+    const onScroll = () => setShowScrollTop(window.scrollY > 420);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const loadStore = useCallback(async (silent = false) => {
+    if (!silent) setLoadingStore(true);
+    setStoreError(null);
+    try {
+      const data = await fetchStoreData();
+      setSettings(data.settings);
+      setToggles(data.toggles);
+      setCategories(data.categories);
+      setBanners(data.banners);
+      const activeProducts = data.toggles.f_s_hide_out_stock
+        ? data.products.filter((p) => getAvailableStock(p) > 0)
+        : data.products;
+      setProducts(activeProducts);
+    } catch (err) {
+      setStoreError(err instanceof Error ? err.message : 'স্টোরের তথ্য লোড করা যায়নি');
+    } finally {
+      if (!silent) setLoadingStore(false);
+    }
+  }, []);
+
+  const refreshUnreadChat = useCallback(async (uid: string | null) => {
+    if (!uid) {
+      setHasUnreadChat(false);
+      return;
+    }
+    try {
+      const unread = await fetchChatUnread(uid);
+      setHasUnreadChat(unread);
+    } catch {
+      // Ignore transient chat badge fetch error
+    }
+  }, []);
+
+  const refreshProfile = useCallback(async () => {
+    const stored = getStoredAuthUser();
+    setAuthUser(stored);
+    if (!stored.userId) {
+      setUserProfile(null);
+      setHasUnreadChat(false);
+      return;
+    }
+    try {
+      const profile = await fetchUserProfile(stored.userId);
+      if (profile?.is_blocked) {
+        signOutSession();
+        setAuthUser({ userId: null, email: null, token: null });
+        setUserProfile(null);
+        setHasUnreadChat(false);
+        notify('আপনার অ্যাকাউন্টটি ব্লক করা হয়েছে', 'error');
+        return;
+      }
+      setUserProfile(profile);
+      refreshUnreadChat(stored.userId);
+    } catch {
+      // Retain existing profile state on transient error
+    }
+  }, [notify, refreshUnreadChat]);
+
+  useEffect(() => {
+    loadStore();
+    refreshProfile();
+  }, [loadStore, refreshProfile]);
+
+  // Open product and record Recently Viewed
+  const openProduct = useCallback((product: Product) => {
+    setActiveProduct(product);
+    setRecentProductIds((prev) =>
+      [product.id, ...prev.filter((id) => id !== product.id)].slice(0, 6)
+    );
+  }, []);
+
+  // Deep link (?p=productId)
+  useEffect(() => {
+    if (products.length === 0) return;
+    const params = new URLSearchParams(window.location.search);
+    const pid = params.get('p');
+    if (pid) {
+      const found = products.find((p) => p.id === pid);
+      if (found) openProduct(found);
+    }
+  }, [products, openProduct]);
+
+  // Sync document title from Admin SEO/store name
+  useEffect(() => {
+    const title = settings.seo_title?.trim() || settings.store_name?.trim();
+    if (title) {
+      document.title = `${title} — ${settings.tagline?.trim() || settings.store_tagline?.trim() || 'আপনার বিশ্বস্ত অনলাইন শপ'}`;
+    }
+  }, [settings.seo_title, settings.store_name, settings.tagline, settings.store_tagline]);
+
+  // Supabase Realtime WebSocket subscription
+  useEffect(() => {
+    const unsubscribe = subscribeStoreRealtime(authUser.userId, authUser.token, (table) => {
+      if (['products', 'categories', 'banners', 'coupons', 'settings', 'reviews'].includes(table)) {
+        loadStore(true);
+      } else if (table === 'users') {
+        refreshProfile();
+      } else if (table === 'chats' || table === 'chat_messages') {
+        setChatRefreshSignal((n) => n + 1);
+        refreshUnreadChat(authUser.userId);
+      }
+    });
+    return unsubscribe;
+  }, [authUser.userId, authUser.token, loadStore, refreshProfile, refreshUnreadChat]);
+
+  // Save search term debounced
+  useEffect(() => {
+    const trimmed = searchQuery.trim();
+    if (trimmed.length < 2) return;
+    const timer = window.setTimeout(() => {
+      setRecentSearches((prev) => {
+        const next = [trimmed, ...prev.filter((item) => item !== trimmed)].slice(0, 6);
+        try {
+          localStorage.setItem(STORAGE_RECENT_SEARCH, JSON.stringify(next));
+        } catch {
+          // Ignore
+        }
+        return next;
+      });
+    }, 1000);
+    return () => window.clearTimeout(timer);
+  }, [searchQuery]);
+
+  const categoryMap = useMemo(() => {
+    const map = new Map<string, Category>();
+    for (const c of categories) map.set(c.id, c);
+    return map;
+  }, [categories]);
+
+  const categoryCounts = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const p of products) {
+      if (p.category_id) map.set(p.category_id, (map.get(p.category_id) ?? 0) + 1);
+    }
+    return map;
+  }, [products]);
+
+  const categoryThumbMap = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const p of products) {
+      if (p.category_id && p.image_url?.trim() && !map.has(p.category_id)) {
+        map.set(p.category_id, p.image_url.trim());
+      }
+    }
+    return map;
+  }, [products]);
+
+  const dealsCount = useMemo(
+    () => products.filter((p) => getDiscountPercent(p) > 0).length,
+    [products]
+  );
+
+  const recentProducts = useMemo(
+    () =>
+      recentProductIds
+        .map((id) => products.find((p) => p.id === id))
+        .filter((p): p is Product => Boolean(p)),
+    [recentProductIds, products]
+  );
+
+  const flashProducts = useMemo(() => {
+    if (!toggles.f_s_flash_sale) return [];
+    return products.filter((p) => {
+      if (!p.is_flash_sale) return false;
+      if (!p.flash_ends_at) return true;
+      return Date.parse(p.flash_ends_at) > nowMs;
+    });
+  }, [products, toggles.f_s_flash_sale, nowMs]);
+
+  const flashCountdownText = useMemo(
+    () =>
+      formatCountdown(
+        flashProducts.map((p) => p.flash_ends_at),
+        nowMs
+      ),
+    [flashProducts, nowMs]
+  );
+
+  const filteredProducts = useMemo(() => {
+    const tokens = expandSmartSearchTokens(searchQuery);
+    const minVal = minPrice ? Number(minPrice) : 0;
+    const maxVal = maxPrice ? Number(maxPrice) : Number.MAX_SAFE_INTEGER;
+
+    const result = products.filter((p) => {
+      if (categoryFilter !== 'all' && p.category_id !== categoryFilter) return false;
+      const price = Number(p.price ?? 0);
+      if (price < minVal || price > maxVal) return false;
+      if (onlyInStock && getAvailableStock(p) <= 0) return false;
+      if (onlyDeals && getDiscountPercent(p) <= 0) return false;
+      if (tokens.length > 0) {
+        const catName = p.category_id ? categoryMap.get(p.category_id)?.name ?? '' : '';
+        const haystack = [p.title, p.brand, p.description, catName, localizeCategoryName(catName), String(price)]
+          .filter(Boolean)
+          .join(' ')
+          .normalize('NFC')
+          .toLowerCase();
+        if (!tokens.some((tok) => haystack.includes(tok))) return false;
+      }
+      return true;
+    });
+
+    const sorted = [...result];
+    if (sortMode === 'price_asc') {
+      sorted.sort((a, b) => Number(a.price) - Number(b.price));
+    } else if (sortMode === 'price_desc') {
+      sorted.sort((a, b) => Number(b.price) - Number(a.price));
+    } else if (sortMode === 'rating') {
+      sorted.sort((a, b) => Number(b.avg_rating ?? 0) - Number(a.avg_rating ?? 0));
+    } else {
+      sorted.sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
+    }
+    return sorted;
+  }, [products, categoryFilter, searchQuery, minPrice, maxPrice, onlyInStock, onlyDeals, sortMode, categoryMap]);
+
+  useEffect(() => {
+    setVisibleLimit(PAGE_SIZE);
+  }, [categoryFilter, searchQuery, minPrice, maxPrice, onlyInStock, onlyDeals, sortMode]);
+
+  const visibleProducts = useMemo(
+    () => filteredProducts.slice(0, visibleLimit),
+    [filteredProducts, visibleLimit]
+  );
+
+  const wishlistProducts = useMemo(
+    () => products.filter((p) => wishlistIds.includes(p.id)),
+    [products, wishlistIds]
+  );
+
+  const cartLines = useMemo(() => Object.values(cart), [cart]);
+  const totalCartItems = useMemo(
+    () => cartLines.reduce((sum, line) => sum + line.qty, 0),
+    [cartLines]
+  );
+
+  const addToCart = (product: Product, size = '', color = '', qty = 1) => {
+    if (settings.maintenance) {
+      notify('দোকানটি সাময়িক রক্ষণাবেক্ষণে আছে', 'error');
+      return false;
+    }
+    const resolvedSize = size || (toggles.f_p_size && product.sizes?.[0]) || '';
+    const resolvedColor = color || (toggles.f_p_color && product.colors?.[0]) || '';
+    const available = getAvailableStock(product, resolvedSize, resolvedColor);
+    if (available <= 0) {
+      notify('দুঃখিত, এই পণ্যটি বর্তমানে স্টকে নেই', 'error');
+      return false;
+    }
+    const key = `${product.id}|${resolvedSize}|${resolvedColor}`;
+    setCart((prev) => {
+      const existing = prev[key];
+      const nextQty = Math.min(available, (existing?.qty || 0) + qty);
+      return {
+        ...prev,
+        [key]: { product, qty: nextQty, size: resolvedSize, color: resolvedColor },
+      };
+    });
+    notify(`${product.title} ব্যাগে যোগ হয়েছে`, 'success');
+    return true;
+  };
+
+  const handleBuyNow = (product: Product, size = '', color = '', qty = 1) => {
+    if (addToCart(product, size, color, qty)) {
+      setActiveProduct(null);
+      setCartInitialStep('checkout');
+      setCartOpen(true);
+    }
+  };
+
+  const updateCartQty = (key: string, delta: number) => {
+    setCart((prev) => {
+      const line = prev[key];
+      if (!line) return prev;
+      const nextQty = line.qty + delta;
+      if (nextQty <= 0) {
+        const copy = { ...prev };
+        delete copy[key];
+        return copy;
+      }
+      const stock = getAvailableStock(line.product, line.size, line.color);
+      return {
+        ...prev,
+        [key]: { ...line, qty: Math.min(Math.max(1, stock), nextQty) },
+      };
+    });
+  };
+
+  const removeCartLine = (key: string) => {
+    setCart((prev) => {
+      const copy = { ...prev };
+      delete copy[key];
+      return copy;
+    });
+  };
+
+  const toggleWishlist = (product: Product) => {
+    if (!toggles.f_s_wishlist) {
+      notify('পছন্দের তালিকা Admin থেকে বন্ধ রাখা হয়েছে', 'info');
+      return;
+    }
+    setWishlistIds((prev) => {
+      const exists = prev.includes(product.id);
+      const next = exists ? prev.filter((id) => id !== product.id) : [product.id, ...prev];
+      notify(
+        exists ? 'পছন্দের তালিকা থেকে সরানো হয়েছে' : 'পছন্দের তালিকায় সংরক্ষিত হয়েছে',
+        'info'
+      );
+      return next;
+    });
+  };
+
+  const handleOrderSuccess = (orderId: string, accessToken?: string) => {
+    if (!authUser.userId && orderId) {
+      setGuestOrderIds((prev) => [orderId, ...prev.filter((id) => id !== orderId)].slice(0, 15));
+      if (accessToken) {
+        setGuestOrderTokens((prev) => ({ ...prev, [orderId]: accessToken }));
+      }
+    }
+    setCart({});
+    if (authUser.userId) refreshProfile();
+  };
+
+  const scrollToCatalog = () => {
+    catalogSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const {
+    isListening: isVoiceListening,
+    interimText: voiceInterimText,
+    startVoiceSearch,
+    stopListening: stopVoiceSearch,
+  } = useVoiceSearch(notify);
+
+  const handleVoiceSearch = () => {
+    startVoiceSearch({
+      onTranscript: (spoken, isFinal) => {
+        setSearchQuery(spoken);
+        if (isFinal) scrollToCatalog();
+      },
+    });
+  };
+
+  const resetAllFilters = () => {
+    setCategoryFilter('all');
+    setSearchQuery('');
+    setMinPrice('');
+    setMaxPrice('');
+    setOnlyInStock(false);
+    setOnlyDeals(false);
+    setSortMode('newest');
+  };
+
+  const noticeText = settings.maintenance
+    ? 'দোকানটি সাময়িক রক্ষণাবেক্ষণে আছে — নতুন অর্ডার সাময়িকভাবে স্থগিত'
+    : toggles.f_s_marquee_notice
+      ? settings.marquee?.trim() || ''
+      : '';
+
+  const mobileActiveTab: 'home' | 'catalog' | 'cart' | 'wishlist' | 'profile' = cartOpen
+    ? 'cart'
+    : wishlistOpen
+      ? 'wishlist'
+      : catalogModalOpen
+        ? 'catalog'
+        : accountOpen
+          ? 'profile'
+          : 'home';
+
+  const phoneNum = (settings.phone || '01617659717').replace(/\D/g, '');
+  const waNum = (settings.whatsapp || phoneNum).replace(/\D/g, '');
+  const waHref = `https://wa.me/${waNum.startsWith('88') ? waNum : `88${waNum}`}`;
+
+  // Maintenance Blocking View when enabled in Admin
+  if (settings.maintenance) {
+    return (
+      <div className="min-h-screen flex items-center justify-center p-6 bg-[#FAFAF8] dark:bg-[#081410] text-[#142B22] dark:text-[#F0F8F3]">
+        <div className="max-w-md w-full rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] p-8 text-center space-y-5 shadow-lg">
+          <div className="w-14 h-14 rounded-2xl bg-[#FFF4D9] dark:bg-[#302812] text-[#B45309] dark:text-[#F4BD59] flex items-center justify-center mx-auto">
+            <Wrench className="w-7 h-7" />
+          </div>
+          <h1 className="font-display text-2xl font-semibold text-[#062F25] dark:text-[#F0F8F3]">
+            দোকান সাময়িক বন্ধ
+          </h1>
+          <p className="text-sm text-[#4C6358] dark:text-[#B4C9BE] leading-relaxed">
+            {settings.store_name || 'MM BAZAAR'} বর্তমানে রক্ষণাবেক্ষণে আছে। কাজ শেষ হওয়ার পরপরই আবার কেনাকাটা চালু হবে।
+          </p>
+          <div className="grid grid-cols-2 gap-3 pt-2">
+            <a
+              href={`tel:${phoneNum}`}
+              className="inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] text-xs font-semibold"
+            >
+              <Phone className="w-4 h-4" />
+              <span>হটলাইন</span>
+            </a>
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#062F25] dark:bg-[#087F5B] text-white text-xs font-semibold"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#FAFAF8] dark:bg-[#081410] text-[#142B22] dark:text-[#F0F8F3] pb-16 md:pb-0">
+      {/* Slim Dismissible Announcement Bar (<= 36px) */}
+      {!bannerDismissed && noticeText && (
+        <div className="bg-[#062F25] text-white text-xs py-2 px-4 flex items-center justify-center relative">
+          <p className="truncate max-w-3xl text-center font-medium pr-8">{noticeText}</p>
+          <button
+            type="button"
+            onClick={() => setBannerDismissed(true)}
+            className="absolute right-3 p-1 text-white/75 hover:text-white"
+            aria-label="নোটিশ বন্ধ করুন"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      )}
+
+      {/* Strict 3-Zone Top Bar */}
+      <Header
+        storeName={settings.store_name || 'MM BAZAAR'}
+        tagline={settings.tagline?.trim() || settings.store_tagline?.trim() || 'আপনার বিশ্বস্ত অনলাইন শপ'}
+        cartCount={totalCartItems}
+        wishlistCount={wishlistIds.length}
+        showWishlist={toggles.f_s_wishlist}
+        hasUnreadChat={hasUnreadChat}
+        userName={userProfile?.name}
+        userEmail={authUser.email}
+        darkMode={darkMode}
+        phone={settings.phone || '01617659717'}
+        whatsapp={settings.whatsapp || settings.phone || '01617659717'}
+        categories={categories}
+        onToggleDarkMode={() => setDarkMode((d) => !d)}
+        onSelectCategory={(catId) => {
+          setCategoryFilter(catId);
+          scrollToCatalog();
+        }}
+        onGoHome={() => {
+          setCategoryFilter('all');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+        onGoCatalog={scrollToCatalog}
+        onGoCategories={() => setCatalogModalOpen(true)}
+        onOpenWishlist={() => setWishlistOpen(true)}
+        onOpenOrders={() => {
+          setOrdersTab('orders');
+          setOrdersOpen(true);
+        }}
+        onOpenTrackOrders={() => {
+          setOrdersTab('track');
+          setOrdersOpen(true);
+        }}
+        onOpenSupport={() => setSupportOpen(true)}
+        onOpenAccount={() => setAccountOpen(true)}
+        onOpenCart={() => {
+          setCartInitialStep('cart');
+          setCartOpen(true);
+        }}
+      />
+
+      <main className="flex-1">
+        {/* Section 1: Flagship Editorial Hero + Instant Search + 4-Column Admin Offer Strip */}
+        <HeroShowcase
+          settings={settings}
+          banners={banners}
+          bannersEnabled={toggles.f_s_banners}
+          totalProducts={products.length}
+          totalCategories={categories.length}
+          searchQuery={searchQuery}
+          isListening={isVoiceListening}
+          onSearchChange={setSearchQuery}
+          onSearchSubmit={scrollToCatalog}
+          onVoiceSearch={handleVoiceSearch}
+          onBrowseCatalog={scrollToCatalog}
+          onBrowseDeals={() => {
+            setOnlyDeals(true);
+            scrollToCatalog();
+          }}
+          onBrowseFlash={() => {
+            if (flashProducts.length > 0) {
+              document.getElementById('flash-sale')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+              setOnlyDeals(true);
+              scrollToCatalog();
+            }
+          }}
+          onOpenSupport={() => setSupportOpen(true)}
+          onTrackOrder={() => {
+            setOrdersTab('track');
+            setOrdersOpen(true);
+          }}
+        />
+
+        {/* Section 2: Live Category Visual Strip & Conditional Flash Sale */}
+        {(categories.length > 0 || flashProducts.length > 0) && (
+          <section className="max-w-[1440px] mx-auto px-2 sm:px-4 lg:px-6 py-2 sm:py-4 space-y-5 sm:space-y-7">
+            {categories.length > 0 && (
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <h2 className="font-display text-lg sm:text-xl font-semibold text-[#062F25] dark:text-[#F0F8F3]">
+                      ক্যাটাগরি অনুযায়ী ব্রাউজ করুন
+                    </h2>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setCatalogModalOpen(true)}
+                    className="inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-[#087F5B] dark:text-[#42C997] hover:underline whitespace-nowrap shrink-0"
+                  >
+                    <span>সব ক্যাটাগরি ({categories.length})</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+
+                <div className="flex items-stretch gap-2.5 sm:gap-3 overflow-x-auto no-scrollbar pb-1">
+                  {categories.map((cat) => {
+                    const thumb = cat.icon_url?.trim() || categoryThumbMap.get(cat.id) || '';
+                    const count = categoryCounts.get(cat.id) ?? 0;
+                    const active = categoryFilter === cat.id;
+                    return (
+                      <button
+                        key={cat.id}
+                        type="button"
+                        onClick={() => {
+                          setCategoryFilter(cat.id);
+                          scrollToCatalog();
+                        }}
+                        className={`group w-[112px] sm:w-[136px] shrink-0 rounded-xl border p-2 text-left transition-all ${
+                          active
+                            ? 'border-[#087F5B] bg-[#EDF5F0] dark:bg-[#16362B] dark:border-[#42C997]'
+                            : 'border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] hover:border-[#087F5B]'
+                        }`}
+                      >
+                        <div className="relative w-full aspect-square rounded-lg bg-[#F8FAF8] dark:bg-[#12261F] overflow-hidden mb-2">
+                          {thumb ? (
+                            <span className="absolute inset-1 flex items-center justify-center">
+                              <SafeImage
+                                src={thumb}
+                                alt={localizeCategoryName(cat.name)}
+                                className="w-full h-full object-contain object-center transition-transform duration-300 group-hover:scale-105"
+                              />
+                            </span>
+                          ) : (
+                            <span className="absolute inset-0 flex items-center justify-center">
+                              <Tag className="w-5 h-5 text-[#087F5B] dark:text-[#42C997]" />
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-xs font-semibold text-[#142B22] dark:text-[#F0F8F3] line-clamp-1">
+                          {localizeCategoryName(cat.name)}
+                        </p>
+                        <p className="text-[11px] text-[#5B7266] dark:text-[#98B2A5] tabular-nums">
+                          {count} টি পণ্য
+                        </p>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Conditional Flash Sale Strip */}
+            {flashProducts.length > 0 && (
+              <div
+                id="flash-sale"
+                className="rounded-xl sm:rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] p-2.5 sm:p-5 space-y-3.5"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-3 px-1">
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#FFF4D9] dark:bg-[#302812] text-[#B45309] dark:text-[#F4BD59] flex items-center justify-center shrink-0">
+                      <Zap className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h2 className="font-display text-lg sm:text-2xl font-semibold text-[#062F25] dark:text-[#F0F8F3]">
+                        ফ্ল্যাশ সেল অফার
+                      </h2>
+                      <p className="text-xs text-[#5B7266] dark:text-[#98B2A5]">
+                        সীমিত সময়ের বিশেষ মূল্যছাড়
+                      </p>
+                    </div>
+                  </div>
+                  {flashCountdownText && (
+                    <div className="font-mono text-xs sm:text-sm font-semibold tabular-nums px-3 py-1.5 rounded-lg bg-[#FFF4D9] dark:bg-[#302812] text-[#B45309] dark:text-[#F4BD59]">
+                      সময় বাকি: {flashCountdownText}
+                    </div>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-1.5 sm:gap-3 lg:gap-4">
+                  {flashProducts.slice(0, 4).map((product) => (
+                    <ProductCard
+                      key={product.id}
+                      product={product}
+                      categoryName={product.category_id ? categoryMap.get(product.category_id)?.name : undefined}
+                      isWishlisted={wishlistIds.includes(product.id)}
+                      showWishlist={toggles.f_s_wishlist}
+                      showBrand={toggles.f_p_brand}
+                      showOldPrice={toggles.f_p_oldprice}
+                      onOpen={openProduct}
+                      onQuickAdd={(p) => addToCart(p)}
+                      onBuyNow={(p) => handleBuyNow(p)}
+                      onToggleWishlist={toggleWishlist}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+          </section>
+        )}
+
+        {/* Section 3: Interactive Marketplace Catalog */}
+        <section
+          ref={catalogSectionRef}
+          id="catalog"
+          className="max-w-[1440px] mx-auto px-1.5 sm:px-4 lg:px-6 py-4 sm:py-7 space-y-4"
+        >
+          {/* Catalog Heading & Workspace Toolbar */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 px-0.5">
+            <div>
+              <p className="text-xs font-medium tracking-wider uppercase text-[#087F5B] dark:text-[#42C997] mb-1">
+                সম্পূর্ণ ক্যাটালগ
+              </p>
+              <div className="flex items-center gap-3">
+                <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#062F25] dark:text-[#F0F8F3]">
+                  {categoryFilter === 'all'
+                    ? onlyDeals
+                      ? 'বিশেষ ছাড়ের পণ্য'
+                      : 'সকল নির্বাচিত পণ্য'
+                    : localizeCategoryName(categoryMap.get(categoryFilter)?.name || 'ক্যাটাগরি')}
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setCatalogModalOpen(true)}
+                  className="text-xs font-medium text-[#087F5B] dark:text-[#42C997] underline underline-offset-4 whitespace-nowrap"
+                >
+                  ক্যাটালগ পেজ
+                </button>
+              </div>
+              <p className="text-xs sm:text-sm text-[#5B7266] dark:text-[#98B2A5] mt-1 tabular-nums">
+                মোট {filteredProducts.length} টি পণ্য পাওয়া গেছে
+              </p>
+            </div>
+
+            {/* Clean Toolbar: Quick Collection Tabs + Search + Sort + Filter + Refresh */}
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center p-1 rounded-xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B]">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOnlyDeals(false);
+                    setOnlyInStock(false);
+                  }}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap ${
+                    !onlyDeals && !onlyInStock
+                      ? 'bg-[#062F25] dark:bg-[#087F5B] text-white'
+                      : 'text-[#5B7266] dark:text-[#98B2A5] hover:text-[#142B22] dark:hover:text-white'
+                  }`}
+                >
+                  সব পণ্য
+                </button>
+                {dealsCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setOnlyDeals((v) => !v)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap tabular-nums ${
+                      onlyDeals
+                        ? 'bg-[#062F25] dark:bg-[#087F5B] text-white'
+                        : 'text-[#5B7266] dark:text-[#98B2A5] hover:text-[#142B22] dark:hover:text-white'
+                    }`}
+                  >
+                    ছাড় চলছে ({dealsCount})
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setOnlyInStock((v) => !v)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap ${
+                    onlyInStock
+                      ? 'bg-[#062F25] dark:bg-[#087F5B] text-white'
+                      : 'text-[#5B7266] dark:text-[#98B2A5] hover:text-[#142B22] dark:hover:text-white'
+                  }`}
+                >
+                  স্টকে আছে
+                </button>
+              </div>
+
+              <div className="relative flex-1 min-w-[200px] sm:min-w-[230px]">
+                <Search className="w-4 h-4 text-[#6D8076] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onFocus={() => setSearchFocused(true)}
+                  onBlur={() => window.setTimeout(() => setSearchFocused(false), 180)}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder={isVoiceListening ? 'শুনছি... পণ্যের নাম বলুন' : 'পণ্য খুঁজুন...'}
+                  className="w-full min-h-[40px] rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#0F211B] pl-9 pr-16 py-2 text-sm text-[#142B22] dark:text-[#F0F8F3] placeholder:text-[#7B8E84] focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
+                />
+                <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-0.5">
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setSearchQuery('')}
+                      className="p-1.5 rounded-lg text-[#6D8076] hover:text-[#142B22] dark:hover:text-white"
+                      aria-label="সার্চ মুছুন"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={handleVoiceSearch}
+                    className={`p-1.5 rounded-lg transition-colors ${
+                      isVoiceListening
+                        ? 'bg-[#D64545] text-white'
+                        : 'text-[#087F5B] dark:text-[#42C997] hover:bg-[#EDF5F0] dark:hover:bg-[#17352B]'
+                    }`}
+                    aria-label={isVoiceListening ? 'ভয়েস সার্চ বন্ধ করুন' : 'ভয়েস সার্চ'}
+                  >
+                    <Mic className="w-4 h-4" />
+                  </button>
+                </div>
+
+                {searchFocused && !searchQuery && recentSearches.length > 0 && (
+                  <div className="absolute left-0 right-0 top-full mt-1.5 z-30 rounded-xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] shadow-xl p-3 space-y-2">
+                    <div className="flex items-center justify-between text-xs text-[#5B7266] dark:text-[#98B2A5]">
+                      <span>সাম্প্রতিক খোঁজ</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setRecentSearches([]);
+                          localStorage.removeItem(STORAGE_RECENT_SEARCH);
+                        }}
+                        className="text-[#D64545] hover:underline"
+                      >
+                        সব মুছুন
+                      </button>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {recentSearches.map((term) => (
+                        <button
+                          key={term}
+                          type="button"
+                          onClick={() => setSearchQuery(term)}
+                          className="px-2.5 py-1 rounded-lg bg-[#F3F7F5] dark:bg-[#173229] text-xs hover:bg-[#E4EFE9] dark:hover:bg-[#1F4236]"
+                        >
+                          {term}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <select
+                value={sortMode}
+                onChange={(e) => setSortMode(e.target.value as SortMode)}
+                aria-label="সাজানোর ধরন"
+                className="min-h-[40px] rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#0F211B] px-3 py-2 text-xs sm:text-sm font-medium text-[#142B22] dark:text-[#F0F8F3] focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
+              >
+                <option value="newest">নতুন পণ্য</option>
+                <option value="price_asc">দাম: কম থেকে বেশি</option>
+                <option value="price_desc">দাম: বেশি থেকে কম</option>
+                <option value="rating">সেরা রেটিং</option>
+              </select>
+
+              <button
+                type="button"
+                onClick={() => setFilterBarOpen((o) => !o)}
+                className={`inline-flex items-center gap-1.5 min-h-[40px] px-3 py-2 rounded-xl border text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
+                  filterBarOpen || minPrice || maxPrice
+                    ? 'border-[#062F25] bg-[#062F25] text-white dark:border-[#42C997] dark:bg-[#087F5B]'
+                    : 'border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#0F211B] text-[#142B22] dark:text-[#F0F8F3]'
+                }`}
+              >
+                <SlidersHorizontal className="w-4 h-4" />
+                <span>দাম</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  loadStore();
+                  notify('স্টোর ডেটা রিফ্রেশ হচ্ছে...', 'info');
+                }}
+                className="w-[40px] h-[40px] rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#0F211B] flex items-center justify-center text-[#142B22] dark:text-[#F0F8F3] hover:bg-[#F3F7F5] dark:hover:bg-[#173229] transition-colors shrink-0"
+                aria-label="স্টোর রিফ্রেশ করুন"
+              >
+                <RefreshCw className={`w-4 h-4 ${loadingStore ? 'animate-spin' : ''}`} />
+              </button>
+            </div>
+          </div>
+
+          {/* Expandable Price & Stock Filter Bar */}
+          {filterBarOpen && (
+            <div className="rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] p-4 sm:p-5 flex flex-wrap items-end gap-4">
+              <div className="w-36">
+                <label className="block text-xs font-medium text-[#5B7266] dark:text-[#98B2A5] mb-1">
+                  সর্বনিম্ন দাম (৳)
+                </label>
+                <input
+                  type="number"
+                  min={0}
+                  value={minPrice}
+                  onChange={(e) => setMinPrice(e.target.value)}
+                  placeholder="0"
+                  className="w-full rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-[#F8FBF9] dark:bg-[#12261F] px-3 py-2 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
+                />
+              </div>
+              <div className="w-36">
+                <label className="block text-xs font-medium text-[#5B7266] dark:text-[#98B2A5] mb-1">
+                  সর্বোচ্চ দাম (৳)
+                </label>
+                <input
+                  type="number"
+                  min={0}
+                  value={maxPrice}
+                  onChange={(e) => setMaxPrice(e.target.value)}
+                  placeholder="10000"
+                  className="w-full rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-[#F8FBF9] dark:bg-[#12261F] px-3 py-2 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
+                />
+              </div>
+              <button
+                type="button"
+                onClick={resetAllFilters}
+                className="ml-auto px-4 py-2 rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] text-xs font-medium hover:bg-[#F3F7F5] dark:hover:bg-[#173229]"
+              >
+                ফিল্টার রিসেট
+              </button>
+            </div>
+          )}
+
+          {/* Horizontal Category Filter Strip */}
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button
+              type="button"
+              onClick={() => setCategoryFilter('all')}
+              className={`px-3.5 py-2 min-h-[40px] rounded-xl text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 tabular-nums ${
+                categoryFilter === 'all'
+                  ? 'bg-[#062F25] text-white dark:bg-[#087F5B]'
+                  : 'bg-white dark:bg-[#0F211B] border border-[#E2E8E4] dark:border-[#234136] text-[#425A4F] dark:text-[#B4C9BE] hover:text-[#062F25] dark:hover:text-white'
+              }`}
+            >
+              সব পণ্য ({products.length})
+            </button>
+            {categories.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setCategoryFilter(cat.id)}
+                className={`inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] rounded-xl text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 tabular-nums ${
+                  categoryFilter === cat.id
+                    ? 'bg-[#062F25] text-white dark:bg-[#087F5B]'
+                    : 'bg-white dark:bg-[#0F211B] border border-[#E2E8E4] dark:border-[#234136] text-[#425A4F] dark:text-[#B4C9BE] hover:text-[#062F25] dark:hover:text-white'
+                }`}
+              >
+                {cat.icon_url?.trim() && (
+                  <SafeImage
+                    src={cat.icon_url}
+                    alt={cat.name}
+                    className="w-4 h-4 rounded object-contain shrink-0"
+                  />
+                )}
+                <span>{localizeCategoryName(cat.name)}</span>
+                <span className="opacity-70 text-[11px]">({categoryCounts.get(cat.id) ?? 0})</span>
+              </button>
+            ))}
+          </div>
+
+          {/* Active Filter Summary Chips */}
+          {(categoryFilter !== 'all' || searchQuery.trim() || minPrice || maxPrice || onlyInStock || onlyDeals) && (
+            <div className="flex flex-wrap items-center gap-2 text-xs px-0.5">
+              <span className="text-[#5B7266] dark:text-[#98B2A5]">সক্রিয় ফিল্টার:</span>
+              {categoryFilter !== 'all' && (
+                <button
+                  type="button"
+                  onClick={() => setCategoryFilter('all')}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EDF5F0] dark:bg-[#17352B] text-[#062F25] dark:text-[#42C997] font-medium"
+                >
+                  <span>{localizeCategoryName(categoryMap.get(categoryFilter)?.name || 'ক্যাটাগরি')}</span>
+                  <X className="w-3 h-3" />
+                </button>
+              )}
+              {onlyDeals && (
+                <button
+                  type="button"
+                  onClick={() => setOnlyDeals(false)}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FFF4D9] dark:bg-[#302812] text-[#B45309] dark:text-[#F4BD59] font-medium"
+                >
+                  <span>ছাড়ের পণ্য</span>
+                  <X className="w-3 h-3" />
+                </button>
+              )}
+              {onlyInStock && (
+                <button
+                  type="button"
+                  onClick={() => setOnlyInStock(false)}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EDF5F0] dark:bg-[#17352B] text-[#062F25] dark:text-[#42C997] font-medium"
+                >
+                  <span>শুধু স্টকে আছে</span>
+                  <X className="w-3 h-3" />
+                </button>
+              )}
+              {searchQuery.trim() && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EDF5F0] dark:bg-[#17352B] text-[#062F25] dark:text-[#42C997] font-medium"
+                >
+                  <span>খোঁজ: "{searchQuery.trim()}"</span>
+                  <X className="w-3 h-3" />
+                </button>
+              )}
+              {(minPrice || maxPrice) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMinPrice('');
+                    setMaxPrice('');
+                  }}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EDF5F0] dark:bg-[#17352B] text-[#062F25] dark:text-[#42C997] font-medium tabular-nums"
+                >
+                  <span>দাম: ৳{minPrice || 0} - ৳{maxPrice || '∞'}</span>
+                  <X className="w-3 h-3" />
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={resetAllFilters}
+                className="text-[#D64545] hover:underline font-medium ml-1"
+              >
+                সব মুছুন
+              </button>
+            </div>
+          )}
+
+          {/* Product Grid States: Loading / Error / Empty / Responsive 2-to-4 Column Grid */}
+          {loadingStore ? (
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-1.5 sm:gap-3 lg:gap-4">
+              {Array.from({ length: 8 }).map((_, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] overflow-hidden animate-pulse"
+                >
+                  <div className="aspect-[4/5] bg-[#E8EEEA] dark:bg-[#173229]" />
+                  <div className="p-4 space-y-2.5">
+                    <div className="h-3 w-20 rounded bg-[#E8EEEA] dark:bg-[#173229]" />
+                    <div className="h-4 w-3/4 rounded bg-[#E8EEEA] dark:bg-[#173229]" />
+                    <div className="h-5 w-24 rounded bg-[#E8EEEA] dark:bg-[#173229]" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : storeError ? (
+            <div className="rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] p-10 text-center space-y-3">
+              <p className="text-base font-semibold text-[#D64545] dark:text-[#FF8585]">
+                {storeError}
+              </p>
+              <button
+                type="button"
+                onClick={() => loadStore()}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#062F25] dark:bg-[#087F5B] text-white text-sm font-medium"
+              >
+                <RefreshCw className="w-4 h-4" />
+                <span>পুনরায় চেষ্টা করুন</span>
+              </button>
+            </div>
+          ) : visibleProducts.length === 0 ? (
+            <div className="rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] p-12 text-center space-y-3">
+              <p className="text-base font-semibold text-[#142B22] dark:text-[#F0F8F3]">
+                কোনো পণ্য পাওয়া যায়নি
+              </p>
+              <p className="text-sm text-[#5B7266] dark:text-[#98B2A5]">
+                অন্য ক্যাটাগরি বেছে নিন অথবা সার্চ ও ফিল্টার পরিবর্তন করুন।
+              </p>
+              <button
+                type="button"
+                onClick={resetAllFilters}
+                className="px-5 py-2.5 rounded-xl bg-[#062F25] dark:bg-[#087F5B] text-white text-sm font-medium"
+              >
+                সকল পণ্য দেখুন
+              </button>
+            </div>
+          ) : (
+            <>
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-1.5 sm:gap-3 lg:gap-4">
+                {visibleProducts.map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    categoryName={
+                      product.category_id ? categoryMap.get(product.category_id)?.name : undefined
+                    }
+                    isWishlisted={wishlistIds.includes(product.id)}
+                    showWishlist={toggles.f_s_wishlist}
+                    showBrand={toggles.f_p_brand}
+                    showOldPrice={toggles.f_p_oldprice}
+                    onOpen={openProduct}
+                    onQuickAdd={(p) => addToCart(p)}
+                    onBuyNow={(p) => handleBuyNow(p)}
+                    onToggleWishlist={toggleWishlist}
+                  />
+                ))}
+              </div>
+
+              {filteredProducts.length > visibleLimit && (
+                <div className="pt-4 text-center">
+                  <button
+                    type="button"
+                    onClick={() => setVisibleLimit((n) => n + PAGE_SIZE)}
+                    className="px-7 py-3 min-h-[44px] rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#0F211B] text-sm font-semibold hover:bg-[#F3F7F5] dark:hover:bg-[#173229] transition-colors tabular-nums"
+                  >
+                    আরও পণ্য দেখুন ({filteredProducts.length - visibleLimit} বাকি)
+                  </button>
+                </div>
+              )}
+            </>
+          )}
+        </section>
+
+        {/* Section 4: Recently Viewed Shelf + Store Service Promises */}
+        <section className="max-w-[1440px] mx-auto px-2 sm:px-4 lg:px-6 pt-2 pb-4 space-y-6">
+          {recentProducts.length > 0 && (
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <h2 className="font-display text-lg sm:text-xl font-semibold text-[#062F25] dark:text-[#F0F8F3]">
+                  সম্প্রতি দেখা পণ্য
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setRecentProductIds([])}
+                  className="text-xs text-[#5B7266] dark:text-[#98B2A5] hover:text-[#D64545]"
+                >
+                  ইতিহাস মুছুন
+                </button>
+              </div>
+              <div className="flex gap-2.5 sm:gap-3.5 overflow-x-auto no-scrollbar pb-1">
+                {recentProducts.map((product) => (
+                  <button
+                    key={product.id}
+                    type="button"
+                    onClick={() => openProduct(product)}
+                    className="w-36 sm:w-44 shrink-0 rounded-xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] overflow-hidden text-left hover:border-[#087F5B] transition-colors"
+                  >
+                    <div className="relative w-full aspect-[4/5] bg-[#F8FAF8] dark:bg-[#10251E] overflow-hidden">
+                      <span className="absolute inset-1 flex items-center justify-center">
+                        <SafeImage
+                          src={product.image_url}
+                          alt={product.title}
+                          className="w-full h-full object-contain object-center"
+                        />
+                      </span>
+                    </div>
+                    <div className="p-2.5 space-y-0.5 border-t border-[#EFF3F0] dark:border-[#1B352B]">
+                      <p className="text-xs font-semibold text-[#142B22] dark:text-[#F0F8F3] line-clamp-1">
+                        {product.title}
+                      </p>
+                      <p className="text-xs font-bold text-[#062F25] dark:text-[#42C997] tabular-nums">
+                        ৳ {formatMoney(product.price)}
+                      </p>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div className="rounded-xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] p-4 flex items-start gap-3">
+              <div className="w-10 h-10 rounded-xl bg-[#EDF5F0] dark:bg-[#17352B] text-[#087F5B] dark:text-[#42C997] flex items-center justify-center shrink-0">
+                <Truck className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <h3 className="text-sm font-semibold text-[#062F25] dark:text-[#F0F8F3]">
+                  সারাদেশে দ্রুত হোম ডেলিভারি
+                </h3>
+                <p className="text-xs text-[#5B7266] dark:text-[#98B2A5] mt-1 tabular-nums">
+                  ঢাকায় ১-২ দিনে (৳{settings.del_in}) এবং ঢাকার বাইরে ২-৪ দিনে (৳{settings.del_out}) ডেলিভারি।
+                </p>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] p-4 flex items-start gap-3">
+              <div className="w-10 h-10 rounded-xl bg-[#EDF5F0] dark:bg-[#17352B] text-[#087F5B] dark:text-[#42C997] flex items-center justify-center shrink-0">
+                <ShieldCheck className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <h3 className="text-sm font-semibold text-[#062F25] dark:text-[#F0F8F3]">
+                  যাচাইকৃত পেমেন্ট ও ক্যাশ অন ডেলিভারি
+                </h3>
+                <p className="text-xs text-[#5B7266] dark:text-[#98B2A5] mt-1">
+                  পণ্য হাতে পেয়ে যাচাই করে মূল্য পরিশোধের সুবিধা সহ নিরাপদ পেমেন্ট মাধ্যম।
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setSupportOpen(true)}
+              className="rounded-xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] p-4 flex items-start gap-3 text-left hover:border-[#087F5B] transition-colors"
+            >
+              <div className="w-10 h-10 rounded-xl bg-[#EDF5F0] dark:bg-[#17352B] text-[#087F5B] dark:text-[#42C997] flex items-center justify-center shrink-0">
+                <RotateCcw className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <h3 className="text-sm font-semibold text-[#062F25] dark:text-[#F0F8F3]">
+                  সহজ রিটার্ন ও সরাসরি সাপোর্ট
+                </h3>
+                <p className="text-xs text-[#5B7266] dark:text-[#98B2A5] mt-1">
+                  যেকোনো সহায়তা বা রিটার্নের জন্য লাইভ চ্যাটে আমাদের সাথে কথা বলুন।
+                </p>
+              </div>
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <Footer
+        settings={settings}
+        onOpenTrack={() => {
+          setOrdersTab('track');
+          setOrdersOpen(true);
+        }}
+        onOpenAccount={() => setAccountOpen(true)}
+      />
+
+      {showScrollTop && (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="fixed bottom-20 md:bottom-6 left-5 z-30 w-11 h-11 rounded-full bg-[#062F25] dark:bg-[#087F5B] text-white shadow-lg flex items-center justify-center hover:scale-105 transition-transform"
+          aria-label="উপরে যান"
+        >
+          <ArrowUp className="w-5 h-5" />
+        </button>
+      )}
+
+      {/* Mobile 5-Tab Bottom Navigation Bar */}
+      <MobileBottomNav
+        activeTab={mobileActiveTab}
+        cartCount={totalCartItems}
+        wishlistCount={wishlistIds.length}
+        showWishlist={toggles.f_s_wishlist}
+        onHome={() => {
+          setCategoryFilter('all');
+          setCatalogModalOpen(false);
+          setCartOpen(false);
+          setWishlistOpen(false);
+          setAccountOpen(false);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+        onCatalog={() => setCatalogModalOpen(true)}
+        onCart={() => {
+          setCartInitialStep('cart');
+          setCartOpen(true);
+        }}
+        onWishlist={() => setWishlistOpen(true)}
+        onProfile={() => setAccountOpen(true)}
+      />
+
+      {/* Drawers & Modals */}
+      <ProductDetailModal
+        product={activeProduct}
+        categoryName={
+          activeProduct?.category_id ? categoryMap.get(activeProduct.category_id)?.name : undefined
+        }
+        toggles={toggles}
+        isWishlisted={activeProduct ? wishlistIds.includes(activeProduct.id) : false}
+        userName={userProfile?.name}
+        deliveryIn={settings.del_in}
+        deliveryOut={settings.del_out}
+        onClose={() => setActiveProduct(null)}
+        onAddToCart={(p, s, c, q) => {
+          addToCart(p, s, c, q);
+        }}
+        onBuyNow={handleBuyNow}
+        onToggleWishlist={toggleWishlist}
+        onNotify={notify}
+      />
+
+      <CategoryExplorerModal
+        open={catalogModalOpen}
+        categories={categories}
+        products={products}
+        toggles={toggles}
+        selectedCategory={categoryFilter}
+        wishlistIds={wishlistIds}
+        onClose={() => setCatalogModalOpen(false)}
+        onOpenProduct={openProduct}
+        onQuickAdd={(p) => addToCart(p)}
+        onBuyNow={(p) => handleBuyNow(p)}
+        onToggleWishlist={toggleWishlist}
+        onApplyToStore={({ categoryId, minPrice: min, maxPrice: max, onlyInStock: stock, sortMode: sort }) => {
+          setCategoryFilter(categoryId);
+          setMinPrice(min);
+          setMaxPrice(max);
+          setOnlyInStock(stock);
+          setSortMode(sort);
+          scrollToCatalog();
+        }}
+      />
+
+      <CartDrawer
+        open={cartOpen}
+        initialStep={cartInitialStep}
+        lines={cartLines}
+        settings={settings}
+        toggles={toggles}
+        userId={authUser.userId}
+        userProfile={userProfile}
+        onClose={() => setCartOpen(false)}
+        onUpdateQty={updateCartQty}
+        onRemoveLine={removeCartLine}
+        onClearCart={() => {
+          setCart({});
+          notify('শপিং ব্যাগ খালি করা হয়েছে', 'info');
+        }}
+        onBrowseCatalog={scrollToCatalog}
+        onOrderSuccess={handleOrderSuccess}
+        onRequireAuth={() => {
+          setCartOpen(false);
+          setAccountOpen(true);
+        }}
+        onOpenOrders={() => {
+          setOrdersTab('orders');
+          setOrdersOpen(true);
+        }}
+        onNotify={notify}
+      />
+
+      <OrdersModal
+        open={ordersOpen}
+        initialTab={ordersTab}
+        userId={authUser.userId}
+        guestOrderIds={guestOrderIds}
+        guestOrderTokens={guestOrderTokens}
+        onClose={() => setOrdersOpen(false)}
+        onNotify={notify}
+      />
+
+      <AccountModal
+        open={accountOpen}
+        userId={authUser.userId}
+        email={authUser.email}
+        profile={userProfile}
+        settings={settings}
+        hasUnreadChat={hasUnreadChat}
+        wishlistCount={wishlistIds.length}
+        showWishlist={toggles.f_s_wishlist}
+        darkMode={darkMode}
+        onToggleDarkMode={() => setDarkMode((d) => !d)}
+        onClose={() => setAccountOpen(false)}
+        onAuthChanged={refreshProfile}
+        onOpenOrders={() => {
+          setOrdersTab('orders');
+          setOrdersOpen(true);
+        }}
+        onOpenTrack={() => {
+          setOrdersTab('track');
+          setOrdersOpen(true);
+        }}
+        onOpenSupport={() => setSupportOpen(true)}
+        onOpenWishlist={() => setWishlistOpen(true)}
+        onNotify={notify}
+      />
+
+      <WishlistDrawer
+        open={wishlistOpen}
+        products={wishlistProducts}
+        onClose={() => setWishlistOpen(false)}
+        onOpenProduct={openProduct}
+        onAddToCart={(p) => addToCart(p)}
+        onBuyNow={(p) => handleBuyNow(p)}
+        onRemove={toggleWishlist}
+        onClearWishlist={() => {
+          setWishlistIds([]);
+          notify('পছন্দের তালিকা খালি করা হয়েছে', 'info');
+        }}
+        onBrowseCatalog={scrollToCatalog}
+      />
+
+      <SupportChatDrawer
+        open={supportOpen}
+        userId={authUser.userId}
+        email={authUser.email}
+        profile={userProfile}
+        settings={settings}
+        refreshSignal={chatRefreshSignal}
+        onClose={() => {
+          setSupportOpen(false);
+          refreshUnreadChat(authUser.userId);
+        }}
+        onRequireAuth={() => setAccountOpen(true)}
+        onNotify={notify}
+      />
+
+      {isVoiceListening && (
+        <div className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[60] w-[92vw] max-w-md rounded-2xl border border-[#087F5B] bg-[#062F25] text-white shadow-2xl px-4 py-3 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-[#D64545] text-white flex items-center justify-center shrink-0">
+              <Mic className="w-4 h-4" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-[#F4BD59]">শুনছি... পণ্যের নাম বলুন</p>
+              <p className="text-sm font-medium truncate text-white">
+                {voiceInterimText || 'যেমন: ঘড়ি, জুতা, পাঞ্জাবি, ব্যাগ...'}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={stopVoiceSearch}
+            className="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold shrink-0"
+          >
+            বন্ধ করুন
+          </button>
+        </div>
+      )}
+
+      <ToastContainer
+        toasts={toasts}
+        onDismiss={(id) => setToasts((prev) => prev.filter((t) => t.id !== id))}
+      />
+    </div>
+  );
+}

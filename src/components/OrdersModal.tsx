@@ -1,0 +1,422 @@
+import { useEffect, useState } from 'react';
+import { CheckCircle2, Copy, Package, RefreshCw, Search, ShieldCheck, Truck, X } from 'lucide-react';
+import type { OrderRecord } from '../types/store';
+import {
+  cancelOrder,
+  fetchGuestOrder,
+  fetchUserOrders,
+  trackOrdersByPhone,
+} from '../services/supabase';
+import { formatMoney, formatOrderDate, statusLabelBn } from '../utils/format';
+
+interface OrdersModalProps {
+  open: boolean;
+  initialTab?: 'orders' | 'track';
+  userId: string | null;
+  guestOrderIds: string[];
+  guestOrderTokens: Record<string, string>;
+  onClose: () => void;
+  onNotify: (text: string, tone?: 'info' | 'success' | 'error') => void;
+}
+
+const ORDER_STEPS = [
+  { key: 'pending', label: 'অর্ডার' },
+  { key: 'confirmed', label: 'নিশ্চিত' },
+  { key: 'shipped', label: 'পথে আছে' },
+  { key: 'delivered', label: 'ডেলিভারড' },
+];
+
+function getStepIndex(status?: string): number {
+  const s = (status || '').toLowerCase();
+  if (s === 'delivered' || s === 'completed') return 3;
+  if (s === 'shipped' || s === 'shipping' || s === 'in_transit') return 2;
+  if (s === 'confirmed' || s === 'processing') return 1;
+  if (s === 'cancelled' || s === 'returned' || s === 'failed') return -1;
+  return 0;
+}
+
+export function OrdersModal({
+  open,
+  initialTab = 'orders',
+  userId,
+  guestOrderIds,
+  guestOrderTokens,
+  onClose,
+  onNotify,
+}: OrdersModalProps) {
+  const [tab, setTab] = useState<'orders' | 'track'>(initialTab);
+  const [orders, setOrders] = useState<OrderRecord[]>([]);
+  const [loading, setLoading] = useState(false);
+
+  const [phoneInput, setPhoneInput] = useState('');
+  const [orderIdInput, setOrderIdInput] = useState('');
+  const [trackedOrders, setTrackedOrders] = useState<OrderRecord[] | null>(null);
+  const [trackingLoading, setTrackingLoading] = useState(false);
+
+  const [confirmCancelId, setConfirmCancelId] = useState<string | null>(null);
+  const [cancellingId, setCancellingId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (open) {
+      setTab(initialTab);
+      setConfirmCancelId(null);
+      setTrackedOrders(null);
+    }
+  }, [open, initialTab]);
+
+  const loadMyOrders = async () => {
+    setLoading(true);
+    try {
+      if (userId) {
+        const rows = await fetchUserOrders(userId);
+        setOrders(rows || []);
+      } else if (guestOrderIds.length > 0) {
+        const collected: OrderRecord[] = [];
+        for (const id of guestOrderIds) {
+          const token = guestOrderTokens[id];
+          if (!token) continue;
+          try {
+            const rows = await fetchGuestOrder(id, token);
+            if (Array.isArray(rows)) collected.push(...rows);
+          } catch {
+            // Skip expired/invalid guest order token
+          }
+        }
+        setOrders(collected);
+      } else {
+        setOrders([]);
+      }
+    } catch (err) {
+      onNotify(err instanceof Error ? err.message : 'অর্ডার লোড করা যায়নি', 'error');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (open && tab === 'orders') {
+      loadMyOrders();
+    }
+  }, [open, tab, userId]);
+
+  if (!open) return null;
+
+  const handleTrackSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleanPhone = phoneInput.replace(/\D/g, '');
+    if (!/^01[3-9][0-9]{8}$/.test(cleanPhone)) {
+      onNotify('সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (01XXXXXXXXX)', 'error');
+      return;
+    }
+    const cleanOrderCode = orderIdInput.replace(/[#\s-]/g, '').toLowerCase();
+    if (cleanOrderCode.length < 6) {
+      onNotify('নিরাপত্তার জন্য অর্ডার আইডির কমপক্ষে ৬ অক্ষর দিন (যেমন: A1B2C3D4)', 'error');
+      return;
+    }
+    setTrackingLoading(true);
+    try {
+      const rows = await trackOrdersByPhone(cleanPhone);
+      const matched = (rows || []).filter((o) => {
+        const rawId = (o.id || '').toLowerCase();
+        const compactId = rawId.replace(/-/g, '');
+        return rawId.startsWith(cleanOrderCode) || compactId.startsWith(cleanOrderCode);
+      });
+      setTrackedOrders(matched);
+    } catch (err) {
+      onNotify(err instanceof Error ? err.message : 'অর্ডার খোঁজা যায়নি', 'error');
+    } finally {
+      setTrackingLoading(false);
+    }
+  };
+
+  const handleCancelOrder = async (orderId: string) => {
+    setCancellingId(orderId);
+    try {
+      await cancelOrder(orderId, guestOrderTokens[orderId] ?? null);
+      setConfirmCancelId(null);
+      onNotify('অর্ডার বাতিল করা হয়েছে', 'success');
+      await loadMyOrders();
+    } catch (err) {
+      onNotify(err instanceof Error ? err.message : 'অর্ডার বাতিল করা যায়নি', 'error');
+    } finally {
+      setCancellingId(null);
+    }
+  };
+
+  const copyTrackingId = async (trackingId: string) => {
+    try {
+      await navigator.clipboard.writeText(trackingId);
+      onNotify('ট্র্যাকিং আইডি কপি হয়েছে', 'success');
+    } catch {
+      onNotify('কপি করা যায়নি', 'error');
+    }
+  };
+
+  const renderOrderCard = (order: OrderRecord, allowCancel: boolean) => {
+    const isPending = order.status?.toLowerCase() === 'pending';
+    const stepIdx = getStepIndex(order.status);
+    const items = Array.isArray(order.items) ? order.items : [];
+    const summary = items
+      .map((item) => `${item.title || 'পণ্য'} × ${item.qty || 1}`)
+      .join(', ');
+
+    return (
+      <div
+        key={order.id}
+        className="rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-[#FAFCFB] dark:bg-[#12261F] p-4 space-y-3"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-xs sm:text-sm font-bold text-[#062F25] dark:text-[#F0F8F3]">
+              #{order.id.slice(0, 8).toUpperCase()}
+            </span>
+            {order.payment_method && (
+              <span className="px-2 py-0.5 rounded-md bg-white dark:bg-[#0F211B] border border-[#E2E8E4] dark:border-[#234136] text-[10px] font-medium uppercase text-[#5B7266] dark:text-[#98B2A5]">
+                {order.payment_method}
+              </span>
+            )}
+          </div>
+          <span
+            className={`px-2.5 py-0.5 rounded-md text-xs font-semibold ${
+              stepIdx === -1
+                ? 'bg-[#FCEAEA] dark:bg-[#3A1919] text-[#D64545] dark:text-[#FF8585]'
+                : 'bg-[#EDF5F0] dark:bg-[#17352B] text-[#087F5B] dark:text-[#42C997]'
+            }`}
+          >
+            {statusLabelBn(order.status)}
+          </span>
+        </div>
+
+        {/* 4-Step Visual Order Progress Tracker */}
+        {stepIdx >= 0 && (
+          <div className="grid grid-cols-4 gap-1.5 pt-1">
+            {ORDER_STEPS.map((st, idx) => {
+              const reached = idx <= stepIdx;
+              return (
+                <div key={st.key} className="space-y-1">
+                  <div
+                    className={`h-1.5 rounded-full transition-colors ${
+                      reached ? 'bg-[#087F5B] dark:bg-[#42C997]' : 'bg-[#DCE6E0] dark:bg-[#1D3B30]'
+                    }`}
+                  />
+                  <p
+                    className={`text-[10px] font-medium flex items-center gap-0.5 ${
+                      reached
+                        ? 'text-[#062F25] dark:text-[#42C997]'
+                        : 'text-[#7B8E84] dark:text-[#6E887B]'
+                    }`}
+                  >
+                    {reached && <CheckCircle2 className="w-2.5 h-2.5 shrink-0" />}
+                    <span className="truncate">{st.label}</span>
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5B7266] dark:text-[#98B2A5] tabular-nums">
+          <span>{formatOrderDate(order.created_at)}</span>
+          <span className="text-sm font-bold text-[#142B22] dark:text-[#F0F8F3]">
+            মোট: ৳ {formatMoney(order.total_amount)}
+          </span>
+        </div>
+
+        {summary && (
+          <p className="text-xs text-[#425A4F] dark:text-[#B4C9BE] leading-relaxed bg-white dark:bg-[#0F211B] rounded-lg px-3 py-2 border border-[#E8EEEA] dark:border-[#1E3A2F]">
+            {summary}
+          </p>
+        )}
+
+        {order.courier_info?.trackingId && (
+          <div className="flex items-center justify-between gap-2 rounded-lg bg-[#EDF5F0] dark:bg-[#17352B] px-3 py-2 text-xs font-medium text-[#087F5B] dark:text-[#42C997]">
+            <div className="flex items-center gap-2 min-w-0">
+              <Truck className="w-4 h-4 shrink-0" />
+              <span className="truncate">
+                {order.courier_info.service || 'কুরিয়ার'}:{' '}
+                <span className="font-mono font-bold">{order.courier_info.trackingId}</span>
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => copyTrackingId(order.courier_info?.trackingId || '')}
+              className="inline-flex items-center gap-1 px-2 py-1 rounded bg-white dark:bg-[#0F211B] text-[11px] font-semibold shrink-0"
+            >
+              <Copy className="w-3 h-3" />
+              <span>কপি</span>
+            </button>
+          </div>
+        )}
+
+        {allowCancel && isPending && (
+          <div className="pt-2 border-t border-[#E8EEEA] dark:border-[#1E3A2F]">
+            {confirmCancelId === order.id ? (
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-xs text-[#D64545] dark:text-[#FF8585]">
+                  অর্ডারটি কি বাতিল করবেন?
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={cancellingId === order.id}
+                    onClick={() => handleCancelOrder(order.id)}
+                    className="px-3 py-1.5 rounded-lg bg-[#D64545] text-white text-xs font-medium disabled:opacity-50"
+                  >
+                    {cancellingId === order.id ? 'বাতিল হচ্ছে...' : 'হ্যাঁ, বাতিল'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmCancelId(null)}
+                    className="px-3 py-1.5 rounded-lg border border-[#D4DFD8] dark:border-[#2C4F41] text-xs"
+                  >
+                    না
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setConfirmCancelId(order.id)}
+                className="text-xs font-medium text-[#D64545] dark:text-[#FF8585] hover:underline"
+              >
+                অর্ডার বাতিল করুন
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4">
+      <div className="fixed inset-0 bg-black/55 backdrop-blur-xs" onClick={onClose} />
+
+      <div className="relative w-full max-w-2xl h-[100dvh] sm:h-auto sm:max-h-[88vh] bg-white dark:bg-[#0F211B] sm:rounded-2xl border border-[#E2E8E4] dark:border-[#234136] shadow-2xl flex flex-col overflow-hidden">
+        <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-[#E2E8E4] dark:border-[#234136]">
+          <h2 className="font-display text-lg font-semibold text-[#062F25] dark:text-[#F0F8F3]">
+            অর্ডার ও লাইভ ট্র্যাকিং
+          </h2>
+          <div className="flex items-center gap-2">
+            {tab === 'orders' && (
+              <button
+                type="button"
+                onClick={loadMyOrders}
+                className="w-9 h-9 rounded-lg border border-[#E2E8E4] dark:border-[#234136] flex items-center justify-center text-[#5B7266] hover:text-[#142B22] dark:text-[#98B2A5]"
+                aria-label="রিফ্রেশ করুন"
+              >
+                <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              className="w-9 h-9 rounded-lg border border-[#E2E8E4] dark:border-[#234136] flex items-center justify-center text-[#5B7266] hover:text-[#142B22] dark:text-[#98B2A5] dark:hover:text-white"
+              aria-label="বন্ধ করুন"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+
+        {/* Segmented Tab Switcher */}
+        <div className="px-5 sm:px-6 pt-4">
+          <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#F3F7F5] dark:bg-[#132922]">
+            <button
+              type="button"
+              onClick={() => setTab('orders')}
+              className={`py-2 px-3 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
+                tab === 'orders'
+                  ? 'bg-white dark:bg-[#0F211B] text-[#062F25] dark:text-[#F0F8F3] shadow-xs'
+                  : 'text-[#5B7266] dark:text-[#98B2A5]'
+              }`}
+            >
+              আমার অর্ডারসমূহ
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab('track')}
+              className={`py-2 px-3 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
+                tab === 'track'
+                  ? 'bg-white dark:bg-[#0F211B] text-[#062F25] dark:text-[#F0F8F3] shadow-xs'
+                  : 'text-[#5B7266] dark:text-[#98B2A5]'
+              }`}
+            >
+              অর্ডার ট্র্যাক করুন
+            </button>
+          </div>
+        </div>
+
+        <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4">
+          {tab === 'orders' ? (
+            loading ? (
+              <p className="text-sm text-center py-10 text-[#5B7266] dark:text-[#98B2A5]">
+                অর্ডার লোড হচ্ছে...
+              </p>
+            ) : orders.length === 0 ? (
+              <div className="text-center py-12 space-y-2.5">
+                <Package className="w-10 h-10 mx-auto text-[#8EA398]" />
+                <p className="text-sm font-medium text-[#142B22] dark:text-[#F0F8F3]">
+                  এখনো কোনো অর্ডার পাওয়া যায়নি
+                </p>
+                <p className="text-xs text-[#5B7266] dark:text-[#98B2A5]">
+                  লগইন করে অথবা মোবাইল নম্বর ও অর্ডার আইডি দিয়ে আপনার অর্ডার ট্র্যাক করতে পারেন।
+                </p>
+              </div>
+            ) : (
+              orders.map((order) => renderOrderCard(order, true))
+            )
+          ) : (
+            <div className="space-y-4">
+              <div className="rounded-xl border border-[#D4DFD8] dark:border-[#234136] bg-[#F3F8F5] dark:bg-[#12261F] p-3 flex items-start gap-2.5 text-xs text-[#425A4F] dark:text-[#B4C9BE]">
+                <ShieldCheck className="w-4 h-4 text-[#087F5B] dark:text-[#42C997] shrink-0 mt-0.5" />
+                <p className="leading-relaxed">
+                  গ্রাহকের গোপনীয়তা রক্ষার্থে শুধু মোবাইল নম্বর দিয়ে অন্য কারো অর্ডার দেখা যাবে না। ট্র্যাক করতে অর্ডারে ব্যবহৃত <span className="font-semibold text-[#062F25] dark:text-[#F0F8F3]">মোবাইল নম্বর</span> ও <span className="font-semibold text-[#062F25] dark:text-[#F0F8F3]">অর্ডার আইডি</span> (যেমন: A1B2C3D4) দুটোই দিন।
+                </p>
+              </div>
+
+              <form onSubmit={handleTrackSubmit} className="space-y-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <input
+                    type="tel"
+                    value={phoneInput}
+                    onChange={(e) => setPhoneInput(e.target.value)}
+                    placeholder="মোবাইল নম্বর (01XXXXXXXXX)"
+                    className="w-full rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-[#F8FBF9] dark:bg-[#12261F] px-3.5 py-2.5 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
+                  />
+                  <input
+                    type="text"
+                    value={orderIdInput}
+                    onChange={(e) => setOrderIdInput(e.target.value.toUpperCase())}
+                    placeholder="অর্ডার আইডি (যেমন: A1B2C3D4)"
+                    className="w-full rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-[#F8FBF9] dark:bg-[#12261F] px-3.5 py-2.5 text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={trackingLoading}
+                  className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-[#062F25] dark:bg-[#087F5B] text-white text-xs sm:text-sm font-semibold whitespace-nowrap disabled:opacity-50"
+                >
+                  <Search className="w-4 h-4" />
+                  <span>{trackingLoading ? 'যাচাই ও খোঁজা হচ্ছে...' : 'অর্ডার ট্র্যাক করুন'}</span>
+                </button>
+              </form>
+
+              {trackedOrders !== null && (
+                trackedOrders.length === 0 ? (
+                  <p className="text-sm text-center py-8 text-[#5B7266] dark:text-[#98B2A5]">
+                    প্রদত্ত মোবাইল নম্বর ও অর্ডার আইডির সাথে কোনো অর্ডার মেলেনি।
+                  </p>
+                ) : (
+                  <div className="space-y-3">
+                    {trackedOrders.map((order) => renderOrderCard(order, false))}
+                  </div>
+                )
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

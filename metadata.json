@@ -1,0 +1,6 @@
+{
+  "name": "MM BAZAAR",
+  "description": "সাশ্রয়ী মূল্যে প্রিমিয়াম পণ্য, ৩ দিনের রিটার্ন পলিসি এবং সারাদেশে দ্রুত ডেলিভারি সুবিধা নিয়ে MM BAZAAR অনলাইন মার্কেটপ্লেস।",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
