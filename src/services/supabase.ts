@@ -292,7 +292,7 @@ export async function placeOrder(payload: {
 }
 
 export async function fetchUserOrders(userId: string): Promise<OrderRecord[]> {
-  return request<OrderRecord[]>(
+  return fetchAllRows<OrderRecord>(
     `/rest/v1/orders?select=*&user_id=eq.${encodeURIComponent(userId)}&order=created_at.desc`
   );
 }
