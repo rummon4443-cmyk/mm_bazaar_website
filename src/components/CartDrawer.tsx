@@ -81,7 +81,6 @@ export function CartDrawer({
   const [notes, setNotes] = useState('');
   const [paymentMethod, setPaymentMethod] = useState<'cod' | 'bkash' | 'nagad'>('cod');
   const [trxId, setTrxId] = useState('');
-  const [useWallet, setUseWallet] = useState(false);
   const [submittingOrder, setSubmittingOrder] = useState(false);
   const [confirmedOrderId, setConfirmedOrderId] = useState('');
   const [confirmedTotal, setConfirmedTotal] = useState(0);
@@ -138,9 +137,6 @@ export function CartDrawer({
         : Number(zone === 'in' ? settings.del_in ?? 60 : settings.del_out ?? 120);
   const tax = Math.round((afterDiscount * Number(settings.tax ?? 0)) / 100);
   const total = afterDiscount + deliveryCharge + tax;
-  const walletBalance = Number(userProfile?.wallet_balance ?? 0);
-  const walletUsed = useWallet && userId ? Math.min(walletBalance, total) : 0;
-  const netPayable = Math.max(0, total - walletUsed);
 
   const lineKey = (l: CartLine) => `${l.product.id}|${l.size}|${l.color}`;
 
@@ -225,7 +221,6 @@ export function CartDrawer({
         zone,
         deliveryCharge,
         tax,
-        walletUsed,
         paymentMethod,
         trxId: trxId.trim(),
         couponCode: appliedCoupon,
@@ -237,7 +232,7 @@ export function CartDrawer({
         })),
       });
       setConfirmedOrderId(res.order_id || '');
-      setConfirmedTotal(netPayable);
+      setConfirmedTotal(total);
       setLastReceipt({
         orderId: res.order_id || '',
         createdAt: new Date().toISOString(),
@@ -257,13 +252,12 @@ export function CartDrawer({
         })),
         deliveryCharge,
         discountAmount: activeDiscount,
-        totalAmount: netPayable,
+        totalAmount: total,
       });
       setAppliedCoupon('');
       setDiscountAmount(0);
       setCouponInput('');
       setTrxId('');
-      setUseWallet(false);
       setStep('receipt');
       onOrderSuccess(res.order_id, res.access_token);
     } catch (err) {
@@ -290,7 +284,7 @@ export function CartDrawer({
       `সাবটোটাল: ৳${formatMoney(subtotal)}`,
       activeDiscount > 0 ? `ডিসকাউন্ট: -৳${formatMoney(activeDiscount)}` : '',
       `ডেলিভারি: ${isFreeDelivery ? 'ফ্রি' : `৳${formatMoney(deliveryCharge)}`}`,
-      `সর্বমোট: ৳${formatMoney(netPayable)}`,
+      `সর্বমোট: ৳${formatMoney(total)}`,
       '',
       `নাম: ${name.trim() || '—'}`,
       `মোবাইল: ${phone.trim() || '—'}`,
@@ -856,17 +850,6 @@ export function CartDrawer({
                 </div>
               )}
 
-              {userId && walletBalance > 0 && (
-                <label className="flex items-center justify-between rounded-xl border border-[#E2E8E4] dark:border-[#234136] px-4 py-3 text-xs cursor-pointer">
-                  <span>ওয়ালেট ব্যালেন্স ব্যবহার করুন (৳{formatMoney(walletBalance)})</span>
-                  <input
-                    type="checkbox"
-                    checked={useWallet}
-                    onChange={(e) => setUseWallet(e.target.checked)}
-                    className="w-4 h-4 accent-[#087F5B]"
-                  />
-                </label>
-              )}
             </form>
           )}
         </div>
@@ -893,12 +876,6 @@ export function CartDrawer({
                 <div className="flex justify-between text-[#5B7266] dark:text-[#98B2A5]">
                   <span>ভ্যাট / ট্যাক্স</span>
                   <span>৳ {formatMoney(tax)}</span>
-                </div>
-              )}
-              {walletUsed > 0 && (
-                <div className="flex justify-between text-[#087F5B] dark:text-[#42C997]">
-                  <span>ওয়ালেট থেকে সমন্বয়</span>
-                  <span>− ৳ {formatMoney(walletUsed)}</span>
                 </div>
               )}
               <div className="flex justify-between items-baseline text-base font-bold text-[#062F25] dark:text-[#F0F8F3] pt-2 border-t border-[#E8EEEA] dark:border-[#1E3A2F]">
