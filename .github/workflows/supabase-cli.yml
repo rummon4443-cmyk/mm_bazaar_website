@@ -1,6 +1,9 @@
 name: Supabase CLI
 
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/supabase-cli.yml']
   workflow_dispatch:
 
 jobs:
