@@ -128,7 +128,7 @@ async function getValidToken(): Promise<string> {
 
 async function request<T>(
   path: string,
-  options: { method?: string; body?: unknown; prefer?: string; useAnon?: boolean } = {}
+  options: { method?: string; body?: unknown; prefer?: string; useAnon?: boolean; range?: string } = {}
 ): Promise<T> {
   const token = options.useAnon ? SUPABASE_KEY : await getValidToken();
   const headers: Record<string, string> = {
@@ -137,6 +137,7 @@ async function request<T>(
     'Content-Type': 'application/json',
   };
   if (options.prefer) headers.Prefer = options.prefer;
+  if (options.range) headers.Range = options.range;
 
   const res = await fetch(`${SUPABASE_URL}${path}`, {
     method: options.method || 'GET',
@@ -160,6 +161,17 @@ async function request<T>(
   return JSON.parse(text) as T;
 }
 
+async function fetchAllRows<T>(path: string): Promise<T[]> {
+  const pageSize = 500;
+  const all: T[] = [];
+  for (let offset = 0; ; offset += pageSize) {
+    const page = await request<T[]>(path, { range: `${offset}-${offset + pageSize - 1}` });
+    all.push(...(page || []));
+    if (!page || page.length < pageSize) break;
+  }
+  return all;
+}
+
 export async function fetchStoreData(): Promise<{
   settings: StoreSettings;
   toggles: FeatureToggles;
@@ -171,7 +183,7 @@ export async function fetchStoreData(): Promise<{
     request<Array<{ id: string; data: Record<string, unknown> }>>('/rest/v1/settings?select=*'),
     request<Category[]>('/rest/v1/categories?select=*&order=sort_order.asc'),
     request<Banner[]>('/rest/v1/banners?select=*&order=sort_order.asc'),
-    request<Product[]>('/rest/v1/products?select=*&order=created_at.desc&limit=600'),
+    fetchAllRows<Product>('/rest/v1/products?select=*&order=created_at.desc'),
   ]);
 
   let settings: StoreSettings = { ...DEFAULT_SETTINGS };
