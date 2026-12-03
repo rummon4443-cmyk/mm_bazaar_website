@@ -378,7 +378,7 @@ export function AccountModal({
                         {settings.store_name || 'MM BAZAAR'} অ্যাকাউন্ট
                       </h3>
                       <p className="text-xs text-[#5B7266] dark:text-[#98B2A5]">
-                        অর্ডার হিস্ট্রি, ওয়ালেট ও লাইভ চ্যাটের জন্য প্রবেশ করুন
+                        অর্ডার হিস্ট্রি ও লাইভ চ্যাটের জন্য প্রবেশ করুন
                       </p>
                     </div>
                   </div>
