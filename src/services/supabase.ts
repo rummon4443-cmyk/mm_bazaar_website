@@ -183,7 +183,7 @@ export async function fetchStoreData(): Promise<{
     request<Array<{ id: string; data: Record<string, unknown> }>>('/rest/v1/settings?select=*'),
     request<Category[]>('/rest/v1/categories?select=*&order=sort_order.asc'),
     request<Banner[]>('/rest/v1/banners?select=*&order=sort_order.asc'),
-    fetchAllRows<Product>('/rest/v1/products?select=*&order=created_at.desc'),
+    fetchAllRows<Product>('/rest/v1/products?select=id,title,price,old_price,brand,description,category_id,stock,image_url,image_gallery,sizes,colors,variant_stock,is_flash_sale,flash_ends_at,avg_rating,review_count,is_active,created_at&order=created_at.desc'),
   ]);
 
   let settings: StoreSettings = { ...DEFAULT_SETTINGS };
