@@ -112,8 +112,8 @@ export function OrdersModal({
       return;
     }
     const cleanOrderCode = orderIdInput.replace(/[#\s-]/g, '').toLowerCase();
-    if (cleanOrderCode.length < 8) {
-      onNotify('নিরাপত্তার জন্য অর্ডার আইডির কমপক্ষে ৮ অক্ষর দিন (যেমন: A1B2C3D4)', 'error');
+    if (cleanOrderCode.length < 12) {
+      onNotify('নিরাপত্তার জন্য অর্ডার আইডির কমপক্ষে ১২ অক্ষর দিন (যেমন: A1B2C3D4E5F6E5F6)', 'error');
       return;
     }
     setTrackingLoading(true);
@@ -393,7 +393,7 @@ export function OrdersModal({
               <div className="rounded-xl border border-[#D4DFD8] dark:border-[#234136] bg-[#F3F8F5] dark:bg-[#12261F] p-3 flex items-start gap-2.5 text-xs text-[#425A4F] dark:text-[#B4C9BE]">
                 <ShieldCheck className="w-4 h-4 text-[#087F5B] dark:text-[#42C997] shrink-0 mt-0.5" />
                 <p className="leading-relaxed">
-                  গ্রাহকের গোপনীয়তা রক্ষার্থে শুধু মোবাইল নম্বর দিয়ে অন্য কারো অর্ডার দেখা যাবে না। ট্র্যাক করতে অর্ডারে ব্যবহৃত <span className="font-semibold text-[#062F25] dark:text-[#F0F8F3]">মোবাইল নম্বর</span> ও <span className="font-semibold text-[#062F25] dark:text-[#F0F8F3]">অর্ডার আইডি</span> (যেমন: A1B2C3D4) দুটোই দিন।
+                  গ্রাহকের গোপনীয়তা রক্ষার্থে শুধু মোবাইল নম্বর দিয়ে অন্য কারো অর্ডার দেখা যাবে না। ট্র্যাক করতে অর্ডারে ব্যবহৃত <span className="font-semibold text-[#062F25] dark:text-[#F0F8F3]">মোবাইল নম্বর</span> ও <span className="font-semibold text-[#062F25] dark:text-[#F0F8F3]">অর্ডার আইডি</span> (যেমন: A1B2C3D4E5F6) দুটোই দিন।
                 </p>
               </div>
 
@@ -410,7 +410,7 @@ export function OrdersModal({
                     type="text"
                     value={orderIdInput}
                     onChange={(e) => setOrderIdInput(e.target.value.toUpperCase())}
-                    placeholder="অর্ডার আইডি (যেমন: A1B2C3D4)"
+                    placeholder="অর্ডার আইডি (যেমন: A1B2C3D4E5F6)"
                     className="w-full rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-[#F8FBF9] dark:bg-[#12261F] px-3.5 py-2.5 text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
                   />
                 </div>
