@@ -311,10 +311,10 @@ export async function cancelOrder(orderId: string, guestToken?: string | null): 
   });
 }
 
-export async function trackOrdersByPhone(phone: string): Promise<OrderRecord[]> {
-  return request<OrderRecord[]>('/rest/v1/rpc/track_orders_by_phone', {
+export async function trackOrderByPhoneAndCode(phone: string, orderCode: string): Promise<OrderRecord[]> {
+  return request<OrderRecord[]>('/rest/v1/rpc/track_order_by_phone_and_code', {
     method: 'POST',
-    body: { p_phone: phone },
+    body: { p_phone: phone, p_order_code: orderCode },
   });
 }
 
