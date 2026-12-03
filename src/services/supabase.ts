@@ -291,7 +291,7 @@ export async function placeOrder(payload: {
   );
 }
 
-export async function fetchUserOrders(userId: string): Promise<OrderRecord[]> {
+export async function fetchUserOrders(_userId: string): Promise<OrderRecord[]> {
   return fetchAllRows<OrderRecord>(
     `/rest/v1/rpc/get_my_orders_safe?select=*`
   );
