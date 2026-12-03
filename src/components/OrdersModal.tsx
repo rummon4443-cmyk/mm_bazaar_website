@@ -113,7 +113,7 @@ export function OrdersModal({
     }
     const cleanOrderCode = orderIdInput.replace(/[#\s-]/g, '').toLowerCase();
     if (cleanOrderCode.length < 12) {
-      onNotify('নিরাপত্তার জন্য অর্ডার আইডির কমপক্ষে ১২ অক্ষর দিন (যেমন: A1B2C3D4E5F6E5F6)', 'error');
+      onNotify('নিরাপত্তার জন্য অর্ডার আইডির কমপক্ষে ১২ অক্ষর দিন (যেমন: A1B2C3D4E5F6)', 'error');
       return;
     }
     setTrackingLoading(true);
