@@ -7,6 +7,7 @@ export interface Product {
   brand?: string | null;
   description?: string | null;
   category_id?: string | null;
+  category_review_status?: string | null;
   stock?: number | null;
   image_url?: string | null;
   image_gallery?: string[] | null;
