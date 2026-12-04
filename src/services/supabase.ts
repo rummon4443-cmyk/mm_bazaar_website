@@ -202,7 +202,7 @@ export async function fetchStoreData(): Promise<{
     toggles,
     categories: (categories || []).filter((c) => c.is_active !== false),
     banners: (banners || []).filter((b) => b.is_active !== false),
-    products: (products || []).filter((p) => p.is_active !== false && p.category_review_status !== 'pending' && p.category_review_status !== 'needs_review'),
+    products: (products || []).filter((p) => p.is_active !== false),
   };
 }
 
