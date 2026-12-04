@@ -113,7 +113,7 @@ Deno.serve(async (req: Request) => {
   if (categoryError || !categories?.length) return json({ error: categoryError?.message || "No active categories found" }, 500);
 
   const { data: products, error: productError } = await admin.from("products")
-    .select("id,title,brand,description,image_url,supplier_category_raw,category_id,category_locked,sizes,colors")
+    .select("id,title,brand,description,image_url,supplier_category_raw,category_id,category_previous_id,category_locked,sizes,colors")
     .eq("category_ai_status", "not_checked")
     .eq("category_locked", false)
     .eq("is_active", true)
