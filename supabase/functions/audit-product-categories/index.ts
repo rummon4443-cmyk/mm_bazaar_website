@@ -175,7 +175,7 @@ Deno.serve(async (req: Request) => {
       const message = error instanceof Error ? error.message : "Unknown classification error";
       await admin.from("products").update({
         category_id: null,
-        category_review_status: "needs_review",
+        category_review_status: "pending",
         category_match_type: "image_audit_failed",
         category_ai_notes: message.slice(0, 1000),
         category_ai_checked_at: new Date().toISOString(),
