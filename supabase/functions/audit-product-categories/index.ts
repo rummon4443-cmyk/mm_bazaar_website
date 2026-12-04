@@ -36,21 +36,7 @@ async function readProductImage(imageUrl: string): Promise<{ mimeType: string; d
   if (buffer.length < 1000 || buffer.length > 5 * 1024 * 1024) throw new Error("Image size is invalid or exceeds 5 MB");
   return { mimeType, data: bytesToBase64(buffer) };
 }
-async function classifyWithGemini(
-  apiKey: string,
-  product: Record<string, unknown>,
-  image: { mimeType: string; data: string },
-  categories: Array<{ id: string; name: string }>,
-) {
-  const prompt = `You are a strict ecommerce product taxonomy auditor. Do not trust the supplier category or the current database category. Analyze the image and text independently, then compare them.
-Allowed categories (choose IDs only from this list): ${JSON.stringify(categories)}
-Product title: ${String(product.title || "")}
-Brand: ${String(product.brand || "")}
-Description: ${String(product.description || "").slice(0, 3000)}
-Supplier category label (untrusted): ${String(product.supplier_category_raw || "")}
-Return ONLY JSON with this exact schema:
-{"is_product_image":true,"visual_category_id":"<allowed id or empty>","visual_category_confidence":0.0,"text_category_id":"<allowed id or empty>","text_category_confidence":0.0,"final_category_id":"<allowed id or empty>","same_product_type":true,"notes":"short reason","visual_description":"short description"}
-Rules: classify the actual item shown, not background, model, packaging text, or promotional graphics. For clothing distinguish men's, women's, and baby/kids only when evidence is clear. For accessories distinguish footwear, bags, watches, jewelry, electronics, beauty, home, kitchen, and other types accurately. If the image is unclear, collage/mixed products, not a product photo, or evidence conflicts, use empty final_category_id. Never guess. Confidence must be 0..1. Set final_category_id only when visual and text category IDs match and both confidences are at least 0.90.`;
+async function generateGeminiJson(apiKey: string, parts: Array<Record<string, unknown>>) {
   const response = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
     {
@@ -58,10 +44,7 @@ Rules: classify the actual item shown, not background, model, packaging text, or
       headers: { "Content-Type": "application/json" },
       signal: AbortSignal.timeout(45000),
       body: JSON.stringify({
-        contents: [{ role: "user", parts: [
-          { text: prompt },
-          { inline_data: { mime_type: image.mimeType, data: image.data } },
-        ] }],
+        contents: [{ role: "user", parts }],
         generationConfig: { temperature: 0.1, responseMimeType: "application/json" },
       }),
     },
@@ -70,8 +53,67 @@ Rules: classify the actual item shown, not background, model, packaging text, or
   if (!response.ok) throw new Error(`Gemini API error ${response.status}: ${raw.slice(0, 500)}`);
   const envelope = JSON.parse(raw);
   const text = envelope?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text || "").join("") || "";
-  if (!text) throw new Error("Vision model returned an empty response");
+  if (!text) throw new Error("Vision/text model returned an empty response");
   return parseModelJson(text);
+}
+
+async function classifyImageWithGemini(
+  apiKey: string,
+  image: { mimeType: string; data: string },
+  categories: Array<{ id: string; name: string; parent_id?: string | null }>,
+) {
+  const prompt = `You are an independent visual product-taxonomy classifier. Ignore all product titles, descriptions, supplier labels, and previous category assignments. Classify ONLY the physical product visibly shown in this image.
+Allowed active categories (IDs must match exactly; parent_id identifies hierarchy): ${JSON.stringify(categories)}
+Return ONLY JSON: {"is_product_image":true,"category_id":"<allowed id or empty>","confidence":0.0,"visual_description":"short description","notes":"short reason"}
+Choose the most specific valid category. Do not classify a model/person/background/graphic as the product. If the image is a collage, placeholder, unreadable, or shows multiple unrelated items, set is_product_image=false or category_id empty. Never guess. Confidence must be 0..1.`;
+  return generateGeminiJson(apiKey, [
+    { text: prompt },
+    { inline_data: { mime_type: image.mimeType, data: image.data } },
+  ]);
+}
+
+async function classifyTextWithGemini(
+  apiKey: string,
+  product: Record<string, unknown>,
+  categories: Array<{ id: string; name: string; parent_id?: string | null }>,
+) {
+  const prompt = `You are an independent ecommerce text-taxonomy classifier. Do NOT use the product image or current database category. Ignore the supplier category label because it may be wrong.
+Allowed active categories (IDs must match exactly; parent_id identifies hierarchy): ${JSON.stringify(categories)}
+Title: ${String(product.title || "")}
+Brand: ${String(product.brand || "")}
+Description: ${String(product.description || "").slice(0, 3000)}
+Sizes/variants: ${JSON.stringify(product.sizes || [])}
+Colors: ${JSON.stringify(product.colors || [])}
+Return ONLY JSON: {"category_id":"<allowed id or empty>","confidence":0.0,"notes":"short reason"}
+Choose the most specific valid category based on the actual product type, not incidental keywords or use cases. Distinguish men's, women's, and baby/kids clothing only when evidence is clear. If insufficient or conflicting information, return an empty category_id. Never guess. Confidence must be 0..1.`;
+  return generateGeminiJson(apiKey, [{ text: prompt }]);
+}
+
+async function classifyWithIndependentModalities(
+  apiKey: string,
+  product: Record<string, unknown>,
+  image: { mimeType: string; data: string },
+  categories: Array<{ id: string; name: string; parent_id?: string | null }>,
+) {
+  const [visual, text] = await Promise.all([
+    classifyImageWithGemini(apiKey, image, categories),
+    classifyTextWithGemini(apiKey, product, categories),
+  ]);
+  const visualId = String(visual.category_id || "");
+  const textId = String(text.category_id || "");
+  const visualConfidence = Math.max(0, Math.min(1, Number(visual.confidence) || 0));
+  const textConfidence = Math.max(0, Math.min(1, Number(text.confidence) || 0));
+  const same = !!visualId && visualId === textId;
+  return {
+    is_product_image: visual.is_product_image === true,
+    visual_category_id: visualId,
+    visual_category_confidence: visualConfidence,
+    text_category_id: textId,
+    text_category_confidence: textConfidence,
+    final_category_id: same && visualConfidence >= 0.90 && textConfidence >= 0.90 ? visualId : "",
+    same_product_type: same,
+    notes: `Image: ${String(visual.notes || visual.visual_description || "")}; Text: ${String(text.notes || "")}`.slice(0, 1000),
+  };
 }
 
 Deno.serve(async (req: Request) => {
@@ -127,7 +169,7 @@ Deno.serve(async (req: Request) => {
       const imageUrl = String(product.image_url || "");
       if (!imageUrl || imageUrl.includes("via.placeholder.com")) throw new Error("Product has no usable image; manual review required");
       const image = await readProductImage(imageUrl);
-      const verdict = await classifyWithGemini(geminiKey, product, image, categories);
+      const verdict = await classifyWithIndependentModalities(geminiKey, product, image, categories);
       const allowedIds = new Set(categories.map((c: { id: string }) => c.id));
       const visualId = String(verdict.visual_category_id || "");
       const textId = String(verdict.text_category_id || "");
