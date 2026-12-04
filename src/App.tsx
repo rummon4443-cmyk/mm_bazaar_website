@@ -40,6 +40,7 @@ import {
   fetchStoreData,
   fetchUserProfile,
   getStoredAuthUser,
+  searchProductIds,
   signOutSession,
   subscribeStoreRealtime,
 } from './services/supabase';
@@ -102,6 +103,7 @@ export default function App() {
   // Catalog Filters & Search
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [rankedSearchIds, setRankedSearchIds] = useState<string[] | null>(null);
   const [searchFocused, setSearchFocused] = useState(false);
   const [recentSearches, setRecentSearches] = useState<string[]>(() => {
     try {
@@ -462,12 +464,28 @@ export default function App() {
     } else {
       sorted.sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
     }
+    if (searchQuery.trim() && rankedSearchIds) {
+      const rank = new Map(rankedSearchIds.map((id, index) => [id, index]));
+      sorted.sort((a, b) => (rank.get(a.id) ?? Number.MAX_SAFE_INTEGER) - (rank.get(b.id) ?? Number.MAX_SAFE_INTEGER));
+    }
     return sorted;
-  }, [products, categoryFilter, searchQuery, minPrice, maxPrice, onlyInStock, onlyDeals, sortMode, categoryMap]);
+  }, [products, categoryFilter, searchQuery, minPrice, maxPrice, onlyInStock, onlyDeals, sortMode, categoryMap, rankedSearchIds]);
 
   useEffect(() => {
     setVisibleLimit(PAGE_SIZE);
   }, [categoryFilter, searchQuery, minPrice, maxPrice, onlyInStock, onlyDeals, sortMode]);
+
+  useEffect(() => {
+    const query = searchQuery.trim();
+    if (!query) { setRankedSearchIds(null); return; }
+    let cancelled = false;
+    const timer = window.setTimeout(() => {
+      searchProductIds(query, categoryFilter, minPrice ? Number(minPrice) : 0, maxPrice ? Number(maxPrice) : Number.MAX_SAFE_INTEGER)
+        .then((ids) => { if (!cancelled) setRankedSearchIds(ids); })
+        .catch(() => { if (!cancelled) setRankedSearchIds(null); });
+    }, 220);
+    return () => { cancelled = true; window.clearTimeout(timer); };
+  }, [searchQuery, categoryFilter, minPrice, maxPrice]);
 
   const visibleProducts = useMemo(
     () => filteredProducts.slice(0, visibleLimit),
