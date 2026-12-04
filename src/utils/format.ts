@@ -156,6 +156,9 @@ const CATEGORY_BN_MAP: Record<string, string> = {
   'travel & luggage': 'ভ্রমণ ও লাগেজ',
   'automotive accessories': 'গাড়ির অ্যাক্সেসরিজ',
   'pet supplies': 'পোষা প্রাণীর সামগ্রী',
+  'gifts & occasions': 'উপহার ও বিশেষ উপলক্ষ',
+  'hair care': 'চুলের যত্ন',
+  'books & learning': 'বই ও শিক্ষা',
 };
 
 export function localizeCategoryName(name: string): string {
