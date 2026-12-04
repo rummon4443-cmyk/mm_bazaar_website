@@ -6,7 +6,11 @@ alter table public.products
   add column if not exists category_ai_model text,
   add column if not exists category_ai_notes text,
   add column if not exists category_ai_checked_at timestamptz,
-  add column if not exists category_ai_status text not null default 'not_checked';
+  add column if not exists category_ai_status text not null default 'not_checked',
+  add column if not exists category_previous_id text;
+
+alter table public.product_category_reviews
+  add column if not exists previous_category_id text;
 
 create index if not exists idx_products_category_ai_queue
   on public.products (category_ai_status, created_at)
@@ -125,14 +129,15 @@ as $function$
 begin
   if new.category_review_status='pending' and new.category_id is null then
     insert into public.product_category_reviews(
-      product_id,raw_category,suggested_category_id,confidence,match_type,status,candidates
+      product_id,raw_category,previous_category_id,suggested_category_id,confidence,match_type,status,candidates
     )
     values(
-      new.id,new.supplier_category_raw,null,new.category_confidence,
+      new.id,new.supplier_category_raw,new.category_previous_id,null,new.category_confidence,
       new.category_match_type,'pending','[]'::jsonb
     )
     on conflict(product_id) do update
       set raw_category=coalesce(excluded.raw_category,public.product_category_reviews.raw_category),
+          previous_category_id=coalesce(excluded.previous_category_id,public.product_category_reviews.previous_category_id),
           suggested_category_id=excluded.suggested_category_id,
           confidence=excluded.confidence,
           match_type=excluded.match_type,
