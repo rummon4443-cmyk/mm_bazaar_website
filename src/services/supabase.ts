@@ -572,3 +572,20 @@ export function subscribeStoreRealtime(
     }
   };
 }
+
+
+export async function searchProductIds(query: string, categoryId: string, minPrice: number, maxPrice: number): Promise<string[]> {
+  const rows = await request<Array<{ product_id: string; relevance: number }>>('/rest/v1/rpc/mmb_search_products', {
+    method: 'POST',
+    body: {
+      p_query: query,
+      p_limit: 500,
+      p_offset: 0,
+      p_category_id: categoryId === 'all' ? null : categoryId,
+      p_min_price: minPrice > 0 ? minPrice : null,
+      p_max_price: maxPrice < Number.MAX_SAFE_INTEGER ? maxPrice : null,
+      p_in_stock_only: false,
+    },
+  });
+  return (rows || []).map((row) => row.product_id).filter(Boolean);
+}
