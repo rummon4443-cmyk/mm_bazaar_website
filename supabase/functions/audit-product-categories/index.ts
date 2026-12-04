@@ -170,6 +170,24 @@ Deno.serve(async (req: Request) => {
           };
       const { error: updateError } = await admin.from("products").update(update).eq("id", product.id).eq("category_locked", false);
       if (updateError) throw updateError;
+      if (!consensus) {
+        const candidateId = visualId && visualId === textId && allowedIds.has(visualId) ? visualId : null;
+        const candidates = [
+          ...(visualId && allowedIds.has(visualId) ? [{ category_id: visualId, source: "image", confidence: visualConfidence }] : []),
+          ...(textId && allowedIds.has(textId) ? [{ category_id: textId, source: "text", confidence: textConfidence }] : []),
+        ];
+        const { error: reviewError } = await admin.from("product_category_reviews").upsert({
+          product_id: product.id,
+          raw_category: String(product.supplier_category_raw || ""),
+          suggested_category_id: candidateId,
+          confidence: Math.min(visualConfidence, textConfidence),
+          match_type: "image_text_conflict",
+          candidates,
+          status: "pending",
+          updated_at: new Date().toISOString(),
+        }, { onConflict: "product_id" });
+        if (reviewError) throw reviewError;
+      }
       results.push({ id: product.id, status: consensus ? "verified" : "needs_review", category: consensus ? visualName : null });
     } catch (error) {
       const message = error instanceof Error ? error.message : "Unknown classification error";
