@@ -84,6 +84,12 @@ begin
   where v_external<>'' and public.normalize_category_text(c.name)=v_external
     and c.is_active=true
   limit 1;
+  if v_exact_label_id is null then
+    select a.category_id into v_exact_label_id
+    from public.category_aliases a
+    where v_external<>'' and a.normalized_alias=v_external
+    limit 1;
+  end if;
 
   if coalesce(v_best_score,0)>=8
      and coalesce(v_best_score,0)-coalesce(v_second_score,0)>=3 then
@@ -95,7 +101,7 @@ begin
 
   if v_exact_label_id is not null then
     return jsonb_build_object('category_id',null,'suggested_category_id',v_exact_label_id,
-      'confidence',0.55,'match_type','unverified_supplier_label','status','review',
+      'confidence',0.55,'match_type','unverified_supplier_label_or_alias','status','review',
       'candidates',v_candidates);
   end if;
 
