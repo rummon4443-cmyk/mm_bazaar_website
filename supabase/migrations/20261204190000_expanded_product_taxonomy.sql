@@ -24,6 +24,13 @@ from (values
 ) as v(name,sort_order)
 where not exists (select 1 from public.categories c where lower(c.name)=lower(v.name));
 
+-- Remove old cross-category keyword collisions before adding the corrected mappings.
+delete from public.category_keywords k
+using public.categories c
+where (k.normalized_keyword='baby carrier' and c.id=k.category_id and lower(c.name)='baby fashion')
+   or (k.normalized_keyword='trimmer' and c.id=k.category_id and lower(c.name)='sports & fitness')
+   or (k.normalized_keyword in ('back support','posture support') and c.id=k.category_id and lower(c.name)='sports & fitness');
+
 -- Move ambiguous keywords away from unrelated legacy categories.
 update public.category_keywords k
 set category_id = c.id
