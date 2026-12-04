@@ -109,11 +109,11 @@ Deno.serve(async (req: Request) => {
 
   const limit = Math.max(1, Math.min(10, Number(body.limit) || 5));
   const { data: categories, error: categoryError } = await admin.from("categories")
-    .select("id,name").eq("is_active", true).order("sort_order", { ascending: true });
+    .select("id,name,parent_id").eq("is_active", true).order("sort_order", { ascending: true });
   if (categoryError || !categories?.length) return json({ error: categoryError?.message || "No active categories found" }, 500);
 
   const { data: products, error: productError } = await admin.from("products")
-    .select("id,title,brand,description,image_url,supplier_category_raw,category_id,category_locked")
+    .select("id,title,brand,description,image_url,supplier_category_raw,category_id,category_locked,sizes,colors")
     .eq("category_ai_status", "not_checked")
     .eq("category_locked", false)
     .eq("is_active", true)
