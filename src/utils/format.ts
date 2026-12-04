@@ -143,7 +143,19 @@ const CATEGORY_BN_MAP: Record<string, string> = {
   'mobile & accessories': 'মোবাইল অ্যাক্সেসরিজ',
   'skin care': 'স্কিন কেয়ার',
   'baby fashion': 'বেবি ফ্যাশন',
-  'gym accessories': 'জিম ও ফিটনেস',
+  'sports & fitness': 'খেলাধুলা ও ফিটনেস',
+  'gym accessories': 'খেলাধুলা ও ফিটনেস',
+  'baby gear & accessories': 'বেবি গিয়ার ও অ্যাক্সেসরিজ',
+  'personal care appliances': 'ব্যক্তিগত যত্নের যন্ত্রপাতি',
+  'health & wellness': 'স্বাস্থ্য ও সুস্থতা',
+  'home appliances': 'গৃহস্থালি যন্ত্রপাতি',
+  'lighting & outdoor': 'লাইটিং ও আউটডোর',
+  'audio & video': 'অডিও ও ভিডিও',
+  'computer & office': 'কম্পিউটার ও অফিস',
+  'toys & games': 'খেলনা ও গেমস',
+  'travel & luggage': 'ভ্রমণ ও লাগেজ',
+  'automotive accessories': 'গাড়ির অ্যাক্সেসরিজ',
+  'pet supplies': 'পোষা প্রাণীর সামগ্রী',
 };
 
 export function localizeCategoryName(name: string): string {
