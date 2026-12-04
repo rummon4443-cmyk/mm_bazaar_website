@@ -24,6 +24,25 @@ from (values
 ) as v(name,sort_order)
 where not exists (select 1 from public.categories c where lower(c.name)=lower(v.name));
 
+-- Baby blankets are baby equipment/bedding, not apparel.
+delete from public.category_keywords k
+using public.categories c
+where k.category_id=c.id
+  and lower(c.name)='baby fashion'
+  and k.normalized_keyword='baby blanket';
+
+insert into public.category_keywords(category_id,keyword,normalized_keyword,field_scope,weight)
+select c.id,'baby blanket','baby blanket','both',4
+from public.categories c
+where lower(c.name)='baby gear & accessories'
+and not exists(select 1 from public.category_keywords k where k.category_id=c.id and k.normalized_keyword='baby blanket');
+
+insert into public.category_aliases(category_id,alias,normalized_alias)
+select c.id,'baby blanket','baby blanket'
+from public.categories c
+where lower(c.name)='baby gear & accessories'
+and not exists(select 1 from public.category_aliases a where a.normalized_alias='baby blanket');
+
 -- Remove old cross-category keyword collisions before adding the corrected mappings.
 delete from public.category_keywords k
 using public.categories c
