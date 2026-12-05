@@ -418,7 +418,7 @@ export default function App() {
     if (ogTitle) ogTitle.content = title;
     const ogDescription = document.querySelector<HTMLMetaElement>('meta[property="og:description"]');
     if (ogDescription) ogDescription.content = description;
-  }, [categoryFilter, categoryMap, settings.seo_title, settings.seo_desc, settings.store_name, settings.tagline, settings.store_tagline]);
+  }, [categoryFilter, categoryMap, activeProduct, settings.seo_title, settings.seo_desc, settings.store_name, settings.tagline, settings.store_tagline]);
 
   // Product-specific SEO metadata and Product structured data.
   useEffect(() => {
