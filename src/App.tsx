@@ -45,7 +45,7 @@ import {
   subscribeStoreRealtime,
 } from './services/supabase';
 import {
-  expandSmartSearchTokens,
+  scoreProductSearch,
   formatCountdown,
   formatMoney,
   getAvailableStock,
@@ -654,43 +654,51 @@ export default function App() {
   );
 
   const filteredProducts = useMemo(() => {
-    const tokens = expandSmartSearchTokens(searchQuery);
     const minVal = minPrice ? Number(minPrice) : 0;
     const maxVal = maxPrice ? Number(maxPrice) : Number.MAX_SAFE_INTEGER;
+    const scored = products.map((product) => {
+      const categoryName = product.category_id ? categoryMap.get(product.category_id)?.name ?? '' : '';
+      const relevance = scoreProductSearch(searchQuery, [
+        product.title,
+        product.brand,
+        product.description,
+        categoryName,
+        localizeCategoryName(categoryName),
+        String(product.price ?? ''),
+      ]);
+      return { product, relevance };
+    });
 
-    const result = products.filter((p) => {
-      if (categoryFilter !== 'all' && p.category_id !== categoryFilter) return false;
-      const price = Number(p.price ?? 0);
+    const result = scored.filter(({ product, relevance }) => {
+      if (categoryFilter !== 'all' && product.category_id !== categoryFilter) return false;
+      const price = Number(product.price ?? 0);
       if (price < minVal || price > maxVal) return false;
-      if (onlyInStock && getAvailableStock(p) <= 0) return false;
-      if (onlyDeals && getDiscountPercent(p) <= 0) return false;
-      if (tokens.length > 0) {
-        const catName = p.category_id ? categoryMap.get(p.category_id)?.name ?? '' : '';
-        const haystack = [p.title, p.brand, p.description, catName, localizeCategoryName(catName), String(price)]
-          .filter(Boolean)
-          .join(' ')
-          .normalize('NFC')
-          .toLowerCase();
-        if (!tokens.some((tok) => haystack.includes(tok))) return false;
-      }
-      return true;
+      if (onlyInStock && getAvailableStock(product) <= 0) return false;
+      if (onlyDeals && getDiscountPercent(product) <= 0) return false;
+      return !searchQuery.trim() || relevance > 0;
     });
 
     const sorted = [...result];
-    if (sortMode === 'price_asc') {
-      sorted.sort((a, b) => Number(a.price) - Number(b.price));
+    if (searchQuery.trim() && sortMode === 'newest') {
+      sorted.sort((a, b) => b.relevance - a.relevance);
+    } else if (sortMode === 'price_asc') {
+      sorted.sort((a, b) => Number(a.product.price) - Number(b.product.price));
     } else if (sortMode === 'price_desc') {
-      sorted.sort((a, b) => Number(b.price) - Number(a.price));
+      sorted.sort((a, b) => Number(b.product.price) - Number(a.product.price));
     } else if (sortMode === 'rating') {
-      sorted.sort((a, b) => Number(b.avg_rating ?? 0) - Number(a.avg_rating ?? 0));
+      sorted.sort((a, b) => Number(b.product.avg_rating ?? 0) - Number(a.product.avg_rating ?? 0));
     } else {
-      sorted.sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
+      sorted.sort((a, b) => String(b.product.created_at || '').localeCompare(String(a.product.created_at || '')));
     }
+
     if (searchQuery.trim() && rankedSearchIds) {
       const rank = new Map(rankedSearchIds.map((id, index) => [id, index]));
-      sorted.sort((a, b) => (rank.get(a.id) ?? Number.MAX_SAFE_INTEGER) - (rank.get(b.id) ?? Number.MAX_SAFE_INTEGER));
+      sorted.sort((a, b) => {
+        if (sortMode === 'newest' && a.relevance !== b.relevance) return b.relevance - a.relevance;
+        return (rank.get(a.product.id) ?? Number.MAX_SAFE_INTEGER) - (rank.get(b.product.id) ?? Number.MAX_SAFE_INTEGER);
+      });
     }
-    return sorted;
+    return sorted.map(({ product }) => product);
   }, [products, categoryFilter, searchQuery, minPrice, maxPrice, onlyInStock, onlyDeals, sortMode, categoryMap, rankedSearchIds]);
 
   useEffect(() => {
