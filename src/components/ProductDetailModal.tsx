@@ -537,8 +537,9 @@ export function ProductDetailModal({
                         key={star}
                         type="button"
                         onClick={() => setReviewRating(star)}
-                        className="p-1"
+                        className="p-1 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087F5B]"
                         aria-label={`${star} স্টার`}
+                        aria-pressed={reviewRating === star}
                       >
                         <Star
                           className={`w-4 h-4 ${
@@ -555,12 +556,14 @@ export function ProductDetailModal({
                   value={reviewText}
                   onChange={(e) => setReviewText(e.target.value)}
                   rows={2}
+                  required
+                  aria-label="আপনার পণ্যের রিভিউ"
                   placeholder="পণ্যটি সম্পর্কে আপনার অভিজ্ঞতা লিখুন..."
                   className="w-full rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-[#F8FBF9] dark:bg-[#12261F] px-3.5 py-2.5 text-sm text-[#142B22] dark:text-[#F0F8F3] placeholder:text-[#7B8E84] focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
                 />
                 <button
                   type="submit"
-                  disabled={submittingReview}
+                  disabled={submittingReview || !reviewText.trim()}
                   className="px-4 py-2 min-h-[40px] rounded-xl bg-[#142B22] dark:bg-[#1B3B30] text-white text-xs font-medium hover:bg-[#062F25] dark:hover:bg-[#234C3E] disabled:opacity-50 transition-colors"
                 >
                   {submittingReview ? 'জমা হচ্ছে...' : 'রিভিউ জমা দিন'}
