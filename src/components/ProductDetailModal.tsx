@@ -312,7 +312,8 @@ export function ProductDetailModal({
                       key={size}
                       type="button"
                       onClick={() => setSelectedSize(size)}
-                      className={`px-3.5 py-2 min-h-[40px] rounded-lg border text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
+                      aria-pressed={selectedSize === size}
+                      className={`px-3.5 py-2 min-h-[40px] rounded-lg border text-xs sm:text-sm font-medium transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087F5B] ${
                         selectedSize === size
                           ? 'border-[#062F25] bg-[#062F25] text-white dark:border-[#42C997] dark:bg-[#087F5B]'
                           : 'border-[#D4DFD8] dark:border-[#2C4F41] text-[#142B22] dark:text-[#F0F8F3] hover:bg-[#F3F7F5] dark:hover:bg-[#173229]'
@@ -336,7 +337,8 @@ export function ProductDetailModal({
                       key={color}
                       type="button"
                       onClick={() => setSelectedColor(color)}
-                      className={`px-3.5 py-2 min-h-[40px] rounded-lg border text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
+                      aria-pressed={selectedColor === color}
+                      className={`px-3.5 py-2 min-h-[40px] rounded-lg border text-xs sm:text-sm font-medium transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087F5B] ${
                         selectedColor === color
                           ? 'border-[#062F25] bg-[#062F25] text-white dark:border-[#42C997] dark:bg-[#087F5B]'
                           : 'border-[#D4DFD8] dark:border-[#2C4F41] text-[#142B22] dark:text-[#F0F8F3] hover:bg-[#F3F7F5] dark:hover:bg-[#173229]'
@@ -366,6 +368,7 @@ export function ProductDetailModal({
                 <button
                   type="button"
                   onClick={() => setQty((q) => Math.max(1, q - 1))}
+                  disabled={qty <= 1}
                   className="w-10 h-10 flex items-center justify-center text-[#142B22] dark:text-[#F0F8F3] hover:bg-[#E8F0EB] dark:hover:bg-[#1C3B31] rounded-l-xl"
                   aria-label="পরিমাণ কমান"
                 >
@@ -377,6 +380,7 @@ export function ProductDetailModal({
                 <button
                   type="button"
                   onClick={() => setQty((q) => Math.min(Math.max(1, stock), q + 1))}
+                  disabled={qty >= stock}
                   className="w-10 h-10 flex items-center justify-center text-[#142B22] dark:text-[#F0F8F3] hover:bg-[#E8F0EB] dark:hover:bg-[#1C3B31] rounded-r-xl"
                   aria-label="পরিমাণ বাড়ান"
                 >
