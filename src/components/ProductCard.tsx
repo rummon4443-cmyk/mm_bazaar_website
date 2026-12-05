@@ -116,8 +116,8 @@ export function ProductCard({
           ) : null}
         </div>
 
-        <button type="button" onClick={() => onOpen(product)} className="text-left w-full">
-          <h3 className="text-xs sm:text-sm font-semibold leading-tight text-[#142B22] dark:text-[#F0F8F3] line-clamp-1 group-hover:text-[#087F5B] dark:group-hover:text-[#42C997] transition-colors">
+        <button type="button" onClick={() => onOpen(product)} className="text-left w-full min-h-[2.5em] flex items-start">
+          <h3 className="text-xs sm:text-sm font-semibold leading-tight text-[#142B22] dark:text-[#F0F8F3] line-clamp-2 group-hover:text-[#087F5B] dark:group-hover:text-[#42C997] transition-colors">
             {product.title}
           </h3>
         </button>
@@ -138,7 +138,7 @@ export function ProductCard({
             type="button"
             disabled={!inStock}
             onClick={() => onQuickAdd(product)}
-            className="inline-flex items-center justify-center gap-1 px-2 py-1 min-h-[32px] sm:min-h-[34px] rounded-lg border border-[#D4DFD8] dark:border-[#2C4F41] bg-[#F7FAF8] dark:bg-[#132922] text-[#142B22] dark:text-[#F0F8F3] text-[11px] sm:text-xs font-medium hover:bg-[#EBF2EE] dark:hover:bg-[#1A382E] disabled:opacity-45 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-1 px-1.5 sm:px-2 py-1 min-h-[40px] rounded-lg border border-[#D4DFD8] dark:border-[#2C4F41] bg-[#F7FAF8] dark:bg-[#132922] text-[#142B22] dark:text-[#F0F8F3] text-[11px] sm:text-xs font-medium hover:bg-[#EBF2EE] dark:hover:bg-[#1A382E] disabled:opacity-45 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
           >
             <ShoppingBag className="w-3 h-3 shrink-0" />
             <span className="sm:hidden">{inStock ? 'কার্ট' : 'নেই'}</span>
@@ -148,7 +148,7 @@ export function ProductCard({
             type="button"
             disabled={!inStock}
             onClick={() => onBuyNow(product)}
-            className="inline-flex items-center justify-center gap-1 px-2 py-1 min-h-[32px] sm:min-h-[34px] rounded-lg bg-[#062F25] dark:bg-[#087F5B] text-white text-[11px] sm:text-xs font-medium hover:bg-[#084436] dark:hover:bg-[#099268] disabled:opacity-45 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-1 px-1.5 sm:px-2 py-1 min-h-[40px] rounded-lg bg-[#062F25] dark:bg-[#087F5B] text-white text-[11px] sm:text-xs font-medium hover:bg-[#084436] dark:hover:bg-[#099268] disabled:opacity-45 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
           >
             <Zap className="w-3 h-3 shrink-0" />
             <span className="sm:hidden">কিনুন</span>
