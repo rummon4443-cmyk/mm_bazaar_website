@@ -16,6 +16,7 @@ import {
 import type { Banner, Product, StoreSettings } from '../types/store';
 import { SafeImage } from './SafeImage';
 import { formatMoney } from '../utils/format';
+import heroFlagshipImage from '../assets/images/mm_hero_flagship_1796283502509.jpg';
 
 interface HeroShowcaseProps {
   settings: StoreSettings;
@@ -37,7 +38,7 @@ interface HeroShowcaseProps {
   onSelectProduct?: (product: Product) => void;
 }
 
-const HERO_GENERATED_IMAGE = '/src/assets/images/mm_hero_flagship_1796283502509.jpg';
+const HERO_GENERATED_IMAGE = heroFlagshipImage;
 
 export function HeroShowcase({
   settings,
