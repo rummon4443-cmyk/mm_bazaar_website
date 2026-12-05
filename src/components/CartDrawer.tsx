@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   Check,
@@ -84,6 +84,7 @@ export function CartDrawer({
   const [paymentMethod, setPaymentMethod] = useState<'cod' | 'bkash' | 'nagad'>('cod');
   const [trxId, setTrxId] = useState('');
   const [submittingOrder, setSubmittingOrder] = useState(false);
+  const orderSubmissionLock = useRef(false);
   const [confirmedOrderId, setConfirmedOrderId] = useState('');
   const [confirmedTotal, setConfirmedTotal] = useState(0);
   const [lastReceipt, setLastReceipt] = useState<ReceiptData | null>(null);
@@ -217,7 +218,9 @@ export function CartDrawer({
       onNotify('অনলাইন পেমেন্টের TrxID লিখুন', 'error');
       return;
     }
+    if (orderSubmissionLock.current) return;
 
+    orderSubmissionLock.current = true;
     setSubmittingOrder(true);
     try {
       const res = await placeOrder({
@@ -270,6 +273,7 @@ export function CartDrawer({
     } catch (err) {
       onNotify(err instanceof Error ? err.message : 'অর্ডার সম্পন্ন করা যায়নি', 'error');
     } finally {
+      orderSubmissionLock.current = false;
       setSubmittingOrder(false);
     }
   };
@@ -734,6 +738,9 @@ export function CartDrawer({
                 </label>
                 <input
                   type="tel"
+                  inputMode="numeric"
+                  autoComplete="tel-national"
+                  maxLength={11}
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
