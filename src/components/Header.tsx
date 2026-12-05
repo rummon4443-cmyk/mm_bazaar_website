@@ -145,6 +145,8 @@ export function Header({
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
+              aria-expanded={mobileMenuOpen}
+              aria-haspopup="dialog"
               className="md:hidden inline-flex items-center justify-center w-10 h-10 -ml-1.5 rounded-lg text-[#142B22] dark:text-[#F0F8F3] hover:bg-[#EDF3EF] dark:hover:bg-[#132922] transition-colors"
               aria-label="মেনু খুলুন"
             >
@@ -206,7 +208,7 @@ export function Header({
             onClick={() => setMobileMenuOpen(false)}
             aria-label="মেনু বন্ধ করুন"
           />
-          <aside className="fixed inset-y-0 left-0 w-[86vw] max-w-sm bg-white dark:bg-[#0F211B] border-r border-[#E2E8E4] dark:border-[#234136] flex flex-col shadow-2xl">
+          <aside role="dialog" aria-modal="true" aria-label="মোবাইল নেভিগেশন মেনু" className="fixed inset-y-0 left-0 w-[86vw] max-w-sm bg-white dark:bg-[#0F211B] border-r border-[#E2E8E4] dark:border-[#234136] flex flex-col shadow-2xl">
             {/* Drawer Brand Header */}
             <div className="flex items-center justify-between px-4 py-3.5 border-b border-[#E2E8E4] dark:border-[#234136]">
               <div className="flex items-center gap-2.5 min-w-0">
