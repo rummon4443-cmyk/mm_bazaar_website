@@ -417,6 +417,8 @@ export default function App() {
       ? `https://mm-bazaar.web.app/category/${categorySlug(category.name)}/`
       : 'https://mm-bazaar.web.app/';
 
+    const ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (ogUrl) ogUrl.content = canonical.href;
     const ogTitle = document.querySelector<HTMLMetaElement>('meta[property="og:title"]');
     if (ogTitle) ogTitle.content = title;
     const ogDescription = document.querySelector<HTMLMetaElement>('meta[property="og:description"]');
