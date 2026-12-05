@@ -353,7 +353,7 @@ export default function App() {
   // Resolve direct product URLs and retain legacy ?p= links.
   useEffect(() => {
     if (products.length === 0) return;
-    const match = window.location.pathname.match(/^\\/product\\/([^/]+)(?:\\/[^/]+)?\\/?$/);
+    const match = window.location.pathname.match(/^\/product\/([^/]+)(?:\/[^/]+)?\/?$/);
     const params = new URLSearchParams(window.location.search);
     let pid: string | null = null;
     if (match) {
@@ -370,7 +370,7 @@ export default function App() {
   // Keep the product modal in sync with browser Back/Forward navigation.
   useEffect(() => {
     const onPopState = () => {
-      const match = window.location.pathname.match(/^\\/product\\/([^/]+)(?:\\/[^/]+)?\\/?$/);
+      const match = window.location.pathname.match(/^\/product\/([^/]+)(?:\/[^/]+)?\/?$/);
       if (!match) {
         setActiveProduct(null);
         return;
