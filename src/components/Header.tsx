@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ChevronRight,
   Grid2X2,
@@ -73,6 +73,23 @@ export function Header({
   onOpenCart,
 }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileMenuOpen(false);
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [mobileMenuOpen]);
 
   const navItems = [
     { label: 'সংগ্রহ', action: onGoCatalog },
@@ -183,9 +200,11 @@ export function Header({
       {/* Upgraded Mobile Slide-Out Menu Drawer */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 md:hidden">
-          <div
-            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
+          <button
+            type="button"
+            className="fixed inset-0 w-full h-full bg-black/50 backdrop-blur-xs cursor-default"
             onClick={() => setMobileMenuOpen(false)}
+            aria-label="মেনু বন্ধ করুন"
           />
           <aside className="fixed inset-y-0 left-0 w-[86vw] max-w-sm bg-white dark:bg-[#0F211B] border-r border-[#E2E8E4] dark:border-[#234136] flex flex-col shadow-2xl">
             {/* Drawer Brand Header */}
