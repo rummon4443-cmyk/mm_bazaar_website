@@ -111,7 +111,7 @@ export function HeroShowcase({
     return products
       .map((product) => ({
         product,
-        score: scoreProductSearch(searchQuery, [product.title, product.brand, product.description].filter(Boolean).join(' ')),
+        score: scoreProductSearch(searchQuery, [product.title, product.brand, product.description]),
       }))
       .filter((match) => match.score > 0)
       .sort((a, b) => b.score - a.score)
