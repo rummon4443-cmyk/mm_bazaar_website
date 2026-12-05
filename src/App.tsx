@@ -282,12 +282,13 @@ export default function App() {
     if (!silent) setLoadingStore(true);
     setStoreError(null);
     try {
-      const [data, coupons] = await Promise.all([fetchStoreData(), fetchActiveCoupons()]);
+      const couponsRequest = fetchActiveCoupons();
+      const data = await fetchStoreData();
       setSettings(data.settings);
       setToggles(data.toggles);
       setCategories(data.categories);
       setBanners(data.banners);
-      setActiveCoupons(coupons);
+      void couponsRequest.then(setActiveCoupons);
       const activeProducts = data.toggles.f_s_hide_out_stock
         ? data.products.filter((p) => getAvailableStock(p) > 0)
         : data.products;
@@ -1575,10 +1576,12 @@ export default function App() {
           ) : (
             <>
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-1.5 sm:gap-3 lg:gap-4">
-                {visibleProducts.map((product) => (
+                {visibleProducts.map((product, index) => (
                   <ProductCard
                     key={product.id}
                     product={product}
+                    imageLoading={index < 4 ? 'eager' : 'lazy'}
+                    imageFetchPriority={index < 2 ? 'high' : 'auto'}
                     categoryName={
                       product.category_id ? categoryMap.get(product.category_id)?.name : undefined
                     }
