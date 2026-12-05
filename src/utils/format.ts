@@ -128,7 +128,9 @@ export function normalizeSearchText(value: string): string {
   return value
     .normalize('NFKC')
     .toLowerCase()
-    .replace(/[ড়ঢ়য়]/g, (char) => ({ 'ড়': 'ড়', 'ঢ়': 'ঢ়', 'য়': 'য়' }[char] || char))
+    .replace(/ড়/g, 'ড়')
+    .replace(/ঢ়/g, 'ঢ়')
+    .replace(/য়/g, 'য়')
     .replace(/[০-৯]/g, (digit) => String('০১২৩৪৫৬৭৮৯'.indexOf(digit)))
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .replace(/\s+/g, ' ')
