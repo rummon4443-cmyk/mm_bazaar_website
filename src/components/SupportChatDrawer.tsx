@@ -101,7 +101,7 @@ export function SupportChatDrawer({
     <div className="fixed inset-0 z-50 flex justify-end">
       <div className="fixed inset-0 bg-black/50 backdrop-blur-xs" onClick={onClose} />
 
-      <aside className="relative w-full max-w-md bg-white dark:bg-[#0F211B] border-l border-[#E2E8E4] dark:border-[#234136] shadow-2xl flex flex-col h-full">
+      <aside role="dialog" aria-modal="true" aria-label="কাস্টমার সাপোর্ট চ্যাট" className="relative w-full max-w-md bg-white dark:bg-[#0F211B] border-l border-[#E2E8E4] dark:border-[#234136] shadow-2xl flex flex-col h-full">
         <div className="flex items-center justify-between px-5 py-4 border-b border-[#E2E8E4] dark:border-[#234136]">
           <div>
             <h2 className="font-display text-lg font-semibold text-[#062F25] dark:text-[#F0F8F3]">
@@ -245,6 +245,8 @@ export function SupportChatDrawer({
             <form onSubmit={handleSend} className="p-3.5 flex gap-2">
               <input
                 type="text"
+                aria-label="আপনার মেসেজ লিখুন"
+                autoComplete="off"
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 placeholder="আপনার মেসেজ লিখুন..."
