@@ -183,6 +183,13 @@ async function main() {
     var title = product.title + ' | দাম ও বিস্তারিত | MM BAZAAR';
     var image = safeUrl(product.image_url);
     var amount = Number(product.price);
+    var related = products.filter(function (item) {
+      return item.id !== product.id && product.category_id && item.category_id === product.category_id;
+    }).slice(0, 4);
+    if (related.length < 4) {
+      var relatedIds = new Set([product.id].concat(related.map(function (item) { return item.id; })));
+      related = related.concat(products.filter(function (item) { return !relatedIds.has(item.id); }).slice(0, 4 - related.length));
+    }
     var body = '<main class="seo-fallback"><nav class="seo-breadcrumb"><a href="/">MM BAZAAR</a>' +
       (category ? ' / <a href="/category/' + esc(categorySlug(category.name)) + '/">' + esc(category.name) + '</a>' : '') +
       '</nav><article><h1>' + esc(product.title) + '</h1>' +
@@ -193,7 +200,9 @@ async function main() {
       (category ? '<p>ক্যাটাগরি: <a href="/category/' + esc(categorySlug(category.name)) + '/">' + esc(category.name) + '</a></p>' : '') +
       '</article><h2>MM BAZAAR থেকে অনলাইন অর্ডার</h2>' +
       '<p>পণ্যের বিস্তারিত দেখে অর্ডার করুন। বাংলাদেশজুড়ে ডেলিভারি এবং উপলভ্য পেমেন্ট পদ্ধতির তথ্য চেকআউটে দেখুন।</p>' +
-      '<p><a href="/">MM BAZAAR-এর সব পণ্য দেখুন</a></p></main>';
+      '<p><a href="/">MM BAZAAR-এর সব পণ্য দেখুন</a></p>' +
+      (related.length ? '<h2>সম্পর্কিত আরও পণ্য</h2><div class="seo-grid">' + related.map(card).join('') + '</div>' : '') +
+      '</main>';
     var schema = {
       '@context': 'https://schema.org', '@type': 'Product', name: product.title, sku: product.id, url: canonical,
     };
