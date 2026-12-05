@@ -266,11 +266,16 @@ export default function App() {
     }
   }, [recentProductIds]);
 
-  // Flash sale 1s ticker
+  // Keep the global app from re-rendering every second when no timed flash sale exists.
+  const hasTimedFlashSale = toggles.f_s_flash_sale && products.some(
+    (product) => product.is_flash_sale && product.flash_ends_at && Date.parse(product.flash_ends_at) > Date.now()
+  );
+
   useEffect(() => {
+    if (!hasTimedFlashSale) return;
     const id = window.setInterval(() => setNowMs(Date.now()), 1000);
     return () => window.clearInterval(id);
-  }, []);
+  }, [hasTimedFlashSale]);
 
   // Scroll-to-top button visibility
   useEffect(() => {
