@@ -644,6 +644,22 @@ export default function App() {
     });
   }, [products, toggles.f_s_flash_sale, nowMs]);
 
+  // Curated homepage shelf: use real catalogue signals without pretending these are sales counts.
+  const curatedProducts = useMemo(() => {
+    const available = products.filter((product) => getAvailableStock(product) > 0);
+    return [...available]
+      .sort((a, b) => {
+        const score = (product: Product) =>
+          (Number(product.avg_rating) > 0 ? Number(product.avg_rating) * 3 : 0) +
+          Math.log1p(Number(product.review_count) || 0) * 2 +
+          (getDiscountPercent(product) > 0 ? 2 : 0);
+        const scoreDiff = score(b) - score(a);
+        if (scoreDiff !== 0) return scoreDiff;
+        return String(b.created_at || '').localeCompare(String(a.created_at || ''));
+      })
+      .slice(0, 4);
+  }, [products]);
+
   const flashCountdownText = useMemo(
     () =>
       formatCountdown(
@@ -1209,6 +1225,49 @@ export default function App() {
                   >
                     {c.code} · {c.type === 'percent' ? `${c.value}% ছাড়` : `৳${c.value} ছাড়`}
                   </button>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Curated product shelf: deliberately not labelled best sellers without verified order data. */}
+        {categoryFilter === 'all' && curatedProducts.length > 0 && (
+          <section className="max-w-[1440px] mx-auto px-2 sm:px-4 lg:px-6 pt-2 pb-3">
+            <div className="rounded-2xl border border-[#D4DFD8] dark:border-[#234136] bg-gradient-to-br from-white via-[#F5FAF6] to-[#EAF4EE] dark:from-[#0F211B] dark:via-[#10271F] dark:to-[#153528] p-3 sm:p-5 space-y-3.5">
+              <div className="flex items-end justify-between gap-3 px-0.5">
+                <div className="min-w-0">
+                  <p className="text-[10px] sm:text-xs font-semibold tracking-wider text-[#087F5B] dark:text-[#42C997]">MM BAZAAR PICKS</p>
+                  <h2 className="font-display text-lg sm:text-2xl font-semibold text-[#062F25] dark:text-[#F0F8F3]">
+                    আপনার জন্য বাছাই করা পণ্য
+                  </h2>
+                  <p className="text-[11px] sm:text-xs text-[#5B7266] dark:text-[#98B2A5] mt-0.5">
+                    রেটিং, রিভিউ, অফার ও স্টক দেখে সাজানো
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={scrollToCatalog}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#087F5B] dark:text-[#42C997] whitespace-nowrap"
+                >
+                  সব পণ্য <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-1.5 sm:gap-3 lg:gap-4">
+                {curatedProducts.map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    categoryName={product.category_id ? categoryMap.get(product.category_id)?.name : undefined}
+                    isWishlisted={wishlistIds.includes(product.id)}
+                    showWishlist={toggles.f_s_wishlist}
+                    showBrand={toggles.f_p_brand}
+                    showOldPrice={toggles.f_p_oldprice}
+                    onOpen={openProduct}
+                    onQuickAdd={(p) => addToCart(p)}
+                    onBuyNow={(p) => handleBuyNow(p)}
+                    onToggleWishlist={toggleWishlist}
+                  />
                 ))}
               </div>
             </div>
