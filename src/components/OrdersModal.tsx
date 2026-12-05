@@ -111,9 +111,9 @@ export function OrdersModal({
       onNotify('সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (01XXXXXXXXX)', 'error');
       return;
     }
-    const cleanOrderCode = orderIdInput.replace(/[#\s-]/g, '').toLowerCase();
-    if (cleanOrderCode.length < 12) {
-      onNotify('নিরাপত্তার জন্য অর্ডার আইডির কমপক্ষে ১২ অক্ষর দিন (যেমন: A1B2C3D4E5F6)', 'error');
+    const cleanOrderCode = orderIdInput.replace(/[^a-z0-9]/gi, '').toLowerCase();
+    if (!/^[a-z0-9]{12,32}$/.test(cleanOrderCode)) {
+      onNotify('সঠিক ১২–৩২ অক্ষরের অর্ডার আইডি দিন (যেমন: A1B2C3D4E5F6)', 'error');
       return;
     }
     setTrackingLoading(true);
@@ -410,6 +410,10 @@ export function OrdersModal({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <input
                     type="tel"
+                    inputMode="numeric"
+                    autoComplete="tel-national"
+                    required
+                    aria-label="অর্ডারে ব্যবহৃত মোবাইল নম্বর"
                     value={phoneInput}
                     onChange={(e) => setPhoneInput(e.target.value)}
                     placeholder="মোবাইল নম্বর (01XXXXXXXXX)"
@@ -417,6 +421,10 @@ export function OrdersModal({
                   />
                   <input
                     type="text"
+                    required
+                    maxLength={36}
+                    autoComplete="off"
+                    aria-label="অর্ডার আইডি"
                     value={orderIdInput}
                     onChange={(e) => setOrderIdInput(e.target.value.toUpperCase())}
                     placeholder="অর্ডার আইডি (যেমন: A1B2C3D4E5F6)"
