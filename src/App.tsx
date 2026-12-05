@@ -903,7 +903,7 @@ export default function App() {
 
   const scrollToCatalog = () => {
     const searchTerm = searchQuery.trim();
-    if (searchTerm) trackStoreEvent('search', { search_term: searchTerm });
+    if (searchTerm) trackStoreEvent('view_search_results', { search_term: searchTerm });
     catalogSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
