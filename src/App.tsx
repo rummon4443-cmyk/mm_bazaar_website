@@ -1489,6 +1489,31 @@ export default function App() {
             </button>
           </div>
 
+          {/* Search-focused introduction for Bangladesh shoppers */}
+          <section
+            aria-labelledby="mm-bazaar-seo-heading"
+            className="rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] p-5 sm:p-7 space-y-3"
+          >
+            <h2
+              id="mm-bazaar-seo-heading"
+              className="font-display text-lg sm:text-xl font-semibold text-[#062F25] dark:text-[#F0F8F3]"
+            >
+              বাংলাদেশের অনলাইন শপিং মার্কেটপ্লেস MM BAZAAR
+            </h2>
+            <p className="text-sm leading-7 text-[#4C6358] dark:text-[#B4C9BE]">
+              MM BAZAAR হলো বাংলাদেশের একটি অনলাইন শপ ও অনলাইন মার্কেটপ্লেস, যেখানে
+              ফ্যাশন, লাইফস্টাইল এবং ঘর-ব্যবহারের প্রয়োজনীয় পণ্য এক জায়গায় খুঁজে
+              দেখতে পারবেন। সহজ সার্চ ও ক্যাটাগরি ফিল্টার ব্যবহার করে পছন্দের পণ্য
+              বেছে নিন, শপিং ব্যাগে যোগ করুন এবং সুবিধামতো অর্ডার সম্পন্ন করুন।
+            </p>
+            <p className="text-sm leading-7 text-[#4C6358] dark:text-[#B4C9BE]">
+              বাংলাদেশে online shopping বা online bazar খুঁজছেন? MM BAZAAR-এ
+              পণ্যের তালিকা দেখুন, ক্যাশ অন ডেলিভারি ও উপলভ্য অনলাইন পেমেন্ট
+              সুবিধা ব্যবহার করুন এবং অর্ডারের আপডেট ট্র্যাক করুন। আমাদের লক্ষ্য
+              হলো সহজ ও স্বচ্ছ অনলাইন কেনাকাটার অভিজ্ঞতা দেওয়া।
+            </p>
+          </section>
+
           {/* Customer Testimonials & Trust Grid */}
           <div className="space-y-3 pt-2">
             <h2 className="font-display text-lg sm:text-xl font-semibold text-[#062F25] dark:text-[#F0F8F3]">
