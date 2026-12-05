@@ -272,6 +272,8 @@ export function HeroShowcase({
             <SafeImage
               src={displayImage}
               alt={currentBanner?.title || 'MM BAZAAR ফ্ল্যাগশিপ কালেকশন'}
+              loading="eager"
+              fetchPriority="high"
               className="w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-[1.01]"
             />
           </button>
