@@ -49,7 +49,7 @@ export function Footer({ settings, onOpenTrack, onOpenAccount }: FooterProps) {
               </div>
               <p className="text-sm leading-relaxed text-[#4C6358] dark:text-[#98B2A5] max-w-md">
                 {settings.seo_desc ||
-                  'সাশ্রয়ী মূল্যে প্রিমিয়াম পণ্য, ৩ দিনের সহজ রিটার্ন পলিসি এবং সারাদেশে দ্রুত ডেলিভারি সুবিধা নিয়ে MM BAZAAR আপনার পাশে।'}
+                  'সাশ্রয়ী মূল্যে পছন্দের পণ্য এবং সারাদেশে ডেলিভারি সুবিধা নিয়ে MM BAZAAR আপনার পাশে।'}
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-[#425A4F] dark:text-[#B4C9BE]">
                 <a
