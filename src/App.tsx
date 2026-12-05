@@ -438,7 +438,7 @@ export default function App() {
     const title = `${product.title} | দাম ও বিস্তারিত | MM BAZAAR`;
     const cleanDescription = (product.description || '')
       .replace(/<[^>]*>/g, ' ')
-      .replace(/\\s+/g, ' ')
+      .replace(/\s+/g, ' ')
       .trim();
     const description = (cleanDescription || `${product.title} MM BAZAAR-এ দেখুন। দাম, স্টক ও অর্ডারের তথ্যসহ বাংলাদেশে অনলাইন শপিং।`).slice(0, 160);
     const canonicalUrl = `https://mm-bazaar.web.app${productPath(product)}`;
