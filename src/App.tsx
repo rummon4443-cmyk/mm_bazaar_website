@@ -1012,7 +1012,7 @@ export default function App() {
         />
 
         {/* Section 2: Live Category Visual Strip & Conditional Flash Sale */}
-        {(categories.length > 0 || flashProducts.length > 0) && (
+        {categoryFilter === 'all' && (categories.length > 0 || flashProducts.length > 0) && (
           <section className="max-w-[1440px] mx-auto px-2 sm:px-4 lg:px-6 py-2 sm:py-4 space-y-5 sm:space-y-7">
             {categories.length > 0 && (
               <div className="space-y-3">
@@ -1181,7 +1181,7 @@ export default function App() {
         )}
 
         {/* Live Active Coupon Banner Strip (if active coupons exist in Supabase) */}
-        {activeCoupons.length > 0 && (
+        {categoryFilter === 'all' && activeCoupons.length > 0 && (
           <section className="max-w-[1440px] mx-auto px-2 sm:px-4 lg:px-6 pt-2 pb-1">
             <div className="rounded-xl border border-[#D4DFD8] dark:border-[#234136] bg-[#EDF5F0] dark:bg-[#122820] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
               <div className="flex items-center gap-2 text-xs font-semibold text-[#062F25] dark:text-[#42C997]">
