@@ -323,7 +323,7 @@ export function OrdersModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4">
       <div className="fixed inset-0 bg-black/55 backdrop-blur-xs" onClick={onClose} />
 
-      <div className="relative w-full max-w-2xl h-[100dvh] sm:h-auto sm:max-h-[88vh] bg-white dark:bg-[#0F211B] sm:rounded-2xl border border-[#E2E8E4] dark:border-[#234136] shadow-2xl flex flex-col overflow-hidden">
+      <div role="dialog" aria-modal="true" aria-labelledby="mm-orders-modal-title" className="relative w-full max-w-2xl h-[100dvh] sm:h-auto sm:max-h-[88vh] bg-white dark:bg-[#0F211B] sm:rounded-2xl border border-[#E2E8E4] dark:border-[#234136] shadow-2xl flex flex-col overflow-hidden">
         <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-[#E2E8E4] dark:border-[#234136]">
           <h2 className="font-display text-lg font-semibold text-[#062F25] dark:text-[#F0F8F3]">
             অর্ডার ও লাইভ ট্র্যাকিং
