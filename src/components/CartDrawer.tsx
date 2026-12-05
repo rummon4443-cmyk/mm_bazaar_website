@@ -327,7 +327,11 @@ export function CartDrawer({
     <div className="fixed inset-0 z-50 flex justify-end">
       <div className="fixed inset-0 bg-black/50 backdrop-blur-xs" onClick={onClose} />
 
-      <aside className="relative w-full max-w-lg bg-[#FAFAF8] dark:bg-[#0B1914] border-l border-[#E2E8E4] dark:border-[#234136] shadow-2xl flex flex-col h-full">
+      <aside
+        role="dialog"
+        aria-modal="true"
+        aria-label={step === 'receipt' ? 'অর্ডার নিশ্চিতকরণ' : step === 'checkout' ? 'অর্ডার চেকআউট' : 'শপিং কার্ট'}
+        className="relative w-full max-w-lg bg-[#FAFAF8] dark:bg-[#0B1914] border-l border-[#E2E8E4] dark:border-[#234136] shadow-2xl flex flex-col h-full">
         {/* Drawer Header */}
         <div className="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
