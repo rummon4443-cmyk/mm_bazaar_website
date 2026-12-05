@@ -878,6 +878,19 @@ export default function App() {
   };
 
   const handleOrderSuccess = (orderId: string, accessToken?: string) => {
+    const purchasedLines = Object.values(cart);
+    trackStoreEvent('purchase', {
+      transaction_id: orderId,
+      currency: 'BDT',
+      value: purchasedLines.reduce((sum, line) => sum + (Number(line.product.price) || 0) * line.qty, 0),
+      items: purchasedLines.map((line) => ({
+        item_id: line.product.id,
+        item_name: line.product.title,
+        item_brand: line.product.brand || undefined,
+        price: Number(line.product.price) || 0,
+        quantity: line.qty,
+      })),
+    });
     if (!authUser.userId && orderId) {
       setGuestOrderIds((prev) => [orderId, ...prev.filter((id) => id !== orderId)].slice(0, 15));
       if (accessToken) {
