@@ -419,8 +419,8 @@ export function ProductDetailModal({
                 <p className="mt-0.5 tabular-nums">ঢাকা ৳{deliveryIn} · বাইরে ৳{deliveryOut}</p>
               </div>
               <div className="border-x border-[#E2E8E4] dark:border-[#234136] px-1">
-                <p className="font-semibold text-[#062F25] dark:text-[#42C997]">সহজ রিটার্ন</p>
-                <p className="mt-0.5">৩ দিনের রিটার্ন সুবিধা</p>
+                <p className="font-semibold text-[#062F25] dark:text-[#42C997]">রিটার্ন নীতিমালা</p>
+                <p className="mt-0.5">শর্ত জানতে যোগাযোগ করুন</p>
               </div>
               <div>
                 <p className="font-semibold text-[#062F25] dark:text-[#42C997]">নিরাপদ পেমেন্ট</p>
