@@ -101,7 +101,7 @@ function card(product) {
   var url = SITE + productPath(product);
   var image = safeUrl(product.image_url);
   var price = priceText(product.price);
-  var description = excerpt(product.description, 125);
+  var description = excerpt(product.description, 280);
   return '<article class="seo-card"><a href="' + esc(url) + '">' +
     (image ? '<img src="' + esc(image) + '" alt="' + esc(product.title) + '" loading="lazy" />' : '') +
     '<strong>' + esc(product.title) + '</strong></a>' +
