@@ -1674,7 +1674,7 @@ export default function App() {
                 <div className="pt-4 text-center">
                   <button
                     type="button"
-                    onClick={() => setVisibleLimit((n) => n + PAGE_SIZE)}
+                    onClick={() => setVisibleLimit((n) => Math.min(n + 50, filteredProducts.length))}
                     className="group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[52px] rounded-2xl border-2 border-[#087F5B] dark:border-[#42C997] bg-[#087F5B] dark:bg-[#0D3B2E] text-white dark:text-[#E9FFF4] text-sm sm:text-base font-bold shadow-[0_6px_18px_rgba(8,127,91,0.22)] hover:bg-[#066B4D] dark:hover:bg-[#14513F] hover:shadow-[0_8px_22px_rgba(8,127,91,0.3)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#087F5B]/25 transition-all"
                   >
                     <span>আরো পণ্য দেখুন</span>
