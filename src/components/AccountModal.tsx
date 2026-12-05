@@ -297,13 +297,15 @@ export function AccountModal({
                         ব্যক্তিগত ও ডেলিভারি তথ্য হালনাগাদ
                       </h3>
                       <div>
-                        <label className="block text-xs font-medium text-[#5B7266] dark:text-[#98B2A5] mb-1">
+                        <label htmlFor="mm-profile-name" className="block text-xs font-medium text-[#5B7266] dark:text-[#98B2A5] mb-1">
                           সম্পূর্ণ নাম
                         </label>
                         <div className="relative">
                           <User className="w-4 h-4 text-[#6D8076] absolute left-3 top-1/2 -translate-y-1/2" />
                           <input
+                            id="mm-profile-name"
                             type="text"
+                            autoComplete="name"
                             value={editName}
                             onChange={(e) => setEditName(e.target.value)}
                             className="w-full rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-[#F8FBF9] dark:bg-[#12261F] pl-9 pr-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
@@ -311,13 +313,16 @@ export function AccountModal({
                         </div>
                       </div>
                       <div>
-                        <label className="block text-xs font-medium text-[#5B7266] dark:text-[#98B2A5] mb-1">
+                        <label htmlFor="mm-profile-phone" className="block text-xs font-medium text-[#5B7266] dark:text-[#98B2A5] mb-1">
                           মোবাইল নম্বর
                         </label>
                         <div className="relative">
                           <Phone className="w-4 h-4 text-[#6D8076] absolute left-3 top-1/2 -translate-y-1/2" />
                           <input
+                            id="mm-profile-phone"
                             type="tel"
+                            autoComplete="tel-national"
+                            inputMode="numeric"
                             value={editPhone}
                             onChange={(e) => setEditPhone(e.target.value)}
                             className="w-full rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-[#F8FBF9] dark:bg-[#12261F] pl-9 pr-3.5 py-2.5 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
@@ -325,12 +330,14 @@ export function AccountModal({
                         </div>
                       </div>
                       <div>
-                        <label className="block text-xs font-medium text-[#5B7266] dark:text-[#98B2A5] mb-1">
+                        <label htmlFor="mm-profile-address" className="block text-xs font-medium text-[#5B7266] dark:text-[#98B2A5] mb-1">
                           স্থায়ী ডেলিভারি ঠিকানা
                         </label>
                         <div className="relative">
                           <MapPin className="w-4 h-4 text-[#6D8076] absolute left-3 top-3" />
                           <textarea
+                            id="mm-profile-address"
+                            autoComplete="street-address"
                             rows={2}
                             value={editAddress}
                             onChange={(e) => setEditAddress(e.target.value)}
@@ -415,6 +422,8 @@ export function AccountModal({
                           <User className="w-4 h-4 text-[#6D8076] absolute left-3 top-1/2 -translate-y-1/2" />
                           <input
                             type="text"
+                            aria-label="আপনার সম্পূর্ণ নাম"
+                            autoComplete="name"
                             required
                             value={authName}
                             onChange={(e) => setAuthName(e.target.value)}
@@ -426,6 +435,9 @@ export function AccountModal({
                           <Phone className="w-4 h-4 text-[#6D8076] absolute left-3 top-1/2 -translate-y-1/2" />
                           <input
                             type="tel"
+                            aria-label="মোবাইল নম্বর"
+                            inputMode="numeric"
+                            autoComplete="tel-national"
                             required
                             value={authPhone}
                             onChange={(e) => setAuthPhone(e.target.value)}
@@ -440,6 +452,8 @@ export function AccountModal({
                       <Mail className="w-4 h-4 text-[#6D8076] absolute left-3 top-1/2 -translate-y-1/2" />
                       <input
                         type="email"
+                        aria-label="ইমেইল ঠিকানা"
+                        autoComplete="email"
                         required
                         value={authEmail}
                         onChange={(e) => setAuthEmail(e.target.value)}
@@ -453,6 +467,8 @@ export function AccountModal({
                         <Lock className="w-4 h-4 text-[#6D8076] absolute left-3 top-1/2 -translate-y-1/2" />
                         <input
                           type={showPassword ? 'text' : 'password'}
+                          aria-label="পাসওয়ার্ড"
+                          autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
                           required
                           value={authPassword}
                           onChange={(e) => setAuthPassword(e.target.value)}
@@ -601,7 +617,7 @@ export function AccountModal({
                   onClick={() =>
                     setActivePolicy({
                       title: 'রিটার্ন পলিসি',
-                      body: settings.policy_return || 'পণ্য হাতে পাওয়ার ৩ দিনের মধ্যে রিটার্ন আবেদন করা যাবে।',
+                      body: settings.policy_return || (settings.phone ? `রিটার্ন ও রিফান্ডের শর্ত জানতে কাস্টমার সাপোর্টে যোগাযোগ করুন: ${settings.phone}` : 'রিটার্ন ও রিফান্ডের শর্ত জানতে কাস্টমার সাপোর্টে যোগাযোগ করুন।'),
                     })
                   }
                   className="w-full flex items-center justify-between px-4 py-3 text-xs sm:text-sm font-medium hover:bg-[#F3F7F5] dark:hover:bg-[#173229]"
