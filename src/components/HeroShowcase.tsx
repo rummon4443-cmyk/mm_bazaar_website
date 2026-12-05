@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import type { Banner, Product, StoreSettings } from '../types/store';
 import { SafeImage } from './SafeImage';
-import { formatMoney } from '../utils/format';
+import { formatMoney, scoreProductSearch } from '../utils/format';
 import heroFlagshipImage from '../assets/images/mm_hero_flagship_1796283502509.jpg';
 
 interface HeroShowcaseProps {
@@ -107,11 +107,16 @@ export function HeroShowcase({
   ];
 
   const matchedSuggestions = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    if (q.length < 2) return [];
+    if (searchQuery.trim().length < 2) return [];
     return products
-      .filter((p) => p.title?.toLowerCase().includes(q) || p.brand?.toLowerCase().includes(q))
-      .slice(0, 4);
+      .map((product) => ({
+        product,
+        score: scoreProductSearch(searchQuery, [product.title, product.brand, product.description].filter(Boolean).join(' ')),
+      }))
+      .filter((match) => match.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 4)
+      .map((match) => match.product);
   }, [searchQuery, products]);
 
   return (
