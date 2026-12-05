@@ -28,6 +28,10 @@ function categorySlug(name) {
 function productSlug(name) {
   return String(name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'item';
 }
+function fitTitle(value, max) {
+  var text = String(value || '').trim();
+  return text.length <= max ? text : text.slice(0, max - 1).trimEnd() + '…';
+}
 function productPath(product) {
   return '/product/' + encodeURIComponent(product.id) + '/' + productSlug(product.title) + '/';
 }
@@ -157,7 +161,7 @@ async function main() {
     var list = products.filter(function (p) { return p.category_id === category.id; });
     if (list.length >= 3) urls.push(SITE + route);
     var description = category.name + ' ক্যাটাগরির পণ্য MM BAZAAR-এ দেখুন। দাম, পণ্যের তথ্য ও অর্ডারের সুবিধাসহ বাংলাদেশে অনলাইন শপিং করুন।';
-    var title = 'MM BAZAAR | ' + category.name + ' | বাংলাদেশের অনলাইন শপ';
+    var title = fitTitle('MM BAZAAR | ' + category.name + ' | বাংলাদেশের অনলাইন শপ', 60);
     var body = '<main class="seo-fallback"><nav class="seo-breadcrumb"><a href="/">MM BAZAAR</a> / ' + esc(category.name) + '</nav>' +
       '<h1>' + esc(category.name) + ' পণ্য</h1><p>' + esc(description) + '</p>' +
       '<p class="seo-muted">' + list.length + 'টি পণ্য পাওয়া যাচ্ছে। প্রতিটি পণ্যের দাম ও বিস্তারিত দেখে অর্ডার করতে পণ্যের নামে ক্লিক করুন।</p>' +
@@ -179,8 +183,10 @@ async function main() {
     var canonical = SITE + productRoute;
     var category = categoryById.get(product.category_id);
     var productDescription = excerpt(product.description, 155);
-    var metaDescription = productDescription || product.title + ' MM BAZAAR-এ দেখুন। দাম, স্টক ও অর্ডারের তথ্যসহ বাংলাদেশে অনলাইন শপিং।';
-    var title = product.title + ' | দাম ও বিস্তারিত | MM BAZAAR';
+    var metaDescription = productDescription
+      ? excerpt(product.title + '। ' + productDescription, 155)
+      : product.title + ' MM BAZAAR-এ দেখুন। দাম, স্টক ও অর্ডারের তথ্যসহ বাংলাদেশে অনলাইন শপিং।';
+    var title = fitTitle(product.title + ' | MM BAZAAR', 60);
     var image = safeUrl(product.image_url);
     var amount = Number(product.price);
     var related = products.filter(function (item) {
