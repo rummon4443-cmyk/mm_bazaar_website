@@ -2008,11 +2008,13 @@ export default function App() {
         onDismiss={(id) => setToasts((prev) => prev.filter((t) => t.id !== id))}
       />
 
+      <Suspense fallback={null}>
       {activeReceipt && <PrintableReceiptModal
         receipt={activeReceipt}
         settings={settings}
         onClose={() => setActiveReceipt(null)}
       />}
+      </Suspense>
     </div>
   );
 }
