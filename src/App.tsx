@@ -445,14 +445,10 @@ export default function App() {
     const sameTitleProducts = products.filter((item) =>
       item.id !== product.id && item.title.trim().toLowerCase() === product.title.trim().toLowerCase()
     );
-    const titleParts = [product.title];
-    if (sameTitleProducts.length > 0) {
-      titleParts.push(`৳${Number(product.price).toLocaleString('en-BD')}`);
-      if (sameTitleProducts.some((item) => Number(item.price) === Number(product.price))) {
-        titleParts.push(product.id.slice(0, 4));
-      }
-    }
-    const title = fitSeoTitle(`${titleParts.join(' | ')} | MM BAZAAR`);
+    const titleSuffix = sameTitleProducts.length > 0
+      ? ` | ৳${Number(product.price).toLocaleString('en-BD')}${sameTitleProducts.some((item) => Number(item.price) === Number(product.price)) ? ` | ${product.id.slice(0, 4)}` : ''} | MM BAZAAR`
+      : ' | MM BAZAAR';
+    const title = `${fitSeoTitle(product.title, Math.max(20, 60 - titleSuffix.length))}${titleSuffix}`;
     const cleanDescription = (product.description || '')
       .replace(/<[^>]*>/g, ' ')
       .replace(/\s+/g, ' ')
