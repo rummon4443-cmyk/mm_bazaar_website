@@ -278,6 +278,16 @@ export function CartDrawer({
     }
   };
 
+  const copyOrderId = async () => {
+    if (!confirmedOrderId) return;
+    try {
+      await navigator.clipboard.writeText(confirmedOrderId);
+      onNotify('অর্ডার আইডি কপি হয়েছে', 'success');
+    } catch {
+      onNotify('অর্ডার আইডি কপি করা যায়নি', 'error');
+    }
+  };
+
   const buildWhatsAppCheckoutHref = (): string | null => {
     const num = (settings.whatsapp || settings.phone || '').replace(/\D/g, '');
     if (!num) return null;
@@ -432,20 +442,17 @@ export function CartDrawer({
                 আমরা আপনার অর্ডারটি যাচাই করে দ্রুত ডেলিভারির ব্যবস্থা করছি।
               </p>
               <div className="rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] p-4 text-sm space-y-2.5 tabular-nums">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[#5B7266] dark:text-[#98B2A5]">অর্ডার আইডি</span>
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono font-bold text-[#062F25] dark:text-[#42C997]">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                  <span className="text-[#5B7266] dark:text-[#98B2A5] shrink-0">অর্ডার আইডি</span>
+                  <div className="flex min-w-0 items-start justify-end gap-2">
+                    <span className="min-w-0 break-all text-right font-mono text-xs font-bold text-[#062F25] dark:text-[#42C997]">
                       {confirmedOrderId.toUpperCase()}
                     </span>
                     {confirmedOrderId && (
                       <button
                         type="button"
-                        onClick={() => {
-                          navigator.clipboard.writeText(confirmedOrderId);
-                          onNotify('অর্ডার আইডি কপি হয়েছে', 'success');
-                        }}
-                        className="p-1.5 rounded-lg border border-[#D4DFD8] dark:border-[#2C4F41] text-[#087F5B] dark:text-[#42C997]"
+                        onClick={copyOrderId}
+                        className="shrink-0 p-1.5 rounded-lg border border-[#D4DFD8] dark:border-[#2C4F41] text-[#087F5B] dark:text-[#42C997]"
                         aria-label="অর্ডার আইডি কপি করুন"
                       >
                         <Copy className="w-3.5 h-3.5" />
