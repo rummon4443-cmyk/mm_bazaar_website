@@ -69,7 +69,7 @@ export function WishlistDrawer({
     <div className="fixed inset-0 z-50 flex justify-end">
       <div className="fixed inset-0 bg-black/50 backdrop-blur-xs" onClick={onClose} />
 
-      <aside className="relative w-full max-w-md bg-[#FAFAF8] dark:bg-[#0B1914] border-l border-[#E2E8E4] dark:border-[#234136] shadow-2xl flex flex-col h-full">
+      <aside role="dialog" aria-modal="true" aria-label="পছন্দের তালিকা" className="relative w-full max-w-md bg-[#FAFAF8] dark:bg-[#0B1914] border-l border-[#E2E8E4] dark:border-[#234136] shadow-2xl flex flex-col h-full">
         {/* Top Sticky Header */}
         <div className="flex items-center justify-between gap-2 px-5 py-3.5 border-b border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] shrink-0">
           <div className="min-w-0">
@@ -149,6 +149,7 @@ export function WishlistDrawer({
                   <Search className="w-3.5 h-3.5 text-[#6D8076] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
+                    aria-label="পছন্দের তালিকায় পণ্য খুঁজুন"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="পছন্দের তালিকায় খুঁজুন..."
@@ -158,6 +159,7 @@ export function WishlistDrawer({
                 <button
                   type="button"
                   onClick={() => setOnlyInStock((v) => !v)}
+                  aria-pressed={onlyInStock}
                   className={`px-3 py-1.5 rounded-xl border text-[11px] font-medium whitespace-nowrap ${
                     onlyInStock
                       ? 'border-[#062F25] bg-[#062F25] text-white dark:border-[#42C997] dark:bg-[#087F5B]'
