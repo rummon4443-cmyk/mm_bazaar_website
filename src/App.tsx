@@ -80,6 +80,14 @@ const STORAGE_THEME = 'mmb_web_theme_v1';
 
 const PAGE_SIZE = 12;
 
+function categorySlug(name: string): string {
+  return name
+    .normalize('NFKD')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
 export default function App() {
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     try {
@@ -184,6 +192,7 @@ export default function App() {
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   const catalogSectionRef = useRef<HTMLElement | null>(null);
+  const categoryRouteSyncReady = useRef(false);
 
   const notify = useCallback((text: string, tone: 'info' | 'success' | 'error' = 'info') => {
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -335,13 +344,41 @@ export default function App() {
     }
   }, [products, openProduct]);
 
-  // Sync document title from Admin SEO/store name
+  // Keep category landing pages distinct in search metadata and canonical URLs.
   useEffect(() => {
-    const title = settings.seo_title?.trim() || settings.store_name?.trim();
-    if (title) {
-      document.title = `${title} — ${settings.tagline?.trim() || settings.store_tagline?.trim() || 'আপনার বিশ্বস্ত অনলাইন শপ'}`;
+    const category = categoryFilter === 'all' ? null : categoryMap.get(categoryFilter) ?? null;
+    const storeTitle = settings.seo_title?.trim() || settings.store_name?.trim() || 'MM BAZAAR';
+    const title = category
+      ? `MM BAZAAR | ${localizeCategoryName(category.name)} | বাংলাদেশের অনলাইন শপ`
+      : `${storeTitle} — ${settings.tagline?.trim() || settings.store_tagline?.trim() || 'আপনার বিশ্বস্ত অনলাইন শপ'}`;
+    const description = category
+      ? `${localizeCategoryName(category.name)} ক্যাটাগরির পণ্য MM BAZAAR-এ দেখুন। বাংলাদেশে অনলাইন শপিং, পণ্যের বিস্তারিত, দাম ও অর্ডারের সুবিধা এক জায়গায়।`
+      : settings.seo_desc?.trim() || 'MM BAZAAR বাংলাদেশের অনলাইন শপ ও অনলাইন মার্কেটপ্লেস।';
+
+    document.title = title;
+    let descriptionTag = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    if (!descriptionTag) {
+      descriptionTag = document.createElement('meta');
+      descriptionTag.name = 'description';
+      document.head.appendChild(descriptionTag);
     }
-  }, [settings.seo_title, settings.store_name, settings.tagline, settings.store_tagline]);
+    descriptionTag.content = description;
+
+    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = category
+      ? `https://mm-bazaar.web.app/category/${categorySlug(category.name)}/`
+      : 'https://mm-bazaar.web.app/';
+
+    const ogTitle = document.querySelector<HTMLMetaElement>('meta[property="og:title"]');
+    if (ogTitle) ogTitle.content = title;
+    const ogDescription = document.querySelector<HTMLMetaElement>('meta[property="og:description"]');
+    if (ogDescription) ogDescription.content = description;
+  }, [categoryFilter, categoryMap, settings.seo_title, settings.seo_desc, settings.store_name, settings.tagline, settings.store_tagline]);
 
   // Supabase Realtime WebSocket subscription
   useEffect(() => {
@@ -381,6 +418,38 @@ export default function App() {
     for (const c of categories) map.set(c.id, c);
     return map;
   }, [categories]);
+
+  // Resolve crawlable category URLs to the existing catalog filter.
+  useEffect(() => {
+    if (categories.length === 0) return;
+
+    if (!categoryRouteSyncReady.current) {
+      const match = window.location.pathname.match(/^\/category\/([^/]+)\/?$/);
+      if (match) {
+        const requestedSlug = decodeURIComponent(match[1]);
+        const category = categories.find((item) => categorySlug(item.name) === requestedSlug);
+        if (category) setCategoryFilter(category.id);
+      }
+      categoryRouteSyncReady.current = true;
+      return;
+    }
+
+    if (categoryFilter === 'all') {
+      if (window.location.pathname.startsWith('/category/')) {
+        window.history.replaceState(null, '', '/');
+      }
+      return;
+    }
+
+    const selected = categoryMap.get(categoryFilter);
+    if (selected) {
+      const nextPath = `/category/${categorySlug(selected.name)}/`;
+      if (window.location.pathname !== nextPath) {
+        window.history.replaceState(null, '', nextPath);
+      }
+    }
+  }, [categories, categoryFilter, categoryMap]);
+
 
   const categoryCounts = useMemo(() => {
     const map = new Map<string, number>();
@@ -1512,6 +1581,25 @@ export default function App() {
               সুবিধা ব্যবহার করুন এবং অর্ডারের আপডেট ট্র্যাক করুন। আমাদের লক্ষ্য
               হলো সহজ ও স্বচ্ছ অনলাইন কেনাকাটার অভিজ্ঞতা দেওয়া।
             </p>
+            <nav aria-label="পণ্য ক্যাটাগরি" className="pt-2 space-y-2">
+              <h3 className="text-sm font-semibold text-[#062F25] dark:text-[#F0F8F3]">
+                ক্যাটাগরি অনুযায়ী অনলাইন শপিং
+              </h3>
+              <ul className="flex flex-wrap gap-2">
+                {categories
+                  .filter((category) => (categoryCounts.get(category.id) ?? 0) > 0)
+                  .map((category) => (
+                    <li key={category.id}>
+                      <a
+                        href={`/category/${categorySlug(category.name)}/`}
+                        className="inline-flex rounded-full border border-[#D4DFD8] dark:border-[#2C4F41] px-3 py-1.5 text-xs font-medium text-[#087F5B] dark:text-[#42C997] hover:bg-[#EDF5F0] dark:hover:bg-[#17352B]"
+                      >
+                        {localizeCategoryName(category.name)}
+                      </a>
+                    </li>
+                  ))}
+              </ul>
+            </nav>
           </section>
 
           {/* Customer Testimonials & Trust Grid */}
