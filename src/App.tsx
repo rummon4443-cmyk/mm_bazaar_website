@@ -96,16 +96,6 @@ function productSlug(name: string): string {
     .replace(/^-|-$/g, '') || 'item';
 }
 
-function winterProductGroup(product: Product, categoryName: string): 'men' | 'women' | 'kids' | 'essentials' | null {
-  const text = `${product.title || ''} ${categoryName || ''} ${product.description || ''}`.toLowerCase();
-  const winterTerms = /শীত|উইন্টার|winter|warm|thermal|thermo|sweater|sweatshirt|hoodie|jacket|coat|cardigan|pullover|fleece|woollen|woolen|মাফলার|কম্বল|লেপ|কাঁথা|শাল|চাদর|মোজা|gloves?|muffler|scarf|shawl|blanket|quilt|beanie|earmuff|হুডি|জ্যাকেট|সোয়েটার|সুইটার|জাম্পার|টুপি|হাতমোজা|কানঢাকা/;
-  if (!winterTerms.test(text)) return null;
-  if (/শিশু|বাচ্চা|বেবি|কিডস|kids?|child|children|infant|toddler|newborn|baby/.test(text)) return 'kids';
-  if (/মহিলা|নারী|মেয়েদের|মহিলাদের|women|woman|ladies|girls?|female/.test(text)) return 'women';
-  if (/পুরুষ|ছেলেদের|পুরুষদের|men|mens|men's|gents|male|boys?/.test(text)) return 'men';
-  return 'essentials';
-}
-
 function fitSeoTitle(value: string, max = 60): string {
   const title = value.trim();
   return title.length <= max ? title : `${title.slice(0, max - 1).trimEnd()}…`;
@@ -673,21 +663,6 @@ export default function App() {
       return Date.parse(p.flash_ends_at) > nowMs;
     });
   }, [products, toggles.f_s_flash_sale, nowMs]);
-
-  // Existing MM BAZAAR PICKS shelf now prioritizes every in-stock winter-related catalogue item.
-  const curatedProducts = useMemo(() => {
-    const winterItems = products.filter((product) =>
-      getAvailableStock(product) > 0 &&
-      winterProductGroup(product, product.category_id ? categoryMap.get(product.category_id)?.name ?? '' : '') !== null
-    );
-    const score = (product: Product) =>
-      (Number(product.avg_rating) > 0 ? Number(product.avg_rating) * 3 : 0) +
-      Math.log1p(Number(product.review_count) || 0) * 2 +
-      (getDiscountPercent(product) > 0 ? 2 : 0);
-    return [...winterItems].sort((a, b) =>
-      score(b) - score(a) || String(b.created_at || '').localeCompare(String(a.created_at || ''))
-    );
-  }, [products, categoryMap]);
 
   const flashCountdownText = useMemo(
     () =>
@@ -1291,49 +1266,6 @@ export default function App() {
                   >
                     {c.code} · {c.type === 'percent' ? `${c.value}% ছাড়` : `৳${c.value} ছাড়`}
                   </button>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* Curated product shelf: deliberately not labelled best sellers without verified order data. */}
-        {categoryFilter === 'all' && curatedProducts.length > 0 && (
-          <section className="max-w-[1440px] mx-auto px-2 sm:px-4 lg:px-6 pt-2 pb-3">
-            <div className="rounded-2xl border border-[#D4DFD8] dark:border-[#234136] bg-gradient-to-br from-white via-[#F5FAF6] to-[#EAF4EE] dark:from-[#0F211B] dark:via-[#10271F] dark:to-[#153528] p-3 sm:p-5 space-y-3.5">
-              <div className="flex items-end justify-between gap-3 px-0.5">
-                <div className="min-w-0">
-                  <p className="text-[10px] sm:text-xs font-semibold tracking-wider text-[#087F5B] dark:text-[#42C997]">MM BAZAAR PICKS</p>
-                  <h2 className="font-display text-lg sm:text-2xl font-semibold text-[#062F25] dark:text-[#F0F8F3]">
-                    শীতের পোশাক ও প্রয়োজনীয় সামগ্রী
-                  </h2>
-                  <p className="text-[11px] sm:text-xs text-[#5B7266] dark:text-[#98B2A5] mt-0.5">
-                    পুরুষ, মহিলা ও শিশুদের শীতের পোশাকসহ শীতের প্রয়োজনীয় সব পণ্য
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={scrollToCatalog}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#087F5B] dark:text-[#42C997] whitespace-nowrap"
-                >
-                  সব পণ্য <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-1.5 sm:gap-3 lg:gap-4">
-                {curatedProducts.map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                    categoryName={product.category_id ? categoryMap.get(product.category_id)?.name : undefined}
-                    isWishlisted={wishlistIds.includes(product.id)}
-                    showWishlist={toggles.f_s_wishlist}
-                    showBrand={toggles.f_p_brand}
-                    showOldPrice={toggles.f_p_oldprice}
-                    onOpen={openProduct}
-                    onQuickAdd={(p) => addToCart(p)}
-                    onBuyNow={(p) => handleBuyNow(p)}
-                    onToggleWishlist={toggleWishlist}
-                  />
                 ))}
               </div>
             </div>
