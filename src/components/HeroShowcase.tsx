@@ -217,9 +217,9 @@ export function HeroShowcase({
               </button>
             </form>
 
-            {/* Trending Quick Search Tag Pills */}
+            {/* Quick Search Suggestions */}
             <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1 text-xs">
-              <span className="text-[#5B7266] dark:text-[#98B2A5] shrink-0 font-medium">ট্রেন্ডিং:</span>
+              <span className="text-[#5B7266] dark:text-[#98B2A5] shrink-0 font-medium">দ্রুত খুঁজুন:</span>
               {['পাঞ্জাবি', 'ঘড়ি', 'ব্যাগ', 'জুতা', 'সুগন্ধি', 'ছাড়'].map((tag) => (
                 <button
                   key={tag}
