@@ -1880,7 +1880,7 @@ export default function App() {
           setSortMode(sort);
           scrollToCatalog();
         }}
-      />
+      />}
 
       {cartOpen && <CartDrawer
         open={cartOpen}
@@ -1910,7 +1910,7 @@ export default function App() {
         }}
         onPrintReceipt={(receipt) => setActiveReceipt(receipt)}
         onNotify={notify}
-      />
+      />}
 
       {ordersOpen && <OrdersModal
         open={ordersOpen}
@@ -1921,7 +1921,7 @@ export default function App() {
         onClose={() => setOrdersOpen(false)}
         onPrintReceipt={(receipt) => setActiveReceipt(receipt)}
         onNotify={notify}
-      />
+      />}
 
       {accountOpen && <AccountModal
         open={accountOpen}
@@ -1947,7 +1947,7 @@ export default function App() {
         onOpenSupport={() => setSupportOpen(true)}
         onOpenWishlist={() => setWishlistOpen(true)}
         onNotify={notify}
-      />
+      />}
 
       {wishlistOpen && <WishlistDrawer
         open={wishlistOpen}
@@ -1962,7 +1962,7 @@ export default function App() {
           notify('পছন্দের তালিকা খালি করা হয়েছে', 'info');
         }}
         onBrowseCatalog={scrollToCatalog}
-      />
+      />}
 
       {supportOpen && <SupportChatDrawer
         open={supportOpen}
@@ -1977,7 +1977,8 @@ export default function App() {
         }}
         onRequireAuth={() => setAccountOpen(true)}
         onNotify={notify}
-      />
+      />}
+      </Suspense>
 
       {isVoiceListening && (
         <div className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[60] w-[92vw] max-w-md rounded-2xl border border-[#087F5B] bg-[#062F25] text-white shadow-2xl px-4 py-3 flex items-center justify-between gap-3">
@@ -2007,11 +2008,11 @@ export default function App() {
         onDismiss={(id) => setToasts((prev) => prev.filter((t) => t.id !== id))}
       />
 
-      <PrintableReceiptModal
+      {activeReceipt && <PrintableReceiptModal
         receipt={activeReceipt}
         settings={settings}
         onClose={() => setActiveReceipt(null)}
-      />
+      />}
     </div>
   );
 }
