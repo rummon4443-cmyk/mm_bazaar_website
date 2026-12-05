@@ -1,14 +1,20 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
-import {createRoot} from 'react-dom/client';
-import {registerSW} from 'virtual:pwa-register';
+import { createRoot } from 'react-dom/client';
+import { registerSW } from 'virtual:pwa-register';
 import App from './App.tsx';
 import './index.css';
 
-class AppErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
-  state = { hasError: false };
+class AppErrorBoundary extends Component<
+  { children: ReactNode },
+  { hasError: boolean; errorMessage: string }
+> {
+  state = { hasError: false, errorMessage: '' };
 
-  static getDerivedStateFromError() {
-    return { hasError: true };
+  static getDerivedStateFromError(error: Error) {
+    return {
+      hasError: true,
+      errorMessage: error?.message || 'অজানা অ্যাপ ত্রুটি',
+    };
   }
 
   componentDidCatch(error: Error, _info: ErrorInfo) {
@@ -19,9 +25,12 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, { hasError: bo
     if (this.state.hasError) {
       return (
         <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', padding: 24, background: '#FAFAF8', color: '#142B22', fontFamily: 'system-ui, sans-serif', textAlign: 'center' }}>
-          <div>
-            <h1 style={{ fontSize: 22, fontWeight: 700, marginBottom: 8 }}>পেজটি লোড করা যায়নি</h1>
-            <p style={{ fontSize: 14, marginBottom: 18 }}>ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</p>
+          <div style={{ maxWidth: 440 }}>
+            <h1 style={{ fontSize: 22, fontWeight: 700, marginBottom: 8 }}>MM BAZAAR চালু হতে সমস্যা হয়েছে</h1>
+            <p style={{ fontSize: 14, marginBottom: 12 }}>এটি ইন্টারনেট সংযোগের নিশ্চিত ত্রুটি নয়। অ্যাপের ভেতরে একটি সমস্যা হয়েছে।</p>
+            <p style={{ fontSize: 12, marginBottom: 18, padding: 12, borderRadius: 8, background: '#F0ECE5', color: '#7C2D12', overflowWrap: 'anywhere' }}>
+              ত্রুটির বিবরণ: {this.state.errorMessage}
+            </p>
             <button type="button" onClick={() => window.location.reload()} style={{ border: 0, borderRadius: 10, padding: '12px 20px', background: '#062F25', color: '#fff', fontWeight: 600 }}>আবার লোড করুন</button>
           </div>
         </div>
@@ -31,7 +40,7 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, { hasError: bo
   }
 }
 
-registerSW({immediate: true});
+registerSW({ immediate: true });
 
 const root = document.getElementById('root');
 if (root) {
