@@ -94,6 +94,9 @@ export function formatOrderDate(raw?: string | null): string {
 }
 
 const SMART_SEARCH_SYNONYMS: string[][] = [
+  ['শিশু', 'শিশুদের', 'শিশুর', 'বাচ্চা', 'বাচ্চাদের', 'বেবি', 'নবজাতক', 'ছোটদের', 'baby', 'babies', 'child', 'children', 'kid', 'kids', 'toddler', 'infant', 'newborn', 'baccha', 'bachcha', 'shishu', 'sishu'],
+  ['খেলনা', 'খেলনাগুলো', 'toy', 'toys', 'plaything', 'doll', 'puzzle', 'খেলার জিনিস'],
+  ['বেবি কেয়ার', 'শিশুর যত্ন', 'ডায়াপার', 'ডাইপার', 'ন্যাপি', 'ফিডার', 'দুধের বোতল', 'baby care', 'diaper', 'nappy', 'feeder', 'feeding bottle', 'baby bottle', 'stroller', 'প্র্যাম', 'প্রাম', 'car seat', 'baby carrier'],
   ['ঘড়ি', 'ঘড়ি', 'watch', 'watches', 'smartwatch', 'clock', 'timepiece'],
   ['জুতা', 'স্যান্ডেল', 'স্নিকার', 'shoe', 'shoes', 'sandal', 'sandals', 'sneaker', 'footwear', 'boot', 'loafer'],
   ['চশমা', 'সানগ্লাস', 'glass', 'glasses', 'sunglass', 'sunglasses', 'eyewear'],
@@ -104,25 +107,96 @@ const SMART_SEARCH_SYNONYMS: string[][] = [
   ['বিউটি', 'ক্রিম', 'ত্বক', 'মেকআপ', 'লিপস্টিক', 'ফেসওয়াশ', 'beauty', 'skin', 'skincare', 'cream', 'serum', 'cosmetic', 'cosmetics', 'makeup', 'facewash'],
   ['গয়না', 'গয়না', 'গহনা', 'আংটি', 'চুড়ি', 'চুরি', 'নেকলেস', 'jewel', 'jewelry', 'jewellery', 'gold', 'ring', 'necklace', 'bangle', 'earring'],
   ['মোবাইল', 'ফোন', 'ইলেকট্রনিক্স', 'হেডফোন', 'এয়ারবাড', 'চার্জার', 'mobile', 'phone', 'electronic', 'electronics', 'gadget', 'gadgets', 'headphone', 'earbuds', 'airpods', 'charger', 'speaker'],
-  ['খেলনা', 'বাচ্চা', 'toy', 'toys', 'kid', 'kids', 'baby'],
   ['খাতা', 'বই', 'কলম', 'স্টেশনারি', 'stationery', 'book', 'books', 'pen', 'notebook'],
   ['রান্না', 'কিচেন', 'বোতল', 'ফ্লাস্ক', 'kitchen', 'cook', 'cookware', 'utensil', 'bottle', 'flask', 'blender'],
   ['ঘর', 'হোম', 'লাইট', 'ল্যাম্প', 'চাদর', 'home', 'living', 'decor', 'furniture', 'lamp', 'bedsheet', 'textiles'],
   ['খাবার', 'ফুড', 'গ্রোসারি', 'food', 'grocery', 'snack', 'honey', 'tea'],
   ['ব্যায়াম', 'ব্যায়াম', 'স্বাস্থ্য', 'ফিটনেস', 'health', 'fitness', 'gym'],
+  ['কম্পিউটার', 'ল্যাপটপ', 'অফিস', 'computer', 'laptop', 'office', 'keyboard', 'mouse', 'printer'],
+  ['গাড়ি', 'গাড়ি', 'মোটরসাইকেল', 'বাইক', 'কার', 'car', 'vehicle', 'automotive', 'motorcycle', 'bike'],
+  ['পোষা প্রাণী', 'বিড়াল', 'বিড়াল', 'কুকুর', 'pet', 'pets', 'cat', 'dog'],
+  ['ভ্রমণ', 'লাগেজ', 'ট্রাভেল', 'travel', 'luggage', 'suitcase', 'trolley'],
+  ['উপহার', 'গিফট', 'জন্মদিন', 'gift', 'gifts', 'birthday', 'occasion'],
 ];
 
+const SEARCH_STOP_WORDS = new Set([
+  'পণ্য', 'পন্য', 'জিনিস', 'দেখাও', 'দেখান', 'চাই', 'কিনব', 'কিনতে', 'হবে', 'আছে', 'দাম',
+  'product', 'products', 'item', 'items', 'show', 'find', 'search', 'want', 'need', 'buy', 'for', 'the', 'and',
+]);
+
+export function normalizeSearchText(value: string): string {
+  return value
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[ড়ঢ়য়]/g, (char) => ({ 'ড়': 'ড়', 'ঢ়': 'ঢ়', 'য়': 'য়' }[char] || char))
+    .replace(/[০-৯]/g, (digit) => String('০১২৩৪৫৬৭৮৯'.indexOf(digit)))
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export function expandSmartSearchTokens(rawQuery: string): string[] {
-  const normalized = rawQuery.normalize('NFC').trim().toLowerCase();
+  const normalized = normalizeSearchText(rawQuery);
   if (!normalized) return [];
-  const tokens = new Set<string>([normalized]);
+  const queryWords = normalized.split(' ').filter((word) => word.length > 1 && !SEARCH_STOP_WORDS.has(word));
+  const tokens = new Set<string>([normalized, ...queryWords]);
   for (const group of SMART_SEARCH_SYNONYMS) {
-    const normGroup = group.map((item) => item.normalize('NFC').toLowerCase());
-    if (normGroup.some((word) => word.includes(normalized) || (normalized.length >= 2 && normalized.includes(word)))) {
-      for (const word of normGroup) tokens.add(word);
+    const normalizedGroup = group.map(normalizeSearchText);
+    const matched = normalizedGroup.some((term) =>
+      normalized.includes(term) ||
+      term.split(' ').some((part) => part.length > 2 && queryWords.some((word) =>
+        word === part || word.startsWith(part) || part.startsWith(word)
+      ))
+    );
+    if (matched) {
+      for (const term of normalizedGroup) {
+        for (const word of term.split(' ')) {
+          if (word.length > 1) tokens.add(word);
+        }
+      }
     }
   }
   return Array.from(tokens);
+}
+
+export function scoreProductSearch(
+  rawQuery: string,
+  searchableFields: Array<string | null | undefined>
+): number {
+  const query = normalizeSearchText(rawQuery);
+  if (!query) return 1;
+  const haystack = normalizeSearchText(searchableFields.filter(Boolean).join(' '));
+  if (!haystack) return 0;
+
+  let score = haystack.includes(query) ? 30 : 0;
+  const queryWords = query.split(' ').filter((word) => word.length > 1 && !SEARCH_STOP_WORDS.has(word));
+  const expanded = expandSmartSearchTokens(query).filter((word) => !SEARCH_STOP_WORDS.has(word));
+  const haystackWords = new Set(haystack.split(' '));
+
+  for (const word of queryWords) {
+    if (haystack.includes(word)) score += 8;
+    else if ([...haystackWords].some((candidate) => candidate.startsWith(word) || (word.length >= 4 && word.startsWith(candidate)))) score += 4;
+  }
+
+  const synonymGroups = SMART_SEARCH_SYNONYMS.filter((group) =>
+    group.some((term) => expanded.includes(normalizeSearchText(term)))
+  );
+  for (const group of synonymGroups) {
+    const found = group.some((term) => {
+      const normalized = normalizeSearchText(term);
+      return normalized.length > 1 && (haystack.includes(normalized) || normalized.split(' ').some((part) => haystackWords.has(part)));
+    });
+    if (found) score += 12;
+  }
+
+  if (score === 0) {
+    const compactQuery = query.replace(/\s/g, '');
+    const compactHaystack = haystack.replace(/\s/g, '');
+    if (compactQuery.length >= 4 && compactHaystack.includes(compactQuery.slice(0, Math.max(3, compactQuery.length - 1)))) {
+      score = 2;
+    }
+  }
+  return score;
 }
 
 const CATEGORY_BN_MAP: Record<string, string> = {
