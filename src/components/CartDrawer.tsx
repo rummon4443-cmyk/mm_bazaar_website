@@ -196,6 +196,10 @@ export function CartDrawer({
 
   const handleSubmitOrder = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (paymentMethods.length === 0) {
+      onNotify('দোকানে বর্তমানে কোনো পেমেন্ট পদ্ধতি চালু নেই। WhatsApp-এ অর্ডার পাঠান অথবা পরে চেষ্টা করুন।', 'error');
+      return;
+    }
     const cleanPhone = phone.replace(/\D/g, '');
     if (!name.trim()) {
       onNotify('আপনার নাম লিখুন', 'error');
@@ -906,7 +910,7 @@ export function CartDrawer({
                 </button>
                 <p className="flex items-center justify-center gap-1.5 text-[11px] text-[#5B7266] dark:text-[#98B2A5]">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#087F5B] dark:text-[#42C997]" />
-                  <span>নিরাপদ অর্ডার ও ৩ দিনের সহজ রিটার্ন</span>
+                  <span>অর্ডার কনফার্ম করার আগে সব তথ্য যাচাই করুন</span>
                 </p>
               </div>
             ) : (
@@ -914,10 +918,10 @@ export function CartDrawer({
                 <button
                   type="submit"
                   form="mm-checkout-form"
-                  disabled={submittingOrder}
+                  disabled={submittingOrder || paymentMethods.length === 0}
                   className="w-full py-3.5 px-5 min-h-[46px] rounded-xl bg-[#062F25] dark:bg-[#087F5B] text-white font-semibold text-sm hover:bg-[#084436] dark:hover:bg-[#099268] disabled:opacity-50 transition-colors"
                 >
-                  {submittingOrder ? 'অর্ডার সম্পন্ন হচ্ছে...' : 'অর্ডার কনফার্ম করুন'}
+                  {submittingOrder ? 'অর্ডার সম্পন্ন হচ্ছে...' : paymentMethods.length === 0 ? 'পেমেন্ট পদ্ধতি বন্ধ আছে' : 'অর্ডার কনফার্ম করুন'}
                 </button>
                 {toggles.f_s_wa_checkout && waCheckoutHref && (
                   <a
