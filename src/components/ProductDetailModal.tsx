@@ -110,6 +110,12 @@ export function ProductDetailModal({
     };
   }, [product, sizes, colors]);
 
+  useEffect(() => {
+    if (!product) return;
+    const available = getAvailableStock(product, selectedSize, selectedColor);
+    setQty((current) => Math.min(Math.max(1, available), current));
+  }, [product, selectedSize, selectedColor]);
+
   if (!product) return null;
 
   const stock = getAvailableStock(product, selectedSize, selectedColor);
