@@ -41,6 +41,7 @@ interface CartDrawerProps {
   onClearCart?: () => void;
   onBrowseCatalog?: () => void;
   onOrderSuccess: (orderId: string, accessToken?: string) => void;
+  onCheckoutStarted?: (lines: CartLine[]) => void;
   onRequireAuth: () => void;
   onOpenOrders: () => void;
   onPrintReceipt?: (receipt: ReceiptData) => void;
@@ -62,6 +63,7 @@ export function CartDrawer({
   onClearCart,
   onBrowseCatalog,
   onOrderSuccess,
+  onCheckoutStarted,
   onRequireAuth,
   onOpenOrders,
   onPrintReceipt,
@@ -188,6 +190,7 @@ export function CartDrawer({
       onNotify(`ন্যূনতম অর্ডার ৳${formatMoney(settings.min_order)}`, 'error');
       return;
     }
+    onCheckoutStarted?.(lines);
     setStep('checkout');
   };
 
