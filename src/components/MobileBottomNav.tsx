@@ -47,7 +47,9 @@ export function MobileBottomNav({
             key={item.id}
             type="button"
             onClick={item.onClick}
-            className={`relative flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors ${
+            aria-current={active ? "page" : undefined}
+            aria-label={`${item.label}${item.count > 0 ? `, ${item.count}টি` : ""}`}
+            className={`relative focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#087F5B] flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors ${
               active
                 ? 'text-[#087F5B] dark:text-[#42C997]'
                 : 'text-[#5B7266] dark:text-[#98B2A5]'
