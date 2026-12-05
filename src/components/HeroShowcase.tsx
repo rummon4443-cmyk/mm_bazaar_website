@@ -79,11 +79,11 @@ export function HeroShowcase({
   const adminOffers = [
     {
       icon: Truck,
-      title: settings.offer1_title || 'ফ্রি ডেলিভারি',
+      title: settings.offer1_title || (settings.free_delivery_threshold > 0 ? 'ফ্রি ডেলিভারি' : 'ডেলিভারি চার্জ'),
       sub:
         settings.free_delivery_threshold > 0
           ? `৳${settings.free_delivery_threshold}+ অর্ডারে ফ্রি`
-          : settings.offer1_sub || '৳৩০০০+ অর্ডারে',
+          : settings.offer1_sub || `ঢাকায় ৳${settings.del_in} · বাইরে ৳${settings.del_out}`,
       action: onBrowseCatalog,
     },
     {
