@@ -1557,7 +1557,8 @@ export default function App() {
             <button
               type="button"
               onClick={() => setCategoryFilter('all')}
-              className={`px-3.5 py-2 min-h-[40px] rounded-xl text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 tabular-nums ${
+              aria-pressed={categoryFilter === 'all'}
+              className={`px-3.5 py-2 min-h-[40px] rounded-xl text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 tabular-nums focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087F5B] ${
                 categoryFilter === 'all'
                   ? 'bg-[#062F25] text-white dark:bg-[#087F5B]'
                   : 'bg-white dark:bg-[#0F211B] border border-[#E2E8E4] dark:border-[#234136] text-[#425A4F] dark:text-[#B4C9BE] hover:text-[#062F25] dark:hover:text-white'
@@ -1570,7 +1571,8 @@ export default function App() {
                 key={cat.id}
                 type="button"
                 onClick={() => setCategoryFilter(cat.id)}
-                className={`inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] rounded-xl text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 tabular-nums ${
+                aria-pressed={categoryFilter === cat.id}
+                className={`inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] rounded-xl text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 tabular-nums focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087F5B] ${
                   categoryFilter === cat.id
                     ? 'bg-[#062F25] text-white dark:bg-[#087F5B]'
                     : 'bg-white dark:bg-[#0F211B] border border-[#E2E8E4] dark:border-[#234136] text-[#425A4F] dark:text-[#B4C9BE] hover:text-[#062F25] dark:hover:text-white'
