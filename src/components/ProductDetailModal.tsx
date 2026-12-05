@@ -179,7 +179,7 @@ export function ProductDetailModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-6">
       <div className="fixed inset-0 bg-black/55 backdrop-blur-xs" onClick={onClose} />
 
-      <div className="relative w-full max-w-5xl max-h-[100dvh] sm:max-h-[90vh] bg-white dark:bg-[#0F211B] sm:rounded-2xl border border-[#E2E8E4] dark:border-[#234136] shadow-2xl overflow-y-auto flex flex-col">
+      <div role="dialog" aria-modal="true" aria-labelledby="mm-product-detail-title" className="relative w-full max-w-5xl max-h-[100dvh] sm:max-h-[90vh] bg-white dark:bg-[#0F211B] sm:rounded-2xl border border-[#E2E8E4] dark:border-[#234136] shadow-2xl overflow-y-auto flex flex-col">
         {/* Top Modal Header */}
         <div className="sticky top-0 z-20 flex items-center justify-between gap-4 px-5 sm:px-8 py-4 border-b border-[#E2E8E4] dark:border-[#234136] bg-white/95 dark:bg-[#0F211B]/95 backdrop-blur-md">
           <div className="min-w-0 text-xs sm:text-sm text-[#5B7266] dark:text-[#98B2A5] truncate">
@@ -205,6 +205,7 @@ export function ProductDetailModal({
                     : 'border-[#E2E8E4] dark:border-[#234136] text-[#142B22] dark:text-[#F0F8F3] hover:bg-[#F3F7F5] dark:hover:bg-[#173229]'
                 }`}
                 aria-label="পছন্দের তালিকা"
+                aria-pressed={isWishlisted}
               >
                 <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-current' : ''}`} />
               </button>
@@ -251,6 +252,8 @@ export function ProductDetailModal({
                     key={url}
                     type="button"
                     onClick={() => setSelectedImageIdx(idx)}
+                    aria-pressed={idx === selectedImageIdx}
+                    aria-label={`${product.title} ছবি ${idx + 1}`}
                     className={`relative w-16 h-16 rounded-xl overflow-hidden border shrink-0 bg-[#F8FAF8] dark:bg-[#10251E] transition-all ${
                       idx === selectedImageIdx
                         ? 'border-[#087F5B] dark:border-[#42C997] ring-2 ring-[#087F5B]/25'
@@ -269,7 +272,7 @@ export function ProductDetailModal({
           {/* Right Contiguous Purchase Module */}
           <div className="lg:col-span-6 space-y-6">
             <div>
-              <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#062F25] dark:text-[#F0F8F3] leading-snug [text-wrap:balance]">
+              <h2 id="mm-product-detail-title" className="font-display text-2xl sm:text-3xl font-semibold text-[#062F25] dark:text-[#F0F8F3] leading-snug [text-wrap:balance]">
                 {product.title}
               </h2>
 
@@ -374,7 +377,7 @@ export function ProductDetailModal({
                 >
                   <Minus className="w-4 h-4" />
                 </button>
-                <span className="w-10 text-center text-sm font-semibold tabular-nums">
+                <span aria-live="polite" aria-atomic="true" className="w-10 text-center text-sm font-semibold tabular-nums">
                   {qty}
                 </span>
                 <button
@@ -612,7 +615,7 @@ export function ProductDetailModal({
 
       {/* Lightbox Zoom Overlay */}
       {zoomOpen && gallery.length > 0 && (
-        <div className="fixed inset-0 z-[60] bg-black/90 flex items-center justify-center p-4">
+        <div role="dialog" aria-modal="true" aria-label="পণ্যের ছবি বড় করে দেখুন" className="fixed inset-0 z-[60] bg-black/90 flex items-center justify-center p-4">
           <button
             type="button"
             onClick={() => setZoomOpen(false)}
