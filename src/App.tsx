@@ -88,6 +88,14 @@ function categorySlug(name: string): string {
     .replace(/^-|-$/g, '');
 }
 
+function productSlug(name: string): string {
+  return categorySlug(name) || 'item';
+}
+
+function productPath(product: Product): string {
+  return `/product/${encodeURIComponent(product.id)}/${productSlug(product.title)}/`;
+}
+
 export default function App() {
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     try {
@@ -193,6 +201,7 @@ export default function App() {
 
   const catalogSectionRef = useRef<HTMLElement | null>(null);
   const categoryRouteSyncReady = useRef(false);
+  const productReturnPathRef = useRef('/');
 
   const notify = useCallback((text: string, tone: 'info' | 'success' | 'error' = 'info') => {
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -325,24 +334,55 @@ export default function App() {
     refreshProfile();
   }, [loadStore, refreshProfile]);
 
-  // Open product and record Recently Viewed
+  // Open product with a shareable, crawlable product URL.
   const openProduct = useCallback((product: Product) => {
+    const currentPath = window.location.pathname;
+    const isProductPath = currentPath.startsWith('/product/');
+    if (!isProductPath) productReturnPathRef.current = currentPath + window.location.search;
+    const nextPath = productPath(product);
+    if (currentPath !== nextPath) {
+      if (isProductPath) window.history.replaceState(null, '', nextPath);
+      else window.history.pushState(null, '', nextPath);
+    }
     setActiveProduct(product);
     setRecentProductIds((prev) =>
       [product.id, ...prev.filter((id) => id !== product.id)].slice(0, 6)
     );
   }, []);
 
-  // Deep link (?p=productId)
+  // Resolve direct product URLs and retain legacy ?p= links.
   useEffect(() => {
     if (products.length === 0) return;
+    const match = window.location.pathname.match(/^\\/product\\/([^/]+)(?:\\/[^/]+)?\\/?$/);
     const params = new URLSearchParams(window.location.search);
-    const pid = params.get('p');
+    let pid: string | null = null;
+    if (match) {
+      try { pid = decodeURIComponent(match[1]); } catch { pid = match[1]; }
+    } else {
+      pid = params.get('p');
+    }
     if (pid) {
       const found = products.find((p) => p.id === pid);
       if (found) openProduct(found);
     }
   }, [products, openProduct]);
+
+  // Keep the product modal in sync with browser Back/Forward navigation.
+  useEffect(() => {
+    const onPopState = () => {
+      const match = window.location.pathname.match(/^\\/product\\/([^/]+)(?:\\/[^/]+)?\\/?$/);
+      if (!match) {
+        setActiveProduct(null);
+        return;
+      }
+      let pid = match[1];
+      try { pid = decodeURIComponent(pid); } catch { /* keep raw id */ }
+      const found = products.find((p) => p.id === pid);
+      setActiveProduct(found ?? null);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [products]);
 
   // Keep category landing pages distinct in search metadata and canonical URLs.
   useEffect(() => {
@@ -379,6 +419,94 @@ export default function App() {
     const ogDescription = document.querySelector<HTMLMetaElement>('meta[property="og:description"]');
     if (ogDescription) ogDescription.content = description;
   }, [categoryFilter, categoryMap, settings.seo_title, settings.seo_desc, settings.store_name, settings.tagline, settings.store_tagline]);
+
+  // Product-specific SEO metadata and Product structured data.
+  useEffect(() => {
+    const product = activeProduct;
+    const schemaId = 'mmb-product-jsonld';
+    let schema = document.getElementById(schemaId) as HTMLScriptElement | null;
+
+    if (!product) {
+      schema?.remove();
+      return;
+    }
+
+    const categoryName = product.category_id ? categoryMap.get(product.category_id)?.name : '';
+    const title = `${product.title} | দাম ও বিস্তারিত | MM BAZAAR`;
+    const cleanDescription = (product.description || '')
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/\\s+/g, ' ')
+      .trim();
+    const description = (cleanDescription || `${product.title} MM BAZAAR-এ দেখুন। দাম, স্টক ও অর্ডারের তথ্যসহ বাংলাদেশে অনলাইন শপিং।`).slice(0, 160);
+    const canonicalUrl = `https://mm-bazaar.web.app${productPath(product)}`;
+
+    document.title = title;
+    let descriptionTag = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    if (!descriptionTag) {
+      descriptionTag = document.createElement('meta');
+      descriptionTag.name = 'description';
+      document.head.appendChild(descriptionTag);
+    }
+    descriptionTag.content = description;
+
+    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = canonicalUrl;
+
+    const setMeta = (selector: string, attribute: string, value: string) => {
+      let tag = document.querySelector<HTMLMetaElement>(selector);
+      if (!tag) {
+        tag = document.createElement('meta');
+        tag.setAttribute(attribute, selector.includes('property=') ? selector.match(/property="([^"]+)"/)?.[1] || '' : selector.match(/name="([^"]+)"/)?.[1] || '');
+        document.head.appendChild(tag);
+      }
+      tag.content = value;
+    };
+    setMeta('meta[property="og:title"]', 'property', title);
+    setMeta('meta[property="og:description"]', 'property', description);
+    setMeta('meta[property="og:url"]', 'property', canonicalUrl);
+    if (product.image_url?.trim()) setMeta('meta[property="og:image"]', 'property', product.image_url.trim());
+
+    const structuredData: Record<string, unknown> = {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: product.title,
+      description,
+      sku: product.id,
+      url: canonicalUrl,
+      category: categoryName || undefined,
+      image: product.image_url?.trim() || undefined,
+      brand: product.brand?.trim() ? { '@type': 'Brand', name: product.brand.trim() } : undefined,
+      offers: {
+        '@type': 'Offer',
+        url: canonicalUrl,
+        priceCurrency: 'BDT',
+        price: Number(product.price).toFixed(2),
+        availability: Number(product.stock || 0) > 0
+          ? 'https://schema.org/InStock'
+          : 'https://schema.org/OutOfStock',
+        itemCondition: 'https://schema.org/NewCondition'
+      }
+    };
+    if (Number(product.avg_rating) > 0 && Number(product.review_count) > 0) {
+      structuredData.aggregateRating = {
+        '@type': 'AggregateRating',
+        ratingValue: Number(product.avg_rating).toFixed(1),
+        reviewCount: Number(product.review_count)
+      };
+    }
+    if (!schema) {
+      schema = document.createElement('script');
+      schema.id = schemaId;
+      schema.type = 'application/ld+json';
+      document.head.appendChild(schema);
+    }
+    schema.textContent = JSON.stringify(structuredData);
+  }, [activeProduct, categoryMap]);
 
   // Supabase Realtime WebSocket subscription
   useEffect(() => {
@@ -1696,7 +1824,10 @@ export default function App() {
         userName={userProfile?.name}
         deliveryIn={settings.del_in}
         deliveryOut={settings.del_out}
-        onClose={() => setActiveProduct(null)}
+        onClose={() => {
+          window.history.replaceState(null, '', productReturnPathRef.current || '/');
+          setActiveProduct(null);
+        }}
         onSelectProduct={openProduct}
         onAddToCart={(p, s, c, q) => {
           addToCart(p, s, c, q);
