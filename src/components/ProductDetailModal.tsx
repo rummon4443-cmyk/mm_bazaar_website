@@ -428,7 +428,7 @@ export function ProductDetailModal({
 
             <div className="grid grid-cols-3 gap-2 rounded-xl border border-[#E8EEEA] dark:border-[#1E3A2F] bg-[#FAFCFB] dark:bg-[#12261F] p-3 text-center text-[11px] text-[#425A4F] dark:text-[#B4C9BE]">
               <div>
-                <p className="font-semibold text-[#062F25] dark:text-[#42C997]">দ্রুত ডেলিভারি</p>
+                <p className="font-semibold text-[#062F25] dark:text-[#42C997]">ডেলিভারি চার্জ</p>
                 <p className="mt-0.5 tabular-nums">ঢাকা ৳{deliveryIn} · বাইরে ৳{deliveryOut}</p>
               </div>
               <div className="border-x border-[#E2E8E4] dark:border-[#234136] px-1">
@@ -437,7 +437,7 @@ export function ProductDetailModal({
               </div>
               <div>
                 <p className="font-semibold text-[#062F25] dark:text-[#42C997]">নিরাপদ পেমেন্ট</p>
-                <p className="mt-0.5">ক্যাশ অন ডেলিভারি</p>
+                <p className="mt-0.5">চেকআউটে উপলব্ধ পেমেন্ট পদ্ধতি দেখুন</p>
               </div>
             </div>
 
