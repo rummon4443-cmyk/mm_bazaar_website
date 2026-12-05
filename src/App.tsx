@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   ArrowUp,
@@ -55,18 +55,19 @@ import {
 import { Header } from './components/Header';
 import { HeroShowcase } from './components/HeroShowcase';
 import { ProductCard } from './components/ProductCard';
-import { ProductDetailModal } from './components/ProductDetailModal';
-import { CartDrawer } from './components/CartDrawer';
-import { OrdersModal } from './components/OrdersModal';
-import { AccountModal } from './components/AccountModal';
-import { WishlistDrawer } from './components/WishlistDrawer';
-import { SupportChatDrawer } from './components/SupportChatDrawer';
-import { CategoryExplorerModal } from './components/CategoryExplorerModal';
+const ProductDetailModal = lazy(() => import('./components/ProductDetailModal').then((m) => ({ default: m.ProductDetailModal })));
+const CartDrawer = lazy(() => import('./components/CartDrawer').then((m) => ({ default: m.CartDrawer })));
+const OrdersModal = lazy(() => import('./components/OrdersModal').then((m) => ({ default: m.OrdersModal })));
+const AccountModal = lazy(() => import('./components/AccountModal').then((m) => ({ default: m.AccountModal })));
+const WishlistDrawer = lazy(() => import('./components/WishlistDrawer').then((m) => ({ default: m.WishlistDrawer })));
+const SupportChatDrawer = lazy(() => import('./components/SupportChatDrawer').then((m) => ({ default: m.SupportChatDrawer })));
+const CategoryExplorerModal = lazy(() => import('./components/CategoryExplorerModal').then((m) => ({ default: m.CategoryExplorerModal })));
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { Footer } from './components/Footer';
 import { ToastContainer } from './components/Toast';
 import { SafeImage } from './components/SafeImage';
-import { PrintableReceiptModal, type ReceiptData } from './components/PrintableReceiptModal';
+import type { ReceiptData } from './components/PrintableReceiptModal';
+const PrintableReceiptModal = lazy(() => import('./components/PrintableReceiptModal').then((m) => ({ default: m.PrintableReceiptModal })));
 import { useVoiceSearch } from './hooks/useVoiceSearch';
 import { useOnlineStatus } from './hooks/useOnlineStatus';
 
@@ -1580,8 +1581,8 @@ export default function App() {
                   <ProductCard
                     key={product.id}
                     product={product}
-                    imageLoading={index < 4 ? 'eager' : 'lazy'}
-                    imageFetchPriority={index < 2 ? 'high' : 'auto'}
+                    imageLoading={categoryFilter !== 'all' && index === 0 ? 'eager' : 'lazy'}
+                    imageFetchPriority={categoryFilter !== 'all' && index === 0 ? 'high' : 'auto'}
                     categoryName={
                       product.category_id ? categoryMap.get(product.category_id)?.name : undefined
                     }
@@ -1832,8 +1833,9 @@ export default function App() {
         onProfile={() => setAccountOpen(true)}
       />
 
-      {/* Drawers & Modals */}
-      <ProductDetailModal
+      {/* Drawers & Modals: load non-critical UI only when opened */}
+      <Suspense fallback={null}>
+      {activeProduct && <ProductDetailModal
         product={activeProduct}
         categoryName={
           activeProduct?.category_id ? categoryMap.get(activeProduct.category_id)?.name : undefined
@@ -1856,9 +1858,9 @@ export default function App() {
         onBuyNow={handleBuyNow}
         onToggleWishlist={toggleWishlist}
         onNotify={notify}
-      />
+      />}
 
-      <CategoryExplorerModal
+      {catalogModalOpen && <CategoryExplorerModal
         open={catalogModalOpen}
         categories={categories}
         products={products}
@@ -1880,7 +1882,7 @@ export default function App() {
         }}
       />
 
-      <CartDrawer
+      {cartOpen && <CartDrawer
         open={cartOpen}
         initialStep={cartInitialStep}
         lines={cartLines}
@@ -1910,7 +1912,7 @@ export default function App() {
         onNotify={notify}
       />
 
-      <OrdersModal
+      {ordersOpen && <OrdersModal
         open={ordersOpen}
         initialTab={ordersTab}
         userId={authUser.userId}
@@ -1921,7 +1923,7 @@ export default function App() {
         onNotify={notify}
       />
 
-      <AccountModal
+      {accountOpen && <AccountModal
         open={accountOpen}
         userId={authUser.userId}
         email={authUser.email}
@@ -1947,7 +1949,7 @@ export default function App() {
         onNotify={notify}
       />
 
-      <WishlistDrawer
+      {wishlistOpen && <WishlistDrawer
         open={wishlistOpen}
         products={wishlistProducts}
         onClose={() => setWishlistOpen(false)}
@@ -1962,7 +1964,7 @@ export default function App() {
         onBrowseCatalog={scrollToCatalog}
       />
 
-      <SupportChatDrawer
+      {supportOpen && <SupportChatDrawer
         open={supportOpen}
         userId={authUser.userId}
         email={authUser.email}
