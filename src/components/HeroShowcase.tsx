@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import type { Banner, Product, StoreSettings } from '../types/store';
 import { SafeImage } from './SafeImage';
-import { formatMoney, scoreProductSearch } from '../utils/format';
+import { formatMoney, getAvailableStock, scoreProductSearch } from '../utils/format';
 import heroFlagshipImage from '../assets/images/mm_hero_flagship_1796283502509.jpg';
 
 interface HeroShowcaseProps {
@@ -117,7 +117,7 @@ export function HeroShowcase({
         product,
         score: scoreProductSearch(searchQuery, [product.title, product.brand, product.description]),
       }))
-      .filter((match) => match.score > 0)
+      .filter((match) => match.score > 0 && getAvailableStock(match.product) > 0)
       .sort((a, b) => b.score - a.score)
       .slice(0, 4)
       .map((match) => match.product);
