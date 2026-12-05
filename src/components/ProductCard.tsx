@@ -16,6 +16,8 @@ interface ProductCardProps {
   showWishlist: boolean;
   showBrand: boolean;
   showOldPrice: boolean;
+  imageLoading?: 'eager' | 'lazy';
+  imageFetchPriority?: 'high' | 'low' | 'auto';
   onOpen: (product: Product) => void;
   onQuickAdd: (product: Product) => void;
   onBuyNow: (product: Product) => void;
@@ -29,6 +31,8 @@ export function ProductCard({
   showWishlist,
   showBrand,
   showOldPrice,
+  imageLoading = 'lazy',
+  imageFetchPriority = 'auto',
   onOpen,
   onQuickAdd,
   onBuyNow,
@@ -57,6 +61,8 @@ export function ProductCard({
           <SafeImage
             src={product.image_url}
             alt={product.title}
+            loading={imageLoading}
+            fetchPriority={imageFetchPriority}
             className="w-full h-full object-contain object-center transition-transform duration-300 group-hover:scale-[1.03]"
           />
         </button>
