@@ -695,6 +695,7 @@ export function CartDrawer({
                 <button
                   type="button"
                   onClick={() => setZone('in')}
+                  aria-pressed={zone === 'in'}
                   className={`p-2.5 rounded-xl border text-left transition-colors ${
                     zone === 'in'
                       ? 'border-[#062F25] bg-[#062F25] text-white dark:border-[#42C997] dark:bg-[#087F5B]'
@@ -707,6 +708,7 @@ export function CartDrawer({
                 <button
                   type="button"
                   onClick={() => setZone('out')}
+                  aria-pressed={zone === 'out'}
                   className={`p-2.5 rounded-xl border text-left transition-colors ${
                     zone === 'out'
                       ? 'border-[#062F25] bg-[#062F25] text-white dark:border-[#42C997] dark:bg-[#087F5B]'
@@ -726,11 +728,13 @@ export function CartDrawer({
               className="rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] p-4 space-y-3.5"
             >
               <div>
-                <label className="block text-xs font-semibold text-[#425A4F] dark:text-[#B4C9BE] mb-1">
+                <label htmlFor="mm-checkout-name" className="block text-xs font-semibold text-[#425A4F] dark:text-[#B4C9BE] mb-1">
                   আপনার নাম *
                 </label>
                 <input
+                  id="mm-checkout-name"
                   type="text"
+                  autoComplete="name"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -740,10 +744,11 @@ export function CartDrawer({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#425A4F] dark:text-[#B4C9BE] mb-1">
+                <label htmlFor="mm-checkout-phone" className="block text-xs font-semibold text-[#425A4F] dark:text-[#B4C9BE] mb-1">
                   মোবাইল নম্বর *
                 </label>
                 <input
+                  id="mm-checkout-phone"
                   type="tel"
                   inputMode="numeric"
                   autoComplete="tel-national"
@@ -757,10 +762,12 @@ export function CartDrawer({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#425A4F] dark:text-[#B4C9BE] mb-1">
+                <label htmlFor="mm-checkout-address" className="block text-xs font-semibold text-[#425A4F] dark:text-[#B4C9BE] mb-1">
                   ডেলিভারি ঠিকানা *
                 </label>
                 <textarea
+                  id="mm-checkout-address"
+                  autoComplete="street-address"
                   required
                   rows={2}
                   value={address}
@@ -771,10 +778,11 @@ export function CartDrawer({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#425A4F] dark:text-[#B4C9BE] mb-1">
+                <label htmlFor="mm-checkout-notes" className="block text-xs font-semibold text-[#425A4F] dark:text-[#B4C9BE] mb-1">
                   অর্ডার নোট (ঐচ্ছিক)
                 </label>
                 <input
+                  id="mm-checkout-notes"
                   type="text"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
@@ -825,6 +833,7 @@ export function CartDrawer({
                       key={m.id}
                       type="button"
                       onClick={() => setPaymentMethod(m.id)}
+                      aria-pressed={paymentMethod === m.id}
                       className={`py-2.5 px-3 rounded-xl border text-xs font-semibold transition-colors ${
                         paymentMethod === m.id
                           ? 'border-[#062F25] bg-[#062F25] text-white dark:border-[#42C997] dark:bg-[#087F5B]'
@@ -863,8 +872,13 @@ export function CartDrawer({
                       কপি
                     </button>
                   </div>
+                  <label htmlFor="mm-checkout-trxid" className="block text-[11px] font-semibold text-[#425A4F] dark:text-[#B4C9BE]">
+                    পেমেন্ট TrxID *
+                  </label>
                   <input
+                    id="mm-checkout-trxid"
                     type="text"
+                    autoComplete="off"
                     required
                     value={trxId}
                     onChange={(e) => setTrxId(e.target.value)}
