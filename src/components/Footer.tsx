@@ -93,7 +93,7 @@ export function Footer({ settings, onOpenTrack, onOpenAccount }: FooterProps) {
                     onClick={() =>
                       setPolicyModal({
                         title: 'রিটার্ন ও রিফান্ড পলিসি',
-                        body: settings.policy_return || 'পণ্য হাতে পাওয়ার ৩ দিনের মধ্যে রিটার্ন আবেদন করা যাবে।',
+                        body: settings.policy_return || 'রিটার্নের যোগ্যতা ও প্রক্রিয়া জানতে আমাদের সাথে যোগাযোগ করুন।',
                       })
                     }
                     className="hover:text-[#087F5B] dark:hover:text-[#42C997]"
