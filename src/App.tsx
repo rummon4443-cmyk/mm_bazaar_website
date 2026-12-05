@@ -124,6 +124,7 @@ export default function App() {
   });
 
   const [settings, setSettings] = useState<StoreSettings>(DEFAULT_SETTINGS);
+  const lastTrackedPageRef = useRef('');
   const [toggles, setToggles] = useState<FeatureToggles>(DEFAULT_TOGGLES);
   const [categories, setCategories] = useState<Category[]>([]);
   const [banners, setBanners] = useState<Banner[]>([]);
@@ -357,6 +358,18 @@ export default function App() {
     loadStore();
     refreshProfile();
   }, [loadStore, refreshProfile]);
+
+  // Track each distinct SPA page location once, including product and category navigation.
+  useEffect(() => {
+    const pageLocation = window.location.pathname + window.location.search;
+    if (lastTrackedPageRef.current === pageLocation) return;
+    lastTrackedPageRef.current = pageLocation;
+    trackStoreEvent('page_view', {
+      page_location: window.location.href,
+      page_path: pageLocation,
+      page_title: document.title,
+    });
+  }, [activeProduct?.id, categoryFilter]);
 
   // Open product with a shareable, crawlable product URL.
   const openProduct = useCallback((product: Product) => {
