@@ -95,6 +95,11 @@ function productSlug(name: string): string {
     .replace(/^-|-$/g, '') || 'item';
 }
 
+function fitSeoTitle(value: string, max = 60): string {
+  const title = value.trim();
+  return title.length <= max ? title : `${title.slice(0, max - 1).trimEnd()}…`;
+}
+
 function productPath(product: Product): string {
   return `/product/${encodeURIComponent(product.id)}/${productSlug(product.title)}/`;
 }
@@ -391,9 +396,9 @@ export default function App() {
   useEffect(() => {
     const category = categoryFilter === 'all' ? null : categoryMap.get(categoryFilter) ?? null;
     const storeTitle = settings.seo_title?.trim() || settings.store_name?.trim() || 'MM BAZAAR';
-    const title = category
+    const title = fitSeoTitle(category
       ? `MM BAZAAR | ${localizeCategoryName(category.name)} | বাংলাদেশের অনলাইন শপ`
-      : `${storeTitle} — ${settings.tagline?.trim() || settings.store_tagline?.trim() || 'আপনার বিশ্বস্ত অনলাইন শপ'}`;
+      : `${storeTitle} — ${settings.tagline?.trim() || settings.store_tagline?.trim() || 'আপনার বিশ্বস্ত অনলাইন শপ'}`);
     const description = category
       ? `${localizeCategoryName(category.name)} ক্যাটাগরির পণ্য MM BAZAAR-এ দেখুন। বাংলাদেশে অনলাইন শপিং, পণ্যের বিস্তারিত, দাম ও অর্ডারের সুবিধা এক জায়গায়।`
       : settings.seo_desc?.trim() || 'MM BAZAAR বাংলাদেশের অনলাইন শপ ও অনলাইন মার্কেটপ্লেস।';
@@ -437,12 +442,14 @@ export default function App() {
     }
 
     const categoryName = product.category_id ? categoryMap.get(product.category_id)?.name : '';
-    const title = `${product.title} | দাম ও বিস্তারিত | MM BAZAAR`;
+    const title = fitSeoTitle(`${product.title} | MM BAZAAR`);
     const cleanDescription = (product.description || '')
       .replace(/<[^>]*>/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
-    const description = (cleanDescription || `${product.title} MM BAZAAR-এ দেখুন। দাম, স্টক ও অর্ডারের তথ্যসহ বাংলাদেশে অনলাইন শপিং।`).slice(0, 160);
+    const description = (cleanDescription
+      ? `${product.title}। ${cleanDescription}`
+      : `${product.title} MM BAZAAR-এ দেখুন। দাম, স্টক ও অর্ডারের তথ্যসহ বাংলাদেশে অনলাইন শপিং।`).slice(0, 160);
     const canonicalUrl = `https://mm-bazaar.web.app${productPath(product)}`;
 
     document.title = title;
