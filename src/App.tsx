@@ -442,7 +442,17 @@ export default function App() {
     }
 
     const categoryName = product.category_id ? categoryMap.get(product.category_id)?.name : '';
-    const title = fitSeoTitle(`${product.title} | MM BAZAAR`);
+    const sameTitleProducts = products.filter((item) =>
+      item.id !== product.id && item.title.trim().toLowerCase() === product.title.trim().toLowerCase()
+    );
+    const titleParts = [product.title];
+    if (sameTitleProducts.length > 0) {
+      titleParts.push(`৳${Number(product.price).toLocaleString('en-BD')}`);
+      if (sameTitleProducts.some((item) => Number(item.price) === Number(product.price))) {
+        titleParts.push(product.id.slice(0, 4));
+      }
+    }
+    const title = fitSeoTitle(`${titleParts.join(' | ')} | MM BAZAAR`);
     const cleanDescription = (product.description || '')
       .replace(/<[^>]*>/g, ' ')
       .replace(/\s+/g, ' ')
@@ -518,7 +528,7 @@ export default function App() {
       document.head.appendChild(schema);
     }
     schema.textContent = JSON.stringify(structuredData);
-  }, [activeProduct, categoryMap]);
+  }, [activeProduct, categoryMap, products]);
 
   // Supabase Realtime WebSocket subscription
   useEffect(() => {
