@@ -72,7 +72,7 @@ export function PrintableReceiptModal({
         </div>
 
         <div className="no-print relative z-10 flex items-center justify-between px-5 py-3.5 border-b border-[#E2E8E4] bg-[#FAFAF8]">
-          <span className="text-sm font-semibold text-[#062F25]">
+          <span id="mm-receipt-dialog-title" className="text-sm font-semibold text-[#062F25]">
             অর্ডার ইনভয়েস #{shortId}
           </span>
           <div className="flex items-center gap-2">
