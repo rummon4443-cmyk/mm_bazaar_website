@@ -399,6 +399,12 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, [products]);
 
+  const categoryMap = useMemo(() => {
+    const map = new Map<string, Category>();
+    for (const c of categories) map.set(c.id, c);
+    return map;
+  }, [categories]);
+
   // Keep category landing pages distinct in search metadata and canonical URLs.
   useEffect(() => {
     const category = categoryFilter === 'all' ? null : categoryMap.get(categoryFilter) ?? null;
@@ -565,12 +571,6 @@ export default function App() {
     }, 1000);
     return () => window.clearTimeout(timer);
   }, [searchQuery]);
-
-  const categoryMap = useMemo(() => {
-    const map = new Map<string, Category>();
-    for (const c of categories) map.set(c.id, c);
-    return map;
-  }, [categories]);
 
   // Resolve crawlable category URLs to the existing catalog filter.
   useEffect(() => {
