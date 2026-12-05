@@ -105,6 +105,15 @@ function productPath(product: Product): string {
   return `/product/${encodeURIComponent(product.id)}/${productSlug(product.title)}/`;
 }
 
+type AnalyticsWindow = Window & {
+  gtag?: (command: string, eventName: string, params?: Record<string, unknown>) => void;
+};
+
+function trackStoreEvent(eventName: string, params: Record<string, unknown>) {
+  const analyticsWindow = window as AnalyticsWindow;
+  analyticsWindow.gtag?.('event', eventName, params);
+}
+
 export default function App() {
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     try {
@@ -360,6 +369,17 @@ export default function App() {
       else window.history.pushState(null, '', nextPath);
     }
     setActiveProduct(product);
+    trackStoreEvent('view_item', {
+      currency: 'BDT',
+      value: Number(product.price) || 0,
+      items: [{
+        item_id: product.id,
+        item_name: product.title,
+        item_brand: product.brand || undefined,
+        price: Number(product.price) || 0,
+        quantity: 1,
+      }],
+    });
     setRecentProductIds((prev) =>
       [product.id, ...prev.filter((id) => id !== product.id)].slice(0, 6)
     );
@@ -781,12 +801,34 @@ export default function App() {
         [key]: { product, qty: nextQty, size: resolvedSize, color: resolvedColor },
       };
     });
+    trackStoreEvent('add_to_cart', {
+      currency: 'BDT',
+      value: (Number(product.price) || 0) * qty,
+      items: [{
+        item_id: product.id,
+        item_name: product.title,
+        item_brand: product.brand || undefined,
+        price: Number(product.price) || 0,
+        quantity: qty,
+      }],
+    });
     notify(`${product.title} ব্যাগে যোগ হয়েছে`, 'success');
     return true;
   };
 
   const handleBuyNow = (product: Product, size = '', color = '', qty = 1) => {
     if (addToCart(product, size, color, qty)) {
+      trackStoreEvent('begin_checkout', {
+        currency: 'BDT',
+        value: (Number(product.price) || 0) * qty,
+        items: [{
+          item_id: product.id,
+          item_name: product.title,
+          item_brand: product.brand || undefined,
+          price: Number(product.price) || 0,
+          quantity: qty,
+        }],
+      });
       setActiveProduct(null);
       setCartInitialStep('checkout');
       setCartOpen(true);
