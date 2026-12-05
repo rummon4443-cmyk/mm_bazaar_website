@@ -2027,6 +2027,17 @@ export default function App() {
         }}
         onBrowseCatalog={scrollToCatalog}
         onOrderSuccess={handleOrderSuccess}
+        onCheckoutStarted={(lines) => trackStoreEvent('begin_checkout', {
+          currency: 'BDT',
+          value: lines.reduce((sum, line) => sum + (Number(line.product.price) || 0) * line.qty, 0),
+          items: lines.map((line) => ({
+            item_id: line.product.id,
+            item_name: line.product.title,
+            item_brand: line.product.brand || undefined,
+            price: Number(line.product.price) || 0,
+            quantity: line.qty,
+          })),
+        })}
         onRequireAuth={() => {
           setCartOpen(false);
           setAccountOpen(true);
