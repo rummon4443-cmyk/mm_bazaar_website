@@ -52,14 +52,24 @@ function excerpt(value, max) {
 }
 async function fetchRows(table, select, filters) {
   var url = SUPABASE_URL + '/rest/v1/' + table + '?select=' + encodeURIComponent(select) + (filters || '');
-  var response = await fetch(url, {
-    headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, Range: '0-999' },
-    cache: 'no-store',
-  });
-  if (!response.ok) throw new Error('Supabase ' + table + ' request failed: ' + response.status + ' ' + await response.text());
-  var rows = await response.json();
-  if (!Array.isArray(rows)) throw new Error('Supabase ' + table + ' returned invalid data');
-  return rows;
+  var allRows = [];
+  var pageSize = 1000;
+  for (var offset = 0; ; offset += pageSize) {
+    var response = await fetch(url, {
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: 'Bearer ' + SUPABASE_KEY,
+        Range: offset + '-' + (offset + pageSize - 1),
+      },
+      cache: 'no-store',
+    });
+    if (!response.ok) throw new Error('Supabase ' + table + ' request failed: ' + response.status + ' ' + await response.text());
+    var rows = await response.json();
+    if (!Array.isArray(rows)) throw new Error('Supabase ' + table + ' returned invalid data');
+    allRows = allRows.concat(rows);
+    if (rows.length < pageSize) break;
+  }
+  return allRows;
 }
 function escapeRegex(value) {
   return value.replace(/[.*+?^$()|[\]\\]/g, '\\$&');
