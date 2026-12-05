@@ -100,8 +100,10 @@ export function HeroShowcase({
     },
     {
       icon: RotateCcw,
-      title: '৩ দিনের সহজ রিটার্ন',
-      sub: `হটলাইন: ${settings.phone || '01617659717'}`,
+      title: 'রিটার্ন নীতিমালা',
+      sub: settings.policy_return?.trim()
+        ? settings.policy_return.trim().replace(/\s+/g, ' ').slice(0, 58) + (settings.policy_return.trim().length > 58 ? '…' : '')
+        : 'প্রযোজ্য নিয়ম জানতে সাপোর্টে যোগাযোগ করুন',
       action: onOpenSupport,
     },
   ];
