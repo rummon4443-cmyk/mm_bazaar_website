@@ -75,6 +75,7 @@ function makePage(base, data) {
   html = replaceMeta(html, 'property="og:description"', '<meta property="og:description" content="' + esc(data.description) + '" />');
   html = replaceMeta(html, 'property="og:url"', '<meta property="og:url" content="' + esc(data.canonical) + '" />');
   if (data.image) html = replaceMeta(html, 'property="og:image"', '<meta property="og:image" content="' + esc(data.image) + '" />');
+  if (data.noindex) html = html.replace('</head>', '  <meta name="robots" content="noindex,follow" />\n</head>');
   if (data.schema) {
     html = html.replace('</head>', '  <script type="application/ld+json">' + JSON.stringify(data.schema).replace(/</g, '\\u003c') + '</script>\n</head>');
   }
@@ -96,10 +97,12 @@ function card(product) {
   var url = SITE + productPath(product);
   var image = safeUrl(product.image_url);
   var price = priceText(product.price);
+  var description = excerpt(product.description, 125);
   return '<article class="seo-card"><a href="' + esc(url) + '">' +
     (image ? '<img src="' + esc(image) + '" alt="' + esc(product.title) + '" loading="lazy" />' : '') +
     '<strong>' + esc(product.title) + '</strong></a>' +
-    (price ? '<p class="seo-price">' + esc(price) + '</p>' : '') + '</article>';
+    (price ? '<p class="seo-price">' + esc(price) + '</p>' : '') +
+    (description ? '<p>' + esc(description) + '</p>' : '') + '</article>';
 }
 function sitemap(urls, date) {
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
@@ -124,9 +127,9 @@ async function main() {
 
   var categoryLinks = categories.map(function (category) {
     var slug = categorySlug(category.name);
-    if (!slug) return '';
+    var hasProducts = products.some(function (product) { return product.category_id === category.id; });
+    if (!slug || !hasProducts) return '';
     var route = '/category/' + slug + '/';
-    urls.push(SITE + route);
     return '<li><a href="' + esc(route) + '">' + esc(category.name) + '</a></li>';
   }).filter(Boolean).join('');
 
@@ -142,7 +145,7 @@ async function main() {
     paymentAccepted: 'Cash, bKash, Nagad',
   };
   fs.writeFileSync(indexPath, makePage(base, {
-    title: 'MM BAZAAR | বাংলাদেশের অনলাইন শপ ও Online Shopping Marketplace',
+    title: 'MM BAZAAR | বাংলাদেশের অনলাইন শপ',
     description: 'MM BAZAAR বাংলাদেশের অনলাইন শপ ও অনলাইন মার্কেটপ্লেস। ফ্যাশন, লাইফস্টাইল, ইলেকট্রনিক্স ও ঘরের প্রয়োজনীয় পণ্য অনলাইনে কিনুন।',
     canonical: SITE + '/', schema: homeSchema, body: homeBody,
   }));
@@ -152,6 +155,7 @@ async function main() {
     if (!slug) continue;
     var route = '/category/' + slug + '/';
     var list = products.filter(function (p) { return p.category_id === category.id; });
+    if (list.length >= 3) urls.push(SITE + route);
     var description = category.name + ' ক্যাটাগরির পণ্য MM BAZAAR-এ দেখুন। দাম, পণ্যের তথ্য ও অর্ডারের সুবিধাসহ বাংলাদেশে অনলাইন শপিং করুন।';
     var title = 'MM BAZAAR | ' + category.name + ' | বাংলাদেশের অনলাইন শপ';
     var body = '<main class="seo-fallback"><nav class="seo-breadcrumb"><a href="/">MM BAZAAR</a> / ' + esc(category.name) + '</nav>' +
@@ -166,7 +170,7 @@ async function main() {
     var target = path.join(OUT, route);
     fs.mkdirSync(target, { recursive: true });
     fs.writeFileSync(path.join(target, 'index.html'), makePage(base, {
-      title: title, description: description, canonical: SITE + route, schema: schema, body: body,
+      title: title, description: description, canonical: SITE + route, schema: schema, body: body, noindex: list.length < 3,
     }));
   }
 
