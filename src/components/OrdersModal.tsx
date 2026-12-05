@@ -168,6 +168,15 @@ export function OrdersModal({
             <span className="font-mono text-xs sm:text-sm font-bold text-[#062F25] dark:text-[#F0F8F3]">
               #{order.id.slice(0, 8).toUpperCase()}
             </span>
+            <button
+              type="button"
+              onClick={() => copyTrackingId(order.id)}
+              className="inline-flex items-center justify-center w-7 h-7 rounded-md border border-[#D4DFD8] dark:border-[#2C4F41] text-[#087F5B] dark:text-[#42C997] hover:bg-[#EDF5F0] dark:hover:bg-[#17352B]"
+              aria-label="সম্পূর্ণ অর্ডার আইডি কপি করুন"
+              title="সম্পূর্ণ অর্ডার আইডি কপি করুন"
+            >
+              <Copy className="w-3.5 h-3.5" />
+            </button>
             {order.payment_method && (
               <span className="px-2 py-0.5 rounded-md bg-white dark:bg-[#0F211B] border border-[#E2E8E4] dark:border-[#234136] text-[10px] font-medium uppercase text-[#5B7266] dark:text-[#98B2A5]">
                 {order.payment_method}
