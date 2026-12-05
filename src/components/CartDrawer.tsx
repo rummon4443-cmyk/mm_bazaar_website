@@ -308,7 +308,6 @@ export function CartDrawer({
 
   const waCheckoutHref = buildWhatsAppCheckoutHref();
   const activePayObj = paymentMethods.find((m) => m.id === paymentMethod);
-  const shortOrderCode = confirmedOrderId ? confirmedOrderId.slice(0, 8).toUpperCase() : 'CONFIRMED';
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
@@ -433,13 +432,13 @@ export function CartDrawer({
                   <span className="text-[#5B7266] dark:text-[#98B2A5]">অর্ডার আইডি</span>
                   <div className="flex items-center gap-2">
                     <span className="font-mono font-bold text-[#062F25] dark:text-[#42C997]">
-                      #{shortOrderCode}
+                      {confirmedOrderId.toUpperCase()}
                     </span>
                     {confirmedOrderId && (
                       <button
                         type="button"
                         onClick={() => {
-                          navigator.clipboard.writeText(shortOrderCode);
+                          navigator.clipboard.writeText(confirmedOrderId);
                           onNotify('অর্ডার আইডি কপি হয়েছে', 'success');
                         }}
                         className="p-1.5 rounded-lg border border-[#D4DFD8] dark:border-[#2C4F41] text-[#087F5B] dark:text-[#42C997]"
@@ -457,7 +456,7 @@ export function CartDrawer({
                   </span>
                 </div>
                 <p className="text-[11px] text-[#5B7266] dark:text-[#98B2A5] pt-2 border-t border-[#E8EEEA] dark:border-[#1E3A2F] text-left">
-                  অর্ডার ট্র্যাক করার জন্য এই অর্ডার আইডিটি (#{shortOrderCode}) সংরক্ষণ করে রাখুন।
+                  অর্ডার ট্র্যাক করার জন্য সম্পূর্ণ অর্ডার আইডিটি সংরক্ষণ করুন।
                 </p>
               </div>
               <div className="pt-2 space-y-2.5">
