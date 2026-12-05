@@ -78,6 +78,25 @@ function replaceMeta(html, selector, tag) {
   var regex = new RegExp('<meta\\s+' + escapeRegex(selector) + '\\s+content="[^"]*"\\s*\\/?>', 'i');
   return regex.test(html) ? html.replace(regex, tag) : html.replace('</head>', '  ' + tag + '\n</head>');
 }
+function replaceRootContent(html, body) {
+  var rootOpen = /<div\s+id="root"\s*>/i.exec(html);
+  if (!rootOpen) throw new Error('The HTML shell is missing #root.');
+  var depth = 1;
+  var cursor = rootOpen.index + rootOpen[0].length;
+  var divTag = /<\/?div\b[^>]*>/gi;
+  divTag.lastIndex = cursor;
+  var match;
+  while ((match = divTag.exec(html))) {
+    if (/^<div\b/i.test(match[0])) depth += 1;
+    else depth -= 1;
+    if (depth === 0) {
+      return html.slice(0, rootOpen.index) +
+        '<div id="root">' + body + '</div>' +
+        html.slice(divTag.lastIndex);
+    }
+  }
+  throw new Error('The HTML shell has an unclosed #root container.');
+}
 function makePage(base, data) {
   var html = base.replace(/<title>[\s\S]*?<\/title>/i, '<title>' + esc(data.title) + '</title>');
   html = html.replace(/<meta\s+name="description"[\s\S]*?>/i, '<meta name="description" content="' + esc(data.description) + '" />');
@@ -93,7 +112,7 @@ function makePage(base, data) {
   if (data.schema) {
     html = html.replace('</head>', '  <script type="application/ld+json">' + JSON.stringify(data.schema).replace(/</g, '\\u003c') + '</script>\n</head>');
   }
-  return html.replace(/<div id="root"><\/div>/i, '<div id="root">' + data.body + '</div>');
+  return replaceRootContent(html, data.body);
 }
 
 var style = '<style id="mmb-seo-fallback-style">' +
