@@ -114,6 +114,7 @@ function sitemap(urls, date) {
     '\n</urlset>\n';
 }
 
+// Generate crawlable HTML snapshots and a fresh sitemap from active storefront records at build time.
 async function main() {
   var indexPath = path.join(OUT, 'index.html');
   if (!fs.existsSync(indexPath)) throw new Error('dist/index.html is missing; run vite build first.');
