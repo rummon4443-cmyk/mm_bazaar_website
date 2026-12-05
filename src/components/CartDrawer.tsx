@@ -849,9 +849,13 @@ export function CartDrawer({
                     </span>
                     <button
                       type="button"
-                      onClick={() => {
-                        navigator.clipboard.writeText(activePayObj.number || '');
-                        onNotify('নম্বর কপি হয়েছে', 'success');
+                      onClick={async () => {
+                        try {
+                          await navigator.clipboard.writeText(activePayObj.number || '');
+                          onNotify('নম্বর কপি হয়েছে', 'success');
+                        } catch {
+                          onNotify('নম্বর কপি করা যায়নি', 'error');
+                        }
                       }}
                       className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#0F211B] font-medium"
                     >
