@@ -23,7 +23,7 @@ export default defineConfig(() => {
           name: 'MM BAZAAR',
           short_name: 'MM BAZAAR',
           description:
-            'সাশ্রয়ী মূল্যে প্রিমিয়াম পণ্য, ৩ দিনের রিটার্ন পলিসি এবং সারাদেশে দ্রুত ডেলিভারি সুবিধা নিয়ে MM BAZAAR আছে আপনার পাশে।',
+            'MM BAZAAR-এ ফ্যাশন, লাইফস্টাইল ও ঘরের প্রয়োজনীয় পণ্য অনলাইনে খুঁজুন এবং আপনার পছন্দের পণ্য অর্ডার করুন।',
           theme_color: '#062F25',
           background_color: '#FAFAF8',
           display: 'standalone',
