@@ -187,7 +187,17 @@ async function main() {
     var metaDescription = productDescription
       ? excerpt(product.title + '। ' + productDescription, 155)
       : product.title + ' MM BAZAAR-এ দেখুন। দাম, স্টক ও অর্ডারের তথ্যসহ বাংলাদেশে অনলাইন শপিং।';
-    var title = fitTitle(product.title + ' | MM BAZAAR', 60);
+    var sameTitleProducts = products.filter(function (item) {
+      return item.id !== product.id && String(item.title).trim().toLowerCase() === String(product.title).trim().toLowerCase();
+    });
+    var titleParts = [product.title];
+    if (sameTitleProducts.length) {
+      titleParts.push(priceText(product.price));
+      if (sameTitleProducts.some(function (item) { return Number(item.price) === Number(product.price); })) {
+        titleParts.push(product.id.slice(0, 4));
+      }
+    }
+    var title = fitTitle(titleParts.join(' | ') + ' | MM BAZAAR', 60);
     var image = safeUrl(product.image_url);
     var amount = Number(product.price);
     var related = products.filter(function (item) {
