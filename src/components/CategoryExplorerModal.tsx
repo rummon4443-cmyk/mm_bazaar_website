@@ -134,13 +134,13 @@ export function CategoryExplorerModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4">
       <div className="fixed inset-0 bg-black/55 backdrop-blur-xs" onClick={onClose} />
 
-      <div className="relative w-full max-w-6xl h-[100dvh] sm:h-[92vh] bg-[#FAFAF8] dark:bg-[#0A1813] sm:rounded-2xl border border-[#E2E8E4] dark:border-[#234136] shadow-2xl flex flex-col overflow-hidden">
+      <div role="dialog" aria-modal="true" aria-labelledby="mm-category-dialog-title" className="relative w-full max-w-6xl h-[100dvh] sm:h-[92vh] bg-[#FAFAF8] dark:bg-[#0A1813] sm:rounded-2xl border border-[#E2E8E4] dark:border-[#234136] shadow-2xl flex flex-col overflow-hidden">
         {/* Top Sticky Header */}
         <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
             <Grid2X2 className="w-5 h-5 text-[#087F5B] dark:text-[#42C997] shrink-0" />
             <div className="min-w-0">
-              <h2 className="font-display text-base sm:text-lg font-semibold text-[#062F25] dark:text-[#F0F8F3] truncate">
+              <h2 id="mm-category-dialog-title" className="font-display text-base sm:text-lg font-semibold text-[#062F25] dark:text-[#F0F8F3] truncate">
                 ক্যাটালগ ও ক্যাটাগরি
               </h2>
               <p className="text-[11px] text-[#5B7266] dark:text-[#98B2A5] tabular-nums">
@@ -215,6 +215,8 @@ export function CategoryExplorerModal({
             <button
               type="button"
               onClick={() => setShowFilters((v) => !v)}
+              aria-expanded={showFilters}
+              aria-controls="mm-category-filter-controls"
               className={`inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-xl border text-xs font-medium transition-colors ${
                 showFilters || minPrice || maxPrice || onlyInStock
                   ? 'border-[#062F25] bg-[#062F25] text-white dark:border-[#42C997] dark:bg-[#087F5B]'
@@ -233,13 +235,14 @@ export function CategoryExplorerModal({
           )}
 
           {showFilters && (
-            <div className="pt-1 grid grid-cols-2 sm:grid-cols-4 gap-2 items-center">
+            <div id="mm-category-filter-controls" className="pt-1 grid grid-cols-2 sm:grid-cols-4 gap-2 items-center">
               <input
                 type="number"
                 min={0}
                 value={minPrice}
                 onChange={(e) => setMinPrice(e.target.value)}
                 placeholder="সর্বনিম্ন দাম (৳)"
+                aria-label="সর্বনিম্ন দাম"
                 className="rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-[#F8FBF9] dark:bg-[#12261F] px-3 py-1.5 text-xs sm:text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
               />
               <input
@@ -248,6 +251,7 @@ export function CategoryExplorerModal({
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(e.target.value)}
                 placeholder="সর্বোচ্চ দাম (৳)"
+                aria-label="সর্বোচ্চ দাম"
                 className="rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-[#F8FBF9] dark:bg-[#12261F] px-3 py-1.5 text-xs sm:text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
               />
               <label className="inline-flex items-center gap-2 text-xs sm:text-sm px-1 cursor-pointer">
@@ -276,6 +280,7 @@ export function CategoryExplorerModal({
               <button
                 type="button"
                 onClick={() => setCatId('all')}
+                aria-pressed={catId === 'all'}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 tabular-nums transition-colors ${
                   catId === 'all'
                     ? 'bg-[#062F25] text-white dark:bg-[#087F5B]'
@@ -289,6 +294,7 @@ export function CategoryExplorerModal({
                   key={c.id}
                   type="button"
                   onClick={() => setCatId(c.id)}
+                  aria-pressed={catId === c.id}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 tabular-nums transition-colors ${
                     catId === c.id
                       ? 'bg-[#062F25] text-white dark:bg-[#087F5B]'
@@ -310,6 +316,8 @@ export function CategoryExplorerModal({
             <button
               type="button"
               onClick={() => setShowAllCats((v) => !v)}
+              aria-expanded={showAllCats}
+              aria-controls="mm-category-grid"
               className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#D4DFD8] dark:border-[#2C4F41] text-[11px] font-medium shrink-0 text-[#425A4F] dark:text-[#B4C9BE]"
             >
               <span>গ্রিড</span>
@@ -318,7 +326,7 @@ export function CategoryExplorerModal({
           </div>
 
           {showAllCats && (
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 max-h-44 overflow-y-auto">
+            <div id="mm-category-grid" className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 max-h-44 overflow-y-auto">
               {categories.map((c) => (
                 <button
                   key={c.id}
@@ -327,6 +335,7 @@ export function CategoryExplorerModal({
                     setCatId(c.id);
                     setShowAllCats(false);
                   }}
+                  aria-pressed={catId === c.id}
                   className={`p-2 rounded-xl border text-left transition-colors flex items-center gap-2 ${
                     catId === c.id
                       ? 'border-[#062F25] bg-[#062F25] text-white dark:border-[#42C997] dark:bg-[#087F5B]'
