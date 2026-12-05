@@ -61,12 +61,12 @@ export function PrintableReceiptModal({
     <div className="mm-print-root fixed inset-0 z-[75] flex items-center justify-center p-0 sm:p-4">
       <div className="no-print fixed inset-0 bg-black/60 backdrop-blur-xs" onClick={onClose} />
 
-      <div className="mm-print-sheet relative w-full max-w-xl max-h-[100dvh] sm:max-h-[90vh] bg-white text-[#142B22] sm:rounded-2xl border border-[#E2E8E4] shadow-2xl flex flex-col overflow-hidden">
+      <div role="dialog" aria-modal="true" aria-labelledby="mm-receipt-dialog-title" className="mm-print-sheet relative w-full max-w-xl max-h-[100dvh] sm:max-h-[90vh] bg-white text-[#142B22] sm:rounded-2xl border border-[#E2E8E4] shadow-2xl flex flex-col overflow-hidden">
         {/* Brand Watermark / ঝলছাপ in Center */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0 overflow-hidden">
           <img
             src="/assets/aistudio/ic_mm_logo_b78c54ca.png"
-            alt="Watermark"
+            alt="" aria-hidden="true"
             className="w-80 h-80 object-contain opacity-[0.04] transform -rotate-12 select-none"
           />
         </div>
@@ -149,7 +149,7 @@ export function PrintableReceiptModal({
                     ? 'নগদ (Nagad)'
                     : receipt.paymentMethod || 'ক্যাশ অন ডেলিভারি'}
               </p>
-              <p className="text-[#425A4F]">রিটার্ন পলিসি: ৩ দিনের সহজ রিটার্ন</p>
+              <p className="text-[#425A4F]">রিটার্ন পলিসি: {settings.policy_return || (settings.phone ? `শর্ত জানতে কাস্টমার সাপোর্টে যোগাযোগ করুন: ${settings.phone}` : "শর্ত জানতে কাস্টমার সাপোর্টে যোগাযোগ করুন।")}</p>
             </div>
           </div>
 
