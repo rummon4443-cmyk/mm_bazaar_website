@@ -89,7 +89,10 @@ function categorySlug(name: string): string {
 }
 
 function productSlug(name: string): string {
-  return categorySlug(name) || 'item';
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '') || 'item';
 }
 
 function productPath(product: Product): string {
