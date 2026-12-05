@@ -132,8 +132,8 @@ async function main() {
 
   var categoryLinks = categories.map(function (category) {
     var slug = categorySlug(category.name);
-    var hasProducts = products.some(function (product) { return product.category_id === category.id; });
-    if (!slug || !hasProducts) return '';
+    var productCount = products.filter(function (product) { return product.category_id === category.id; }).length;
+    if (!slug || productCount < 3) return '';
     var route = '/category/' + slug + '/';
     return '<li><a href="' + esc(route) + '">' + esc(category.name) + '</a></li>';
   }).filter(Boolean).join('');
@@ -190,14 +190,10 @@ async function main() {
     var sameTitleProducts = products.filter(function (item) {
       return item.id !== product.id && String(item.title).trim().toLowerCase() === String(product.title).trim().toLowerCase();
     });
-    var titleParts = [product.title];
-    if (sameTitleProducts.length) {
-      titleParts.push(priceText(product.price));
-      if (sameTitleProducts.some(function (item) { return Number(item.price) === Number(product.price); })) {
-        titleParts.push(product.id.slice(0, 4));
-      }
-    }
-    var title = fitTitle(titleParts.join(' | ') + ' | MM BAZAAR', 60);
+    var titleSuffix = sameTitleProducts.length
+      ? ' | ' + priceText(product.price) + (sameTitleProducts.some(function (item) { return Number(item.price) === Number(product.price); }) ? ' | ' + product.id.slice(0, 4) : '') + ' | MM BAZAAR'
+      : ' | MM BAZAAR';
+    var title = fitTitle(product.title, Math.max(20, 60 - titleSuffix.length)) + titleSuffix;
     var image = safeUrl(product.image_url);
     var amount = Number(product.price);
     var related = products.filter(function (item) {
