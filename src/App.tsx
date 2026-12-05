@@ -1675,9 +1675,12 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setVisibleLimit((n) => n + PAGE_SIZE)}
-                    className="px-7 py-3 min-h-[44px] rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#0F211B] text-sm font-semibold hover:bg-[#F3F7F5] dark:hover:bg-[#173229] transition-colors tabular-nums"
+                    className="group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[52px] rounded-2xl border-2 border-[#087F5B] dark:border-[#42C997] bg-[#087F5B] dark:bg-[#0D3B2E] text-white dark:text-[#E9FFF4] text-sm sm:text-base font-bold shadow-[0_6px_18px_rgba(8,127,91,0.22)] hover:bg-[#066B4D] dark:hover:bg-[#14513F] hover:shadow-[0_8px_22px_rgba(8,127,91,0.3)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#087F5B]/25 transition-all"
                   >
-                    আরও পণ্য দেখুন ({filteredProducts.length - visibleLimit} বাকি)
+                    <span>আরো পণ্য দেখুন</span>
+                    <span className="inline-flex items-center justify-center min-w-8 h-7 px-2 rounded-full bg-white text-[#087F5B] text-xs font-extrabold tabular-nums shadow-sm">
+                      {filteredProducts.length - visibleLimit} বাকি
+                    </span>
                   </button>
                 </div>
               )}
