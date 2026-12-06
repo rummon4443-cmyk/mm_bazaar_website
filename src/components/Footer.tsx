@@ -154,6 +154,22 @@ export function Footer({ settings, onOpenTrack, onOpenAccount }: FooterProps) {
                   >
                     YouTube
                   </a>
+                  <a
+                    href="https://www.tiktok.com/@mmbazaar2026"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-xs font-medium underline underline-offset-4 hover:text-[#087F5B] dark:hover:text-[#42C997]"
+                  >
+                    TikTok
+                  </a>
+                  <a
+                    href="https://share.google/5HJY8f60n2tOjSrXX"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-xs font-medium underline underline-offset-4 hover:text-[#087F5B] dark:hover:text-[#42C997]"
+                  >
+                    Google Business
+                  </a>
                 </li>
               </ul>
             </div>
