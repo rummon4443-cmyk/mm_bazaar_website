@@ -174,6 +174,12 @@ async function main() {
     '<p class="seo-muted">MM BAZAAR বাংলাদেশের অনলাইন মার্কেটপ্লেস। অর্ডার, ডেলিভারি ও পেমেন্ট সংক্রান্ত তথ্য ওয়েবসাইটে দেখুন।</p></main>';
   var homeSchema = {
     '@context': 'https://schema.org', '@type': 'Store', name: 'MM BAZAAR',
+    sameAs: [
+      'https://www.facebook.com/profile.php?id=61596001466743',
+      'https://www.youtube.com/@mm-bazaar',
+      'https://www.tiktok.com/@mmbazaar2026',
+      'https://share.google/5HJY8f60n2tOjSrXX',
+    ],
     alternateName: ['MM', 'MM Bazaar', 'এম এম বাজার'], url: SITE + '/',
     description: 'বাংলাদেশের অনলাইন শপিং মার্কেটপ্লেস।', currenciesAccepted: 'BDT',
     paymentAccepted: 'Cash, bKash, Nagad',
