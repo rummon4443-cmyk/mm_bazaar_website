@@ -173,7 +173,8 @@ async function main() {
     '<div class="seo-grid">' + products.slice(0, 12).map(card).join('') + '</div>' +
     '<p class="seo-muted">MM BAZAAR বাংলাদেশের অনলাইন মার্কেটপ্লেস। অর্ডার, ডেলিভারি ও পেমেন্ট সংক্রান্ত তথ্য ওয়েবসাইটে দেখুন।</p></main>';
   var homeSchema = {
-    '@context': 'https://schema.org', '@type': 'Store', name: 'MM BAZAAR',
+    '@context': 'https://schema.org', '@type': 'OnlineStore', '@id': SITE + '/#organization', name: 'MM BAZAAR',
+    logo: SITE + '/assets/aistudio/ic_mm_logo_b78c54ca.png',
     sameAs: [
       'https://www.facebook.com/profile.php?id=61596001466743',
       'https://www.youtube.com/@mm-bazaar',
