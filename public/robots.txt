@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://mm-bazaar.web.app/sitemap.xml
+
+# Product and category SEO snapshots are regenerated from Supabase on each deployment.
