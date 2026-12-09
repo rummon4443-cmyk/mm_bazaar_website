@@ -1,0 +1,48 @@
+name: Validate Next.js migration workspace
+
+on:
+  push:
+    branches:
+      - migration/nextjs
+    paths:
+      - "next-app/**"
+      - ".github/workflows/nextjs-validation.yml"
+  pull_request:
+    branches:
+      - migration/nextjs
+    paths:
+      - "next-app/**"
+      - ".github/workflows/nextjs-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: next-app
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: next-app/package.json
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Production build
+        run: npm run build
