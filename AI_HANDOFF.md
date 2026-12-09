@@ -66,3 +66,7 @@ Do not begin checkout/cancellation migration until the proposed guest-order RPC 
 
 ### Latest order-tracking update
 A guest tracking page now exists at `/track-order/`. It calls the live audited `track_order_by_phone_and_code` RPC, which validates the Bangladesh phone format and a 12–32 character order-code prefix, returns at most one order, and strips purchase/supplier fields from item JSON. It does not expose cancellation or query the orders table directly. See `MIGRATION_INVENTORY.md` and `MIGRATION_STATUS.md`.
+
+
+### Latest product-review update
+Product pages now display public reviews from the live `reviews` table using the audited public-read policy. Review submission is intentionally not present: the live authenticated-only `submit_review_atomic` RPC does not validate rating bounds or text length, so it needs a safe DB-side hardening patch before exposing a form. Details are in `MIGRATION_INVENTORY.md` and `MIGRATION_STATUS.md`.
