@@ -62,3 +62,28 @@ The current repository has both `package-lock.json` and `bun.lock`. Choose one p
 - Build/lint/typecheck are not yet verified. A reproducible `next-app/package-lock.json` still needs to be generated.
 - Production Supabase security review identified a potential guest-order cancellation authorization bypass in directly executable `public.cancel_order_atomic(text)`. No production DB changes have been made; remediation requires explicit approval.
 - Next work: run real install/build/CI, verify route/sitemap parity, then continue customer flows. Do not begin checkout mutation migration until the production RPC authorization finding is resolved or explicitly accepted.
+
+
+## Current implementation checkpoint (2026-12-09)
+
+The Next.js workspace now has a committed npm lockfile and GitHub Actions validation. Latest verified app code commit at this checkpoint: `a4c884adafc7c71ca633b0f899afd37f159816e2`. Actions run `48316326035` passed `npm ci`, ESLint, TypeScript typecheck and Next.js production build.
+
+Implemented in `next-app/`:
+- Read-only storefront home, category, product detail, title/brand search, safe public review display, SEO metadata, robots and dynamic sitemap.
+- Cookie-based Supabase Auth, account/profile, own order history, local cart with legacy storage compatibility, wishlist with legacy storage compatibility.
+- Authenticated support chat through server actions and existing own-user RLS policies.
+- Checkout/order creation through the audited `place_order_with_guest_token` RPC, guest access-token persistence, guest token-protected order history, and phone/order-code tracking.
+- PWA manifest, icon assets, install prompt/iOS guide, service worker and offline fallback.
+- Existing 523 legacy sitemap URLs are preserved in a committed JSON snapshot and unioned with current dynamic entries.
+
+Still required before calling migration complete:
+1. Playwright/browser acceptance tests across desktop/mobile, auth, cart, wishlist, support, checkout and order tracking.
+2. Non-production Supabase integration tests for Auth/RLS, guest token lifecycle, checkout stock/coupon concurrency and chat isolation.
+3. Verify actual emitted sitemap XML at runtime and canonical/redirect behavior for all legacy URLs.
+4. Safe review submission requires hardening the live RPC's rating/text validation. Guest cancellation remains disabled pending separate approved remediation of the direct `cancel_order_atomic` permission bypass.
+5. Payment gateway verification/webhooks, refund/return lifecycle and other legacy business flows must be audited before implementation.
+6. Full visual parity/accessibility/performance audit, Cloudflare/Next runtime compatibility proof, cost review, backup/rollback plan and explicit production cutover approval.
+
+The PWA service worker currently caches only same-origin static assets. It does not cache HTML, API responses or authenticated customer data. Offline browsing of dynamic product/category pages is not supported yet.
+
+No live deployment, production database mutation, or `main` branch change has occurred. Continue using `MIGRATION_STATUS.md` as the detailed task ledger.
