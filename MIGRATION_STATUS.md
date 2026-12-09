@@ -248,3 +248,13 @@ Read `AI_HANDOFF.md`, this file, `MIGRATION_PLAN.md`, and `MIGRATION_INVENTORY.m
 - Non-production Supabase integration tests for auth, RLS, chat and order placement.
 - Payment gateway verification/webhooks, returns/refunds and cancellation remain incomplete. Guest cancellation must remain disabled until its direct-RPC authorization flaw is resolved through separately approved production DB work.
 - Cloudflare adapter/hosting compatibility, cost check, backup/rollback and explicit cutover approval remain mandatory.
+
+
+## Guest order history milestone — 2026-12-09
+
+- Added `/my-orders/` to read the legacy browser-stored guest order IDs and access tokens, then call only the audited `get_guest_orders_with_token` RPC. The RPC validates the token hash and returns safe order summary/item data; the page does not query the orders table directly or expose cancellation.
+- Added order-history links from the homepage and order-confirmation page.
+- No token is exposed in URLs or rendered into page markup; it remains in the user's localStorage and is sent to the RPC in the request body.
+- Commits: guest order history `84aefed5`, confirmation link `159c6f08`, home navigation `6c818960`, styles `ccc825dd`.
+- Successful Actions run [48315638851](https://github.com/rummon4443-cmyk/mm_bazaar_website/actions/runs/48315638851), tested commit `6c818960ab8e12226a5df0d7527401f9267c4482`: npm ci PASS, lint PASS, typecheck PASS, production build PASS.
+- Browser verification with an actual guest checkout token is still pending; no real order was created.
