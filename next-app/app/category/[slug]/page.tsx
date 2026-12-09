@@ -32,7 +32,7 @@ async function getCategoryPageData(slug: string) {
   const { data: products, error: productsError } = await supabase
     .from("products")
     .select(
-      "id,title,price,old_price,image_url,stock,is_flash_sale,avg_rating,category_id,created_at"
+      "id,title,price,old_price,image_url,stock,is_flash_sale,avg_rating,category_id,created_at,sizes,colors,variant_stock"
     )
     .or("is_active.eq.true,is_active.is.null")
     .eq("category_id", category.id)
