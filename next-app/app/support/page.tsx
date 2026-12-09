@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { sendSupportMessage } from "./actions";
 
+export const dynamic = "force-dynamic";
+
 type PageProps = { searchParams: Promise<{ sent?: string; error?: string }> };
 
 export default async function SupportPage({ searchParams }: PageProps) {
