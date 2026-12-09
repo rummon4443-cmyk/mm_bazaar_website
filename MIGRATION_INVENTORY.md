@@ -200,3 +200,16 @@ The anon role has SELECT column grants on `settings` and `users`, but the row-le
 
 The complete public-schema table inventory returned by the live project inspection is:
 `users`, `staff`, `suppliers`, `categories`, `products`, `banners`, `coupons`, `bundles`, `orders`, `reviews`, `chats`, `chat_messages`, `expenses`, `activity_logs`, `settings`, `guest_order_access`, `supplier_category_mappings`, `category_aliases`, `category_keywords`, `product_category_reviews`, `resellhat_sync_runs`, `resellhat_sync_events`, `order_supplier_fulfillment`, and `supplier_product_image_sources`.
+
+
+### Additional customer-auth findings (read-only verification, 2026-12-09)
+
+- `auth.users` has an `AFTER INSERT` trigger named `on_auth_user_created`, which calls `public.handle_new_auth_user()`.
+- `handle_new_auth_user()` is SECURITY DEFINER with `search_path = public` and inserts the new Auth user's id, email, metadata name, metadata phone, and role `customer` into `public.users`. It uses `ON CONFLICT (id) DO NOTHING`.
+- The `public.users` table has three relevant RLS policies:
+  - `users_insert_own_or_admin`: authenticated users may insert their own id only with role `customer`, or an admin may insert.
+  - `users_own_or_admin`: SELECT is limited to the current user's row or staff permitted by `private.can_manage_users()`.
+  - `users_update_own_or_admin`: UPDATE is limited to the current user's row or staff permitted by `private.can_manage_users()`.
+- The Next.js signup form sends `name` and `phone` in Auth user metadata, matching the existing trigger contract. Account profile writes are performed through the cookie-authenticated Supabase server client and are still subject to the live RLS policy.
+- The generated `get_my_orders_safe()` RPC returns only the current user's safe order rows (its live definition was already inspected during the earlier audit). The Next.js account page uses this RPC rather than querying `orders` directly.
+- Do not query customer profile or order tables with the anonymous public catalog client.
