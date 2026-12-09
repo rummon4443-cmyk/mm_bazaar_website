@@ -82,3 +82,11 @@ A reproducible GitHub Actions run (`48311774098`) passed `npm ci` and ESLint, th
 
 ### Baseline validation now passes (2026-12-09)
 GitHub Actions run `48311897853` completed successfully against code commit `281fe6ab4681a9ecf27c4b4eb5cc16aa724d49cc`. Verified steps: Node 22/npm 10 setup, `npm ci`, ESLint, TypeScript typecheck, and Next.js production build all passed. Latest docs-only branch head at checkpoint: `2ad75c20914c1936447621db968a728b191b180e`. Next: browser smoke tests, then audit legacy wishlist/support chat implementation and Supabase RLS/RPC before migration; do not assume write authorization.
+
+
+### Wishlist and customer-support checkpoint (2026-12-09)
+The migration branch now has a local wishlist using legacy storage key `mmb_web_wishlist_v1`, product-card/detail heart toggles, and a `/wishlist/` page. Wishlist state is intentionally local, as in the Vite app. A signed-in customer support chat exists at `/support/`; server actions verify `auth.getClaims()`, derive the user ID from claims, and write only under the existing own-chat RLS policies. Live RLS policy definitions were checked read-only: `chats_own_or_admin` and `chat_msgs_own_or_admin` constrain user access to `auth.uid()::text` or the private support manager helper.
+
+Latest app commits include `5aba723fc715c3274cdef4cbb795794dda263f46` (dynamic support route). The associated Actions run `48313894109` was in progress when checked. Earlier run `48313755828` passed npm ci, lint and typecheck but failed build because authenticated support was statically prerendered without build-time Supabase environment variables. The route is now `force-dynamic`; verify the new run before claiming success. Browser tests are still outstanding.
+
+Next: verify current CI; fix remaining build errors; add Playwright smoke coverage; compare all 523 legacy sitemap URLs against the dynamic sitemap; then inspect the exact order-placement RPC SQL/grants before implementing checkout. Do not apply the guest-cancel SQL patch or deploy without explicit approval.
