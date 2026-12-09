@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   validate:
@@ -36,7 +36,40 @@ jobs:
           cache-dependency-path: next-app/package.json
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        id: install
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          npm install --no-audit --no-fund --loglevel=verbose 2>&1 | tee "$RUNNER_TEMP/npm-install.log"
+
+      - name: Preserve redacted install diagnostics on migration branch
+        if: steps.install.outcome == 'failure'
+        working-directory: .
+        run: |
+          {
+            echo "# Temporary npm install diagnostics"
+            echo
+            echo "Generated automatically because the dependency installation step failed."
+            echo "Sensitive URL credentials and common token/password fields are redacted."
+            echo
+            echo '~~~text'
+            sed -E \
+              -e 's#(https?://)[^/@ ]+:[^/@ ]+@#\1[REDACTED]@#g' \
+              -e 's#((_authToken|token|password|authorization)[=: ]+)[^ ]+#\1[REDACTED]#Ig' \
+              "$RUNNER_TEMP/npm-install.log" | tail -n 100
+            echo '~~~'
+          } > next-app/CI_INSTALL_FAILURE.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add next-app/CI_INSTALL_FAILURE.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(ci): preserve redacted npm install diagnostics"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      - name: Stop after failed dependency installation
+        if: steps.install.outcome == 'failure'
+        run: exit 1
 
       - name: Lint
         run: npm run lint
