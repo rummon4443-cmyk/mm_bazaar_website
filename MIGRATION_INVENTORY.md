@@ -196,3 +196,7 @@ A read-only query of `information_schema.column_privileges` confirmed that the `
 The anon role does not have SELECT on sensitive product columns such as `purchase_price`, `supplier_id`, `supplier_product_id`, or internal category-AI audit fields. The Next.js catalog queries explicitly select the public allowlist; never replace them with `select("*")`.
 
 The anon role has SELECT column grants on `settings` and `users`, but the row-level policies still determine which rows can be read. In particular, customer profile access remains RLS-scoped; do not treat a column grant as permission to read all customer rows.
+
+
+The complete public-schema table inventory returned by the live project inspection is:
+`users`, `staff`, `suppliers`, `categories`, `products`, `banners`, `coupons`, `bundles`, `orders`, `reviews`, `chats`, `chat_messages`, `expenses`, `activity_logs`, `settings`, `guest_order_access`, `supplier_category_mappings`, `category_aliases`, `category_keywords`, `product_category_reviews`, `resellhat_sync_runs`, `resellhat_sync_events`, `order_supplier_fulfillment`, and `supplier_product_image_sources`.
