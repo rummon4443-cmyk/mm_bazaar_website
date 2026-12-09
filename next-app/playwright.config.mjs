@@ -26,5 +26,12 @@ export default defineConfig({
     url: "http://127.0.0.1:3000/cart/",
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
+    // Browser smoke tests exercise UI only. Supply deliberately invalid,
+    // non-production Supabase settings so proxy.ts can initialize without
+    // requiring project secrets or making authenticated database requests.
+    env: {
+      NEXT_PUBLIC_SUPABASE_URL: "https://supabase.invalid",
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_e2e_placeholder",
+    },
   },
 });
