@@ -56,16 +56,19 @@ Other advisor findings remain for review, including SECURITY DEFINER function ex
 
 ## Validation status
 
-- [ ] Generate and commit `next-app/package-lock.json` from a real npm install.
-- [ ] Run `npm run lint`.
-- [ ] Run `npm run typecheck`.
-- [ ] Run `npm run build`.
-- [ ] Verify GitHub Actions workflow actually runs and passes.
-- [ ] Browser-test home/category/product/search/login/signup/reset/account/cart.
-- [ ] Compare old and new sitemap URL sets, including canonical metadata and noindex behavior.
-- [ ] Test auth profile row creation and RLS user isolation.
-- [ ] Verify cart migration behavior against legacy stored cart shape.
-- [ ] Complete checkout/order, coupons, orders/tracking, wishlist, reviews, support chat, profile editing, and PWA.
+- [x] Generate and commit `next-app/package-lock.json` from a real npm install.
+- [x] Run `npm run lint` in GitHub Actions.
+- [x] Run `npm run typecheck` in GitHub Actions.
+- [x] Run `npm run build` in GitHub Actions.
+- [x] Verify the application validation workflow passes on commit `89a24d80bb83259ee4615ce3aea20e1dc2618b4c` (run `48317925306`).
+- [x] Implement storefront, category/product/search, auth/account, cart, wishlist, support, checkout, guest order history/tracking, and PWA routes/features.
+- [x] Preserve the 523-entry legacy sitemap snapshot and union it with current catalog URLs in sitemap code.
+- [x] Add Playwright desktop/mobile browser tests and a dedicated workflow; first run exposed Ubuntu 26.04 incompatibility, now pinned to Ubuntu 24.04. Rerun `48318112037` is pending.
+- [ ] Verify browser tests pass on desktop and mobile.
+- [ ] Runtime-test sitemap XML with configured non-production Supabase and assert all legacy URLs plus current URLs.
+- [ ] Test Auth profile provisioning and RLS user isolation in a non-production project.
+- [ ] Test checkout, guest token lifecycle, chat isolation, stock/coupon concurrency in non-production.
+- [ ] Complete visual parity, accessibility, performance and PWA install/offline QA.
 - [ ] Verify Cloudflare/Next adapter compatibility and hosting cost constraints.
 - [ ] Prepare backup/rollback and get explicit cutover approval.
 
@@ -292,3 +295,10 @@ Read `AI_HANDOFF.md`, this file, `MIGRATION_PLAN.md`, and `MIGRATION_INVENTORY.m
 - First browser workflow run `48317925375` installed the application dependencies and pinned Playwright package successfully, then failed at browser dependency installation because GitHub's `ubuntu-latest` runner had moved to Ubuntu 26.04, which Playwright 1.58.2 does not yet support.
 - This is a runner/Playwright OS compatibility issue, not an application or test assertion failure. Updated the browser workflow to use the supported `ubuntu-24.04` image. A new workflow run will verify the corrected environment.
 - The separate application validation workflow run `48317925306` had already passed npm ci, ESLint and TypeScript typecheck and was still building when this note was written. Check its final result separately.
+
+
+### Current branch checkpoint — 2026-12-09
+- Latest migration branch commit before this documentation correction: `7be8a27b6db632ba076a3e9941be7de948d9a42a`.
+- Application validation run `48317925306` passed npm ci, ESLint and TypeScript typecheck, and completed the production build successfully.
+- Browser workflow `48317925375` failed before the build/tests because Ubuntu 26.04 was unsupported by Playwright 1.58.2. The workflow now uses Ubuntu 24.04; rerun `48318112037` is pending.
+- No production database writes, real orders, deployment, merge, or changes to `main`.
