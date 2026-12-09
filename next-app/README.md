@@ -5,7 +5,7 @@ This is the isolated Next.js migration workspace. The existing Vite application 
 ## Requirements
 
 - Node.js 22 or newer
-- npm
+- npm 10 or newer
 
 ## Local development
 
@@ -13,10 +13,35 @@ This is the isolated Next.js migration workspace. The existing Vite application 
 cd next-app
 npm install
 cp .env.example .env.local
+```
+
+Set these public environment variables in `.env.local`:
+
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+
+Then run:
+
+```bash
 npm run dev
 ```
 
-The homepage is currently a migration scaffold, not a replacement storefront. Cookie-based Supabase browser/server clients and the Next.js 16 `proxy.ts` session-refresh layer are in place; actual sign-in screens and protected routes are not implemented yet. Supabase integration, catalog routes, customer flows, checkout, and SEO URL parity will be added in later milestones after their existing behavior and database permissions are verified.
+## Implemented migration routes
+
+- `/`: read-only home catalog, categories, and latest products.
+- `/category/{slug}/`: read-only category listing.
+- `/product/{id}/{slug}/`: product detail and add-to-cart.
+- `/search/?q={query}`: product title/brand search.
+- `/cart/`: local cart using the legacy `mmb_web_cart_v1` storage key.
+- `/login/`: email/password login, registration, and password-reset email.
+- `/auth/callback`: Supabase PKCE code exchange.
+- `/reset-password/`: authenticated password update.
+- `/account/`: server-verified customer account summary.
+- `/sitemap.xml` and `/robots.txt`: dynamic metadata routes.
+
+## Supabase Auth configuration
+
+In the Supabase project's Authentication URL configuration, add the deployed Next.js origin plus `/auth/callback` to the allowed redirect URLs. Add the local development callback (for example `http://localhost:3000/auth/callback`) while testing locally. Do not add service-role credentials to this app.
 
 ## Checks
 
@@ -25,5 +50,13 @@ npm run lint
 npm run typecheck
 npm run build
 ```
+
+The current migration branch has not yet had a successful install/build/test run. The npm lockfile is still pending because this execution environment cannot resolve npm/GitHub hosts; generate and commit `package-lock.json` from a network-enabled Node 22/npm 10 environment before deployment.
+
+## Not yet migrated
+
+Checkout/order creation, coupon validation at checkout, order history/tracking/cancellation, wishlist, reviews, support chat, profile editing, PWA behavior, and production deployment are not yet implemented in this Next.js workspace.
+
+A proposed SQL migration restricts direct execution of the guest-order cancellation helper. It is committed only to this branch and has **not** been applied to the live Supabase database.
 
 Do not deploy this app or change the root Firebase workflow until the migration acceptance gates in the repository's `MIGRATION_PLAN.md` have passed and cutover is explicitly approved.
