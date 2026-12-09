@@ -33,6 +33,7 @@ npm run dev
 - `/product/{id}/{slug}/`: product detail and add-to-cart.
 - `/search/?q={query}`: product title/brand search.
 - `/cart/`: local cart using the legacy `mmb_web_cart_v1` storage key.
+- `/track-order/`: guest order tracking by verified Bangladesh phone number and order-code prefix through the existing limited-result RPC.
 - `/login/`: email/password login, registration, and password-reset email.
 - `/auth/callback`: Supabase PKCE code exchange.
 - `/reset-password/`: authenticated password update.
