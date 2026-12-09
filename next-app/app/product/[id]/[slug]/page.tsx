@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AddToCartButton } from "@/components/cart/AddToCartButton";
+import { WishlistButton } from "@/components/wishlist/WishlistButton";
 import { notFound } from "next/navigation";
 import { createPublicClient } from "@/lib/supabase/public";
 import { formatBDT } from "@/lib/storefront/format";
@@ -127,7 +128,7 @@ export default async function ProductPage({ params }: PageProps) {
             </span>
           </Link>
           <nav className="store-nav">
-            <Link href="/cart/">কার্ট</Link>
+            <Link href="/cart/">কার্ট</Link>\n            <Link href="/wishlist/">পছন্দের তালিকা</Link>
             <Link href="/login/">অ্যাকাউন্ট</Link>
             <Link className="legacy-site-link" href="/">আরও পণ্য দেখুন</Link>
           </nav>
@@ -195,7 +196,7 @@ export default async function ProductPage({ params }: PageProps) {
                 <p>{product.description}</p>
               </div>
             ) : null}
-            <AddToCartButton product={{
+            <WishlistButton productId={product.id} />\n            <AddToCartButton product={{
               id: product.id,
               title: product.title,
               price: product.price,
