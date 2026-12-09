@@ -12,6 +12,10 @@ export const metadata: Metadata = {
   description:
     "MM BAZAAR বাংলাদেশের অনলাইন শপ। ফ্যাশন, লাইফস্টাইল, ইলেকট্রনিক্স ও ঘরের প্রয়োজনীয় পণ্য অনলাইনে খুঁজুন।",
   applicationName: "MM BAZAAR",
+  icons: {
+    icon: [{ url: "/pwa-192x192.png", sizes: "192x192", type: "image/png" }],
+    apple: "/apple-touch-icon.png",
+  },
   alternates: {
     canonical: "/",
   },
