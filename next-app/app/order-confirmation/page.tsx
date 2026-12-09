@@ -9,6 +9,6 @@ export default async function OrderConfirmationPage({ searchParams }: Props) {
     <span aria-hidden="true">✓</span><h1>আপনার অর্ডার গ্রহণ করা হয়েছে</h1>
     {orderId ? <p>অর্ডার নম্বর: <strong>{orderId}</strong></p> : <p>অর্ডার নিশ্চিতকরণের তথ্য পাওয়া যায়নি।</p>}
     <p>অর্ডারের অবস্থা জানতে আপনার ফোন নম্বর ও অর্ডার কোড দিয়ে ট্র্যাকিং পেজ ব্যবহার করুন।</p>
-    <div className="order-confirmation-actions"><Link className="store-primary-link" href="/track-order/">অর্ডার ট্র্যাক করুন ↗</Link><Link href="/">কেনাকাটা চালিয়ে যান</Link></div>
+    <div className="order-confirmation-actions"><Link className="store-primary-link" href="/my-orders/">আমার অর্ডার দেখুন ↗</Link><Link href="/track-order/">ফোন ও কোড দিয়ে ট্র্যাক</Link><Link href="/">কেনাকাটা চালিয়ে যান</Link></div>
   </section></div></main>;
 }
