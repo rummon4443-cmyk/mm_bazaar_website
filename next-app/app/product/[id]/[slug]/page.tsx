@@ -36,30 +36,37 @@ async function getProductPageData(id: string) {
 
   if (!product) return null;
 
+  const categoryQuery = product.category_id
+    ? supabase
+        .from("categories")
+        .select("id,name")
+        .eq("id", product.category_id)
+        .or("is_active.eq.true,is_active.is.null")
+        .maybeSingle()
+    : null;
+
+  const reviewsQuery = supabase
+    .from("reviews")
+    .select("id,user_name,rating,text,reply,created_at")
+    .eq("product_id", product.id)
+    .order("created_at", { ascending: false })
+    .limit(20);
+
   const [categoryResult, reviewsResult] = await Promise.all([
-    product.category_id
-      ? supabase
-          .from("categories")
-          .select("id,name")
-          .eq("id", product.category_id)
-          .or("is_active.eq.true,is_active.is.null")
-          .maybeSingle()
-      : Promise.resolve({ data: null, error: null }),
-    supabase
-      .from("reviews")
-      .select("id,user_name,rating,text,reply,created_at")
-      .eq("product_id", product.id)
-      .order("created_at", { ascending: false })
-      .limit(20),
+    categoryQuery,
+    reviewsQuery,
   ]);
 
+  if (categoryResult?.error) {
+    throw new Error(`পণ্যের ক্যাটাগরি লোড করা যায়নি: ${categoryResult.error.message}`);
+  }
   if (reviewsResult.error) {
     throw new Error(`পণ্যের রিভিউ লোড করা যায়নি: ${reviewsResult.error.message}`);
   }
 
   return {
     product,
-    category: categoryResult.data,
+    category: categoryResult?.data ?? null,
     reviews: reviewsResult.data ?? [],
   };
 }
