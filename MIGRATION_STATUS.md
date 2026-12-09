@@ -196,3 +196,15 @@ Read `AI_HANDOFF.md`, this file, `MIGRATION_PLAN.md`, and `MIGRATION_INVENTORY.m
 4. Audit and implement trusted checkout against the existing `place_order_with_guest_token` RPC only after re-reading its exact SQL definition and grants; do not trust client totals.
 5. Keep guest cancellation disabled until the proposed direct-RPC permission hardening is reviewed and explicitly applied/tested with approval.
 6. Continue PWA, visual parity, mobile, performance, and deployment-adapter acceptance work.
+
+
+## Validation result for wishlist/support milestone
+
+- GitHub Actions run [48313894109](https://github.com/rummon4443-cmyk/mm_bazaar_website/actions/runs/48313894109) completed with conclusion `success`.
+- Tested commit: `5aba723fc715c3274cdef4cbb795794dda263f46`.
+- `npm ci`: PASS.
+- `npm run lint`: PASS.
+- `npm run typecheck`: PASS.
+- `npm run build`: PASS, including dynamically rendered authenticated support route.
+- Documentation-only commits after the tested code commit: status `42414bc556e2ae296390333a937f22895acacd64`, handoff `5ce2ae53df7ef5b24af35f7d606ed3410de7e97f`, inventory `48982d45b28e5d7625e3568e34bfcd09808c0c47`.
+- No Playwright/browser test has been run; no real customer account or chat message was created for testing.
