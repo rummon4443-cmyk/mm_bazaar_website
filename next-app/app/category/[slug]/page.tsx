@@ -78,9 +78,11 @@ export default async function CategoryPage({ params }: PageProps) {
               <small>আপনার বিশ্বস্ত অনলাইন শপ</small>
             </span>
           </Link>
-          <Link className="legacy-site-link" href="/">
-            হোমপেজ
-          </Link>
+          <nav className="store-nav">
+            <Link href="/cart/">কার্ট</Link>
+            <Link href="/login/">অ্যাকাউন্ট</Link>
+            <Link className="legacy-site-link" href="/">হোমপেজ</Link>
+          </nav>
         </header>
 
         <nav className="store-breadcrumb" aria-label="Breadcrumb">
