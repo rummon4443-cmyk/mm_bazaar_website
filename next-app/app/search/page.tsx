@@ -80,7 +80,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
 
 async function searchProducts(query: string) {
   const supabase = createPublicClient();
-  const escaped = query.replace(/[%,()]/g, " ").replace(/\s+/g, " ").trim();
+  const escaped = query.replace(/[%,_()]/g, " ").replace(/\s+/g, " ").trim();
   const pattern = `%${escaped}%`;
 
   const [titleResult, brandResult] = await Promise.all([
