@@ -126,3 +126,13 @@ Read `AI_HANDOFF.md`, this file, `MIGRATION_PLAN.md`, and `MIGRATION_INVENTORY.m
 - Tests: no local runtime or browser tests. RPC authorization/validation was inspected in the live database without mutating it.
 - Risks: order tracking is still untested with a real test order; the function is publicly executable by design and must remain input-validated. Checkout/cancellation remains disabled in Next.js.
 - Next: obtain a network-enabled npm install/build, fix static errors, then implement product reviews and wishlist only after auditing their RPC/policy contracts.
+
+
+## Follow-up milestone — public product reviews
+- Date: 2026-12-09
+- Audited the live reviews RLS policy and anon column grants. Public SELECT is enabled.
+- Added read-only review display to product detail, selecting only `id,user_name,rating,text,reply,created_at`, newest first, limited to 20.
+- Audited `submit_review_atomic`: it requires authenticated role and prevents duplicate reviews per user/product, but does not validate rating bounds or text length. Review submission is intentionally not exposed until the database RPC is hardened.
+- Commits: product review query/UI `9f69b37ce4840a5e65083484333283ffc8ad4c13`; review styles `2d1d9d4085e45856a2a0e7e40fffbb59764036c7`; query simplification `2d882127c7a377a72cbf06b59b3b77f725044b1d`.
+- Tests: database policy/grant/function definitions inspected read-only. No Next.js build or browser test has run.
+- Next: complete a static pass across the current app, then get a real npm lockfile/install/build. Continue wishlist and support chat after auditing their data access and RLS.
