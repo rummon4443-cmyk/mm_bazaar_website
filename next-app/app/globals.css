@@ -2256,3 +2256,36 @@ a {
   .checkout-layout .cart-summary { position: static; }
   .checkout-form { padding: 15px; }
 }
+
+
+/* PWA install affordance */
+.pwa-install-button {
+  min-height: 34px;
+  padding: 7px 11px;
+  border: 1px solid rgba(8,127,91,.32);
+  border-radius: 9px;
+  color: var(--green-950);
+  background: #edf5f0;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.pwa-guide-backdrop {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(0,0,0,.55);
+}
+.pwa-guide {
+  width: min(100%, 380px);
+  padding: 22px;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 24px 70px rgba(0,0,0,.2);
+}
+.pwa-guide h2 { margin: 0 0 14px; color: var(--green-950); font-size: 18px; }
+.pwa-guide ol { padding-left: 22px; color: var(--ink); font-size: 13px; line-height: 1.9; }
+.pwa-guide button { width: 100%; padding: 11px; border: 0; border-radius: 10px; color: white; background: var(--green-950); font-weight: 800; }
