@@ -145,3 +145,45 @@ Initial foundation should be intentionally small:
 - Server/browser Supabase client modules driven by environment variables
 - Root layout and a minimal storefront shell
 - No live checkout mutation or service-role access until the schema/RLS audit is complete
+
+
+## 13. Live Supabase project inspection (read-only)
+
+Inspected the connected Supabase project using read-only project/schema/metadata queries on 2026-12-09. No SQL writes, migrations, or configuration changes were made.
+
+- Project: `mm-bazaar`
+- Project ref: `xayxwilczioscmldqxxj`
+- Region: `ap-southeast-1`
+- Status at inspection: `ACTIVE_HEALTHY`
+- Public schema: 24 tables were returned by the schema inventory. All 24 report RLS enabled.
+- Public RLS policies: 50 policies found in `pg_policies`.
+- Public SELECT policies exist for storefront-facing `banners`, `bundles`, `categories`, `coupons`, `products`, `reviews`, and `settings`.
+- Customer-scoped policies include own-row access for `users`, `chats`, `chat_messages`, and own-order SELECT on `orders`; administrative policies rely on private role-check helpers.
+- `orders` direct SELECT is scoped to the authenticated owner or order manager; guest order access is handled through token RPCs.
+- Database migration history contains 46 applied migration records, while this repository currently contains only 3 SQL migration files. The repo is therefore not a complete replayable history of the live database. Do not bootstrap a new database or introduce Drizzle migrations from the checked-in SQL folder alone. First export/reconstruct the authoritative schema and migration history into version control.
+
+### Live security-advisor findings (warnings, not all confirmed vulnerabilities)
+
+Supabase security advisor returned these warning categories:
+- Public/anon can execute 10 `SECURITY DEFINER` functions.
+- Authenticated users can execute 23 `SECURITY DEFINER` functions.
+- Anonymous-access-related policy warning affecting 25 resources.
+- Leaked password protection is disabled.
+- `pg_net` extension is installed in `public`.
+- `public.mmb_normalize_search` has a mutable search_path.
+
+Several admin RPCs include internal role checks and should not be labelled exploitable from the advisor warning alone. However, a concrete exposure was identified:
+
+**High-priority order-cancellation risk:** `public.cancel_order_atomic(text)` is `SECURITY DEFINER` and executable by `anon` as well as `authenticated`. Its body checks ownership for non-guest orders, but for rows whose `user_id = 'guest'` that ownership condition is skipped; it does not validate the guest access token. The intended wrapper `cancel_guest_order_with_token(text,text)` does validate the token before calling it. Direct public execution of the lower-level function can therefore bypass the wrapper's guest-token check if a caller knows a guest order ID. This must be reviewed and fixed in the live database by restricting direct EXECUTE or adding equivalent authorization inside the lower-level function. **No live change was made** because this migration task is not authorization to alter production database permissions/functions.
+
+Other observations:
+- `place_order_atomic` and `place_order_with_guest_token` are publicly executable to support guest checkout; their SQL performs server-side validation and recalculates product prices, stock, coupons, delivery and totals. Preserve this trusted database behavior rather than trusting client totals.
+- `get_guest_orders_with_token` verifies a 64-character guest token and compares its SHA-256 hash before returning guest order data.
+- `track_order_by_phone_and_code` requires a valid Bangladesh phone number and at least 12 normalized order-code characters.
+- `get_my_orders_safe` returns no rows when `auth.uid()` is null and filters by the authenticated user.
+- Admin functions such as `admin_get_orders` and `admin_update_order_status` have internal `private.can_manage_orders()` checks; verify helper implementation/grants and test anon/authenticated behavior before porting any admin actions.
+- Role helpers inspected: `private.can_manage_orders()` permits admin or manager/order_manager staff; `private.can_manage_products()` permits admin or manager/product_manager; `private.can_manage_chats()` permits admin or manager/order_manager. Helpers are SECURITY DEFINER with explicit search_path.
+
+### Migration architecture consequence
+
+The Next.js app must use the existing Supabase database as the source of truth, initially read-only for catalog. Keep privileged order/admin mutations behind the existing audited RPCs until function grants and authorization are resolved. Do not add a service-role client to the website runtime. A future Drizzle adoption requires a complete schema snapshot and a baseline strategy that does not reapply the 46 already-applied migrations.
