@@ -187,3 +187,12 @@ Other observations:
 ### Migration architecture consequence
 
 The Next.js app must use the existing Supabase database as the source of truth, initially read-only for catalog. Keep privileged order/admin mutations behind the existing audited RPCs until function grants and authorization are resolved. Do not add a service-role client to the website runtime. A future Drizzle adoption requires a complete schema snapshot and a baseline strategy that does not reapply the 46 already-applied migrations.
+
+
+### Public column-level privileges verified
+
+A read-only query of `information_schema.column_privileges` confirmed that the `anon` role has SELECT access only to the storefront-safe product fields:
+`id`, `title`, `price`, `old_price`, `brand`, `description`, `category_id`, `stock`, `image_url`, `image_gallery`, `sizes`, `colors`, `variant_stock`, `is_flash_sale`, `flash_ends_at`, `avg_rating`, `review_count`, `is_active`, `created_at`, and `category_review_status`.
+The anon role does not have SELECT on sensitive product columns such as `purchase_price`, `supplier_id`, `supplier_product_id`, or internal category-AI audit fields. The Next.js catalog queries explicitly select the public allowlist; never replace them with `select("*")`.
+
+The anon role has SELECT column grants on `settings` and `users`, but the row-level policies still determine which rows can be read. In particular, customer profile access remains RLS-scoped; do not treat a column grant as permission to read all customer rows.
