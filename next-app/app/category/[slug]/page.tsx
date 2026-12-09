@@ -16,7 +16,7 @@ async function getCategoryPageData(slug: string) {
   const { data: categories, error: categoryError } = await supabase
     .from("categories")
     .select("id,name,icon_url,sort_order,is_active,parent_id")
-    .eq("is_active", true)
+    .or("is_active.eq.true,is_active.is.null")
     .order("sort_order", { ascending: true });
 
   if (categoryError) {
@@ -34,7 +34,7 @@ async function getCategoryPageData(slug: string) {
     .select(
       "id,title,price,old_price,image_url,stock,is_flash_sale,avg_rating,category_id,created_at"
     )
-    .eq("is_active", true)
+    .or("is_active.eq.true,is_active.is.null")
     .eq("category_id", category.id)
     .order("created_at", { ascending: false })
     .limit(100);
