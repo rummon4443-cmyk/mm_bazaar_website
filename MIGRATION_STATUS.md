@@ -9,7 +9,7 @@ Last updated: 2026-12-09
 - [x] Added persistent cross-chat handoff instructions.
 - [x] Complete repository source, client-service, SQL-migration, Edge Function, env-example, SEO, and deployment inventory (repository-level only; live DB/RLS audit still pending).
 - [ ] Create Next.js foundation (decision recorded: build in isolated `next-app/` to preserve Vite root).
-- [ ] Migrate read-only catalog and SEO routes.
+- [x] Initial read-only homepage, category, and product detail routes plus dynamic sitemap/robots metadata added; route parity and runtime validation remain pending.
 - [ ] Migrate customer and commerce flows.
 - [ ] Add automated tests and deployment validation.
 - [ ] Review and approve production cutover.
@@ -97,3 +97,16 @@ Never mark a task complete without evidence.
   2. Generate and commit `next-app/package-lock.json` from a real npm install.
   3. Export authoritative public schema/types and inspect complete grants/function definitions, especially the guest cancellation bypass; do not mutate production DB without approval.
   4. Implement read-only product/category server data access and preserve existing product/category URL formats.
+
+
+## Milestone update — read-only catalog routes
+- Date: 2026-12-09
+- Added a generated Supabase `Database` TypeScript schema from the live public schema and applied it to the browser/server/proxy clients.
+- Added a separate anonymous public-data Supabase client for catalog reads. It does not use or persist a customer session.
+- Added read-only storefront data access for active categories, banners, and latest products. Product queries explicitly select the live anon-safe column allowlist; no `select("*")` is used.
+- Added Next.js homepage catalog, category pages at `/category/{slug}/`, product detail pages at `/product/{id}/{slug}/`, dynamic sitemap and robots metadata.
+- Set `trailingSlash: true` and preserved the legacy ASCII slug behavior and old Firebase canonical base while migration is still isolated.
+- Added responsive storefront styles. Product page currently links order intent to the existing live website; cart/checkout are not migrated yet.
+- Commits: generated DB types `fb4deb68b13626a790f7de0fd98e839ad03361ed`; catalog helpers `c705829b91d9e3fdf28ff013b2d22d43cea0580f`; homepage `4ee444bd58941a84db4c1125163a04ac35d9522e`; category/product routes `2b26dcbb5aa73518d3110c73afbdf1b139da72c0` and `3cc6d748184164d0f5035de49958aba5c3b10e10`; sitemap `118a87bd5d0a91bf708f51ce9dfa6b1f5ffa23b2`.
+- Tests: still not run. This environment cannot reach GitHub/npm from the container, and GitHub Actions lookup returned no run for the new validation workflow. No build/typecheck success is claimed.
+- Next: obtain a real npm install/lockfile and run CI; then compare generated sitemap URLs with all 523 existing URLs, and add browser tests for home/category/product routes.
