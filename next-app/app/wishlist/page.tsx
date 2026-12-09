@@ -19,12 +19,11 @@ export default function WishlistPage() {
     if (!ids.length) return;
     // Start the asynchronous product lookup for the current saved IDs.
     setLoading(true);
-    setError("");
     createPublicClient().from("products").select("id,title,price,old_price,image_url,stock").in("id", ids).or("is_active.eq.true,is_active.is.null")
       .then(({ data, error: queryError }) => {
         if (!active) return;
         if (queryError) setError("পছন্দের পণ্য লোড করা যায়নি। পরে আবার চেষ্টা করুন।");
-        else { const byId = new Map((data ?? []).map((product) => [product.id, product])); setProducts(ids.map((id) => byId.get(id)).filter((product): product is WishlistProduct => Boolean(product))); }
+        else { setError(""); const byId = new Map((data ?? []).map((product) => [product.id, product])); setProducts(ids.map((id) => byId.get(id)).filter((product): product is WishlistProduct => Boolean(product))); }
         setLoading(false);
       });
     return () => { active = false; };
