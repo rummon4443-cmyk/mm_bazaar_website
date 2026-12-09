@@ -6,6 +6,7 @@ import { AddToCartButton } from "@/components/cart/AddToCartButton";
 import { notFound } from "next/navigation";
 import { createPublicClient } from "@/lib/supabase/public";
 import { formatBDT } from "@/lib/storefront/format";
+import { parseStringArray, parseVariantStock } from "@/lib/storefront/stock";
 import {
   categoryHref,
   productHref,
@@ -180,8 +181,8 @@ export default async function ProductPage({ params }: PageProps) {
               old_price: product.old_price,
               image_url: product.image_url,
               stock: product.stock,
-              variant_stock: product.variant_stock,
-            }} sizes={product.sizes} colors={product.colors} />
+              variant_stock: parseVariantStock(product.variant_stock),
+            }} sizes={parseStringArray(product.sizes)} colors={parseStringArray(product.colors)} />
             <p className="product-detail-note">
               অর্ডার ও কেনাকাটার সুবিধা পর্যায়ক্রমে এই নতুন প্ল্যাটফর্মে যুক্ত
               করা হচ্ছে। আপাতত বর্তমান ওয়েবসাইটে কেনাকাটা চালিয়ে যেতে পারবেন।
