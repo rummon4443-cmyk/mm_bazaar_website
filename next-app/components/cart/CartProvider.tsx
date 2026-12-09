@@ -131,7 +131,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       });
       return true;
     },
-    []
+    [cart]
   );
 
   const updateQty = useCallback((key: string, delta: number) => {
