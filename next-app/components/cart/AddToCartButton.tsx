@@ -19,8 +19,10 @@ export function AddToCartButton({
   colors?: string[] | null;
 }) {
   const { addLine } = useCart();
-  const [selectedSize, setSelectedSize] = useState(sizes?.[0] ?? "");
-  const [selectedColor, setSelectedColor] = useState(colors?.[0] ?? "");
+  const availableSizes = sizes ?? [];
+  const availableColors = colors ?? [];
+  const [selectedSize, setSelectedSize] = useState(availableSizes[0] ?? "");
+  const [selectedColor, setSelectedColor] = useState(availableColors[0] ?? "");
   const [message, setMessage] = useState("");
   const availableStock = getAvailableStock(
     product,
@@ -43,21 +45,21 @@ export function AddToCartButton({
 
   return (
     <div className="add-to-cart-wrap">
-      {sizes.length || colors.length ? (
+      {availableSizes.length || availableColors.length ? (
         <div className="product-variant-fields">
-          {sizes.length ? (
+          {availableSizes.length ? (
             <label>
               সাইজ
               <select value={selectedSize} onChange={(event) => { setSelectedSize(event.target.value); setMessage(""); }}>
-                {sizes.map((size) => <option key={size} value={size}>{size}</option>)}
+                {availableSizes.map((size) => <option key={size} value={size}>{size}</option>)}
               </select>
             </label>
           ) : null}
-          {colors.length ? (
+          {availableColors.length ? (
             <label>
               রং
               <select value={selectedColor} onChange={(event) => { setSelectedColor(event.target.value); setMessage(""); }}>
-                {colors.map((color) => <option key={color} value={color}>{color}</option>)}
+                {availableColors.map((color) => <option key={color} value={color}>{color}</option>)}
               </select>
             </label>
           ) : null}
