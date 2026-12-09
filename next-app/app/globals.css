@@ -2025,3 +2025,16 @@ a {
     padding: 21px 17px;
   }
 }
+
+@media (max-width: 650px) {
+  .store-nav {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px 11px;
+    font-size: 10px;
+  }
+
+  .store-nav .legacy-site-link {
+    padding: 7px 8px;
+  }
+}
