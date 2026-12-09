@@ -56,3 +56,9 @@ Next actions in order:
 3. Test Supabase signup/profile provisioning, login, password recovery, session refresh, and per-user RLS isolation.
 4. Verify the 523 old sitemap URLs against the live-generated product/category routes.
 5. Continue read-only orders/profile/reviews, then trusted checkout only after the RPC authorization issue is resolved.
+
+
+### Latest customer-flow update
+The account route now includes a server-side profile update action protected by `getClaims()` and existing own-row RLS, plus recent orders from `get_my_orders_safe()`. The live Auth insert trigger `on_auth_user_created` and its metadata contract have been verified read-only. Product detail exposes size/color choices and calculates variant availability using the legacy `variant_stock` key rules. See `MIGRATION_STATUS.md` and the additional customer-auth section in `MIGRATION_INVENTORY.md`.
+
+Do not begin checkout/cancellation migration until the proposed guest-order RPC permission patch has been reviewed and applied/tested under explicit production approval. The patch is currently only a branch migration file.
