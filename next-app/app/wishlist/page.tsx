@@ -18,6 +18,7 @@ export default function WishlistPage() {
     if (!hydrated) return;
     if (!ids.length) return;
     // Start the asynchronous product lookup for the current saved IDs.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLoading(true);
     createPublicClient().from("products").select("id,title,price,old_price,image_url,stock").in("id", ids).or("is_active.eq.true,is_active.is.null")
       .then(({ data, error: queryError }) => {
