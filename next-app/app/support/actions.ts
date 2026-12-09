@@ -17,7 +17,7 @@ export async function sendSupportMessage(formData: FormData) {
     user_id: userId,
     user_name: profile?.name || "গ্রাহক",
     phone: profile?.phone || "",
-    email: profile?.email || claimsData.claims.email || "",
+    email: profile?.email || claimsData?.claims?.email || "",
     last_message: text,
     unread_for_admin: true,
     unread_for_user: false,
