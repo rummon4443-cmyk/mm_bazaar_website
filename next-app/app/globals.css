@@ -2289,3 +2289,16 @@ a {
 .pwa-guide h2 { margin: 0 0 14px; color: var(--green-950); font-size: 18px; }
 .pwa-guide ol { padding-left: 22px; color: var(--ink); font-size: 13px; line-height: 1.9; }
 .pwa-guide button { width: 100%; padding: 11px; border: 0; border-radius: 10px; color: white; background: var(--green-950); font-weight: 800; }
+
+
+/* Guest order history */
+.guest-order-list { display: grid; gap: 14px; }
+.guest-order-card { padding: 17px; border: 1px solid rgba(6,47,37,.11); border-radius: 15px; background: white; }
+.guest-order-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; padding-bottom: 11px; border-bottom: 1px solid rgba(6,47,37,.08); }
+.guest-order-heading strong, .guest-order-heading small { display: block; }
+.guest-order-heading strong { color: var(--green-950); font-size: 13px; }
+.guest-order-heading small { margin-top: 4px; color: var(--muted); font-size: 10px; }
+.guest-order-heading > span { padding: 5px 9px; border-radius: 99px; color: var(--green-700); background: var(--green-100); font-size: 10px; font-weight: 800; }
+.guest-order-items { padding-block: 8px; }
+.guest-order-items p { margin: 5px 0; color: var(--ink); font-size: 12px; }
+.guest-order-total { display: block; padding-top: 9px; border-top: 1px solid rgba(6,47,37,.08); color: var(--green-950); text-align: right; font-size: 14px; }
