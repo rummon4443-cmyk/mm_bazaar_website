@@ -1,33 +1,78 @@
 "use client";
 
 import { useState } from "react";
+import { getAvailableStock } from "@/lib/storefront/stock";
 import type { CartProduct } from "./CartProvider";
 import { useCart } from "./CartProvider";
 
-export function AddToCartButton({ product }: { product: CartProduct }) {
+type AddToCartProduct = CartProduct & {
+  variant_stock: Record<string, number> | null;
+};
+
+export function AddToCartButton({
+  product,
+  sizes = [],
+  colors = [],
+}: {
+  product: AddToCartProduct;
+  sizes?: string[] | null;
+  colors?: string[] | null;
+}) {
   const { addLine } = useCart();
+  const [selectedSize, setSelectedSize] = useState(sizes?.[0] ?? "");
+  const [selectedColor, setSelectedColor] = useState(colors?.[0] ?? "");
   const [message, setMessage] = useState("");
+  const availableStock = getAvailableStock(
+    product,
+    selectedSize,
+    selectedColor
+  );
 
   function handleAdd() {
-    const added = addLine(product);
+    const added = addLine(
+      { ...product, stock: availableStock },
+      selectedSize,
+      selectedColor
+    );
     setMessage(
       added
         ? "পণ্যটি কার্টে যোগ হয়েছে।"
-        : "স্টক সীমা অতিক্রম হয়েছে অথবা পণ্যটি স্টকে নেই।"
+        : "নির্বাচিত ভ্যারিয়েন্ট স্টকে নেই বা স্টক সীমা পূর্ণ হয়েছে।"
     );
   }
 
   return (
     <div className="add-to-cart-wrap">
+      {sizes.length || colors.length ? (
+        <div className="product-variant-fields">
+          {sizes.length ? (
+            <label>
+              সাইজ
+              <select value={selectedSize} onChange={(event) => { setSelectedSize(event.target.value); setMessage(""); }}>
+                {sizes.map((size) => <option key={size} value={size}>{size}</option>)}
+              </select>
+            </label>
+          ) : null}
+          {colors.length ? (
+            <label>
+              রং
+              <select value={selectedColor} onChange={(event) => { setSelectedColor(event.target.value); setMessage(""); }}>
+                {colors.map((color) => <option key={color} value={color}>{color}</option>)}
+              </select>
+            </label>
+          ) : null}
+        </div>
+      ) : null}
+      <p className="product-stock-note">
+        {availableStock > 0 ? `স্টকে আছে: ${availableStock}টি` : "নির্বাচিত ভ্যারিয়েন্ট স্টকে নেই"}
+      </p>
       <button
         className="store-primary-link add-to-cart-button"
         type="button"
         onClick={handleAdd}
-        disabled={product.stock != null && product.stock < 1}
+        disabled={availableStock < 1}
       >
-        {product.stock != null && product.stock < 1
-          ? "স্টক শেষ"
-          : "কার্টে যোগ করুন"}
+        {availableStock < 1 ? "স্টক শেষ" : "কার্টে যোগ করুন"}
         <span aria-hidden="true">＋</span>
       </button>
       {message ? <p className="cart-action-message" role="status">{message}</p> : null}
