@@ -224,3 +224,11 @@ The complete public-schema table inventory returned by the live project inspecti
 - Returned item JSON strips `purchasePrice`, `supplierId`, `purchase_price`, and `supplier_id` fields before returning.
 - The Next.js guest tracking page calls this existing RPC only; it does not query the `orders` table or expose cancellation.
 - The function returns `courier_info` as stored. The current Next.js UI displays only the `service` and `trackingId` fields when present.
+
+
+### Product review access audited (read-only, 2026-12-09)
+
+- `public.reviews` has a public SELECT policy (`public_read_reviews`) and anon SELECT table/column grants for the public review fields.
+- The Next.js product detail page reads only `id,user_name,rating,text,reply,created_at`, newest first, with a 20-row limit.
+- `public.submit_review_atomic(text,text,numeric,text)` is SECURITY DEFINER but only executable by authenticated users (anon EXECUTE is false). It checks that the caller is logged in and prevents a second review by the same user for the same product.
+- The existing function does not validate rating bounds or review text length. Therefore the Next.js migration currently displays public reviews but deliberately does not expose review submission until the RPC validation contract is hardened and tested.
