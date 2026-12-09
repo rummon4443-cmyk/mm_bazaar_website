@@ -58,6 +58,7 @@ export async function generateMetadata({
     title: `${data.category.name} পণ্য`,
     description: `${data.category.name} ক্যাটাগরির পণ্য MM BAZAAR-এ দেখুন।`,
     alternates: { canonical: categoryHref(data.category.name) },
+    robots: { index: data.products.length >= 3, follow: true },
   };
 }
 
