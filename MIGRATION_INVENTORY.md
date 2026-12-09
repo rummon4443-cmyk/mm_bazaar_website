@@ -244,3 +244,29 @@ The complete public-schema table inventory returned by the live project inspecti
 - Next.js chat actions derive the user ID from verified claims, use that ID as chat `id`, `user_id`, message `chat_id`, and `sender_id`, and do not accept a client-provided user ID.
 - No service-role credential, RLS policy change, production database write, or chat data migration was performed.
 - Integration test with a real authenticated account and admin reply/realtime behavior remains pending.
+
+
+### Checkout RPC contract verified read-only (2026-12-09)
+
+The live definitions of `place_order_with_guest_token` (two overloads) and `place_order_atomic` were inspected with `pg_get_functiondef` and privilege checks. Both wrapper overloads are executable by anon/authenticated. The no-wallet wrapper calls the atomic function, then for guests generates 32 random bytes, returns the hex token, and inserts only its SHA-256 hash in `guest_order_access`.
+
+The atomic function performs server-side checks for:
+- non-empty order with at most 100 item lines;
+- customer name, Bangladesh phone format, address length, note length, and delivery zone;
+- maintenance mode and guest checkout feature toggle;
+- authenticated customer profile existence and blocked status;
+- currently enabled COD/bKash/Nagad method and required online-payment TrxID;
+- item quantities 1–100, active product, aggregate stock and selected variant stock;
+- coupon active/expiry/usage/minimum order/value/max discount;
+- live product price, configured delivery fee/free-delivery threshold, tax, and minimum order.
+
+It recalculates all totals and updates product/coupon stock/usage and inserts the order inside the database function transaction. The client-supplied delivery charge and tax arguments are not used as authoritative totals. The wallet overload is a compatibility shim and deliberately ignores the wallet value.
+
+Next.js now calls the wrapper from a server action with the cookie-aware Supabase client. It sends product IDs, quantities and selected variants only; no client price/total is passed. No production order was created during this audit or implementation. Payment gateway transaction verification remains outside this RPC contract and must not be implied by simply collecting a TrxID.
+
+### Sitemap parity comparison (read-only, 2026-12-09)
+
+- Legacy checked-in `public/sitemap.xml`: 523 unique URLs.
+- Live catalog snapshot: 511 active-or-null products and 33 active-or-null categories.
+- Dynamic sitemap before fix: 534 URLs; 520 intersected with legacy, 3 legacy categories were missing because of the minimum-3-products rule, and 14 current product URLs were new relative to the old snapshot.
+- A 523-entry JSON snapshot is committed at `next-app/lib/storefront/legacy-sitemap-urls.json`; dynamic sitemap unions it with the current product/category set. The expected union is 537 unique URLs, preserving all 523 old URLs and adding 14 new URLs at snapshot time. Final emitted XML still needs runtime verification.
