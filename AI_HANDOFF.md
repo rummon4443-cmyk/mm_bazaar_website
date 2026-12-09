@@ -93,3 +93,13 @@ Next: verify current CI; fix remaining build errors; add Playwright smoke covera
 
 
 Validation follow-up: run `48313894109` completed SUCCESS against app commit `5aba723fc715c3274cdef4cbb795794dda263f46`; npm ci, lint, typecheck, and Next production build all passed. Latest progress and next actions are in `MIGRATION_STATUS.md`. Docs were subsequently committed without app-source changes.
+
+
+### Checkout and SEO URL checkpoint (2026-12-09)
+The migration now has a `/checkout/` page and server action calling the audited existing `place_order_with_guest_token` RPC via the cookie-aware server client. The action validates inputs and deliberately does not accept client-side prices/totals/shipping/tax/discount; the database function recomputes all of those and handles stock/coupon validation. Guest order IDs and returned access tokens are saved under legacy browser storage keys. Order confirmation page added. No real order was placed; payment TrxID collection exists but gateway verification/webhook does not.
+
+Read-only SQL audit of the live order RPCs is documented in `MIGRATION_STATUS.md`; guest cancellation remains disabled because the separate direct cancellation RPC permission bypass is not fixed in production.
+
+SEO: `next-app/lib/storefront/legacy-sitemap-urls.json` now contains the exact 523 URLs from the existing sitemap, and `app/sitemap.ts` unions those URLs with current dynamic products/categories. The comparison found 3 old category URLs excluded by the thin-category threshold and 14 new/current product URLs; the union should preserve all old URLs and add the 14 current URLs. Runtime XML still needs browser verification.
+
+CI run `48314814023` completed SUCCESS against code commit `3c76444be20bbdf6f50e567c97b07f21a1eae949` (npm ci, lint, typecheck, build all pass). Docs-only progress commit follows in the status ledger. Next priority: browser tests and a non-production checkout integration test; no production order/DB/deployment changes.
