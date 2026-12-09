@@ -4,7 +4,7 @@ This is the isolated Next.js migration workspace. The existing Vite application 
 
 ## Requirements
 
-- Node.js 20.9 or newer
+- Node.js 22 or newer
 - npm
 
 ## Local development
@@ -16,7 +16,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-The homepage is currently a migration scaffold, not a replacement storefront. Supabase integration, catalog routes, customer flows, checkout, and SEO URL parity will be added in later milestones after their existing behavior and database permissions are verified.
+The homepage is currently a migration scaffold, not a replacement storefront. Cookie-based Supabase browser/server clients and the Next.js 16 `proxy.ts` session-refresh layer are in place; actual sign-in screens and protected routes are not implemented yet. Supabase integration, catalog routes, customer flows, checkout, and SEO URL parity will be added in later milestones after their existing behavior and database permissions are verified.
 
 ## Checks
 
