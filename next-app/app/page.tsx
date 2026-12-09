@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { PWAInstallButton } from "@/components/storefront/PWAInstallButton";
 import { getHomeCatalog } from "@/lib/storefront/catalog";
+import { AddToCartButton } from "@/components/cart/AddToCartButton";
+import { parseStringArray, parseVariantStock } from "@/lib/storefront/stock";
 import { formatBDT } from "@/lib/storefront/format";
 import {
   categoryHref,
@@ -163,6 +165,19 @@ export default async function HomePage() {
                           {Number(product.stock || 0) > 0 ? "স্টকে আছে" : "স্টক শেষ"}
                         </span>
                       </div>
+                      <AddToCartButton
+                        product={{
+                          id: product.id,
+                          title: product.title,
+                          price: product.price,
+                          old_price: product.old_price,
+                          image_url: product.image_url,
+                          stock: product.stock,
+                          variant_stock: parseVariantStock(product.variant_stock),
+                        }}
+                        sizes={parseStringArray(product.sizes)}
+                        colors={parseStringArray(product.colors)}
+                      />
                     </div>
                   </article>
                 );
