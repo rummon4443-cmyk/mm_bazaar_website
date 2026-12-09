@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { sendSupportMessage, markSupportRead } from "./actions";
+import { sendSupportMessage } from "./actions";
 
 type PageProps = { searchParams: Promise<{ sent?: string; error?: string }> };
 
@@ -19,7 +19,6 @@ export default async function SupportPage({ searchParams }: PageProps) {
     supabase.from("users").select("name").eq("id", userId).maybeSingle(),
   ]);
   if (error) throw new Error("সাপোর্ট মেসেজ লোড করা যায়নি।");
-  await markSupportRead();
 
   return (
     <main className="storefront"><div className="store-shell">
