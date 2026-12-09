@@ -93,7 +93,7 @@ async function searchProducts(query: string) {
       .limit(48),
     supabase
       .from("products")
-      .select("id,title,price,old_price,image_url,stock,is_flash_sale,avg_rating")
+      .select("id,title,price,old_price,image_url,stock,is_flash_sale,avg_rating,sizes,colors,variant_stock")
       .or("is_active.eq.true,is_active.is.null")
       .ilike("brand", pattern)
       .order("created_at", { ascending: false })
