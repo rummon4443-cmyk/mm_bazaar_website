@@ -25,7 +25,7 @@ async function getProductPageData(id: string) {
       "id,title,price,old_price,brand,description,category_id,stock,image_url,image_gallery,sizes,colors,is_flash_sale,avg_rating,review_count,created_at"
     )
     .eq("id", id)
-    .eq("is_active", true)
+    .or("is_active.eq.true,is_active.is.null")
     .maybeSingle();
 
   if (error) {
@@ -40,7 +40,7 @@ async function getProductPageData(id: string) {
       .from("categories")
       .select("id,name")
       .eq("id", product.category_id)
-      .eq("is_active", true)
+      .or("is_active.eq.true,is_active.is.null")
       .maybeSingle();
     category = data;
   }
