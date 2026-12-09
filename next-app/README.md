@@ -52,7 +52,7 @@ npm run typecheck
 npm run build
 ```
 
-The current migration branch has not yet had a successful install/build/test run. The npm lockfile is still pending because this execution environment cannot resolve npm/GitHub hosts; generate and commit `package-lock.json` from a network-enabled Node 22/npm 10 environment before deployment.
+The current migration branch has not yet had a successful install/build/test run. The npm lockfile is still pending. The branch validation workflow now generates and commits `package-lock.json` after a successful install, then verifies it with `npm ci`; if install fails, it records redacted diagnostics on this branch.
 
 ## Not yet migrated
 
