@@ -41,3 +41,18 @@ This file is the continuity contract for every AI assistant/session working on t
 
 ## How a new chat should resume
 Start by checking the latest contents of these three files on `migration/nextjs`. Then inspect the latest commits and continue the next unchecked task in `MIGRATION_STATUS.md`. This repository, not the previous chat transcript, is the source of truth.
+
+
+## Current checkpoint (2026-12-09)
+Read `MIGRATION_STATUS.md` for the full verified ledger. The Next.js branch now includes read-only storefront/category/product routes, search, cookie-based Supabase Auth flows, a server-verified account summary, and a local cart that reuses the legacy `mmb_web_cart_v1` storage key. Checkout and order mutations are intentionally not active yet.
+
+A proposed migration `supabase/migrations/20261209143000_restrict_direct_guest_order_cancel.sql` addresses the discovered direct guest-order cancellation RPC permission bypass. It is committed to `migration/nextjs` only and has NOT been applied to production. Review before applying.
+
+Important validation blocker: the current execution environment cannot resolve GitHub/npm hosts, so npm install, package-lock generation, lint, typecheck, build, and browser tests remain unverified. The next assistant must not claim they pass. Use a network-enabled Node.js 22/npm 10 environment or verify the GitHub Actions run.
+
+Next actions in order:
+1. Obtain a real npm install, generate and commit `next-app/package-lock.json`, then run lint/typecheck/build.
+2. Fix all errors surfaced by those commands.
+3. Test Supabase signup/profile provisioning, login, password recovery, session refresh, and per-user RLS isolation.
+4. Verify the 523 old sitemap URLs against the live-generated product/category routes.
+5. Continue read-only orders/profile/reviews, then trusted checkout only after the RPC authorization issue is resolved.
