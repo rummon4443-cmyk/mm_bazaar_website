@@ -1,5 +1,4 @@
 "use server";
-import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
@@ -33,15 +32,6 @@ export async function sendSupportMessage(formData: FormData) {
     timestamp: now,
   });
   if (messageError) redirect("/support/?error=send");
-  revalidatePath("/support/");
   redirect("/support/?sent=1");
 }
 
-export async function markSupportRead() {
-  const supabase = await createClient();
-  const { data } = await supabase.auth.getClaims();
-  const userId = data?.claims?.sub;
-  if (typeof userId !== "string") return;
-  await supabase.from("chats").update({ unread_for_user: false }).eq("id", userId);
-  revalidatePath("/support/");
-}
