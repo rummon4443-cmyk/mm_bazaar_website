@@ -302,3 +302,17 @@ Read `AI_HANDOFF.md`, this file, `MIGRATION_PLAN.md`, and `MIGRATION_INVENTORY.m
 - Application validation run `48317925306` passed npm ci, ESLint and TypeScript typecheck, and completed the production build successfully.
 - Browser workflow `48317925375` failed before the build/tests because Ubuntu 26.04 was unsupported by Playwright 1.58.2. The workflow now uses Ubuntu 24.04; rerun `48318112037` is pending.
 - No production database writes, real orders, deployment, merge, or changes to `main`.
+
+
+## Browser workflow diagnosis and correction — 2026-12-09
+
+- Checked browser workflow run [48318112037](https://github.com/rummon4443-cmyk/mm_bazaar_website/actions/runs/48318112037), triggered by commit `7be8a27b6db632ba076a3e9941be7de948d9a42a`.
+- Runner correction worked: Ubuntu 24.04, locked npm install, pinned Playwright install, Chromium install, and Next.js production build all passed.
+- Browser tests did not start. Playwright's `webServer` tried to serve `/cart/`, but the test server had no Supabase public URL/key and `proxy.ts` threw “Supabase is not configured”; Playwright timed out waiting for the server. This is test-environment configuration, not a failed browser assertion.
+- Fixed in commit `b8c6b3f7c8b8a563f2b7818a8ce3c89af4de5371`: Playwright's isolated webServer now receives deliberately invalid non-production Supabase settings, allowing the session proxy to initialize without project secrets. The current smoke suite only exercises local UI and does not require live Supabase.
+- Browser workflow rerun triggered by this fix is pending. Do not report browser tests as passing until the new run completes and its desktop/mobile projects are green.
+- No production credentials, production DB, real orders, `main`, or live deployment were used or changed.
+
+### Next task
+1. Check the browser workflow run triggered by `b8c6b3f7c8b8a563f2b7818a8ce3c89af4de5371`; inspect and fix any actual test assertions/runtime issues.
+2. Once smoke tests pass, expand coverage for homepage/category/search/wishlist/checkout validation and runtime sitemap XML without creating production orders.
