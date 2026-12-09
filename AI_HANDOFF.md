@@ -103,3 +103,7 @@ Read-only SQL audit of the live order RPCs is documented in `MIGRATION_STATUS.md
 SEO: `next-app/lib/storefront/legacy-sitemap-urls.json` now contains the exact 523 URLs from the existing sitemap, and `app/sitemap.ts` unions those URLs with current dynamic products/categories. The comparison found 3 old category URLs excluded by the thin-category threshold and 14 new/current product URLs; the union should preserve all old URLs and add the 14 current URLs. Runtime XML still needs browser verification.
 
 CI run `48314814023` completed SUCCESS against code commit `3c76444be20bbdf6f50e567c97b07f21a1eae949` (npm ci, lint, typecheck, build all pass). Docs-only progress commit follows in the status ledger. Next priority: browser tests and a non-production checkout integration test; no production order/DB/deployment changes.
+
+
+### PWA foundation checkpoint (2026-12-09)
+Next.js now includes the migrated PWA manifest, legacy icon assets, app/apple icon metadata, browser install prompt + iOS Add to Home Screen guide, service-worker registration, static asset caching, and offline fallback page. The worker intentionally does not cache HTML, Supabase API responses, authenticated data, or product/category navigation. Browser install/offline lifecycle testing is still pending. CI run `48315338655` completed SUCCESS against app commit `e45f86aef0f7769dfed7dac79eed554155f9b762` (npm ci, lint, typecheck, build all pass). Full remaining acceptance list is in `MIGRATION_STATUS.md`.
