@@ -117,3 +117,10 @@ Never mark a task complete without evidence.
 - Updated `MIGRATION_PLAN.md` in commit `435fc1b9fe21684fd3465f85cd4f053c1fee1b70`.
 - Drizzle is explicitly deferred. The migration will use the generated Supabase TypeScript schema and Supabase JS first, preserving the existing live database and its 46-migration history.
 - No production database changes or deployment have been performed.
+
+
+## Validation configuration correction
+- Date: 2026-12-09
+- Updated `next-app/eslint.config.mjs` to use the native flat-config exports from `eslint-config-next/core-web-vitals` and `eslint-config-next/typescript`, matching Next.js 16 guidance. Removed the obsolete FlatCompat dependency.
+- Commits: ESLint config `16402bfa9ddbdb0a2bc7a8f8783e870f8962b7cc`; package cleanup `3189079ca9ccd431e80c6280df04a8b0d0c3af22`.
+- Still unverified by execution because dependency installation and GitHub Actions runs are unavailable in this session.
