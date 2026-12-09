@@ -1,7 +1,25 @@
+import type { Json } from "@/lib/supabase/database.types";
+
 export type VariantStockProduct = {
   stock: number | null;
   variant_stock: Record<string, number> | null;
 };
+
+export function parseStringArray(value: Json | null): string[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter((item): item is string => typeof item === "string");
+}
+
+export function parseVariantStock(value: Json | null): Record<string, number> | null {
+  if (!value || Array.isArray(value) || typeof value !== "object") return null;
+
+  const result: Record<string, number> = {};
+  for (const [key, raw] of Object.entries(value)) {
+    const quantity = Number(raw);
+    if (Number.isFinite(quantity)) result[key] = quantity;
+  }
+  return Object.keys(result).length ? result : null;
+}
 
 export function getAvailableStock(
   product: VariantStockProduct,
