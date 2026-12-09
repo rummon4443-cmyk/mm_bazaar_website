@@ -7,8 +7,8 @@ Last updated: 2026-12-09
 - [x] Created branch `migration/nextjs` from `main`.
 - [x] Added initial migration plan.
 - [x] Added persistent cross-chat handoff instructions.
-- [ ] Complete baseline source, database, RLS, env, SEO, and deployment inventory.
-- [ ] Create Next.js foundation.
+- [x] Complete repository source, client-service, SQL-migration, Edge Function, env-example, SEO, and deployment inventory (repository-level only; live DB/RLS audit still pending).
+- [ ] Create Next.js foundation (decision recorded: build in isolated `next-app/` to preserve Vite root).
 - [ ] Migrate read-only catalog and SEO routes.
 - [ ] Migrate customer and commerce flows.
 - [ ] Add automated tests and deployment validation.
@@ -67,3 +67,15 @@ For every milestone, append:
 - Next concrete task
 
 Never mark a task complete without evidence.
+
+
+## Milestone update — repository inventory
+- Date: 2026-12-09
+- Summary: Inspected the existing Supabase REST/Auth client, TypeScript store types, three taxonomy SQL migrations, category-audit Edge Function, environment example, Vite/Firebase configuration, deployment workflows, and SEO prerender route helpers.
+- Inventory document: `MIGRATION_INVENTORY.md`
+- Commit SHA: `72c09a8376b6a1cf8bffb08d7a1f1e53d47ee1bd`
+- Findings: identified 9 website-facing PostgREST tables, 4 additional taxonomy/review tables, 7 storefront RPCs, URL patterns for home/category/product, manual localStorage auth, Realtime subscriptions, and build-time SEO snapshot behavior.
+- Important limitation: repository migrations do not include the complete base schema or full RLS policies. Live database catalog, grants, RLS and checkout RPC definitions remain unverified.
+- Tests: documentation-only inventory; no app build/test run.
+- Risks: do not implement trusted order flow or admin mutations until database functions/RLS are audited.
+- Next task: create isolated Next.js foundation under `next-app/`, preserving root Vite setup.
