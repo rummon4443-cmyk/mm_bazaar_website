@@ -1,5 +1,6 @@
 "use client";
 import { useState, useTransition } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/components/cart/CartProvider";
 import { placeOrderAction } from "@/app/checkout/actions";
@@ -53,7 +54,7 @@ export function CheckoutForm({ config, methods }: { config: Config; methods: Met
     });
   }
 
-  if (!lines.length) return <div className="cart-empty"><h2>কার্ট খালি</h2><p>Checkout করতে আগে পণ্য যোগ করুন।</p><a className="store-primary-link" href="/">পণ্য দেখুন ↗</a></div>;
+  if (!lines.length) return <div className="cart-empty"><h2>কার্ট খালি</h2><p>Checkout করতে আগে পণ্য যোগ করুন।</p><Link className="store-primary-link" href="/">পণ্য দেখুন ↗</Link></div>;
 
   return <div className="checkout-layout">
     <form className="checkout-form" onSubmit={submit}>
