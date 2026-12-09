@@ -1,0 +1,42 @@
+name: Check Cloudflare Next.js compatibility
+
+on:
+  push:
+    branches:
+      - migration/cloudflare-compat-check
+    paths:
+      - "next-app/**"
+      - ".github/workflows/cloudflare-compat-check.yml"
+  pull_request:
+    branches:
+      - migration/nextjs
+    paths:
+      - "next-app/**"
+      - ".github/workflows/cloudflare-compat-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  vinext-compatibility:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: next-app
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: next-app/package-lock.json
+
+      - name: Install locked application dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Check Next.js API compatibility with vinext
+        run: npx --yes vinext@latest check
