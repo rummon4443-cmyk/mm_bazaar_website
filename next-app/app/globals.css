@@ -1837,3 +1837,36 @@ a {
   justify-items: end;
   text-align: right;
 }
+
+.product-variant-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.product-variant-fields label {
+  display: grid;
+  gap: 7px;
+  color: #53645b;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.product-variant-fields select {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 10px;
+  border: 1px solid #dce5de;
+  border-radius: 9px;
+  color: #263b30;
+  background: white;
+  font: inherit;
+  font-size: 12px;
+}
+
+.product-stock-note {
+  margin: 0 0 10px;
+  color: #6d7d73;
+  font-size: 10px;
+}
