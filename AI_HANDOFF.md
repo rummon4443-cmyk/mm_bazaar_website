@@ -70,3 +70,7 @@ A guest tracking page now exists at `/track-order/`. It calls the live audited `
 
 ### Latest product-review update
 Product pages now display public reviews from the live `reviews` table using the audited public-read policy. Review submission is intentionally not present: the live authenticated-only `submit_review_atomic` RPC does not validate rating bounds or text length, so it needs a safe DB-side hardening patch before exposing a form. Details are in `MIGRATION_INVENTORY.md` and `MIGRATION_STATUS.md`.
+
+
+### CI lockfile update (2026-12-09, latest verified checkpoint)
+The npm lockfile is now committed at `next-app/package-lock.json` (branch head at time of update: `c39a9075efe5ee7d43ea3622f70df9f77193b27b`). GitHub Actions npm install succeeded (375 packages installed). That run then failed during the automated lockfile commit due to an add/add rebase conflict; lint, typecheck, and build did not run. The workflow was simplified and committed as `0b28c09d210a7b46b901053bd8e9981303c23a38` to use `npm ci` with the committed lockfile and avoid auto-commit races. Check the latest Actions run before proceeding. Do not claim tests pass until logs show they pass.
