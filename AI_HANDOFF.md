@@ -78,3 +78,7 @@ The npm lockfile is now committed at `next-app/package-lock.json` (branch head a
 
 ### Latest CI run and correction (2026-12-09)
 A reproducible GitHub Actions run (`48311774098`) passed `npm ci` and ESLint, then found six TS18047 nullable-array errors in `next-app/components/cart/AddToCartButton.tsx`. The component now normalizes nullable size/color props to empty arrays. Fix commit: `281fe6ab4681a9ecf27c4b4eb5cc16aa724d49cc`. The production build was skipped in that run; inspect the new run triggered by the fix and continue resolving errors.
+
+
+### Baseline validation now passes (2026-12-09)
+GitHub Actions run `48311897853` completed successfully against code commit `281fe6ab4681a9ecf27c4b4eb5cc16aa724d49cc`. Verified steps: Node 22/npm 10 setup, `npm ci`, ESLint, TypeScript typecheck, and Next.js production build all passed. Latest docs-only branch head at checkpoint: `2ad75c20914c1936447621db968a728b191b180e`. Next: browser smoke tests, then audit legacy wishlist/support chat implementation and Supabase RLS/RPC before migration; do not assume write authorization.
