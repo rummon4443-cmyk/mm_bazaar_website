@@ -18,7 +18,7 @@ export function CartView() {
             <span className="store-brand-mark">MM</span>
             <span><strong>MM BAZAAR</strong><small>আপনার বিশ্বস্ত অনলাইন শপ</small></span>
           </Link>
-          <Link className="legacy-site-link" href="/">শপিং চালিয়ে যান</Link>
+          <nav className="store-nav"><Link href="/login/">অ্যাকাউন্ট</Link><Link className="legacy-site-link" href="/">শপিং চালিয়ে যান</Link></nav>
         </header>
 
         <section className="store-section cart-page-section">
