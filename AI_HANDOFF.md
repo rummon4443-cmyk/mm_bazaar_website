@@ -111,3 +111,7 @@ Next.js now includes the migrated PWA manifest, legacy icon assets, app/apple ic
 
 ### Guest order history checkpoint (2026-12-09)
 Added `/my-orders/` for token-protected guest order history. It reads the existing guest order ID/token localStorage keys and calls the audited `get_guest_orders_with_token` RPC only; no direct orders-table query and no cancellation UI. Order history links are available from homepage and confirmation. CI run `48315638851` completed SUCCESS against code commit `6c818960ab8e12226a5df0d7527401f9267c4482` (npm ci, lint, typecheck, build all pass). Actual guest token/order browser verification remains pending. See `MIGRATION_STATUS.md`.
+
+
+### Storefront quick-add checkpoint (2026-12-09)
+Homepage, category, and search product cards now include variant-aware add-to-cart controls, using live public size/color/variant-stock columns and the shared local cart. Brand-search query was expanded after CI caught missing variant fields. Run `48316326035` completed SUCCESS against app commit `a4c884adafc7c71ca633b0f899afd37f159816e2` (npm ci, lint, typecheck, production build all pass). Manual browser interaction/stock persistence/mobile checks remain outstanding.
