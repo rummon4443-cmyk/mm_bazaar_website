@@ -22,7 +22,7 @@ export function ProductCard({ product }: { product: Product }) {
   const image = safeImageUrl(product.image_url);
 
   return (
-    <article className="store-product-card">
+    <article className="store-product-card">\n      <WishlistButton productId={product.id} />
       <Link
         className="store-product-image"
         href={productHref(product.id, product.title)}
