@@ -228,3 +228,23 @@ Read `AI_HANDOFF.md`, this file, `MIGRATION_PLAN.md`, and `MIGRATION_INVENTORY.m
 4. Implement order detail/history and guest token-based order lookup on Next.js; preserve the existing safe RPC boundaries.
 5. Review the guest-cancel RPC permission patch separately; no application/deployment of production SQL without explicit approval.
 6. Continue PWA, full visual parity, responsive QA, Cloudflare adapter proof, deployment/rollback and cutover planning.
+
+
+## PWA foundation milestone — 2026-12-09
+
+- Copied the existing four PWA icon assets into `next-app/public/`: Apple touch icon, 192px, 512px and maskable 512px.
+- Added Next.js `app/manifest.ts` preserving the legacy app name, short name, description, standalone display, portrait orientation, colors and icon purposes.
+- Added metadata icon references in the root layout.
+- Added an install prompt component using `beforeinstallprompt` / `appinstalled` and an iOS Safari Add to Home Screen guide; exposed it on the storefront footer.
+- Added a small service worker and offline fallback page. It caches same-origin static image/style/script/font resources only; it deliberately does NOT cache HTML pages, Supabase API responses, authenticated customer data, or product/category navigation. Product/category navigations remain network-only, and an offline navigation falls back to the offline page.
+- PWA code commits: icon copy `627fa5b3`, manifest `f281c37b`, metadata icons `b531c342`, install prompt `9b24431e`, storefront install control `04a5ee43`, styling `93fedd6b`, service worker `fdb029ae`, offline page `f8b819d4`, registration component `1f8758dd`, root registration `e45f86ae`.
+- Successful Actions run [48315338655](https://github.com/rummon4443-cmyk/mm_bazaar_website/actions/runs/48315338655) for commit `e45f86aef0f7769dfed7dac79eed554155f9b762`: npm ci PASS, lint PASS, typecheck PASS, production build PASS.
+- PWA installation, update lifecycle, offline asset caching and offline fallback have NOT yet been manually tested in Chrome/Safari. No browser test has been run.
+
+### Remaining acceptance work
+- Browser/e2e tests for storefront, cart, wishlist, support and checkout; test order RPC only against non-production fixtures.
+- Real browser validation of manifest/install prompt/service worker, offline behavior, responsive layouts and accessibility.
+- Runtime sitemap XML assertion for all 523 legacy URLs plus current active URLs.
+- Non-production Supabase integration tests for auth, RLS, chat and order placement.
+- Payment gateway verification/webhooks, returns/refunds and cancellation remain incomplete. Guest cancellation must remain disabled until its direct-RPC authorization flaw is resolved through separately approved production DB work.
+- Cloudflare adapter/hosting compatibility, cost check, backup/rollback and explicit cutover approval remain mandatory.
