@@ -36,6 +36,7 @@ export default async function HomePage() {
             <a href="#products">পণ্যসমূহ</a>
             <Link href="/search/">অনুসন্ধান</Link>
             <Link href="/cart/">কার্ট</Link>\n            <Link href="/wishlist/">পছন্দের তালিকা</Link>
+            <Link href="/support/">সাপোর্ট</Link>
             <Link href="/track-order/">অর্ডার ট্র্যাক</Link>
             <Link href="/login/">অ্যাকাউন্ট</Link>
             <a
