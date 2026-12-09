@@ -258,3 +258,12 @@ Read `AI_HANDOFF.md`, this file, `MIGRATION_PLAN.md`, and `MIGRATION_INVENTORY.m
 - Commits: guest order history `84aefed5`, confirmation link `159c6f08`, home navigation `6c818960`, styles `ccc825dd`.
 - Successful Actions run [48315638851](https://github.com/rummon4443-cmyk/mm_bazaar_website/actions/runs/48315638851), tested commit `6c818960ab8e12226a5df0d7527401f9267c4482`: npm ci PASS, lint PASS, typecheck PASS, production build PASS.
 - Browser verification with an actual guest checkout token is still pending; no real order was created.
+
+
+## Storefront quick-add parity milestone — 2026-12-09
+
+- Added variant-aware add-to-cart controls to homepage product cards and shared category/search product cards. The controls use live product size/color/variant-stock fields and the existing cart provider; they do not trust prices from the browser for order placement.
+- Expanded category, homepage, title-search and brand-search public product selects to include the safe variant fields needed by the card control.
+- CI caught a missing variant-field select in the brand-search query; corrected it.
+- Successful Actions run [48316326035](https://github.com/rummon4443-cmyk/mm_bazaar_website/actions/runs/48316326035), tested commit `a4c884adafc7c71ca633b0f899afd37f159816e2`: npm ci PASS, lint PASS, typecheck PASS, production build PASS.
+- No browser interaction test has yet verified selector behavior, local cart persistence, stock-limit feedback, or mobile layout.
