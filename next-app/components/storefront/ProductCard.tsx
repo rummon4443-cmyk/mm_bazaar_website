@@ -5,6 +5,8 @@ import type { Tables } from "@/lib/supabase/database.types";
 import { formatBDT } from "@/lib/storefront/format";
 import { productHref, safeImageUrl } from "@/lib/storefront/urls";
 import { WishlistButton } from "@/components/wishlist/WishlistButton";
+import { AddToCartButton } from "@/components/cart/AddToCartButton";
+import { parseStringArray, parseVariantStock } from "@/lib/storefront/stock";
 
 type Product = Pick<
   Tables<"products">,
