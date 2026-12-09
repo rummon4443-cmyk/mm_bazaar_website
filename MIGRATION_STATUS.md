@@ -79,3 +79,21 @@ Never mark a task complete without evidence.
 - Tests: documentation-only inventory; no app build/test run.
 - Risks: do not implement trusted order flow or admin mutations until database functions/RLS are audited.
 - Next task: create isolated Next.js foundation under `next-app/`, preserving root Vite setup.
+
+
+## Milestone update — live database audit and Next.js foundation
+- Date: 2026-12-09
+- Live Supabase inspection: connected project `mm-bazaar` is `ACTIVE_HEALTHY`; 24 public tables returned, all with RLS enabled; 50 public RLS policies; 46 applied migration records.
+- Repository migration gap: only 3 SQL migration files are checked into this repo, so it is not a complete replayable history. Do not apply these files to a fresh DB as if they were a baseline.
+- Security warning: Supabase advisor reports 10 SECURITY DEFINER functions executable by anon. A concrete guest-order cancellation authorization bypass exists in the directly executable `public.cancel_order_atomic(text)`: its guest-order path skips owner validation and does not check the guest token. The intended wrapper `cancel_guest_order_with_token` does check the token. No production database change was made. Escalate for explicit user approval to remediate production permissions/function safely.
+- Next foundation: created in isolated `next-app/` so root Vite/Firebase deployment stays intact.
+- Stack versions: Next.js 16.5.1, React/React DOM 19.3.1, Tailwind CSS 4.3.3, Supabase SSR 0.12.7, Supabase JS 2.120.0; Node engine >=22.
+- Foundation files: package manifest, strict TS config, Next config, ESLint flat-compatible config, Tailwind/PostCSS, App Router root layout/home scaffold, public env example, Supabase browser/server clients, Next 16 `proxy.ts` session refresh using `auth.getClaims()`, README, and CI validation workflow.
+- Relevant commits: inventory `5be8cad5b513f6b90447bf77e0288026fed347f9`; Next foundation commits include `d86c51ee25fc8253df501b981fc99ffd8cc73bfc`, `3241b4c0b597a587e624ff85e396ef37a9dad007`, `68f6778308ad1c5f9e39e24c176f630cefb69922`, `5f162e2dd69ef07d66ce4cd46fdea9cf286024c5`, and CI workflow `f88bfe1aa17d9b38367b50740ecd1c10cf43946d`.
+- Tests: no local npm install/build/lint/typecheck has been run. GitHub Actions run lookup for the CI workflow commit returned no runs at the time checked. Do not claim the scaffold builds yet.
+- Risks: no package lockfile committed yet; dependency install must generate and commit a reproducible npm lock. CI must be observed and fixed if it starts.
+- Next tasks:
+  1. Verify CI workflow execution and fix any config/build issues.
+  2. Generate and commit `next-app/package-lock.json` from a real npm install.
+  3. Export authoritative public schema/types and inspect complete grants/function definitions, especially the guest cancellation bypass; do not mutate production DB without approval.
+  4. Implement read-only product/category server data access and preserve existing product/category URL formats.
