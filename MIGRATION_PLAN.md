@@ -87,3 +87,8 @@ Still required before calling migration complete:
 The PWA service worker currently caches only same-origin static assets. It does not cache HTML, API responses or authenticated customer data. Offline browsing of dynamic product/category pages is not supported yet.
 
 No live deployment, production database mutation, or `main` branch change has occurred. Continue using `MIGRATION_STATUS.md` as the detailed task ledger.
+
+
+## Browser test strategy update (2026-12-09)
+
+A dedicated Playwright workflow now runs the production build and browser smoke tests on desktop Chromium and Pixel 7 mobile Chromium. The initial suite is intentionally database-independent and covers cart storage compatibility, cart interactions, login recovery UI, PWA manifest, and service-worker registration. It does not replace the required non-production Supabase integration suite or full storefront visual/functional acceptance. See `MIGRATION_STATUS.md` for the exact current test coverage and next steps.

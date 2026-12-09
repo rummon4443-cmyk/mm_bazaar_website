@@ -115,3 +115,7 @@ Added `/my-orders/` for token-protected guest order history. It reads the existi
 
 ### Storefront quick-add checkpoint (2026-12-09)
 Homepage, category, and search product cards now include variant-aware add-to-cart controls, using live public size/color/variant-stock columns and the shared local cart. Brand-search query was expanded after CI caught missing variant fields. Run `48316326035` completed SUCCESS against app commit `a4c884adafc7c71ca633b0f899afd37f159816e2` (npm ci, lint, typecheck, production build all pass). Manual browser interaction/stock persistence/mobile checks remain outstanding.
+
+
+### Browser automation update (2026-12-09)
+Playwright desktop Chromium and Pixel 7 mobile Chromium smoke tests have been added under `next-app/e2e/`, with a dedicated GitHub Actions workflow at `.github/workflows/nextjs-browser-tests.yml`. The first suite covers the cart empty state, legacy cart hydration/quantity/removal persistence, login password-reset mode, PWA manifest, and service-worker registration. It intentionally does not create real accounts/orders or write to production Supabase. The workflow result is pending; check GitHub Actions before claiming browser tests pass. See the latest section of `MIGRATION_STATUS.md` for exact scope and remaining tasks.

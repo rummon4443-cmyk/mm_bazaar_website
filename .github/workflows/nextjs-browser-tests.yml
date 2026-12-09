@@ -1,0 +1,53 @@
+name: Next.js browser smoke tests
+
+on:
+  push:
+    branches:
+      - migration/nextjs
+    paths:
+      - "next-app/**"
+      - ".github/workflows/nextjs-browser-tests.yml"
+  pull_request:
+    branches:
+      - migration/nextjs
+    paths:
+      - "next-app/**"
+      - ".github/workflows/nextjs-browser-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: next-app
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: next-app/package-lock.json
+
+      - name: Install locked application dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Install pinned Playwright test runner
+        run: npm install --no-save --package-lock=false @playwright/test@1.58.2
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build production application
+        run: npm run build
+
+      - name: Run desktop and mobile browser tests
+        run: npx playwright test
+        env:
+          CI: "true"

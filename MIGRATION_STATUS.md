@@ -267,3 +267,21 @@ Read `AI_HANDOFF.md`, this file, `MIGRATION_PLAN.md`, and `MIGRATION_INVENTORY.m
 - CI caught a missing variant-field select in the brand-search query; corrected it.
 - Successful Actions run [48316326035](https://github.com/rummon4443-cmyk/mm_bazaar_website/actions/runs/48316326035), tested commit `a4c884adafc7c71ca633b0f899afd37f159816e2`: npm ci PASS, lint PASS, typecheck PASS, production build PASS.
 - No browser interaction test has yet verified selector behavior, local cart persistence, stock-limit feedback, or mobile layout.
+
+
+## Browser automation milestone — 2026-12-09
+
+- Added Playwright browser smoke coverage in `next-app/e2e/storefront.spec.mjs` for cart empty state, legacy cart localStorage hydration/quantity/removal persistence, login-to-password-reset UI, PWA manifest, and service-worker registration.
+- Added desktop Chromium and Pixel 7 mobile Chromium projects in `next-app/playwright.config.mjs`.
+- Added `.github/workflows/nextjs-browser-tests.yml`: Node 22, locked app install, pinned Playwright 1.58.2 install without changing the app lockfile, Chromium install, production build, and browser tests.
+- Added `npm run test:e2e` script.
+- The tests deliberately avoid live account creation, real checkout submission, production orders, or database writes. They do not yet cover authenticated chat, live catalog/category/search pages, guest tokens, or checkout RPC behavior because those require controlled non-production Supabase fixtures.
+- Tests have been committed but have NOT yet run in GitHub Actions at the time of this update. Do not report browser coverage as passing until the new workflow run completes successfully.
+- Latest known branch head before this milestone: `b744a0d1f0eb1fdd330f791175e80f9b5ad8c27f`. The previous app validation run `48316326035` passed npm ci, lint, typecheck, and production build for app commit `a4c884adafc7c71ca633b0f899afd37f159816e2`.
+- No production DB, `main`, or live deployment changes.
+
+### Next actions
+1. Verify the new browser workflow run and fix any test/build failures.
+2. Add a non-production Supabase test project and deterministic fixtures for catalog, Auth/RLS, support chat, guest tokens and checkout RPC concurrency.
+3. Add runtime sitemap XML assertions using a configured non-production Supabase environment; verify all 523 legacy URLs and canonical behavior.
+4. Continue visual/accessibility/performance QA and Cloudflare adapter/hosting review. Keep guest cancellation disabled and do not apply the proposed SQL permission patch without explicit approval.
