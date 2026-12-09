@@ -114,29 +114,22 @@ export function CartProvider({ children }: { children: ReactNode }) {
     (product: CartProduct, size = "", color = "") => {
       if (product.stock != null && product.stock < 1) return false;
       const key = `${product.id}|${size}|${color}`;
-      let added = false;
+      const existing = cart[key];
+      const nextQty = (existing?.qty ?? 0) + 1;
+      const maximum =
+        product.stock != null && product.stock > 0 ? product.stock : 99;
+      if (nextQty > maximum) return false;
 
-      setCart((current) => {
-        const existing = current[key];
-        const nextQty = (existing?.qty ?? 0) + 1;
-        const maximum = product.stock != null && product.stock > 0
-          ? product.stock
-          : 99;
-        if (nextQty > maximum) return current;
-
-        added = true;
-        return {
-          ...current,
-          [key]: {
-            product,
-            qty: nextQty,
-            size,
-            color,
-          },
-        };
+      setCart({
+        ...cart,
+        [key]: {
+          product,
+          qty: nextQty,
+          size,
+          color,
+        },
       });
-
-      return added;
+      return true;
     },
     []
   );
