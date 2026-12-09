@@ -175,3 +175,24 @@ Read `AI_HANDOFF.md`, this file, `MIGRATION_PLAN.md`, and `MIGRATION_INVENTORY.m
 - Current branch head at documentation checkpoint: `2ad75c20914c1936447621db968a728b191b180e`.
 - Next work: browser-level smoke tests and an evidence-based audit/implementation plan for wishlist and support chat. Continue auditing the legacy implementation and live RLS/RPC contracts before adding writes. Then verify sitemap parity and mobile behavior.
 - No production database, `main`, or live deployment changes.
+
+
+## Wishlist and customer-support milestone — 2026-12-09
+
+- Added a client-side wishlist provider using the exact legacy key `mmb_web_wishlist_v1`; it validates stored IDs, deduplicates them, and avoids writing until hydration completes.
+- Added wishlist toggle controls to storefront product cards and product detail pages, plus a responsive `/wishlist/` page that resolves saved IDs through the public safe product-column allowlist. The saved collection remains browser-local, matching the legacy behavior.
+- Added authenticated `/support/` chat page and server action. It verifies the Supabase cookie session with `auth.getClaims()`, derives the user ID from verified claims, reads the user's own profile, upserts the chat row using the user's ID, and inserts the message. Message text is trimmed and capped at 2,000 characters. No service-role key or anonymous write path is used.
+- Read-only re-audit of live RLS confirmed `chats_own_or_admin` and `chat_msgs_own_or_admin` apply to authenticated users; both constrain chat ID to `auth.uid()::text` or the existing private chat-manager helper. The Next.js actions only use the own-user path.
+- Key implementation commits: wishlist provider `298b370f`, wishlist button `10f78eef`, wishlist page `07fbd2f4`, global integration `daf46eca`, product card integration `8adda62e`, customer support actions/page `ea1ff74f` / `00516a88`, chat UI CSS `2dc329ef`, support navigation `15095158`.
+- CI debugging found and fixed React hook lint issues in wishlist hydration/loading and a nullable claims access in the support action. Support route is now explicitly dynamic to avoid build-time evaluation of authenticated Supabase access.
+- Latest validation run for the dynamic-route fix: `48313894109` (commit `5aba723f`) was still running at the time this status was updated. Previous run `48313755828`: npm ci PASS, lint PASS, typecheck PASS, build FAILED because `/support` was prerendered without Supabase env vars; the route has since been marked `force-dynamic`. Recheck the latest run before claiming a green build.
+- Browser/e2e tests have not been run. The wishlist and support chat require browser verification with a configured Supabase Auth session.
+- No production DB, `main`, or live deployment changes.
+
+### Next tasks (priority order)
+1. Verify run `48313894109`; fix any remaining build errors until npm ci, lint, typecheck, and production build all pass on the latest code.
+2. Add Playwright browser smoke tests for home/category/product/search/login/account/cart/wishlist/support/order tracking.
+3. Complete a mechanical comparison of the 523 existing sitemap URLs against the live-generated Next.js URL set, including URL case, slug, trailing slash, and active/inactive product behavior.
+4. Audit and implement trusted checkout against the existing `place_order_with_guest_token` RPC only after re-reading its exact SQL definition and grants; do not trust client totals.
+5. Keep guest cancellation disabled until the proposed direct-RPC permission hardening is reviewed and explicitly applied/tested with approval.
+6. Continue PWA, visual parity, mobile, performance, and deployment-adapter acceptance work.
