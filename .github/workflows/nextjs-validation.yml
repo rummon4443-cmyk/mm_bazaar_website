@@ -27,6 +27,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -64,6 +66,8 @@ jobs:
           git add next-app/CI_INSTALL_FAILURE.md
           if ! git diff --cached --quiet; then
             git commit -m "chore(ci): preserve redacted npm install diagnostics"
+            git fetch origin "${GITHUB_REF_NAME}"
+            git rebase "origin/${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
 
@@ -80,6 +84,8 @@ jobs:
           git add next-app/package-lock.json
           if ! git diff --cached --quiet; then
             git commit -m "chore(next): generate npm lockfile"
+            git fetch origin "${GITHUB_REF_NAME}"
+            git rebase "origin/${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
 
