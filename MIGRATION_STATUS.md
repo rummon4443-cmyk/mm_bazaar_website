@@ -159,3 +159,19 @@ Read `AI_HANDOFF.md`, this file, `MIGRATION_PLAN.md`, and `MIGRATION_INVENTORY.m
 - Fixed by normalizing the props to `availableSizes = sizes ?? []` and `availableColors = colors ?? []`, and using those non-null arrays throughout the component.
 - Fix commit: `281fe6ab4681a9ecf27c4b4eb5cc16aa724d49cc`.
 - The push triggers a fresh CI run. Check it next; fix any additional type/build issues until all three gates pass.
+
+
+## Validation milestone — all baseline CI gates green (2026-12-09)
+
+- Successful GitHub Actions run: [48311897853](https://github.com/rummon4443-cmyk/mm_bazaar_website/actions/runs/48311897853).
+- Commit under test: `281fe6ab4681a9ecf27c4b4eb5cc16aa724d49cc`.
+- Node.js 22 / npm 10 environment.
+- `npm ci --no-audit --no-fund`: PASS.
+- `npm run lint`: PASS.
+- `npm run typecheck`: PASS after nullable variant-array fix.
+- `npm run build`: PASS.
+- The workflow run concluded `success`; all validation steps completed successfully.
+- Documentation commits after the tested code commit do not alter app source: `d3ae76d9b5882ef54ce0dd90857cfd7d654ac32f` and `2ad75c20914c1936447621db968a728b191b180e`.
+- Current branch head at documentation checkpoint: `2ad75c20914c1936447621db968a728b191b180e`.
+- Next work: browser-level smoke tests and an evidence-based audit/implementation plan for wishlist and support chat. Continue auditing the legacy implementation and live RLS/RPC contracts before adding writes. Then verify sitemap parity and mobile behavior.
+- No production database, `main`, or live deployment changes.
