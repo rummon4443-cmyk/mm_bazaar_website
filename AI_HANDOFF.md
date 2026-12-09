@@ -90,3 +90,6 @@ The migration branch now has a local wishlist using legacy storage key `mmb_web_
 Latest app commits include `5aba723fc715c3274cdef4cbb795794dda263f46` (dynamic support route). The associated Actions run `48313894109` was in progress when checked. Earlier run `48313755828` passed npm ci, lint and typecheck but failed build because authenticated support was statically prerendered without build-time Supabase environment variables. The route is now `force-dynamic`; verify the new run before claiming success. Browser tests are still outstanding.
 
 Next: verify current CI; fix remaining build errors; add Playwright smoke coverage; compare all 523 legacy sitemap URLs against the dynamic sitemap; then inspect the exact order-placement RPC SQL/grants before implementing checkout. Do not apply the guest-cancel SQL patch or deploy without explicit approval.
+
+
+Validation follow-up: run `48313894109` completed SUCCESS against app commit `5aba723fc715c3274cdef4cbb795794dda263f46`; npm ci, lint, typecheck, and Next production build all passed. Latest progress and next actions are in `MIGRATION_STATUS.md`. Docs were subsequently committed without app-source changes.
