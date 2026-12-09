@@ -114,3 +114,15 @@ Read `AI_HANDOFF.md`, this file, `MIGRATION_PLAN.md`, and `MIGRATION_INVENTORY.m
 - Tests: no install, typecheck, lint, build, or browser test was run. Code remains unverified until a network-enabled npm environment is available.
 - Risks: auth redirect URLs still need configuration in Supabase Auth; signup trigger/profile behavior is schema-verified but no live test signup was created. The account history RPC is safe by design but still needs an authenticated integration test.
 - Next: static review for JSON/type mismatches; generate npm lockfile and run build; then add read-only reviews and guest order tracking only after verifying exact RPC permissions and token handling.
+
+
+## Follow-up milestone — guest order tracking
+- Date: 2026-12-09
+- Verified live `track_order_by_phone_and_code(text,text)` definition and grants read-only. It requires a valid Bangladesh phone number, 12–32 normalized alphanumeric order-code characters, matches the order-id prefix and phone, returns at most one order, and strips supplier/purchase fields from returned item JSON.
+- Added `/track-order/` with phone/order-code validation and a UI for order status, total, items, and selected courier fields. It uses the existing RPC and does not query `orders` directly.
+- Preserved the legacy thin-category SEO rule by marking category pages with fewer than 3 products as noindex.
+- Added compact mobile navigation wrapping.
+- Commits: tracking component `2f788f768c7399fca697639ca379a9bdea24c5c7`; route `2f3404843fdeb916a1accca957a9e1e8afa54a01`; category noindex `765ad8d10888f1349c74fbb6a5775bbbf0f388c2`; mobile navigation CSS `c6cc3276de4dce76987a9d6e673009efa7036bd8`.
+- Tests: no local runtime or browser tests. RPC authorization/validation was inspected in the live database without mutating it.
+- Risks: order tracking is still untested with a real test order; the function is publicly executable by design and must remain input-validated. Checkout/cancellation remains disabled in Next.js.
+- Next: obtain a network-enabled npm install/build, fix static errors, then implement product reviews and wishlist only after auditing their RPC/policy contracts.
