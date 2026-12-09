@@ -10,7 +10,7 @@ function readWishlist(): string[] {
 export function WishlistProvider({ children }: { children: ReactNode }) {
   const [ids, setIds] = useState<string[]>([]);
   const [hydrated, setHydrated] = useState(false);
-  useEffect(() => { setIds(readWishlist()); setHydrated(true); }, []);
+  useEffect(() => {\n    // Hydrate browser-only storage after the initial server/client render.\n    // eslint-disable-next-line react-hooks/set-state-in-effect\n    setIds(readWishlist());\n    setHydrated(true);\n  }, []);
   useEffect(() => { if (!hydrated) return; try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(ids)); } catch { /* memory fallback */ } }, [ids, hydrated]);
   const has = useCallback((id: string) => ids.includes(id), [ids]);
   const toggle = useCallback((id: string) => setIds((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]), []);
