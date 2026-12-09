@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   validate:
@@ -27,69 +27,15 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: next-app/package.json
+          cache-dependency-path: next-app/package-lock.json
 
-      - name: Install dependencies
-        id: install
-        continue-on-error: true
-        run: |
-          set -o pipefail
-          npm install --no-audit --no-fund --loglevel=verbose 2>&1 | tee "$RUNNER_TEMP/npm-install.log"
-
-      - name: Preserve redacted install diagnostics on migration branch
-        if: steps.install.outcome == 'failure'
-        working-directory: .
-        run: |
-          {
-            echo "# Temporary npm install diagnostics"
-            echo
-            echo "Generated automatically because the dependency installation step failed."
-            echo "Sensitive URL credentials and common token/password fields are redacted."
-            echo
-            echo '~~~text'
-            sed -E \
-              -e 's#(https?://)[^/@ ]+:[^/@ ]+@#\1[REDACTED]@#g' \
-              -e 's#((_authToken|token|password|authorization)[=: ]+)[^ ]+#\1[REDACTED]#Ig' \
-              "$RUNNER_TEMP/npm-install.log" | tail -n 100
-            echo '~~~'
-          } > next-app/CI_INSTALL_FAILURE.md
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add next-app/CI_INSTALL_FAILURE.md
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(ci): preserve redacted npm install diagnostics"
-            git fetch origin "${GITHUB_REF_NAME}"
-            git rebase "origin/${GITHUB_REF_NAME}"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
-          fi
-
-      - name: Stop after failed dependency installation
-        if: steps.install.outcome == 'failure'
-        run: exit 1
-
-      - name: Commit generated npm lockfile
-        if: steps.install.outcome == 'success'
-        working-directory: .
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add next-app/package-lock.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(next): generate npm lockfile"
-            git fetch origin "${GITHUB_REF_NAME}"
-            git rebase "origin/${GITHUB_REF_NAME}"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
-          fi
-
-      - name: Verify reproducible npm install
+      - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
 
       - name: Lint
