@@ -232,3 +232,15 @@ The complete public-schema table inventory returned by the live project inspecti
 - The Next.js product detail page reads only `id,user_name,rating,text,reply,created_at`, newest first, with a 20-row limit.
 - `public.submit_review_atomic(text,text,numeric,text)` is SECURITY DEFINER but only executable by authenticated users (anon EXECUTE is false). It checks that the caller is logged in and prevents a second review by the same user for the same product.
 - The existing function does not validate rating bounds or review text length. Therefore the Next.js migration currently displays public reviews but deliberately does not expose review submission until the RPC validation contract is hardened and tested.
+
+
+### Wishlist and customer support follow-up (read-only audit + branch implementation, 2026-12-09)
+
+- Legacy wishlist storage key is `mmb_web_wishlist_v1`; Vite stores an array of product IDs in localStorage. Next.js now preserves this exact key and local-only persistence.
+- Legacy customer support is authenticated and uses `chats` keyed by the user's ID plus `chat_messages` rows. The Next.js `/support/` route now uses the SSR cookie session and server actions rather than browser localStorage tokens.
+- Read-only live RLS query returned:
+  - `chats_own_or_admin`: authenticated ALL; row condition is `id = auth.uid()::text OR private.can_manage_chats()`, also used as WITH CHECK.
+  - `chat_msgs_own_or_admin`: authenticated ALL; row condition is `chat_id = auth.uid()::text OR private.can_manage_chats()`, also used as WITH CHECK.
+- Next.js chat actions derive the user ID from verified claims, use that ID as chat `id`, `user_id`, message `chat_id`, and `sender_id`, and do not accept a client-provided user ID.
+- No service-role credential, RLS policy change, production database write, or chat data migration was performed.
+- Integration test with a real authenticated account and admin reply/realtime behavior remains pending.
