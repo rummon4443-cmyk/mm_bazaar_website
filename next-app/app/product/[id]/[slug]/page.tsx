@@ -2,6 +2,7 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AddToCartButton } from "@/components/cart/AddToCartButton";
 import { notFound } from "next/navigation";
 import { createPublicClient } from "@/lib/supabase/public";
 import { formatBDT } from "@/lib/storefront/format";
@@ -170,7 +171,7 @@ export default async function ProductPage({ params }: PageProps) {
                 <p>{product.description}</p>
               </div>
             ) : null}
-            <p className="product-detail-note">
+            <AddToCartButton product={{\n              id: product.id,\n              title: product.title,\n              price: product.price,\n              old_price: product.old_price,\n              image_url: product.image_url,\n              stock: product.stock,\n            }} />\n            <p className="product-detail-note">
               অর্ডার ও কেনাকাটার সুবিধা পর্যায়ক্রমে এই নতুন প্ল্যাটফর্মে যুক্ত
               করা হচ্ছে। আপাতত বর্তমান ওয়েবসাইটে কেনাকাটা চালিয়ে যেতে পারবেন।
             </p>
