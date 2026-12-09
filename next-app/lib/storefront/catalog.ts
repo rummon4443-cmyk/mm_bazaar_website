@@ -12,7 +12,7 @@ export async function getHomeCatalog() {
     supabase
       .from("banners")
       .select("id,title,image_url,link_url,sort_order,is_active")
-      .eq("is_active", true)
+      .or("is_active.eq.true,is_active.is.null")
       .order("sort_order", { ascending: true }),
     supabase
       .from("products")
