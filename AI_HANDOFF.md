@@ -74,3 +74,7 @@ Product pages now display public reviews from the live `reviews` table using the
 
 ### CI lockfile update (2026-12-09, latest verified checkpoint)
 The npm lockfile is now committed at `next-app/package-lock.json` (branch head at time of update: `c39a9075efe5ee7d43ea3622f70df9f77193b27b`). GitHub Actions npm install succeeded (375 packages installed). That run then failed during the automated lockfile commit due to an add/add rebase conflict; lint, typecheck, and build did not run. The workflow was simplified and committed as `0b28c09d210a7b46b901053bd8e9981303c23a38` to use `npm ci` with the committed lockfile and avoid auto-commit races. Check the latest Actions run before proceeding. Do not claim tests pass until logs show they pass.
+
+
+### Latest CI run and correction (2026-12-09)
+A reproducible GitHub Actions run (`48311774098`) passed `npm ci` and ESLint, then found six TS18047 nullable-array errors in `next-app/components/cart/AddToCartButton.tsx`. The component now normalizes nullable size/color props to empty arrays. Fix commit: `281fe6ab4681a9ecf27c4b4eb5cc16aa724d49cc`. The production build was skipped in that run; inspect the new run triggered by the fix and continue resolving errors.
