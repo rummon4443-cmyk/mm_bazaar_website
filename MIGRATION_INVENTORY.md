@@ -213,3 +213,14 @@ The complete public-schema table inventory returned by the live project inspecti
 - The Next.js signup form sends `name` and `phone` in Auth user metadata, matching the existing trigger contract. Account profile writes are performed through the cookie-authenticated Supabase server client and are still subject to the live RLS policy.
 - The generated `get_my_orders_safe()` RPC returns only the current user's safe order rows (its live definition was already inspected during the earlier audit). The Next.js account page uses this RPC rather than querying `orders` directly.
 - Do not query customer profile or order tables with the anonymous public catalog client.
+
+
+### Guest order tracking RPC verified (read-only, 2026-12-09)
+
+- `public.track_order_by_phone_and_code(text,text)` is SECURITY DEFINER, executable by anon/authenticated, and uses `search_path = public, pg_temp`.
+- It normalizes the phone and requires the Bangladesh pattern `01[3-9][0-9]{8}`.
+- It normalizes the order code and requires 12–32 alphanumeric characters.
+- It matches the order by normalized phone plus an order-id prefix and returns at most one row.
+- Returned item JSON strips `purchasePrice`, `supplierId`, `purchase_price`, and `supplier_id` fields before returning.
+- The Next.js guest tracking page calls this existing RPC only; it does not query the `orders` table or expose cancellation.
+- The function returns `courier_info` as stored. The current Next.js UI displays only the `service` and `trackingId` fields when present.
