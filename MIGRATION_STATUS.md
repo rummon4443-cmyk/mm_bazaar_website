@@ -147,3 +147,15 @@ Read `AI_HANDOFF.md`, this file, `MIGRATION_PLAN.md`, and `MIGRATION_INVENTORY.m
 - The workflow should now run on the workflow-file push. Its result must be checked before claiming lint/typecheck/build success.
 - Current next task: inspect the new GitHub Actions run and fix any actual lint, TypeScript, or Next production-build errors. Then add browser-level smoke tests and continue wishlist/support-chat feature audit.
 - No production DB, `main`, or live Firebase changes were made.
+
+
+## First reproducible CI result and type fix — 2026-12-09
+
+- Workflow run: [48311774098](https://github.com/rummon4443-cmyk/mm_bazaar_website/actions/runs/48311774098).
+- `npm ci --no-audit --no-fund`: passed.
+- `npm run lint`: passed.
+- `npm run typecheck`: failed with six TS18047 errors in `components/cart/AddToCartButton.tsx`; nullable `sizes` and `colors` props were accessed without normalizing null.
+- `npm run build`: skipped because typecheck failed.
+- Fixed by normalizing the props to `availableSizes = sizes ?? []` and `availableColors = colors ?? []`, and using those non-null arrays throughout the component.
+- Fix commit: `281fe6ab4681a9ecf27c4b4eb5cc16aa724d49cc`.
+- The push triggers a fresh CI run. Check it next; fix any additional type/build issues until all three gates pass.
