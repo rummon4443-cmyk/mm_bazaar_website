@@ -110,3 +110,10 @@ Never mark a task complete without evidence.
 - Commits: generated DB types `fb4deb68b13626a790f7de0fd98e839ad03361ed`; catalog helpers `c705829b91d9e3fdf28ff013b2d22d43cea0580f`; homepage `4ee444bd58941a84db4c1125163a04ac35d9522e`; category/product routes `2b26dcbb5aa73518d3110c73afbdf1b139da72c0` and `3cc6d748184164d0f5035de49958aba5c3b10e10`; sitemap `118a87bd5d0a91bf708f51ce9dfa6b1f5ffa23b2`.
 - Tests: still not run. This environment cannot reach GitHub/npm from the container, and GitHub Actions lookup returned no run for the new validation workflow. No build/typecheck success is claimed.
 - Next: obtain a real npm install/lockfile and run CI; then compare generated sitemap URLs with all 523 existing URLs, and add browser tests for home/category/product routes.
+
+
+## Architecture decision update
+- Date: 2026-12-09
+- Updated `MIGRATION_PLAN.md` in commit `435fc1b9fe21684fd3465f85cd4f053c1fee1b70`.
+- Drizzle is explicitly deferred. The migration will use the generated Supabase TypeScript schema and Supabase JS first, preserving the existing live database and its 46-migration history.
+- No production database changes or deployment have been performed.
