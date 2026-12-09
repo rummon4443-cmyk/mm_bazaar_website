@@ -104,9 +104,11 @@ export default async function ProductPage({ params }: PageProps) {
               <small>আপনার বিশ্বস্ত অনলাইন শপ</small>
             </span>
           </Link>
-          <Link className="legacy-site-link" href="/">
-            আরও পণ্য দেখুন
-          </Link>
+          <nav className="store-nav">
+            <Link href="/cart/">কার্ট</Link>
+            <Link href="/login/">অ্যাকাউন্ট</Link>
+            <Link className="legacy-site-link" href="/">আরও পণ্য দেখুন</Link>
+          </nav>
         </header>
 
         <nav className="store-breadcrumb" aria-label="Breadcrumb">
