@@ -17,7 +17,7 @@ export async function getHomeCatalog() {
     supabase
       .from("products")
       .select(
-        "id,title,price,old_price,brand,description,category_id,stock,image_url,is_flash_sale,avg_rating,review_count,created_at"
+        "id,title,price,old_price,brand,description,category_id,stock,image_url,is_flash_sale,avg_rating,review_count,created_at,sizes,colors,variant_stock"
       )
       .eq("is_active", true)
       .order("created_at", { ascending: false })
