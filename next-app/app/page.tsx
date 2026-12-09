@@ -33,7 +33,10 @@ export default async function HomePage() {
           </Link>
           <nav className="store-nav" aria-label="প্রধান নেভিগেশন">
             <a href="#categories">ক্যাটাগরি</a>
-            <a href="#products">পণ্যসমূহ</a>\n            <Link href="/search/">অনুসন্ধান</Link>\n            <Link href="/cart/">কার্ট</Link>\n            <Link href="/login/">অ্যাকাউন্ট</Link>
+            <a href="#products">পণ্যসমূহ</a>
+            <Link href="/search/">অনুসন্ধান</Link>
+            <Link href="/cart/">কার্ট</Link>
+            <Link href="/login/">অ্যাকাউন্ট</Link>
             <a
               className="legacy-site-link"
               href="https://mm-bazaar.web.app/"
