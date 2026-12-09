@@ -101,3 +101,16 @@ Other advisor findings remain for review, including SECURITY DEFINER function ex
 ## Instructions for the next AI session
 
 Read `AI_HANDOFF.md`, this file, `MIGRATION_PLAN.md`, and `MIGRATION_INVENTORY.md` from the latest `migration/nextjs` branch before editing. The GitHub branch and these documents are the source of truth, not prior chat history.
+
+
+## Follow-up milestone — profile editing, order history, and product variants
+- Date: 2026-12-09
+- Added a server-side profile update action. It verifies the cookie session with `getClaims()`, validates name/phone/address, and updates only the authenticated user's `public.users` row under existing RLS.
+- Added recent order history using the typed `get_my_orders_safe()` RPC; the account page does not query the orders table directly.
+- Verified live Auth provisioning: `auth.users` AFTER INSERT trigger `on_auth_user_created` calls `public.handle_new_auth_user()`, which creates a `public.users` customer row using name/phone metadata.
+- Verified live `public.users` RLS: own-row insert, own/admin select, and own/admin update policies are present. Details appended to `MIGRATION_INVENTORY.md`.
+- Added size/color selectors and legacy-compatible variant stock calculation on product detail. JSON fields are normalized before use.
+- Commits: profile action `d415428b7906bf2537347cf805760536b5f0b72f`; account page `fcd655c9e661e9d208df899d0c5b3258c656689b`; account styles `aa84b9840d0a5a71f68556cfd7d0522212e7d5e1`; variant stock helpers `f28b175a135eef5d52b4e512f88496f9ee0d854b`; product page variant integration `143db88ba6fbb6ad6ed5cfc64a5a2993425b1de2`.
+- Tests: no install, typecheck, lint, build, or browser test was run. Code remains unverified until a network-enabled npm environment is available.
+- Risks: auth redirect URLs still need configuration in Supabase Auth; signup trigger/profile behavior is schema-verified but no live test signup was created. The account history RPC is safe by design but still needs an authenticated integration test.
+- Next: static review for JSON/type mismatches; generate npm lockfile and run build; then add read-only reviews and guest order tracking only after verifying exact RPC permissions and token handling.
