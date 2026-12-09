@@ -56,7 +56,7 @@ The current migration branch has not yet had a successful install/build/test run
 
 ## Not yet migrated
 
-Checkout/order creation, coupon validation at checkout, guest order tracking/cancellation, wishlist, reviews, support chat, PWA behavior, and production deployment are not yet implemented in this Next.js workspace.
+Checkout/order creation, coupon validation at checkout, guest order cancellation, wishlist, review submission, support chat, PWA behavior, and production deployment are not yet implemented in this Next.js workspace. Public review display and guest order tracking are implemented.
 
 A proposed SQL migration restricts direct execution of the guest-order cancellation helper. It is committed only to this branch and has **not** been applied to the live Supabase database.
 
