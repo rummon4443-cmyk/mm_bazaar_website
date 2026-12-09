@@ -77,9 +77,7 @@ export function CartView() {
                 <div><span>মোট পণ্য</span><strong>{totalQty}টি</strong></div>
                 <div><span>সাবটোটাল</span><strong>{formatBDT(subtotal)}</strong></div>
                 <p>ডেলিভারি চার্জ, কুপন ও চূড়ান্ত মূল্য Checkout পর্যায়ে যাচাই করা হবে।</p>
-                <div className="cart-checkout-notice">
-                  নিরাপদ Checkout migration এখনো সম্পন্ন হয়নি। ভুল অর্ডার বা ভুল দাম দেখানোর চেয়ে এই ধাপটি যাচাই করে চালু করাই ভালো।
-                </div>
+                <Link className="store-primary-link cart-checkout-link" href="/checkout/">Checkout করুন ↗</Link>
                 <Link className="cart-continue-link" href="/">আরও পণ্য দেখুন</Link>
               </aside>
             </div>
