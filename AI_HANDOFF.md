@@ -123,3 +123,11 @@ Playwright desktop Chromium and Pixel 7 mobile Chromium smoke tests have been ad
 
 ### Playwright runner correction
 The first Playwright workflow run failed before building or running tests because `ubuntu-latest` resolved to Ubuntu 26.04, unsupported by Playwright 1.58.2. The browser workflow now pins `ubuntu-24.04`. Verify the rerun before treating browser tests as complete.
+
+
+### Browser smoke test environment follow-up (2026-12-09)
+
+- Browser run `48318112037` on code commit `7be8a27b6db632ba076a3e9941be7de948d9a42a` got past Chromium install and production build, but Playwright never began tests: the webServer timed out because `proxy.ts` requires Supabase public env values and the workflow did not provide them.
+- Fix committed in `b8c6b3f7c8b8a563f2b7818a8ce3c89af4de5371`: `playwright.config.mjs` now supplies deliberately invalid `supabase.invalid` test settings to the Playwright webServer only. This avoids secrets and live project access; current browser tests are UI-only.
+- Status ledger updated in `7cb8c6b5d8c90d2d26370a96268221f73b7f9d14`.
+- Check the workflow run triggered by `b8c6b3f7...` before claiming browser test success. If it passes, add broader UI/sitemap tests next. Do not use production credentials or submit real orders in browser tests.
