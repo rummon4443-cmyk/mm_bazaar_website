@@ -36,7 +36,7 @@ npm run dev
 - `/login/`: email/password login, registration, and password-reset email.
 - `/auth/callback`: Supabase PKCE code exchange.
 - `/reset-password/`: authenticated password update.
-- `/account/`: server-verified customer account summary.
+- `/account/`: server-verified account, RLS-scoped profile editing, and recent order history via `get_my_orders_safe()`.
 - `/sitemap.xml` and `/robots.txt`: dynamic metadata routes.
 
 ## Supabase Auth configuration
@@ -55,7 +55,7 @@ The current migration branch has not yet had a successful install/build/test run
 
 ## Not yet migrated
 
-Checkout/order creation, coupon validation at checkout, order history/tracking/cancellation, wishlist, reviews, support chat, profile editing, PWA behavior, and production deployment are not yet implemented in this Next.js workspace.
+Checkout/order creation, coupon validation at checkout, guest order tracking/cancellation, wishlist, reviews, support chat, PWA behavior, and production deployment are not yet implemented in this Next.js workspace.
 
 A proposed SQL migration restricts direct execution of the guest-order cancellation helper. It is committed only to this branch and has **not** been applied to the live Supabase database.
 
