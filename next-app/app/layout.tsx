@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { CartProvider } from "@/components/cart/CartProvider";
+import { WishlistProvider } from "@/components/wishlist/WishlistProvider";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mm-bazaar.web.app"),
@@ -29,7 +30,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="bn">
-      <body><CartProvider>{children}</CartProvider></body>
+      <body><WishlistProvider><CartProvider>{children}</CartProvider></WishlistProvider></body>
     </html>
   );
 }
