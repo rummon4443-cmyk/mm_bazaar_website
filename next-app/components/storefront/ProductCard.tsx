@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { Tables } from "@/lib/supabase/database.types";
 import { formatBDT } from "@/lib/storefront/format";
 import { productHref, safeImageUrl } from "@/lib/storefront/urls";
+import { WishlistButton } from "@/components/wishlist/WishlistButton";
 
 type Product = Pick<
   Tables<"products">,
