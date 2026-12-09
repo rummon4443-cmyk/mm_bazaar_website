@@ -10,12 +10,13 @@ export type CheckoutInput = {
 export type CheckoutResult = { orderId?: string; accessToken?: string; error?: string };
 
 export async function placeOrderAction(input: CheckoutInput): Promise<CheckoutResult> {
-  const customerName = input.customerName.trim();
-  const phone = input.phone.replace(/\s+/g, "");
-  const address = input.address.trim();
-  const notes = input.notes.trim();
-  const trxId = input.trxId.trim();
-  const couponCode = input.couponCode.trim().toUpperCase();
+  if (!input || typeof input !== "object") return { error: "Checkout তথ্য সঠিক নয়।" };
+  const customerName = typeof input.customerName === "string" ? input.customerName.trim() : "";
+  const phone = typeof input.phone === "string" ? input.phone.replace(/\s+/g, "") : "";
+  const address = typeof input.address === "string" ? input.address.trim() : "";
+  const notes = typeof input.notes === "string" ? input.notes.trim() : "";
+  const trxId = typeof input.trxId === "string" ? input.trxId.trim().slice(0, 120) : "";
+  const couponCode = typeof input.couponCode === "string" ? input.couponCode.trim().toUpperCase().slice(0, 50) : "";
 
   if (customerName.length < 2 || customerName.length > 120) return { error: "সঠিক নাম লিখুন।" };
   if (!/^01[3-9]\d{8}$/.test(phone)) return { error: "সঠিক ১১ ডিজিটের মোবাইল নম্বর লিখুন।" };
@@ -28,7 +29,7 @@ export async function placeOrderAction(input: CheckoutInput): Promise<CheckoutRe
 
   const items: CheckoutItem[] = [];
   for (const item of input.items) {
-    if (!item || typeof item.id !== "string" || !item.id || !Number.isInteger(item.qty) || item.qty < 1 || item.qty > 100) {
+    if (!item || typeof item.id !== "string" || !item.id || item.id.length > 128 || !Number.isInteger(item.qty) || item.qty < 1 || item.qty > 100) {
       return { error: "কার্টে থাকা পণ্যের তথ্য সঠিক নয়।" };
     }
     items.push({
