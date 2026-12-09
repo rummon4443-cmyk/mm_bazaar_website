@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import Link from "next/link";
+import { PWAInstallButton } from "@/components/storefront/PWAInstallButton";
 import { getHomeCatalog } from "@/lib/storefront/catalog";
 import { formatBDT } from "@/lib/storefront/format";
 import {
@@ -174,6 +175,7 @@ export default async function HomePage() {
         <footer className="store-footer">
           <span>© {new Date().getFullYear()} MM BAZAAR</span>
           <span>নিরাপদ ও সহজ অনলাইন কেনাকাটা</span>
+          <PWAInstallButton />
         </footer>
       </div>
     </main>
