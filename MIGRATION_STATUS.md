@@ -208,3 +208,23 @@ Read `AI_HANDOFF.md`, this file, `MIGRATION_PLAN.md`, and `MIGRATION_INVENTORY.m
 - `npm run build`: PASS, including dynamically rendered authenticated support route.
 - Documentation-only commits after the tested code commit: status `42414bc556e2ae296390333a937f22895acacd64`, handoff `5ce2ae53df7ef5b24af35f7d606ed3410de7e97f`, inventory `48982d45b28e5d7625e3568e34bfcd09808c0c47`.
 - No Playwright/browser test has been run; no real customer account or chat message was created for testing.
+
+
+## Checkout and SEO URL preservation milestone — 2026-12-09
+
+- Audited the exact live SQL definitions and EXECUTE grants for `place_order_with_guest_token` (both supported signatures) and `place_order_atomic` read-only. The wrapper creates a random 32-byte guest access token and stores only its SHA-256 hash. The atomic function validates customer name, Bangladesh phone, address, note length, delivery zone, maintenance/guest-checkout toggles, account blocked status, payment method availability, required TrxID, item count/quantities, active product/stock/variant stock, and coupon expiry/usage/minimum order. It recalculates item prices, shipping, free-delivery threshold, discount, tax and minimum order from live database data; then decrements stock and inserts the order in the same database transaction.
+- Added a server action that validates the client payload and invokes only the existing `place_order_with_guest_token` RPC through the cookie-aware Supabase server client. It does not accept client prices, totals, shipping charge, tax or discount. The database function remains the source of truth.
+- Added dynamic `/checkout/` UI with customer details, delivery zone, enabled payment choices, TrxID and optional coupon; cart-to-checkout link; guest order ID/token persistence using legacy storage keys; and an order-confirmation route. This is code-complete but has not been tested by placing a real order. Online payment TrxID is collected as in the legacy workflow; no payment gateway verification/webhook has been added.
+- Hardened server action input handling against malformed runtime payloads. The existing guest cancellation permission finding remains unresolved; cancellation is not exposed in Next.js.
+- Sitemap parity audit: the checked-in legacy sitemap has 523 unique URLs. A read-only live catalog snapshot at audit time produced 511 active-or-null products, 33 active-or-null categories, and 534 URLs from the then-current dynamic sitemap logic. The dynamic set contained 520 old URLs, missed 3 legacy category URLs (`books-learning`, `hair-care`, `home-living`) due the thin-category threshold, and added 14 current product URLs. Added a committed 523-entry legacy URL snapshot and changed the dynamic sitemap to union all legacy URLs with current eligible category/product URLs. Expected union from this snapshot is 537 unique URLs (all 523 old + 14 newly active/current URLs); verify final generated XML in a browser/runtime before cutover.
+- Commits: checkout action `edeeec63`, checkout page `b36d682b`, form `e1bb5ed5`, confirmation `2e8b20be`, cart CTA `d94be7ad`, checkout styles `976ed72a`, server payload hardening `3c76444b`, legacy sitemap snapshot `11773b9a`, sitemap union `5e89de34`.
+- Successful GitHub Actions run: [48314814023](https://github.com/rummon4443-cmyk/mm_bazaar_website/actions/runs/48314814023), tested code commit `3c76444be20bbdf6f50e567c97b07f21a1eae949): npm ci PASS, lint PASS, typecheck PASS, production build PASS.
+- No browser checkout test, real order placement, payment verification, production database change, `main` change, or deployment was performed.
+
+### Next tasks (priority order)
+1. Add Playwright/browser tests for the core shopping journey, including wishlist, support, checkout form validation, and mocked/controlled order RPC response. Do not create real production orders as tests.
+2. Inspect the live generated sitemap response from a configured Next runtime and mechanically assert it includes all 523 legacy URLs plus current new URLs.
+3. Verify checkout using a dedicated non-production Supabase project/test data; test guest token retrieval, authenticated checkout, stock contention, coupons, and payment-method settings.
+4. Implement order detail/history and guest token-based order lookup on Next.js; preserve the existing safe RPC boundaries.
+5. Review the guest-cancel RPC permission patch separately; no application/deployment of production SQL without explicit approval.
+6. Continue PWA, full visual parity, responsive QA, Cloudflare adapter proof, deployment/rollback and cutover planning.
