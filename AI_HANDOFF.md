@@ -119,3 +119,7 @@ Homepage, category, and search product cards now include variant-aware add-to-ca
 
 ### Browser automation update (2026-12-09)
 Playwright desktop Chromium and Pixel 7 mobile Chromium smoke tests have been added under `next-app/e2e/`, with a dedicated GitHub Actions workflow at `.github/workflows/nextjs-browser-tests.yml`. The first suite covers the cart empty state, legacy cart hydration/quantity/removal persistence, login password-reset mode, PWA manifest, and service-worker registration. It intentionally does not create real accounts/orders or write to production Supabase. The workflow result is pending; check GitHub Actions before claiming browser tests pass. See the latest section of `MIGRATION_STATUS.md` for exact scope and remaining tasks.
+
+
+### Playwright runner correction
+The first Playwright workflow run failed before building or running tests because `ubuntu-latest` resolved to Ubuntu 26.04, unsupported by Playwright 1.58.2. The browser workflow now pins `ubuntu-24.04`. Verify the rerun before treating browser tests as complete.

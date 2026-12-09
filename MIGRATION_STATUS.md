@@ -285,3 +285,10 @@ Read `AI_HANDOFF.md`, this file, `MIGRATION_PLAN.md`, and `MIGRATION_INVENTORY.m
 2. Add a non-production Supabase test project and deterministic fixtures for catalog, Auth/RLS, support chat, guest tokens and checkout RPC concurrency.
 3. Add runtime sitemap XML assertions using a configured non-production Supabase environment; verify all 523 legacy URLs and canonical behavior.
 4. Continue visual/accessibility/performance QA and Cloudflare adapter/hosting review. Keep guest cancellation disabled and do not apply the proposed SQL permission patch without explicit approval.
+
+
+### Playwright runner compatibility correction — 2026-12-09
+
+- First browser workflow run `48317925375` installed the application dependencies and pinned Playwright package successfully, then failed at browser dependency installation because GitHub's `ubuntu-latest` runner had moved to Ubuntu 26.04, which Playwright 1.58.2 does not yet support.
+- This is a runner/Playwright OS compatibility issue, not an application or test assertion failure. Updated the browser workflow to use the supported `ubuntu-24.04` image. A new workflow run will verify the corrected environment.
+- The separate application validation workflow run `48317925306` had already passed npm ci, ESLint and TypeScript typecheck and was still building when this note was written. Check its final result separately.
