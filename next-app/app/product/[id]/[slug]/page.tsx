@@ -23,7 +23,7 @@ async function getProductPageData(id: string) {
   const { data: product, error } = await supabase
     .from("products")
     .select(
-      "id,title,price,old_price,brand,description,category_id,stock,image_url,image_gallery,sizes,colors,is_flash_sale,avg_rating,review_count,created_at"
+      "id,title,price,old_price,brand,description,category_id,stock,image_url,image_gallery,sizes,colors,variant_stock,is_flash_sale,avg_rating,review_count,created_at"
     )
     .eq("id", id)
     .or("is_active.eq.true,is_active.is.null")
@@ -180,7 +180,8 @@ export default async function ProductPage({ params }: PageProps) {
               old_price: product.old_price,
               image_url: product.image_url,
               stock: product.stock,
-            }} />
+              variant_stock: product.variant_stock,
+            }} sizes={product.sizes} colors={product.colors} />
             <p className="product-detail-note">
               অর্ডার ও কেনাকাটার সুবিধা পর্যায়ক্রমে এই নতুন প্ল্যাটফর্মে যুক্ত
               করা হচ্ছে। আপাতত বর্তমান ওয়েবসাইটে কেনাকাটা চালিয়ে যেতে পারবেন।
