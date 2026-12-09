@@ -36,18 +36,32 @@ async function getProductPageData(id: string) {
 
   if (!product) return null;
 
-  let category: { id: string; name: string } | null = null;
-  if (product.category_id) {
-    const { data } = await supabase
-      .from("categories")
-      .select("id,name")
-      .eq("id", product.category_id)
-      .or("is_active.eq.true,is_active.is.null")
-      .maybeSingle();
-    category = data;
+  const [categoryResult, reviewsResult] = await Promise.all([
+    product.category_id
+      ? supabase
+          .from("categories")
+          .select("id,name")
+          .eq("id", product.category_id)
+          .or("is_active.eq.true,is_active.is.null")
+          .maybeSingle()
+      : Promise.resolve({ data: null, error: null }),
+    supabase
+      .from("reviews")
+      .select("id,user_name,rating,text,reply,created_at")
+      .eq("product_id", product.id)
+      .order("created_at", { ascending: false })
+      .limit(20),
+  ]);
+
+  if (reviewsResult.error) {
+    throw new Error(`পণ্যের রিভিউ লোড করা যায়নি: ${reviewsResult.error.message}`);
   }
 
-  return { product, category };
+  return {
+    product,
+    category: categoryResult.data,
+    reviews: reviewsResult.data ?? [],
+  };
 }
 
 export async function generateMetadata({
@@ -196,6 +210,41 @@ export default async function ProductPage({ params }: PageProps) {
               বর্তমান ওয়েবসাইটে অর্ডার করুন <span aria-hidden="true">↗</span>
             </a>
           </div>
+        </section>
+      </div>
+      <div className="store-shell">
+        <section className="product-reviews">
+          <div className="store-section-heading">
+            <div>
+              <span className="store-eyebrow">CUSTOMER FEEDBACK</span>
+              <h2>ক্রেতাদের রিভিউ</h2>
+            </div>
+            <span className="store-count">{data.reviews.length}টি রিভিউ</span>
+          </div>
+          {data.reviews.length ? (
+            <div className="product-review-list">
+              {data.reviews.map((review) => (
+                <article className="product-review" key={review.id}>
+                  <div className="product-review-heading">
+                    <strong>{review.user_name || "গ্রাহক"}</strong>
+                    <span>{"★".repeat(Math.max(0, Math.min(5, Math.round(review.rating))))}</span>
+                  </div>
+                  <p>{review.text}</p>
+                  {review.reply ? (
+                    <div className="product-review-reply">
+                      <strong>MM BAZAAR-এর উত্তর</strong>
+                      <p>{review.reply}</p>
+                    </div>
+                  ) : null}
+                  {review.created_at ? (
+                    <small>{new Date(review.created_at).toLocaleDateString("bn-BD")}</small>
+                  ) : null}
+                </article>
+              ))}
+            </div>
+          ) : (
+            <p className="store-empty">এই পণ্যে এখনো কোনো রিভিউ নেই।</p>
+          )}
         </section>
       </div>
     </main>
