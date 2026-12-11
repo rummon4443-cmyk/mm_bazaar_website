@@ -46,7 +46,6 @@ import {
   subscribeStoreRealtime,
 } from './services/supabase';
 import {
-  scoreProductSearch,
   formatCountdown,
   formatMoney,
   getAvailableStock,
@@ -727,11 +726,15 @@ export default function App() {
 
   const filteredProducts = useMemo(() => {
     const query = deferredSearchQuery.trim();
+
+    // Never run a second client-side search across the whole catalog while the
+    // server's indexed, relevance-ranked search request is pending.
+    if (query && rankedSearchIds === null) return [];
+
     const minVal = minPrice ? Number(minPrice) : 0;
     const maxVal = maxPrice ? Number(maxPrice) : Number.MAX_SAFE_INTEGER;
 
-    // Apply cheap structured filters first. Avoid normalizing long descriptions
-    // for every product when the shopper is only browsing the catalog.
+    // Apply structured filters only after server-ranked IDs are available.
     const candidates = products.filter((product) => {
       if (categoryFilter !== 'all' && product.category_id !== categoryFilter) return false;
       const price = Number(product.price ?? 0);
@@ -741,44 +744,26 @@ export default function App() {
       return true;
     });
 
-    // The RPC already returns relevance-ranked IDs. Use that ordering directly
-    // instead of running the expensive client-side scorer and sorting twice.
-    if (query && rankedSearchIds !== null) {
-      const rank = new Map(rankedSearchIds.map((id, index) => [id, index]));
+    // Keep the database's relevance order. Do not rescore or resort the
+    // catalog on the browser's main thread for every search term.
+    if (query) {
+      const rank = new Map((rankedSearchIds ?? []).map((id, index) => [id, index]));
       return candidates
         .filter((product) => rank.has(product.id))
         .sort((a, b) => rank.get(a.id)! - rank.get(b.id)!);
     }
 
-    const scored = query
-      ? candidates
-          .map((product) => {
-            const categoryName = product.category_id ? categoryMap.get(product.category_id)?.name ?? '' : '';
-            const relevance = scoreProductSearch(query, [
-              product.title,
-              product.brand,
-              categoryName,
-              localizeCategoryName(categoryName),
-              String(product.price ?? ''),
-            ]);
-            return { product, relevance };
-          })
-          .filter(({ relevance }) => relevance > 0)
-      : candidates.map((product) => ({ product, relevance: 0 }));
-
-    if (query && sortMode === 'newest') {
-      scored.sort((a, b) => b.relevance - a.relevance);
-    } else if (sortMode === 'price_asc') {
-      scored.sort((a, b) => Number(a.product.price) - Number(b.product.price));
+    if (sortMode === 'price_asc') {
+      candidates.sort((a, b) => Number(a.price) - Number(b.price));
     } else if (sortMode === 'price_desc') {
-      scored.sort((a, b) => Number(b.product.price) - Number(a.product.price));
+      candidates.sort((a, b) => Number(b.price) - Number(a.price));
     } else if (sortMode === 'rating') {
-      scored.sort((a, b) => Number(b.product.avg_rating ?? 0) - Number(a.product.avg_rating ?? 0));
+      candidates.sort((a, b) => Number(b.avg_rating ?? 0) - Number(a.avg_rating ?? 0));
     } else {
-      scored.sort((a, b) => String(b.product.created_at || '').localeCompare(String(a.product.created_at || '')));
+      candidates.sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
     }
 
-    return scored.map(({ product }) => product);
+    return candidates;
   }, [products, categoryFilter, deferredSearchQuery, minPrice, maxPrice, onlyInStock, onlyDeals, sortMode, categoryMap, rankedSearchIds]);
 
   useEffect(() => {
