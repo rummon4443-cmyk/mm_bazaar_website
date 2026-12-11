@@ -4,12 +4,10 @@ import {
   ChevronLeft,
   ChevronRight,
   Gift,
-  Headphones,
   Mic,
   RotateCcw,
   Search,
   ShieldCheck,
-  Truck,
   X,
   Zap,
 } from 'lucide-react';
@@ -81,17 +79,6 @@ export function HeroShowcase({
   const displayImage = currentBanner?.image_url?.trim() || HERO_GENERATED_IMAGE;
 
   const adminOffers = [
-    {
-      icon: Truck,
-      title: settings.free_delivery_threshold > 0
-        ? settings.offer1_title || 'ফ্রি ডেলিভারি'
-        : 'ডেলিভারি চার্জ',
-      sub:
-        settings.free_delivery_threshold > 0
-          ? `৳${settings.free_delivery_threshold}+ অর্ডারে ফ্রি`
-          : `ঢাকায় ৳${settings.del_in} · বাইরে ৳${settings.del_out}`,
-      action: onBrowseCatalog,
-    },
     {
       icon: Gift,
       title: settings.offer2_title || 'বিশেষ ছাড়',
@@ -262,11 +249,6 @@ export function HeroShowcase({
             </span>
             <span aria-hidden="true">·</span>
             <span>{totalCategories > 0 ? `${totalCategories} টি ক্যাটাগরি` : 'বহুমুখী বিভাগ'}</span>
-            <span aria-hidden="true">·</span>
-            <span className="inline-flex items-center gap-1.5">
-              <Headphones className="w-3.5 h-3.5 text-[#087F5B] dark:text-[#42C997] shrink-0" />
-              ঢাকায় ৳{settings.del_in} · বাইরে ৳{settings.del_out}
-            </span>
           </div>
         </div>
 
@@ -371,7 +353,7 @@ export function HeroShowcase({
       </div>
 
       {/* 4-Column Live Admin Offer & Guarantee Strip */}
-      <div className="mt-3 sm:mt-4 grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3.5">
+      <div className="mt-3 sm:mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3.5">
         {adminOffers.map((item) => {
           const Icon = item.icon;
           return (
