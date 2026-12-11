@@ -577,7 +577,8 @@ export default function App() {
   // Supabase Realtime WebSocket subscription
   useEffect(() => {
     const unsubscribe = subscribeStoreRealtime(authUser.userId, authUser.token, (table) => {
-      if (['products', 'categories', 'banners', 'coupons', 'settings', 'reviews'].includes(table)) {
+      // Reviews are fetched on demand in the product modal; reloading the full catalog here is wasteful.
+      if (['products', 'categories', 'banners', 'coupons', 'settings'].includes(table)) {
         loadStore(true);
       } else if (table === 'users') {
         refreshProfile();
