@@ -67,6 +67,7 @@ import { MobileBottomNav } from './components/MobileBottomNav';
 import { Footer } from './components/Footer';
 import { ToastContainer } from './components/Toast';
 import { SafeImage } from './components/SafeImage';
+import { DebouncedSearchInput } from './components/DebouncedSearchInput';
 import type { ReceiptData } from './components/PrintableReceiptModal';
 const PrintableReceiptModal = lazy(() => import('./components/PrintableReceiptModal').then((m) => ({ default: m.PrintableReceiptModal })));
 import { useVoiceSearch } from './hooks/useVoiceSearch';
@@ -756,7 +757,6 @@ export default function App() {
             const relevance = scoreProductSearch(query, [
               product.title,
               product.brand,
-              product.description,
               categoryName,
               localizeCategoryName(categoryName),
               String(product.price ?? ''),
@@ -790,14 +790,14 @@ export default function App() {
     // Clear the previous query's ordering immediately so stale results are
     // never shown while the next debounced request is waiting.
     setRankedSearchIds(null);
-    if (!query) return;
+    if (query.length < 2) return;
 
     let cancelled = false;
     const timer = window.setTimeout(() => {
       searchProductIds(query, categoryFilter, minPrice ? Number(minPrice) : 0, maxPrice ? Number(maxPrice) : Number.MAX_SAFE_INTEGER)
         .then((ids) => { if (!cancelled) setRankedSearchIds(ids); })
         .catch(() => { if (!cancelled) setRankedSearchIds(null); });
-    }, 300);
+    }, 400);
 
     return () => {
       cancelled = true;
@@ -1118,6 +1118,7 @@ export default function App() {
           totalProducts={products.length}
           totalCategories={categories.length}
           searchQuery={searchQuery}
+          searchResultIds={rankedSearchIds}
           isListening={isVoiceListening}
           products={products}
           onSearchChange={setSearchQuery}
@@ -1418,12 +1419,11 @@ export default function App() {
 
               <div className="relative flex-1 min-w-[200px] sm:min-w-[230px]">
                 <Search className="w-4 h-4 text-[#6D8076] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="text"
+                <DebouncedSearchInput
                   value={searchQuery}
+                  onChange={setSearchQuery}
                   onFocus={() => setSearchFocused(true)}
                   onBlur={() => window.setTimeout(() => setSearchFocused(false), 180)}
-                  onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={isVoiceListening ? 'শুনছি... পণ্যের নাম বলুন' : 'পণ্য খুঁজুন...'}
                   className="w-full min-h-[40px] rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#0F211B] pl-9 pr-16 py-2 text-sm text-[#142B22] dark:text-[#F0F8F3] placeholder:text-[#7B8E84] focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
                 />
