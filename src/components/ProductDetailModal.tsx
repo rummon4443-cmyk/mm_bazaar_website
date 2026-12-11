@@ -14,7 +14,7 @@ import {
   ZoomIn,
 } from 'lucide-react';
 import type { FeatureToggles, Product, Review } from '../types/store';
-import { fetchProductReviews, submitProductReview } from '../services/supabase';
+import { fetchProductGallery, fetchProductReviews, submitProductReview } from '../services/supabase';
 import {
   formatMoney,
   formatOrderDate,
@@ -61,7 +61,11 @@ export function ProductDetailModal({
   onToggleWishlist,
   onNotify,
 }: ProductDetailModalProps) {
-  const gallery = useMemo(() => (product ? getProductGallery(product) : []), [product]);
+  const [extraGallery, setExtraGallery] = useState<string[]>([]);
+  const gallery = useMemo(
+    () => (product ? getProductGallery({ ...product, image_gallery: extraGallery }) : []),
+    [product, extraGallery]
+  );
   const sizes = useMemo(
     () => (toggles.f_p_size && Array.isArray(product?.sizes) ? product!.sizes.filter(Boolean) : []),
     [product, toggles.f_p_size]
@@ -86,6 +90,7 @@ export function ProductDetailModal({
   useEffect(() => {
     if (!product) return;
     setSelectedImageIdx(0);
+    setExtraGallery([]);
     setZoomOpen(false);
     setSelectedSize(sizes[0] ?? '');
     setSelectedColor(colors[0] ?? '');
@@ -95,6 +100,13 @@ export function ProductDetailModal({
 
     let cancelled = false;
     setLoadingReviews(true);
+    fetchProductGallery(product.id)
+      .then((urls) => {
+        if (!cancelled) setExtraGallery(urls || []);
+      })
+      .catch(() => {
+        if (!cancelled) setExtraGallery([]);
+      });
     fetchProductReviews(product.id)
       .then((rows) => {
         if (!cancelled) setReviews(rows || []);
