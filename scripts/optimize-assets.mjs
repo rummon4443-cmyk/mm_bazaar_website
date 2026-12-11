@@ -13,6 +13,18 @@ const conversions = [
     ],
   },
   {
+    input: 'src/assets/images/mm_edit_fashion_1796283503813.jpg',
+    output: 'src/assets/images/mm_edit_fashion_1796283503813.webp',
+    options: { quality: 82, effort: 6, smartSubsample: true },
+    replacements: [],
+  },
+  {
+    input: 'src/assets/images/mm_edit_living_1796283504545.jpg',
+    output: 'src/assets/images/mm_edit_living_1796283504545.webp',
+    options: { quality: 82, effort: 6, smartSubsample: true },
+    replacements: [],
+  },
+  {
     input: 'src/assets/images/mm_hero_flagship_1796283502509.jpg',
     output: 'src/assets/images/mm_hero_flagship_1796283502509.webp',
     options: { quality: 82, effort: 6, smartSubsample: true },
