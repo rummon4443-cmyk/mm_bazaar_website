@@ -690,51 +690,60 @@ export default function App() {
   );
 
   const filteredProducts = useMemo(() => {
+    const query = deferredSearchQuery.trim();
     const minVal = minPrice ? Number(minPrice) : 0;
     const maxVal = maxPrice ? Number(maxPrice) : Number.MAX_SAFE_INTEGER;
-    const scored = products.map((product) => {
-      const categoryName = product.category_id ? categoryMap.get(product.category_id)?.name ?? '' : '';
-      const relevance = scoreProductSearch(deferredSearchQuery, [
-        product.title,
-        product.brand,
-        product.description,
-        categoryName,
-        localizeCategoryName(categoryName),
-        String(product.price ?? ''),
-      ]);
-      return { product, relevance };
-    });
 
-    const result = scored.filter(({ product, relevance }) => {
+    // Apply cheap structured filters first. Avoid normalizing long descriptions
+    // for every product when the shopper is only browsing the catalog.
+    const candidates = products.filter((product) => {
       if (categoryFilter !== 'all' && product.category_id !== categoryFilter) return false;
       const price = Number(product.price ?? 0);
       if (price < minVal || price > maxVal) return false;
       if (onlyInStock && getAvailableStock(product) <= 0) return false;
       if (onlyDeals && getDiscountPercent(product) <= 0) return false;
-      return !deferredSearchQuery.trim() || relevance > 0;
+      return true;
     });
 
-    const sorted = [...result];
-    if (deferredSearchQuery.trim() && sortMode === 'newest') {
-      sorted.sort((a, b) => b.relevance - a.relevance);
-    } else if (sortMode === 'price_asc') {
-      sorted.sort((a, b) => Number(a.product.price) - Number(b.product.price));
-    } else if (sortMode === 'price_desc') {
-      sorted.sort((a, b) => Number(b.product.price) - Number(a.product.price));
-    } else if (sortMode === 'rating') {
-      sorted.sort((a, b) => Number(b.product.avg_rating ?? 0) - Number(a.product.avg_rating ?? 0));
-    } else {
-      sorted.sort((a, b) => String(b.product.created_at || '').localeCompare(String(a.product.created_at || '')));
+    // The RPC already returns relevance-ranked IDs. Use that ordering directly
+    // instead of running the expensive client-side scorer and sorting twice.
+    if (query && rankedSearchIds !== null) {
+      const rank = new Map(rankedSearchIds.map((id, index) => [id, index]));
+      return candidates
+        .filter((product) => rank.has(product.id))
+        .sort((a, b) => rank.get(a.id)! - rank.get(b.id)!);
     }
 
-    if (deferredSearchQuery.trim() && rankedSearchIds) {
-      const rank = new Map(rankedSearchIds.map((id, index) => [id, index]));
-      sorted.sort((a, b) => {
-        if (sortMode === 'newest' && a.relevance !== b.relevance) return b.relevance - a.relevance;
-        return (rank.get(a.product.id) ?? Number.MAX_SAFE_INTEGER) - (rank.get(b.product.id) ?? Number.MAX_SAFE_INTEGER);
-      });
+    const scored = query
+      ? candidates
+          .map((product) => {
+            const categoryName = product.category_id ? categoryMap.get(product.category_id)?.name ?? '' : '';
+            const relevance = scoreProductSearch(query, [
+              product.title,
+              product.brand,
+              product.description,
+              categoryName,
+              localizeCategoryName(categoryName),
+              String(product.price ?? ''),
+            ]);
+            return { product, relevance };
+          })
+          .filter(({ relevance }) => relevance > 0)
+      : candidates.map((product) => ({ product, relevance: 0 }));
+
+    if (query && sortMode === 'newest') {
+      scored.sort((a, b) => b.relevance - a.relevance);
+    } else if (sortMode === 'price_asc') {
+      scored.sort((a, b) => Number(a.product.price) - Number(b.product.price));
+    } else if (sortMode === 'price_desc') {
+      scored.sort((a, b) => Number(b.product.price) - Number(a.product.price));
+    } else if (sortMode === 'rating') {
+      scored.sort((a, b) => Number(b.product.avg_rating ?? 0) - Number(a.product.avg_rating ?? 0));
+    } else {
+      scored.sort((a, b) => String(b.product.created_at || '').localeCompare(String(a.product.created_at || '')));
     }
-    return sorted.map(({ product }) => product);
+
+    return scored.map(({ product }) => product);
   }, [products, categoryFilter, deferredSearchQuery, minPrice, maxPrice, onlyInStock, onlyDeals, sortMode, categoryMap, rankedSearchIds]);
 
   useEffect(() => {
@@ -743,14 +752,22 @@ export default function App() {
 
   useEffect(() => {
     const query = searchQuery.trim();
-    if (!query) { setRankedSearchIds(null); return; }
+    // Clear the previous query's ordering immediately so stale results are
+    // never shown while the next debounced request is waiting.
+    setRankedSearchIds(null);
+    if (!query) return;
+
     let cancelled = false;
     const timer = window.setTimeout(() => {
       searchProductIds(query, categoryFilter, minPrice ? Number(minPrice) : 0, maxPrice ? Number(maxPrice) : Number.MAX_SAFE_INTEGER)
         .then((ids) => { if (!cancelled) setRankedSearchIds(ids); })
         .catch(() => { if (!cancelled) setRankedSearchIds(null); });
-    }, 220);
-    return () => { cancelled = true; window.clearTimeout(timer); };
+    }, 300);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
   }, [searchQuery, categoryFilter, minPrice, maxPrice]);
 
   const visibleProducts = useMemo(
