@@ -1,6 +1,9 @@
 name: Performance PR checks
 
 on:
+  push:
+    branches:
+      - perf/mobile-performance-optimization
   pull_request:
     branches:
       - main
