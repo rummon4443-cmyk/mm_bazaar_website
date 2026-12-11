@@ -139,7 +139,7 @@ export function Header({
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[#E5E7EB] dark:border-[#374151] bg-white/95 dark:bg-[#111827]/95 backdrop-blur-md">
+      <header className="mmb-marketplace-header sticky top-0 z-40 border-b border-[#E5E7EB] dark:border-[#374151] bg-white/95 dark:bg-[#111827]/95 backdrop-blur-md">
         <div className="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 min-h-[68px] sm:min-h-[76px] py-2 flex items-center justify-between gap-3 lg:gap-6">
           <div className="flex items-center gap-3 shrink-0">
             <button
