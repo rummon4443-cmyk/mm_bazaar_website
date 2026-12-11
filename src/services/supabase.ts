@@ -172,6 +172,28 @@ async function fetchAllRows<T>(path: string): Promise<T[]> {
   return all;
 }
 
+const PRODUCT_SELECT = 'id,title,price,old_price,brand,description,category_id,category_review_status,stock,image_url,sizes,colors,variant_stock,is_flash_sale,flash_ends_at,avg_rating,review_count,is_active,created_at';
+const INITIAL_PRODUCT_PAGE_SIZE = 60;
+const BACKGROUND_PRODUCT_PAGE_SIZE = 120;
+
+async function fetchProductPage(offset: number, limit: number): Promise<Product[]> {
+  return request<Product[]>(
+    `/rest/v1/products?select=${PRODUCT_SELECT}&order=created_at.desc`,
+    { range: `${offset}-${offset + limit - 1}` }
+  );
+}
+
+export async function fetchRemainingProducts(onPage: (products: Product[]) => void): Promise<void> {
+  for (let offset = INITIAL_PRODUCT_PAGE_SIZE; ; offset += BACKGROUND_PRODUCT_PAGE_SIZE) {
+    // Yield between pages so rendering and input remain responsive on low-end phones.
+    await new Promise<void>((resolve) => window.setTimeout(resolve, 80));
+    const page = await fetchProductPage(offset, BACKGROUND_PRODUCT_PAGE_SIZE);
+    if (!page.length) break;
+    onPage(page);
+    if (page.length < BACKGROUND_PRODUCT_PAGE_SIZE) break;
+  }
+}
+
 export async function fetchStoreData(): Promise<{
   settings: StoreSettings;
   toggles: FeatureToggles;
@@ -183,7 +205,7 @@ export async function fetchStoreData(): Promise<{
     request<Array<{ id: string; data: Record<string, unknown> }>>('/rest/v1/settings?select=*'),
     request<Category[]>('/rest/v1/categories?select=*&order=sort_order.asc'),
     request<Banner[]>('/rest/v1/banners?select=*&order=sort_order.asc'),
-    fetchAllRows<Product>('/rest/v1/products?select=id,title,price,old_price,brand,description,category_id,category_review_status,stock,image_url,sizes,colors,variant_stock,is_flash_sale,flash_ends_at,avg_rating,review_count,is_active,created_at&order=created_at.desc'),
+    fetchProductPage(0, INITIAL_PRODUCT_PAGE_SIZE),
   ]);
 
   let settings: StoreSettings = { ...DEFAULT_SETTINGS };
