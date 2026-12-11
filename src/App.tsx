@@ -993,21 +993,21 @@ export default function App() {
   // Maintenance Blocking View when enabled in Admin
   if (settings.maintenance) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-6 bg-[#FAFAF8] dark:bg-[#081410] text-[#142B22] dark:text-[#F0F8F3]">
-        <div className="max-w-md w-full rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] p-8 text-center space-y-5 shadow-lg">
+      <div className="min-h-screen flex items-center justify-center p-6 bg-[#FAFAF8] dark:bg-[#111827] text-[#111827] dark:text-[#F9FAFB]">
+        <div className="max-w-md w-full rounded-2xl border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] p-8 text-center space-y-5 shadow-lg">
           <div className="w-14 h-14 rounded-2xl bg-[#FFF4D9] dark:bg-[#302812] text-[#B45309] dark:text-[#F4BD59] flex items-center justify-center mx-auto">
             <Wrench className="w-7 h-7" />
           </div>
-          <h1 className="font-display text-2xl font-semibold text-[#062F25] dark:text-[#F0F8F3]">
+          <h1 className="font-display text-2xl font-semibold text-[#1F2937] dark:text-[#F9FAFB]">
             দোকান সাময়িক বন্ধ
           </h1>
-          <p className="text-sm text-[#4C6358] dark:text-[#B4C9BE] leading-relaxed">
+          <p className="text-sm text-[#64748B] dark:text-[#CBD5E1] leading-relaxed">
             {settings.store_name || 'MM BAZAAR'} বর্তমানে রক্ষণাবেক্ষণে আছে। কাজ শেষ হওয়ার পরপরই আবার কেনাকাটা চালু হবে।
           </p>
           <div className="grid grid-cols-2 gap-3 pt-2">
             <a
               href={`tel:${phoneNum}`}
-              className="inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] text-xs font-semibold"
+              className="inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-[#E5E7EB] dark:border-[#4B5563] text-xs font-semibold"
             >
               <Phone className="w-4 h-4" />
               <span>হটলাইন</span>
@@ -1016,7 +1016,7 @@ export default function App() {
               href={waHref}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#062F25] dark:bg-[#087F5B] text-white text-xs font-semibold"
+              className="inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#1F2937] dark:bg-[#475569] text-white text-xs font-semibold"
             >
               <MessageCircle className="w-4 h-4" />
               <span>WhatsApp</span>
@@ -1028,7 +1028,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen mm-app-shell flex flex-col bg-[#FAFAF8] dark:bg-[#081410] text-[#142B22] dark:text-[#F0F8F3] pb-16 md:pb-0">
+    <div className="min-h-screen mm-app-shell flex flex-col bg-[#FAFAF8] dark:bg-[#111827] text-[#111827] dark:text-[#F9FAFB] pb-16 md:pb-0">
       {/* Offline Indicator Banner */}
       {!isOnline && (
         <div className="bg-[#FFF4D9] dark:bg-[#302812] text-[#92400E] dark:text-[#F4BD59] text-xs py-2 px-4 flex items-center justify-center gap-2 border-b border-[#F2D58A] dark:border-[#4D3E16]">
@@ -1039,7 +1039,7 @@ export default function App() {
 
       {/* Slim Dismissible Announcement Bar (<= 36px) */}
       {!bannerDismissed && noticeText && (
-        <div className="bg-[#062F25] text-white text-xs py-2 px-4 flex items-center justify-center relative">
+        <div className="bg-[#1F2937] text-white text-xs py-2 px-4 flex items-center justify-center relative">
           <p className="truncate max-w-3xl text-center font-medium pr-8">{noticeText}</p>
           <button
             type="button"
@@ -1137,7 +1137,7 @@ export default function App() {
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <h2 className="font-display text-lg sm:text-xl font-semibold text-[#062F25] dark:text-[#F0F8F3]">
+                    <h2 className="font-display text-lg sm:text-xl font-semibold text-[#1F2937] dark:text-[#F9FAFB]">
                       ক্যাটাগরি অনুযায়ী ব্রাউজ করুন
                     </h2>
                   </div>
@@ -1149,7 +1149,7 @@ export default function App() {
                           const el = document.getElementById('mm-cat-strip');
                           el?.scrollBy({ left: -260, behavior: 'smooth' });
                         }}
-                        className="w-8 h-8 rounded-lg border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] flex items-center justify-center text-[#5B7266] hover:text-[#062F25] dark:text-[#98B2A5] dark:hover:text-white transition-colors"
+                        className="w-8 h-8 rounded-lg border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] flex items-center justify-center text-[#64748B] hover:text-[#1F2937] dark:text-[#9CA3AF] dark:hover:text-white transition-colors"
                         aria-label="বামে স্ক্রোল করুন"
                       >
                         <ChevronLeft className="w-4 h-4" />
@@ -1160,7 +1160,7 @@ export default function App() {
                           const el = document.getElementById('mm-cat-strip');
                           el?.scrollBy({ left: 260, behavior: 'smooth' });
                         }}
-                        className="w-8 h-8 rounded-lg border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] flex items-center justify-center text-[#5B7266] hover:text-[#062F25] dark:text-[#98B2A5] dark:hover:text-white transition-colors"
+                        className="w-8 h-8 rounded-lg border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] flex items-center justify-center text-[#64748B] hover:text-[#1F2937] dark:text-[#9CA3AF] dark:hover:text-white transition-colors"
                         aria-label="ডানে স্ক্রোল করুন"
                       >
                         <ChevronRight className="w-4 h-4" />
@@ -1169,7 +1169,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setCatalogModalOpen(true)}
-                      className="inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-[#087F5B] dark:text-[#42C997] hover:underline whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-[#475569] dark:text-[#CBD5E1] hover:underline whitespace-nowrap shrink-0"
                     >
                       <span>সব ক্যাটাগরি ({categories.length})</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -1189,17 +1189,17 @@ export default function App() {
                     }}
                     className={`group w-[112px] sm:w-[136px] shrink-0 rounded-xl border p-2 text-left transition-all ${
                       categoryFilter === 'all'
-                        ? 'border-[#087F5B] bg-[#EDF5F0] dark:bg-[#16362B] dark:border-[#42C997]'
-                        : 'border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] hover:border-[#087F5B]'
+                        ? 'border-[#475569] bg-[#F3F4F6] dark:bg-[#16362B] dark:border-[#CBD5E1]'
+                        : 'border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] hover:border-[#475569]'
                     }`}
                   >
-                    <div className="relative w-full aspect-square rounded-lg bg-[#062F25] dark:bg-[#087F5B] text-white flex items-center justify-center overflow-hidden mb-2">
+                    <div className="relative w-full aspect-square rounded-lg bg-[#1F2937] dark:bg-[#475569] text-white flex items-center justify-center overflow-hidden mb-2">
                       <Sparkles className="w-7 h-7 text-[#F4BD59] transition-transform duration-300 group-hover:scale-110" />
                     </div>
-                    <p className="text-xs font-semibold text-[#142B22] dark:text-[#F0F8F3] line-clamp-1">
+                    <p className="text-xs font-semibold text-[#111827] dark:text-[#F9FAFB] line-clamp-1">
                       সকল পণ্য
                     </p>
-                    <p className="text-[11px] text-[#5B7266] dark:text-[#98B2A5] tabular-nums">
+                    <p className="text-[11px] text-[#64748B] dark:text-[#9CA3AF] tabular-nums">
                       {products.length} টি পণ্য
                     </p>
                   </button>
@@ -1218,11 +1218,11 @@ export default function App() {
                         }}
                         className={`group w-[112px] sm:w-[136px] shrink-0 rounded-xl border p-2 text-left transition-all ${
                           active
-                            ? 'border-[#087F5B] bg-[#EDF5F0] dark:bg-[#16362B] dark:border-[#42C997]'
-                            : 'border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] hover:border-[#087F5B]'
+                            ? 'border-[#475569] bg-[#F3F4F6] dark:bg-[#16362B] dark:border-[#CBD5E1]'
+                            : 'border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] hover:border-[#475569]'
                         }`}
                       >
-                        <div className="relative w-full aspect-square rounded-lg bg-[#F8FAF8] dark:bg-[#12261F] overflow-hidden mb-2">
+                        <div className="relative w-full aspect-square rounded-lg bg-[#F8FAF8] dark:bg-[#1F2937] overflow-hidden mb-2">
                           {thumb ? (
                             <span className="absolute inset-1 flex items-center justify-center">
                               <SafeImage
@@ -1233,14 +1233,14 @@ export default function App() {
                             </span>
                           ) : (
                             <span className="absolute inset-0 flex items-center justify-center">
-                              <Tag className="w-5 h-5 text-[#087F5B] dark:text-[#42C997]" />
+                              <Tag className="w-5 h-5 text-[#475569] dark:text-[#CBD5E1]" />
                             </span>
                           )}
                         </div>
-                        <p className="text-xs font-semibold text-[#142B22] dark:text-[#F0F8F3] line-clamp-1">
+                        <p className="text-xs font-semibold text-[#111827] dark:text-[#F9FAFB] line-clamp-1">
                           {localizeCategoryName(cat.name)}
                         </p>
-                        <p className="text-[11px] text-[#5B7266] dark:text-[#98B2A5] tabular-nums">
+                        <p className="text-[11px] text-[#64748B] dark:text-[#9CA3AF] tabular-nums">
                           {count} টি পণ্য
                         </p>
                       </button>
@@ -1254,7 +1254,7 @@ export default function App() {
             {flashProducts.length > 0 && (
               <div
                 id="flash-sale"
-                className="rounded-xl sm:rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] p-2.5 sm:p-5 space-y-3.5"
+                className="rounded-xl sm:rounded-2xl border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] p-2.5 sm:p-5 space-y-3.5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3 px-1">
                   <div className="flex items-center gap-3">
@@ -1262,10 +1262,10 @@ export default function App() {
                       <Zap className="w-5 h-5" />
                     </div>
                     <div>
-                      <h2 className="font-display text-lg sm:text-2xl font-semibold text-[#062F25] dark:text-[#F0F8F3]">
+                      <h2 className="font-display text-lg sm:text-2xl font-semibold text-[#1F2937] dark:text-[#F9FAFB]">
                         ফ্ল্যাশ সেল অফার
                       </h2>
-                      <p className="text-xs text-[#5B7266] dark:text-[#98B2A5]">
+                      <p className="text-xs text-[#64748B] dark:text-[#9CA3AF]">
                         সীমিত সময়ের বিশেষ মূল্যছাড়
                       </p>
                     </div>
@@ -1302,8 +1302,8 @@ export default function App() {
         {/* Live Active Coupon Banner Strip (if active coupons exist in Supabase) */}
         {categoryFilter === 'all' && activeCoupons.length > 0 && (
           <section className="max-w-[1440px] mx-auto px-2 sm:px-4 lg:px-6 pt-2 pb-1">
-            <div className="rounded-xl border border-[#D4DFD8] dark:border-[#234136] bg-[#EDF5F0] dark:bg-[#122820] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#062F25] dark:text-[#42C997]">
+            <div className="rounded-xl border border-[#E5E7EB] dark:border-[#374151] bg-[#F3F4F6] dark:bg-[#122820] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#1F2937] dark:text-[#CBD5E1]">
                 <Tag className="w-4 h-4 shrink-0" />
                 <span>সক্রিয় কুপন কোড (ট্যাপ করে কপি করুন):</span>
               </div>
@@ -1316,7 +1316,7 @@ export default function App() {
                       navigator.clipboard?.writeText(c.code).catch(() => {});
                       notify(`কুপন "${c.code}" কপি হয়েছে — চেকআউটে ব্যবহার করুন`, 'success');
                     }}
-                    className="px-2.5 py-1 rounded-lg border border-dashed border-[#087F5B] bg-white dark:bg-[#0F211B] text-[11px] font-bold text-[#062F25] dark:text-[#42C997] hover:bg-[#FAFCFB]"
+                    className="px-2.5 py-1 rounded-lg border border-dashed border-[#475569] bg-white dark:bg-[#111827] text-[11px] font-bold text-[#1F2937] dark:text-[#CBD5E1] hover:bg-[#F9FAFB]"
                   >
                     {c.code} · {c.type === 'percent' ? `${c.value}% ছাড়` : `৳${c.value} ছাড়`}
                   </button>
@@ -1335,11 +1335,11 @@ export default function App() {
           {/* Catalog Heading & Workspace Toolbar */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 px-0.5">
             <div>
-              <p className="text-xs font-medium tracking-wider uppercase text-[#087F5B] dark:text-[#42C997] mb-1">
+              <p className="text-xs font-medium tracking-wider uppercase text-[#475569] dark:text-[#CBD5E1] mb-1">
                 সম্পূর্ণ ক্যাটালগ
               </p>
               <div className="flex items-center gap-3">
-                <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#062F25] dark:text-[#F0F8F3]">
+                <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#1F2937] dark:text-[#F9FAFB]">
                   {categoryFilter === 'all'
                     ? onlyDeals
                       ? 'বিশেষ ছাড়ের পণ্য'
@@ -1349,19 +1349,19 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setCatalogModalOpen(true)}
-                  className="text-xs font-medium text-[#087F5B] dark:text-[#42C997] underline underline-offset-4 whitespace-nowrap"
+                  className="text-xs font-medium text-[#475569] dark:text-[#CBD5E1] underline underline-offset-4 whitespace-nowrap"
                 >
                   ক্যাটালগ পেজ
                 </button>
               </div>
-              <p className="text-xs sm:text-sm text-[#5B7266] dark:text-[#98B2A5] mt-1 tabular-nums">
+              <p className="text-xs sm:text-sm text-[#64748B] dark:text-[#9CA3AF] mt-1 tabular-nums">
                 {loadingMoreProducts ? 'পণ্য লোড হচ্ছে · এখন পর্যন্ত ' : 'মোট '}{filteredProducts.length} টি পণ্য পাওয়া গেছে
               </p>
             </div>
 
             {/* Clean Toolbar: Quick Collection Tabs + Search + Sort + Filter + Refresh */}
             <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex items-center p-1 rounded-xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B]">
+              <div className="inline-flex items-center p-1 rounded-xl border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827]">
                 <button
                   type="button"
                   onClick={() => {
@@ -1370,8 +1370,8 @@ export default function App() {
                   }}
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap ${
                     !onlyDeals && !onlyInStock
-                      ? 'bg-[#062F25] dark:bg-[#087F5B] text-white'
-                      : 'text-[#5B7266] dark:text-[#98B2A5] hover:text-[#142B22] dark:hover:text-white'
+                      ? 'bg-[#1F2937] dark:bg-[#475569] text-white'
+                      : 'text-[#64748B] dark:text-[#9CA3AF] hover:text-[#111827] dark:hover:text-white'
                   }`}
                 >
                   সব পণ্য
@@ -1382,8 +1382,8 @@ export default function App() {
                     onClick={() => setOnlyDeals((v) => !v)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap tabular-nums ${
                       onlyDeals
-                        ? 'bg-[#062F25] dark:bg-[#087F5B] text-white'
-                        : 'text-[#5B7266] dark:text-[#98B2A5] hover:text-[#142B22] dark:hover:text-white'
+                        ? 'bg-[#1F2937] dark:bg-[#475569] text-white'
+                        : 'text-[#64748B] dark:text-[#9CA3AF] hover:text-[#111827] dark:hover:text-white'
                     }`}
                   >
                     ছাড় চলছে ({dealsCount})
@@ -1394,8 +1394,8 @@ export default function App() {
                   onClick={() => setOnlyInStock((v) => !v)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap ${
                     onlyInStock
-                      ? 'bg-[#062F25] dark:bg-[#087F5B] text-white'
-                      : 'text-[#5B7266] dark:text-[#98B2A5] hover:text-[#142B22] dark:hover:text-white'
+                      ? 'bg-[#1F2937] dark:bg-[#475569] text-white'
+                      : 'text-[#64748B] dark:text-[#9CA3AF] hover:text-[#111827] dark:hover:text-white'
                   }`}
                 >
                   স্টকে আছে
@@ -1403,21 +1403,21 @@ export default function App() {
               </div>
 
               <div className="relative flex-1 min-w-[200px] sm:min-w-[230px]">
-                <Search className="w-4 h-4 text-[#6D8076] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <DebouncedSearchInput
                   value={searchQuery}
                   onChange={setSearchQuery}
                   onFocus={() => setSearchFocused(true)}
                   onBlur={() => window.setTimeout(() => setSearchFocused(false), 180)}
                   placeholder={isVoiceListening ? 'শুনছি... পণ্যের নাম বলুন' : 'পণ্য খুঁজুন...'}
-                  className="w-full min-h-[40px] rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#0F211B] pl-9 pr-16 py-2 text-sm text-[#142B22] dark:text-[#F0F8F3] placeholder:text-[#7B8E84] focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
+                  className="w-full min-h-[40px] rounded-xl border border-[#E5E7EB] dark:border-[#4B5563] bg-white dark:bg-[#111827] pl-9 pr-16 py-2 text-sm text-[#111827] dark:text-[#F9FAFB] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#475569]"
                 />
                 <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-0.5">
                   {searchQuery && (
                     <button
                       type="button"
                       onClick={() => setSearchQuery('')}
-                      className="p-1.5 rounded-lg text-[#6D8076] hover:text-[#142B22] dark:hover:text-white"
+                      className="p-1.5 rounded-lg text-[#64748B] hover:text-[#111827] dark:hover:text-white"
                       aria-label="সার্চ মুছুন"
                     >
                       <X className="w-3.5 h-3.5" />
@@ -1429,7 +1429,7 @@ export default function App() {
                     className={`p-1.5 rounded-lg transition-colors ${
                       isVoiceListening
                         ? 'bg-[#D64545] text-white'
-                        : 'text-[#087F5B] dark:text-[#42C997] hover:bg-[#EDF5F0] dark:hover:bg-[#17352B]'
+                        : 'text-[#475569] dark:text-[#CBD5E1] hover:bg-[#F3F4F6] dark:hover:bg-[#374151]'
                     }`}
                     aria-label={isVoiceListening ? 'ভয়েস সার্চ বন্ধ করুন' : 'ভয়েস সার্চ'}
                   >
@@ -1438,8 +1438,8 @@ export default function App() {
                 </div>
 
                 {searchFocused && !searchQuery && recentSearches.length > 0 && (
-                  <div className="absolute left-0 right-0 top-full mt-1.5 z-30 rounded-xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] shadow-xl p-3 space-y-2">
-                    <div className="flex items-center justify-between text-xs text-[#5B7266] dark:text-[#98B2A5]">
+                  <div className="absolute left-0 right-0 top-full mt-1.5 z-30 rounded-xl border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] shadow-xl p-3 space-y-2">
+                    <div className="flex items-center justify-between text-xs text-[#64748B] dark:text-[#9CA3AF]">
                       <span>সাম্প্রতিক খোঁজ</span>
                       <button
                         type="button"
@@ -1458,7 +1458,7 @@ export default function App() {
                           key={term}
                           type="button"
                           onClick={() => setSearchQuery(term)}
-                          className="px-2.5 py-1 rounded-lg bg-[#F3F7F5] dark:bg-[#173229] text-xs hover:bg-[#E4EFE9] dark:hover:bg-[#1F4236]"
+                          className="px-2.5 py-1 rounded-lg bg-[#F3F7F5] dark:bg-[#374151] text-xs hover:bg-[#E4EFE9] dark:hover:bg-[#1F4236]"
                         >
                           {term}
                         </button>
@@ -1472,7 +1472,7 @@ export default function App() {
                 value={sortMode}
                 onChange={(e) => setSortMode(e.target.value as SortMode)}
                 aria-label="সাজানোর ধরন"
-                className="min-h-[40px] rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#0F211B] px-3 py-2 text-xs sm:text-sm font-medium text-[#142B22] dark:text-[#F0F8F3] focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
+                className="min-h-[40px] rounded-xl border border-[#E5E7EB] dark:border-[#4B5563] bg-white dark:bg-[#111827] px-3 py-2 text-xs sm:text-sm font-medium text-[#111827] dark:text-[#F9FAFB] focus:outline-none focus:ring-2 focus:ring-[#475569]"
               >
                 <option value="newest">নতুন পণ্য</option>
                 <option value="price_asc">দাম: কম থেকে বেশি</option>
@@ -1485,8 +1485,8 @@ export default function App() {
                 onClick={() => setFilterBarOpen((o) => !o)}
                 className={`inline-flex items-center gap-1.5 min-h-[40px] px-3 py-2 rounded-xl border text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
                   filterBarOpen || minPrice || maxPrice
-                    ? 'border-[#062F25] bg-[#062F25] text-white dark:border-[#42C997] dark:bg-[#087F5B]'
-                    : 'border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#0F211B] text-[#142B22] dark:text-[#F0F8F3]'
+                    ? 'border-[#1F2937] bg-[#1F2937] text-white dark:border-[#CBD5E1] dark:bg-[#475569]'
+                    : 'border-[#E5E7EB] dark:border-[#4B5563] bg-white dark:bg-[#111827] text-[#111827] dark:text-[#F9FAFB]'
                 }`}
               >
                 <SlidersHorizontal className="w-4 h-4" />
@@ -1499,7 +1499,7 @@ export default function App() {
                   loadStore();
                   notify('স্টোর ডেটা রিফ্রেশ হচ্ছে...', 'info');
                 }}
-                className="w-[40px] h-[40px] rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#0F211B] flex items-center justify-center text-[#142B22] dark:text-[#F0F8F3] hover:bg-[#F3F7F5] dark:hover:bg-[#173229] transition-colors shrink-0"
+                className="w-[40px] h-[40px] rounded-xl border border-[#E5E7EB] dark:border-[#4B5563] bg-white dark:bg-[#111827] flex items-center justify-center text-[#111827] dark:text-[#F9FAFB] hover:bg-[#F3F7F5] dark:hover:bg-[#374151] transition-colors shrink-0"
                 aria-label="স্টোর রিফ্রেশ করুন"
               >
                 <RefreshCw className={`w-4 h-4 ${loadingStore ? 'animate-spin' : ''}`} />
@@ -1509,9 +1509,9 @@ export default function App() {
 
           {/* Expandable Price & Stock Filter Bar */}
           {filterBarOpen && (
-            <div className="rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] p-4 sm:p-5 flex flex-wrap items-end gap-4">
+            <div className="rounded-2xl border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] p-4 sm:p-5 flex flex-wrap items-end gap-4">
               <div className="w-36">
-                <label className="block text-xs font-medium text-[#5B7266] dark:text-[#98B2A5] mb-1">
+                <label className="block text-xs font-medium text-[#64748B] dark:text-[#9CA3AF] mb-1">
                   সর্বনিম্ন দাম (৳)
                 </label>
                 <input
@@ -1520,11 +1520,11 @@ export default function App() {
                   value={minPrice}
                   onChange={(e) => setMinPrice(e.target.value)}
                   placeholder="0"
-                  className="w-full rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-[#F8FBF9] dark:bg-[#12261F] px-3 py-2 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
+                  className="w-full rounded-xl border border-[#E5E7EB] dark:border-[#4B5563] bg-[#F9FAFB] dark:bg-[#1F2937] px-3 py-2 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-[#475569]"
                 />
               </div>
               <div className="w-36">
-                <label className="block text-xs font-medium text-[#5B7266] dark:text-[#98B2A5] mb-1">
+                <label className="block text-xs font-medium text-[#64748B] dark:text-[#9CA3AF] mb-1">
                   সর্বোচ্চ দাম (৳)
                 </label>
                 <input
@@ -1533,13 +1533,13 @@ export default function App() {
                   value={maxPrice}
                   onChange={(e) => setMaxPrice(e.target.value)}
                   placeholder="10000"
-                  className="w-full rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-[#F8FBF9] dark:bg-[#12261F] px-3 py-2 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
+                  className="w-full rounded-xl border border-[#E5E7EB] dark:border-[#4B5563] bg-[#F9FAFB] dark:bg-[#1F2937] px-3 py-2 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-[#475569]"
                 />
               </div>
               <button
                 type="button"
                 onClick={resetAllFilters}
-                className="ml-auto px-4 py-2 rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] text-xs font-medium hover:bg-[#F3F7F5] dark:hover:bg-[#173229]"
+                className="ml-auto px-4 py-2 rounded-xl border border-[#E5E7EB] dark:border-[#4B5563] text-xs font-medium hover:bg-[#F3F7F5] dark:hover:bg-[#374151]"
               >
                 ফিল্টার রিসেট
               </button>
@@ -1552,10 +1552,10 @@ export default function App() {
               type="button"
               onClick={() => setCategoryFilter('all')}
               aria-pressed={categoryFilter === 'all'}
-              className={`px-3.5 py-2 min-h-[40px] rounded-xl text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 tabular-nums focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087F5B] ${
+              className={`px-3.5 py-2 min-h-[40px] rounded-xl text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 tabular-nums focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#475569] ${
                 categoryFilter === 'all'
-                  ? 'bg-[#062F25] text-white dark:bg-[#087F5B]'
-                  : 'bg-white dark:bg-[#0F211B] border border-[#E2E8E4] dark:border-[#234136] text-[#425A4F] dark:text-[#B4C9BE] hover:text-[#062F25] dark:hover:text-white'
+                  ? 'bg-[#1F2937] text-white dark:bg-[#475569]'
+                  : 'bg-white dark:bg-[#111827] border border-[#E5E7EB] dark:border-[#374151] text-[#475569] dark:text-[#CBD5E1] hover:text-[#1F2937] dark:hover:text-white'
               }`}
             >
               সব পণ্য ({products.length})
@@ -1566,10 +1566,10 @@ export default function App() {
                 type="button"
                 onClick={() => setCategoryFilter(cat.id)}
                 aria-pressed={categoryFilter === cat.id}
-                className={`inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] rounded-xl text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 tabular-nums focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087F5B] ${
+                className={`inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] rounded-xl text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 tabular-nums focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#475569] ${
                   categoryFilter === cat.id
-                    ? 'bg-[#062F25] text-white dark:bg-[#087F5B]'
-                    : 'bg-white dark:bg-[#0F211B] border border-[#E2E8E4] dark:border-[#234136] text-[#425A4F] dark:text-[#B4C9BE] hover:text-[#062F25] dark:hover:text-white'
+                    ? 'bg-[#1F2937] text-white dark:bg-[#475569]'
+                    : 'bg-white dark:bg-[#111827] border border-[#E5E7EB] dark:border-[#374151] text-[#475569] dark:text-[#CBD5E1] hover:text-[#1F2937] dark:hover:text-white'
                 }`}
               >
                 {cat.icon_url?.trim() && (
@@ -1588,12 +1588,12 @@ export default function App() {
           {/* Active Filter Summary Chips */}
           {(categoryFilter !== 'all' || searchQuery.trim() || minPrice || maxPrice || onlyInStock || onlyDeals) && (
             <div className="flex flex-wrap items-center gap-2 text-xs px-0.5">
-              <span className="text-[#5B7266] dark:text-[#98B2A5]">সক্রিয় ফিল্টার:</span>
+              <span className="text-[#64748B] dark:text-[#9CA3AF]">সক্রিয় ফিল্টার:</span>
               {categoryFilter !== 'all' && (
                 <button
                   type="button"
                   onClick={() => setCategoryFilter('all')}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EDF5F0] dark:bg-[#17352B] text-[#062F25] dark:text-[#42C997] font-medium"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F3F4F6] dark:bg-[#374151] text-[#1F2937] dark:text-[#CBD5E1] font-medium"
                 >
                   <span>{localizeCategoryName(categoryMap.get(categoryFilter)?.name || 'ক্যাটাগরি')}</span>
                   <X className="w-3 h-3" />
@@ -1613,7 +1613,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setOnlyInStock(false)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EDF5F0] dark:bg-[#17352B] text-[#062F25] dark:text-[#42C997] font-medium"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F3F4F6] dark:bg-[#374151] text-[#1F2937] dark:text-[#CBD5E1] font-medium"
                 >
                   <span>শুধু স্টকে আছে</span>
                   <X className="w-3 h-3" />
@@ -1623,7 +1623,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EDF5F0] dark:bg-[#17352B] text-[#062F25] dark:text-[#42C997] font-medium"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F3F4F6] dark:bg-[#374151] text-[#1F2937] dark:text-[#CBD5E1] font-medium"
                 >
                   <span>খোঁজ: "{searchQuery.trim()}"</span>
                   <X className="w-3 h-3" />
@@ -1636,7 +1636,7 @@ export default function App() {
                     setMinPrice('');
                     setMaxPrice('');
                   }}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EDF5F0] dark:bg-[#17352B] text-[#062F25] dark:text-[#42C997] font-medium tabular-nums"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F3F4F6] dark:bg-[#374151] text-[#1F2937] dark:text-[#CBD5E1] font-medium tabular-nums"
                 >
                   <span>দাম: ৳{minPrice || 0} - ৳{maxPrice || '∞'}</span>
                   <X className="w-3 h-3" />
@@ -1658,43 +1658,43 @@ export default function App() {
               {Array.from({ length: 8 }).map((_, idx) => (
                 <div
                   key={idx}
-                  className="rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] overflow-hidden animate-pulse"
+                  className="rounded-2xl border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] overflow-hidden animate-pulse"
                 >
-                  <div className="aspect-[4/5] bg-[#E8EEEA] dark:bg-[#173229]" />
+                  <div className="aspect-[4/5] bg-[#F1F5F9] dark:bg-[#374151]" />
                   <div className="p-4 space-y-2.5">
-                    <div className="h-3 w-20 rounded bg-[#E8EEEA] dark:bg-[#173229]" />
-                    <div className="h-4 w-3/4 rounded bg-[#E8EEEA] dark:bg-[#173229]" />
-                    <div className="h-5 w-24 rounded bg-[#E8EEEA] dark:bg-[#173229]" />
+                    <div className="h-3 w-20 rounded bg-[#F1F5F9] dark:bg-[#374151]" />
+                    <div className="h-4 w-3/4 rounded bg-[#F1F5F9] dark:bg-[#374151]" />
+                    <div className="h-5 w-24 rounded bg-[#F1F5F9] dark:bg-[#374151]" />
                   </div>
                 </div>
               ))}
             </div>
           ) : storeError ? (
-            <div className="rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] p-10 text-center space-y-3">
+            <div className="rounded-2xl border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] p-10 text-center space-y-3">
               <p className="text-base font-semibold text-[#D64545] dark:text-[#FF8585]">
                 {storeError}
               </p>
               <button
                 type="button"
                 onClick={() => loadStore()}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#062F25] dark:bg-[#087F5B] text-white text-sm font-medium"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1F2937] dark:bg-[#475569] text-white text-sm font-medium"
               >
                 <RefreshCw className="w-4 h-4" />
                 <span>পুনরায় চেষ্টা করুন</span>
               </button>
             </div>
           ) : visibleProducts.length === 0 ? (
-            <div className="rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] p-12 text-center space-y-3">
-              <p className="text-base font-semibold text-[#142B22] dark:text-[#F0F8F3]">
+            <div className="rounded-2xl border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] p-12 text-center space-y-3">
+              <p className="text-base font-semibold text-[#111827] dark:text-[#F9FAFB]">
                 কোনো পণ্য পাওয়া যায়নি
               </p>
-              <p className="text-sm text-[#5B7266] dark:text-[#98B2A5]">
+              <p className="text-sm text-[#64748B] dark:text-[#9CA3AF]">
                 অন্য ক্যাটাগরি বেছে নিন অথবা সার্চ ও ফিল্টার পরিবর্তন করুন।
               </p>
               <button
                 type="button"
                 onClick={resetAllFilters}
-                className="px-5 py-2.5 rounded-xl bg-[#062F25] dark:bg-[#087F5B] text-white text-sm font-medium"
+                className="px-5 py-2.5 rounded-xl bg-[#1F2937] dark:bg-[#475569] text-white text-sm font-medium"
               >
                 সকল পণ্য দেখুন
               </button>
@@ -1728,10 +1728,10 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setVisibleLimit((n) => Math.min(n + 50, filteredProducts.length))}
-                    className="group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[52px] rounded-2xl border-2 border-[#087F5B] dark:border-[#42C997] bg-[#087F5B] dark:bg-[#0D3B2E] text-white dark:text-[#E9FFF4] text-sm sm:text-base font-bold shadow-[0_6px_18px_rgba(8,127,91,0.22)] hover:bg-[#066B4D] dark:hover:bg-[#14513F] hover:shadow-[0_8px_22px_rgba(8,127,91,0.3)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#087F5B]/25 transition-all"
+                    className="group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[52px] rounded-2xl border-2 border-[#475569] dark:border-[#CBD5E1] bg-[#475569] dark:bg-[#0D3B2E] text-white dark:text-[#E9FFF4] text-sm sm:text-base font-bold shadow-[0_6px_18px_rgba(8,127,91,0.22)] hover:bg-[#066B4D] dark:hover:bg-[#14513F] hover:shadow-[0_8px_22px_rgba(8,127,91,0.3)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#475569]/25 transition-all"
                   >
                     <span>আরো পণ্য দেখুন</span>
-                    <span className="inline-flex items-center justify-center min-w-8 h-7 px-2 rounded-full bg-white text-[#087F5B] text-xs font-extrabold tabular-nums shadow-sm">
+                    <span className="inline-flex items-center justify-center min-w-8 h-7 px-2 rounded-full bg-white text-[#475569] text-xs font-extrabold tabular-nums shadow-sm">
                       {filteredProducts.length - visibleLimit} বাকি
                     </span>
                   </button>
@@ -1746,13 +1746,13 @@ export default function App() {
           {recentProducts.length > 0 && (
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <h2 className="font-display text-lg sm:text-xl font-semibold text-[#062F25] dark:text-[#F0F8F3]">
+                <h2 className="font-display text-lg sm:text-xl font-semibold text-[#1F2937] dark:text-[#F9FAFB]">
                   সম্প্রতি দেখা পণ্য
                 </h2>
                 <button
                   type="button"
                   onClick={() => setRecentProductIds([])}
-                  className="text-xs text-[#5B7266] dark:text-[#98B2A5] hover:text-[#D64545]"
+                  className="text-xs text-[#64748B] dark:text-[#9CA3AF] hover:text-[#D64545]"
                 >
                   ইতিহাস মুছুন
                 </button>
@@ -1763,9 +1763,9 @@ export default function App() {
                     key={product.id}
                     type="button"
                     onClick={() => openProduct(product)}
-                    className="w-36 sm:w-44 shrink-0 rounded-xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] overflow-hidden text-left hover:border-[#087F5B] transition-colors"
+                    className="w-36 sm:w-44 shrink-0 rounded-xl border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] overflow-hidden text-left hover:border-[#475569] transition-colors"
                   >
-                    <div className="relative w-full aspect-[4/5] bg-[#F8FAF8] dark:bg-[#10251E] overflow-hidden">
+                    <div className="relative w-full aspect-[4/5] bg-[#F8FAF8] dark:bg-[#1F2937] overflow-hidden">
                       <span className="absolute inset-1 flex items-center justify-center">
                         <SafeImage
                           src={product.image_url}
@@ -1774,11 +1774,11 @@ export default function App() {
                         />
                       </span>
                     </div>
-                    <div className="p-2.5 space-y-0.5 border-t border-[#EFF3F0] dark:border-[#1B352B]">
-                      <p className="text-xs font-semibold text-[#142B22] dark:text-[#F0F8F3] line-clamp-1">
+                    <div className="p-2.5 space-y-0.5 border-t border-[#F1F5F9] dark:border-[#1B352B]">
+                      <p className="text-xs font-semibold text-[#111827] dark:text-[#F9FAFB] line-clamp-1">
                         {product.title}
                       </p>
-                      <p className="text-xs font-bold text-[#062F25] dark:text-[#42C997] tabular-nums">
+                      <p className="text-xs font-bold text-[#1F2937] dark:text-[#CBD5E1] tabular-nums">
                         ৳ {formatMoney(product.price)}
                       </p>
                     </div>
@@ -1804,7 +1804,7 @@ export default function App() {
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="fixed bottom-20 md:bottom-6 left-5 z-30 w-11 h-11 rounded-full bg-[#062F25] dark:bg-[#087F5B] text-white shadow-lg flex items-center justify-center hover:scale-105 transition-transform"
+          className="fixed bottom-20 md:bottom-6 left-5 z-30 w-11 h-11 rounded-full bg-[#1F2937] dark:bg-[#475569] text-white shadow-lg flex items-center justify-center hover:scale-105 transition-transform"
           aria-label="উপরে যান"
         >
           <ArrowUp className="w-5 h-5" />
@@ -1993,7 +1993,7 @@ export default function App() {
       </Suspense>
 
       {isVoiceListening && (
-        <div className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[60] w-[92vw] max-w-md rounded-2xl border border-[#087F5B] bg-[#062F25] text-white shadow-2xl px-4 py-3 flex items-center justify-between gap-3">
+        <div className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[60] w-[92vw] max-w-md rounded-2xl border border-[#475569] bg-[#1F2937] text-white shadow-2xl px-4 py-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-9 h-9 rounded-xl bg-[#D64545] text-white flex items-center justify-center shrink-0">
               <Mic className="w-4 h-4" />
