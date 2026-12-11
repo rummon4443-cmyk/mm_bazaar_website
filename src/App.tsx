@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   ArrowUp,
@@ -138,6 +138,8 @@ export default function App() {
   // Catalog Filters & Search
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  // Defer expensive catalog filtering so typing stays responsive on slower phones.
+  const deferredSearchQuery = useDeferredValue(searchQuery);
   const [rankedSearchIds, setRankedSearchIds] = useState<string[] | null>(null);
   const [searchFocused, setSearchFocused] = useState(false);
   const [recentSearches, setRecentSearches] = useState<string[]>(() => {
@@ -575,7 +577,8 @@ export default function App() {
   // Supabase Realtime WebSocket subscription
   useEffect(() => {
     const unsubscribe = subscribeStoreRealtime(authUser.userId, authUser.token, (table) => {
-      if (['products', 'categories', 'banners', 'coupons', 'settings', 'reviews'].includes(table)) {
+      // Reviews are fetched on demand in the product modal; reloading the full catalog here is wasteful.
+      if (['products', 'categories', 'banners', 'coupons', 'settings'].includes(table)) {
         loadStore(true);
       } else if (table === 'users') {
         refreshProfile();
@@ -691,7 +694,7 @@ export default function App() {
     const maxVal = maxPrice ? Number(maxPrice) : Number.MAX_SAFE_INTEGER;
     const scored = products.map((product) => {
       const categoryName = product.category_id ? categoryMap.get(product.category_id)?.name ?? '' : '';
-      const relevance = scoreProductSearch(searchQuery, [
+      const relevance = scoreProductSearch(deferredSearchQuery, [
         product.title,
         product.brand,
         product.description,
@@ -708,11 +711,11 @@ export default function App() {
       if (price < minVal || price > maxVal) return false;
       if (onlyInStock && getAvailableStock(product) <= 0) return false;
       if (onlyDeals && getDiscountPercent(product) <= 0) return false;
-      return !searchQuery.trim() || relevance > 0;
+      return !deferredSearchQuery.trim() || relevance > 0;
     });
 
     const sorted = [...result];
-    if (searchQuery.trim() && sortMode === 'newest') {
+    if (deferredSearchQuery.trim() && sortMode === 'newest') {
       sorted.sort((a, b) => b.relevance - a.relevance);
     } else if (sortMode === 'price_asc') {
       sorted.sort((a, b) => Number(a.product.price) - Number(b.product.price));
@@ -724,7 +727,7 @@ export default function App() {
       sorted.sort((a, b) => String(b.product.created_at || '').localeCompare(String(a.product.created_at || '')));
     }
 
-    if (searchQuery.trim() && rankedSearchIds) {
+    if (deferredSearchQuery.trim() && rankedSearchIds) {
       const rank = new Map(rankedSearchIds.map((id, index) => [id, index]));
       sorted.sort((a, b) => {
         if (sortMode === 'newest' && a.relevance !== b.relevance) return b.relevance - a.relevance;
@@ -732,7 +735,7 @@ export default function App() {
       });
     }
     return sorted.map(({ product }) => product);
-  }, [products, categoryFilter, searchQuery, minPrice, maxPrice, onlyInStock, onlyDeals, sortMode, categoryMap, rankedSearchIds]);
+  }, [products, categoryFilter, deferredSearchQuery, minPrice, maxPrice, onlyInStock, onlyDeals, sortMode, categoryMap, rankedSearchIds]);
 
   useEffect(() => {
     setVisibleLimit(PAGE_SIZE);
@@ -1666,8 +1669,8 @@ export default function App() {
                   <ProductCard
                     key={product.id}
                     product={product}
-                    imageLoading={categoryFilter !== 'all' && index === 0 ? 'eager' : 'lazy'}
-                    imageFetchPriority={categoryFilter !== 'all' && index === 0 ? 'high' : 'auto'}
+                    imageLoading={index === 0 ? 'eager' : 'lazy'}
+                    imageFetchPriority={index === 0 ? 'high' : 'auto'}
                     categoryName={
                       product.category_id ? categoryMap.get(product.category_id)?.name : undefined
                     }

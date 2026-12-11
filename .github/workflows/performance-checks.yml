@@ -1,0 +1,62 @@
+name: Performance PR checks
+
+on:
+  push:
+    branches:
+      - perf/mobile-performance-optimization
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Optimize large brand and hero images
+        run: |
+          npm install --no-save --legacy-peer-deps sharp
+          node scripts/optimize-assets.mjs
+
+      - name: Commit optimized assets on the feature branch
+        if: github.event_name == 'push'
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No asset changes to commit."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A public/assets/aistudio src/assets/images src/components/Header.tsx src/components/Footer.tsx src/components/HeroShowcase.tsx index.html
+            git commit -m "Optimize logo and hero images as WebP"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      - name: Use optimized branch contents for validation
+        if: github.event_name == 'push'
+        run: |
+          git fetch origin "${GITHUB_REF_NAME}"
+          git reset --hard "origin/${GITHUB_REF_NAME}"
+
+      - name: Restore lockfile dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Type-check
+        run: npm run lint
+
+      - name: Build production website
+        run: npm run build

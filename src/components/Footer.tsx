@@ -34,7 +34,7 @@ export function Footer({ settings, onOpenTrack, onOpenAccount }: FooterProps) {
             <div className="md:col-span-5 space-y-4">
               <div className="flex items-center gap-3.5">
                 <img
-                  src="/assets/aistudio/ic_mm_logo_b78c54ca.png"
+                  src="/assets/aistudio/ic_mm_logo_b78c54ca.webp"
                   alt={settings.store_name || 'MM BAZAAR'}
                   className="w-16 h-16 object-contain shrink-0"
                 />

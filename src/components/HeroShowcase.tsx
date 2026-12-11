@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   ChevronLeft,
@@ -16,7 +16,7 @@ import {
 import type { Banner, Product, StoreSettings } from '../types/store';
 import { SafeImage } from './SafeImage';
 import { formatMoney, getAvailableStock, scoreProductSearch } from '../utils/format';
-import heroFlagshipImage from '../assets/images/mm_hero_flagship_1796283502509.jpg';
+import heroFlagshipImage from '../assets/images/mm_hero_flagship_1796283502509.webp';
 
 interface HeroShowcaseProps {
   settings: StoreSettings;
@@ -60,6 +60,7 @@ export function HeroShowcase({
   onSelectProduct,
 }: HeroShowcaseProps) {
   const [activeBannerIdx, setActiveBannerIdx] = useState(0);
+  const deferredSearchQuery = useDeferredValue(searchQuery);
 
   const activeBanners = bannersEnabled && banners.length > 0 ? banners : [];
   const hasLiveBanners = activeBanners.length > 0;
@@ -111,17 +112,17 @@ export function HeroShowcase({
   ];
 
   const matchedSuggestions = useMemo(() => {
-    if (searchQuery.trim().length < 2) return [];
+    if (deferredSearchQuery.trim().length < 2) return [];
     return products
       .map((product) => ({
         product,
-        score: scoreProductSearch(searchQuery, [product.title, product.brand, product.description]),
+        score: scoreProductSearch(deferredSearchQuery, [product.title, product.brand, product.description]),
       }))
       .filter((match) => match.score > 0 && getAvailableStock(match.product) > 0)
       .sort((a, b) => b.score - a.score)
       .slice(0, 4)
       .map((match) => match.product);
-  }, [searchQuery, products]);
+  }, [deferredSearchQuery, products]);
 
   return (
     <section className="max-w-[1440px] mx-auto px-2 sm:px-4 lg:px-6 pt-3 sm:pt-6 pb-4">
