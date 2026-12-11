@@ -38,6 +38,7 @@ import {
   fetchActiveCoupons,
   fetchChatUnread,
   fetchStoreData,
+  fetchRemainingProducts,
   fetchUserProfile,
   getStoredAuthUser,
   searchProductIds,
@@ -125,12 +126,14 @@ export default function App() {
 
   const [settings, setSettings] = useState<StoreSettings>(DEFAULT_SETTINGS);
   const lastTrackedPageRef = useRef('');
+  const storeLoadSequenceRef = useRef(0);
   const [toggles, setToggles] = useState<FeatureToggles>(DEFAULT_TOGGLES);
   const [categories, setCategories] = useState<Category[]>([]);
   const [banners, setBanners] = useState<Banner[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [activeCoupons, setActiveCoupons] = useState<Coupon[]>([]);
   const [loadingStore, setLoadingStore] = useState(true);
+  const [loadingMoreProducts, setLoadingMoreProducts] = useState(false);
   const [storeError, setStoreError] = useState<string | null>(null);
   const [bannerDismissed, setBannerDismissed] = useState(false);
   const isOnline = useOnlineStatus();
@@ -297,24 +300,47 @@ export default function App() {
   }, []);
 
   const loadStore = useCallback(async (silent = false) => {
+    const loadSequence = ++storeLoadSequenceRef.current;
     if (!silent) setLoadingStore(true);
     setStoreError(null);
+    setLoadingMoreProducts(false);
     try {
       const couponsRequest = fetchActiveCoupons();
       const data = await fetchStoreData();
+      if (loadSequence !== storeLoadSequenceRef.current) return;
       setSettings(data.settings);
       setToggles(data.toggles);
       setCategories(data.categories);
       setBanners(data.banners);
       void couponsRequest.then(setActiveCoupons);
-      const activeProducts = data.toggles.f_s_hide_out_stock
+      const hideOutOfStock = data.toggles.f_s_hide_out_stock;
+      const firstProducts = hideOutOfStock
         ? data.products.filter((p) => getAvailableStock(p) > 0)
         : data.products;
-      setProducts(activeProducts);
+      setProducts(firstProducts);
+      setLoadingMoreProducts(true);
+
+      // Render the first product batch immediately, then hydrate the rest in small pages.
+      void fetchRemainingProducts((page) => {
+        if (loadSequence !== storeLoadSequenceRef.current) return;
+        const activePage = hideOutOfStock
+          ? page.filter((p) => getAvailableStock(p) > 0)
+          : page;
+        setProducts((current) => {
+          const knownIds = new Set(current.map((product) => product.id));
+          return [...current, ...activePage.filter((product) => !knownIds.has(product.id))];
+        });
+      }).catch(() => {
+        // Keep the already-rendered catalog usable; a later Realtime refresh can retry missing pages.
+      }).finally(() => {
+        if (loadSequence === storeLoadSequenceRef.current) setLoadingMoreProducts(false);
+      });
     } catch (err) {
-      setStoreError(err instanceof Error ? err.message : 'স্টোরের তথ্য লোড করা যায়নি');
+      if (loadSequence === storeLoadSequenceRef.current) {
+        setStoreError(err instanceof Error ? err.message : 'স্টোরের তথ্য লোড করা যায়নি');
+      }
     } finally {
-      if (!silent) setLoadingStore(false);
+      if (loadSequence === storeLoadSequenceRef.current && !silent) setLoadingStore(false);
     }
   }, []);
 
@@ -1343,7 +1369,7 @@ export default function App() {
                 </button>
               </div>
               <p className="text-xs sm:text-sm text-[#5B7266] dark:text-[#98B2A5] mt-1 tabular-nums">
-                মোট {filteredProducts.length} টি পণ্য পাওয়া গেছে
+                {loadingMoreProducts ? 'পণ্য লোড হচ্ছে · এখন পর্যন্ত ' : 'মোট '}{filteredProducts.length} টি পণ্য পাওয়া গেছে
               </p>
             </div>
 
