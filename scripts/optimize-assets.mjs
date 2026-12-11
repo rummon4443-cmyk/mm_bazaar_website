@@ -1,4 +1,4 @@
-import { readFile, stat, rm, writeFile } from 'node:fs/promises';
+import { access, readFile, stat, rm, writeFile } from 'node:fs/promises';
 import sharp from 'sharp';
 
 const conversions = [
@@ -24,6 +24,18 @@ const conversions = [
 
 let changed = false;
 for (const item of conversions) {
+  try {
+    await access(item.input);
+  } catch {
+    try {
+      await access(item.output);
+      console.log(`Already optimized: ${item.output}`);
+      continue;
+    } catch {
+      throw new Error(`Neither source nor optimized asset exists: ${item.input}`);
+    }
+  }
+
   const inputSize = (await stat(item.input)).size;
   const result = await sharp(item.input).rotate().webp(item.options).toFile(item.output);
   if (result.size >= inputSize * 0.98) {
