@@ -30,7 +30,7 @@ jobs:
 
       - name: Optimize large brand and hero images
         run: |
-          npm install --no-save sharp
+          npm install --no-save --legacy-peer-deps sharp
           node scripts/optimize-assets.mjs
 
       - name: Commit optimized assets on the feature branch
