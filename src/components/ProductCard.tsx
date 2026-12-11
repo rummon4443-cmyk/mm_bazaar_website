@@ -49,7 +49,7 @@ export function ProductCard({
   if (categoryName?.trim()) metaParts.push(localizeCategoryName(categoryName));
 
   return (
-    <article className="group flex flex-col rounded-xl sm:rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg">
+    <article className="mm-product-card group flex flex-col rounded-xl sm:rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg">
       {/* Strictly Locked 4:5 Studio Frame — Fits Any Uploaded Image Ratio Without Cropping or Shifting */}
       <div className="relative w-full aspect-[4/5] bg-[#F8FAF8] dark:bg-[#10251E] overflow-hidden shrink-0">
         <button
