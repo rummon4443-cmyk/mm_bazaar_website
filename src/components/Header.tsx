@@ -139,15 +139,15 @@ export function Header({
 
   return (
     <>
-      <header className="md:sticky md:top-0 z-40 border-b border-[#E2E8E4] dark:border-[#234136] bg-[#FAFAF8]/92 dark:bg-[#081410]/92 backdrop-blur-md">
-        <div className="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 min-h-[80px] sm:min-h-[92px] py-2.5 flex items-center justify-between gap-6 lg:gap-8">
+      <header className="sticky top-0 z-40 border-b border-[#E5E7EB] dark:border-[#374151] bg-white/95 dark:bg-[#111827]/95 backdrop-blur-md">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 min-h-[68px] sm:min-h-[76px] py-2 flex items-center justify-between gap-3 lg:gap-6">
           <div className="flex items-center gap-3 shrink-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-expanded={mobileMenuOpen}
               aria-haspopup="dialog"
-              className="md:hidden inline-flex items-center justify-center w-10 h-10 -ml-1.5 rounded-lg text-[#142B22] dark:text-[#F0F8F3] hover:bg-[#EDF3EF] dark:hover:bg-[#132922] transition-colors"
+              className="md:hidden inline-flex items-center justify-center w-10 h-10 -ml-1.5 rounded-lg text-[#111827] dark:text-[#F9FAFB] hover:bg-[#EDF3EF] dark:hover:bg-[#1F2937] transition-colors"
               aria-label="মেনু খুলুন"
             >
               <Menu className="w-5 h-5" />
@@ -155,7 +155,7 @@ export function Header({
             <button
               type="button"
               onClick={onGoHome}
-              className="inline-flex items-center gap-3 sm:gap-3.5 text-left whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#087F5B] rounded"
+              className="inline-flex items-center gap-3 sm:gap-3.5 text-left whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#475569] rounded"
             >
               <img
                 src="/assets/aistudio/ic_mm_logo_b78c54ca.webp"
@@ -163,23 +163,23 @@ export function Header({
                 className="w-13 h-13 sm:w-16 sm:h-16 object-contain shrink-0"
               />
               <span className="flex flex-col">
-                <span className="font-display text-2xl sm:text-4xl font-bold leading-none tracking-tight text-[#062F25] dark:text-[#F0F8F3]">
+                <span className="font-display text-2xl sm:text-4xl font-bold leading-none tracking-tight text-[#1F2937] dark:text-[#F9FAFB]">
                   {storeName || 'MM BAZAAR'}
                 </span>
-                <span className="text-[11px] sm:text-xs font-medium text-[#087F5B] dark:text-[#42C997] mt-1">
+                <span className="text-[11px] sm:text-xs font-medium text-[#475569] dark:text-[#CBD5E1] mt-1">
                   {tagline || 'আপনার বিশ্বস্ত অনলাইন শপ'}
                 </span>
               </span>
             </button>
           </div>
 
-          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#425A4F] dark:text-[#B4C9BE]">
+          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#475569] dark:text-[#CBD5E1]">
             {navItems.map((item) => (
               <button
                 key={item.label}
                 type="button"
                 onClick={item.action}
-                className="relative py-1 hover:text-[#062F25] dark:hover:text-white transition-colors whitespace-nowrap shrink-0 after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:w-0 hover:after:w-full after:bg-[#087F5B] dark:after:bg-[#42C997] after:transition-all after:duration-200 focus-visible:outline-2 focus-visible:outline-[#087F5B] rounded"
+                className="relative py-1 hover:text-[#1F2937] dark:hover:text-white transition-colors whitespace-nowrap shrink-0 after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:w-0 hover:after:w-full after:bg-[#475569] dark:after:bg-[#CBD5E1] after:transition-all after:duration-200 focus-visible:outline-2 focus-visible:outline-[#475569] rounded"
               >
                 {item.label}
               </button>
@@ -190,7 +190,7 @@ export function Header({
             <button
               type="button"
               onClick={onOpenCart}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[40px] rounded-lg bg-[#062F25] dark:bg-[#087F5B] text-white text-sm font-medium hover:bg-[#084436] dark:hover:bg-[#099268] transition-colors whitespace-nowrap shrink-0 tabular-nums focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087F5B]"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[40px] rounded-lg bg-[#1F2937] dark:bg-[#475569] text-white text-sm font-medium hover:bg-[#334155] dark:hover:bg-[#64748B] transition-colors whitespace-nowrap shrink-0 tabular-nums focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#475569]"
             >
               <ShoppingBag className="w-4 h-4 shrink-0" />
               <span>ব্যাগ ({cartCount})</span>
@@ -208,9 +208,9 @@ export function Header({
             onClick={() => setMobileMenuOpen(false)}
             aria-label="মেনু বন্ধ করুন"
           />
-          <aside role="dialog" aria-modal="true" aria-label="মোবাইল নেভিগেশন মেনু" className="fixed inset-y-0 left-0 w-[86vw] max-w-sm bg-white dark:bg-[#0F211B] border-r border-[#E2E8E4] dark:border-[#234136] flex flex-col shadow-2xl">
+          <aside role="dialog" aria-modal="true" aria-label="মোবাইল নেভিগেশন মেনু" className="fixed inset-y-0 left-0 w-[86vw] max-w-sm bg-white dark:bg-[#111827] border-r border-[#E5E7EB] dark:border-[#374151] flex flex-col shadow-2xl">
             {/* Drawer Brand Header */}
-            <div className="flex items-center justify-between px-4 py-3.5 border-b border-[#E2E8E4] dark:border-[#234136]">
+            <div className="flex items-center justify-between px-4 py-3.5 border-b border-[#E5E7EB] dark:border-[#374151]">
               <div className="flex items-center gap-2.5 min-w-0">
                 <img
                   src="/assets/aistudio/ic_mm_logo_b78c54ca.webp"
@@ -218,10 +218,10 @@ export function Header({
                   className="w-11 h-11 object-contain shrink-0"
                 />
                 <div className="flex flex-col min-w-0">
-                  <span className="font-display text-xl font-bold leading-none text-[#062F25] dark:text-[#F0F8F3] truncate">
+                  <span className="font-display text-xl font-bold leading-none text-[#1F2937] dark:text-[#F9FAFB] truncate">
                     {storeName || 'MM BAZAAR'}
                   </span>
-                  <span className="text-[11px] font-medium text-[#087F5B] dark:text-[#42C997] mt-1 truncate">
+                  <span className="text-[11px] font-medium text-[#475569] dark:text-[#CBD5E1] mt-1 truncate">
                     {tagline || 'আপনার বিশ্বস্ত অনলাইন শপ'}
                   </span>
                 </div>
@@ -229,7 +229,7 @@ export function Header({
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-9 h-9 flex items-center justify-center rounded-lg border border-[#E2E8E4] dark:border-[#234136] text-[#5B7266] dark:text-[#A5B9AE] hover:bg-[#F3F7F5] dark:hover:bg-[#173229] shrink-0"
+                className="w-9 h-9 flex items-center justify-center rounded-lg border border-[#E5E7EB] dark:border-[#374151] text-[#64748B] dark:text-[#A5B9AE] hover:bg-[#F3F7F5] dark:hover:bg-[#374151] shrink-0"
                 aria-label="মেনু বন্ধ করুন"
               >
                 <X className="w-4 h-4" />
@@ -241,27 +241,27 @@ export function Header({
               <button
                 type="button"
                 onClick={() => handleNavClick(onOpenAccount)}
-                className="w-full flex items-center justify-between gap-3 rounded-xl border border-[#D4DFD8] dark:border-[#234136] bg-[#F4F9F6] dark:bg-[#132922] p-3 text-left hover:border-[#087F5B] transition-colors"
+                className="w-full flex items-center justify-between gap-3 rounded-xl border border-[#E5E7EB] dark:border-[#374151] bg-[#F4F9F6] dark:bg-[#1F2937] p-3 text-left hover:border-[#475569] transition-colors"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-10 h-10 rounded-full bg-[#062F25] dark:bg-[#087F5B] text-white flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-[#1F2937] dark:bg-[#475569] text-white flex items-center justify-center shrink-0">
                     <User className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-[#062F25] dark:text-[#F0F8F3] truncate">
+                    <p className="text-sm font-semibold text-[#1F2937] dark:text-[#F9FAFB] truncate">
                       {userName || userEmail || 'স্বাগতম! অ্যাকাউন্টে প্রবেশ করুন'}
                     </p>
-                    <p className="text-[11px] text-[#5B7266] dark:text-[#98B2A5] truncate">
+                    <p className="text-[11px] text-[#64748B] dark:text-[#9CA3AF] truncate">
                       {userEmail || 'লগইন, ওয়ালেট ও প্রোফাইল দেখুন'}
                     </p>
                   </div>
                 </div>
-                <ChevronRight className="w-4 h-4 text-[#5B7266] shrink-0" />
+                <ChevronRight className="w-4 h-4 text-[#64748B] shrink-0" />
               </button>
 
               {/* Main Navigation Links */}
               <div className="space-y-1">
-                <p className="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#5B7266] dark:text-[#98B2A5]">
+                <p className="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#9CA3AF]">
                   দ্রুত মেনু
                 </p>
                 {drawerItems.map((item) => {
@@ -271,14 +271,14 @@ export function Header({
                       key={item.label}
                       type="button"
                       onClick={() => handleNavClick(item.action)}
-                      className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-[#142B22] dark:text-[#F0F8F3] hover:bg-[#F3F7F5] dark:hover:bg-[#173229] transition-colors"
+                      className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-[#111827] dark:text-[#F9FAFB] hover:bg-[#F3F7F5] dark:hover:bg-[#374151] transition-colors"
                     >
                       <span className="inline-flex items-center gap-3">
-                        <Icon className="w-4 h-4 text-[#087F5B] dark:text-[#42C997] shrink-0" />
+                        <Icon className="w-4 h-4 text-[#475569] dark:text-[#CBD5E1] shrink-0" />
                         <span>{item.label}</span>
                       </span>
                       {item.badge ? (
-                        <span className="px-2 py-0.5 rounded-md bg-[#EDF5F0] dark:bg-[#1A3B2F] text-[#087F5B] dark:text-[#42C997] text-[11px] font-semibold tabular-nums">
+                        <span className="px-2 py-0.5 rounded-md bg-[#F3F4F6] dark:bg-[#374151] text-[#475569] dark:text-[#CBD5E1] text-[11px] font-semibold tabular-nums">
                           {item.badge}
                         </span>
                       ) : (
@@ -293,13 +293,13 @@ export function Header({
               {categories.length > 0 && (
                 <div className="space-y-2">
                   <div className="flex items-center justify-between px-2">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5B7266] dark:text-[#98B2A5]">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#9CA3AF]">
                       জনপ্রিয় ক্যাটাগরি
                     </p>
                     <button
                       type="button"
                       onClick={() => handleNavClick(onGoCategories)}
-                      className="text-[11px] font-medium text-[#087F5B] dark:text-[#42C997] hover:underline"
+                      className="text-[11px] font-medium text-[#475569] dark:text-[#CBD5E1] hover:underline"
                     >
                       সব দেখুন
                     </button>
@@ -310,7 +310,7 @@ export function Header({
                         key={cat.id}
                         type="button"
                         onClick={() => handleNavClick(() => onSelectCategory(cat.id))}
-                        className="px-2.5 py-1.5 rounded-lg border border-[#E2E8E4] dark:border-[#234136] bg-[#FAFCFB] dark:bg-[#12261F] text-xs font-medium text-[#142B22] dark:text-[#E2EFE8] hover:border-[#087F5B] transition-colors"
+                        className="px-2.5 py-1.5 rounded-lg border border-[#E5E7EB] dark:border-[#374151] bg-[#F9FAFB] dark:bg-[#1F2937] text-xs font-medium text-[#111827] dark:text-[#E2EFE8] hover:border-[#475569] transition-colors"
                       >
                         {localizeCategoryName(cat.name)}
                       </button>
@@ -320,21 +320,21 @@ export function Header({
               )}
 
               {/* Appearance & Direct Contact */}
-              <div className="pt-2 border-t border-[#E8EEEA] dark:border-[#1E3A2F] space-y-2.5">
+              <div className="pt-2 border-t border-[#F1F5F9] dark:border-[#374151] space-y-2.5">
                 <button
                   type="button"
                   onClick={onToggleDarkMode}
-                  className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl border border-[#E2E8E4] dark:border-[#234136] text-xs font-semibold text-[#142B22] dark:text-[#F0F8F3] hover:bg-[#F3F7F5] dark:hover:bg-[#173229]"
+                  className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl border border-[#E5E7EB] dark:border-[#374151] text-xs font-semibold text-[#111827] dark:text-[#F9FAFB] hover:bg-[#F3F7F5] dark:hover:bg-[#374151]"
                 >
                   <span className="inline-flex items-center gap-2.5">
                     {darkMode ? (
                       <Sun className="w-4 h-4 text-[#F2A93B]" />
                     ) : (
-                      <Moon className="w-4 h-4 text-[#087F5B]" />
+                      <Moon className="w-4 h-4 text-[#475569]" />
                     )}
                     <span>{darkMode ? 'লাইট থিম চালু করুন' : 'ডার্ক থিম চালু করুন'}</span>
                   </span>
-                  <span className="text-[11px] text-[#5B7266] dark:text-[#98B2A5]">
+                  <span className="text-[11px] text-[#64748B] dark:text-[#9CA3AF]">
                     {darkMode ? 'ডার্ক' : 'লাইট'}
                   </span>
                 </button>
@@ -342,16 +342,16 @@ export function Header({
                 <div className="grid grid-cols-2 gap-2">
                   <a
                     href={`tel:${cleanPhone}`}
-                    className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] text-xs font-semibold text-[#142B22] dark:text-[#F0F8F3] hover:bg-[#F3F7F5] dark:hover:bg-[#173229]"
+                    className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-[#E5E7EB] dark:border-[#4B5563] text-xs font-semibold text-[#111827] dark:text-[#F9FAFB] hover:bg-[#F3F7F5] dark:hover:bg-[#374151]"
                   >
-                    <Phone className="w-3.5 h-3.5 text-[#087F5B] dark:text-[#42C997]" />
+                    <Phone className="w-3.5 h-3.5 text-[#475569] dark:text-[#CBD5E1]" />
                     <span>হটলাইন</span>
                   </a>
                   <a
                     href={waHref}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] text-xs font-semibold text-[#087F5B] dark:text-[#42C997] hover:bg-[#EDF5F0] dark:hover:bg-[#17352B]"
+                    className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-[#E5E7EB] dark:border-[#4B5563] text-xs font-semibold text-[#475569] dark:text-[#CBD5E1] hover:bg-[#F3F4F6] dark:hover:bg-[#374151]"
                   >
                     <MessageCircle className="w-3.5 h-3.5" />
                     <span>WhatsApp</span>
@@ -362,11 +362,11 @@ export function Header({
               </div>
             </div>
 
-            <div className="p-4 border-t border-[#E2E8E4] dark:border-[#234136] bg-[#FAFCFB] dark:bg-[#0C1B15]">
+            <div className="p-4 border-t border-[#E5E7EB] dark:border-[#374151] bg-[#F9FAFB] dark:bg-[#111827]">
               <button
                 type="button"
                 onClick={() => handleNavClick(onOpenCart)}
-                className="w-full py-3 px-4 rounded-xl bg-[#062F25] dark:bg-[#087F5B] text-white font-semibold text-sm flex items-center justify-center gap-2 tabular-nums"
+                className="w-full py-3 px-4 rounded-xl bg-[#1F2937] dark:bg-[#475569] text-white font-semibold text-sm flex items-center justify-center gap-2 tabular-nums"
               >
                 <ShoppingBag className="w-4 h-4" />
                 <span>আমার ব্যাগ দেখুন ({cartCount})</span>
