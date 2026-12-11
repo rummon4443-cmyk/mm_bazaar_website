@@ -79,3 +79,16 @@
     color: #000000 !important;
   }
 }
+
+
+/* Skip off-screen product card rendering work until cards approach the viewport. */
+.mm-product-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 460px;
+}
+
+@media (max-width: 639px) {
+  .mm-product-card {
+    contain-intrinsic-size: auto 340px;
+  }
+}
