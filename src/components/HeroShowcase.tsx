@@ -15,7 +15,8 @@ import {
 } from 'lucide-react';
 import type { Banner, Product, StoreSettings } from '../types/store';
 import { SafeImage } from './SafeImage';
-import { formatMoney, getAvailableStock, scoreProductSearch } from '../utils/format';
+import { formatMoney, getAvailableStock } from '../utils/format';
+import { DebouncedSearchInput } from './DebouncedSearchInput';
 import heroFlagshipImage from '../assets/images/mm_hero_flagship_1796283502509.webp';
 
 interface HeroShowcaseProps {
@@ -25,6 +26,7 @@ interface HeroShowcaseProps {
   totalProducts: number;
   totalCategories: number;
   searchQuery: string;
+  searchResultIds?: string[] | null;
   isListening?: boolean;
   products?: Product[];
   onSearchChange: (value: string) => void;
@@ -47,6 +49,7 @@ export function HeroShowcase({
   totalProducts,
   totalCategories,
   searchQuery,
+  searchResultIds = null,
   isListening = false,
   products = [],
   onSearchChange,
@@ -112,17 +115,13 @@ export function HeroShowcase({
   ];
 
   const matchedSuggestions = useMemo(() => {
-    if (deferredSearchQuery.trim().length < 2) return [];
-    return products
-      .map((product) => ({
-        product,
-        score: scoreProductSearch(deferredSearchQuery, [product.title, product.brand, product.description]),
-      }))
-      .filter((match) => match.score > 0 && getAvailableStock(match.product) > 0)
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 4)
-      .map((match) => match.product);
-  }, [deferredSearchQuery, products]);
+    if (deferredSearchQuery.trim().length < 2 || !searchResultIds?.length) return [];
+    const productsById = new Map(products.map((product) => [product.id, product]));
+    return searchResultIds
+      .map((id) => productsById.get(id))
+      .filter((product): product is Product => Boolean(product) && getAvailableStock(product!) > 0)
+      .slice(0, 4);
+  }, [deferredSearchQuery, products, searchResultIds]);
 
   return (
     <section className="max-w-[1440px] mx-auto px-2 sm:px-4 lg:px-6 pt-3 sm:pt-6 pb-4">
@@ -149,10 +148,9 @@ export function HeroShowcase({
             >
               <div className="relative flex-1 min-w-0">
                 <Search className="w-4 h-4 text-[#6D8076] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="text"
+                <DebouncedSearchInput
                   value={searchQuery}
-                  onChange={(e) => onSearchChange(e.target.value)}
+                  onChange={onSearchChange}
                   placeholder={isListening ? 'শুনছি... পণ্যের নাম বলুন' : 'কী খুঁজছেন? যেমন: ঘড়ি, পাঞ্জাবি, ব্যাগ...'}
                   className="w-full min-h-[44px] rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-[#F8FBF9] dark:bg-[#12261F] pl-10 pr-18 py-2 text-sm text-[#142B22] dark:text-[#F0F8F3] placeholder:text-[#7B8E84] focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
                 />
