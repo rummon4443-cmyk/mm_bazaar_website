@@ -16,7 +16,7 @@ import {
 import type { Banner, Product, StoreSettings } from '../types/store';
 import { SafeImage } from './SafeImage';
 import { formatMoney, getAvailableStock, scoreProductSearch } from '../utils/format';
-import heroFlagshipImage from '../assets/images/mm_hero_flagship_1796283502509.jpg';
+import heroFlagshipImage from '../assets/images/mm_hero_flagship_1796283502509.webp';
 
 interface HeroShowcaseProps {
   settings: StoreSettings;
