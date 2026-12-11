@@ -574,12 +574,18 @@ export default function App() {
     schema.textContent = JSON.stringify(structuredData);
   }, [activeProduct, categoryMap, products]);
 
-  // Supabase Realtime WebSocket subscription
+  // Coalesce bursts of catalog Realtime events into one refresh.
+  // Admin edits can update several rows quickly; fetching the entire catalog
+  // for every event wastes mobile bandwidth and can cause overlapping loads.
   useEffect(() => {
+    let catalogRefreshTimer: number | null = null;
     const unsubscribe = subscribeStoreRealtime(authUser.userId, authUser.token, (table) => {
-      // Reviews are fetched on demand in the product modal; reloading the full catalog here is wasteful.
       if (['products', 'categories', 'banners', 'coupons', 'settings'].includes(table)) {
-        loadStore(true);
+        if (catalogRefreshTimer !== null) window.clearTimeout(catalogRefreshTimer);
+        catalogRefreshTimer = window.setTimeout(() => {
+          catalogRefreshTimer = null;
+          loadStore(true);
+        }, 500);
       } else if (table === 'users') {
         refreshProfile();
       } else if (table === 'chats' || table === 'chat_messages') {
@@ -587,7 +593,10 @@ export default function App() {
         refreshUnreadChat(authUser.userId);
       }
     });
-    return unsubscribe;
+    return () => {
+      if (catalogRefreshTimer !== null) window.clearTimeout(catalogRefreshTimer);
+      unsubscribe();
+    };
   }, [authUser.userId, authUser.token, loadStore, refreshProfile, refreshUnreadChat]);
 
   // Save search term debounced
