@@ -1670,7 +1670,7 @@ export default function App() {
                     key={product.id}
                     product={product}
                     imageLoading={index === 0 ? 'eager' : 'lazy'}
-                    imageFetchPriority={categoryFilter !== 'all' && index === 0 ? 'high' : 'auto'}
+                    imageFetchPriority={index === 0 ? 'high' : 'auto'}
                     categoryName={
                       product.category_id ? categoryMap.get(product.category_id)?.name : undefined
                     }
