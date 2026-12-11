@@ -230,6 +230,8 @@ export function ProductDetailModal({
                 <SafeImage
                   src={gallery[selectedImageIdx] ?? product.image_url}
                   alt={product.title}
+                  loading="eager"
+                  fetchPriority="high"
                   className="w-full h-full object-contain object-center rounded-xl"
                 />
               </div>
