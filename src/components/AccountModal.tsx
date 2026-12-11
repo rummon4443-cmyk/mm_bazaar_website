@@ -376,7 +376,7 @@ export function AccountModal({
                 <div className="rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] p-4 sm:p-5 space-y-4">
                   <div className="flex items-center gap-3">
                     <img
-                      src="/assets/aistudio/ic_mm_logo_b78c54ca.png"
+                      src="/assets/aistudio/ic_mm_logo_b78c54ca.webp"
                       alt={settings.store_name || 'MM BAZAAR'}
                       className="w-12 h-12 object-contain shrink-0"
                     />
