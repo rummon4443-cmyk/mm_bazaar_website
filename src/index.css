@@ -330,3 +330,23 @@ body {
     padding-bottom: 20px;
   }
 }
+
+
+/* Mobile usability: comfortable wishlist targets and no sticky hover effects on touchscreens. */
+#catalog .mm-product-card button[aria-label*="পছন্দের"] {
+  width: 40px;
+  height: 40px;
+}
+@media (hover: none) {
+  #mm-cat-strip > button:hover {
+    transform: none;
+    box-shadow: 0 2px 8px rgba(24, 48, 33, .035);
+  }
+  #catalog .mm-product-card:hover {
+    border-color: var(--mmb-line);
+    box-shadow: 0 2px 9px rgba(22, 44, 30, .035);
+  }
+}
+.dark #catalog .mm-product-card button[aria-label*="পছন্দের"] {
+  border-color: #405449;
+}
