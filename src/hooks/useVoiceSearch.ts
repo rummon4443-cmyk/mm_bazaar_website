@@ -34,7 +34,7 @@ interface SpeechRecognitionInstance {
 
 type SpeechRecognitionCtor = new () => SpeechRecognitionInstance;
 
-const VOICE_LANGS = ['bn-BD', 'bn-IN', 'en-US'] as const;
+const VOICE_LANGS = ['bn-BD', 'bn-IN'] as const;
 
 export function useVoiceSearch(
   onNotify: (text: string, tone?: 'info' | 'success' | 'error') => void
@@ -65,6 +65,7 @@ export function useVoiceSearch(
 
   useEffect(() => {
     return () => {
+      manualStopRef.current = true;
       if (recognitionRef.current) {
         try {
           recognitionRef.current.abort();
@@ -76,7 +77,7 @@ export function useVoiceSearch(
   }, []);
 
   const startVoiceSearch = useCallback(
-    async (options: {
+    (options: {
       onTranscript: (text: string, isFinal: boolean) => void;
       onErrorFallback?: () => void;
     }) => {
@@ -92,38 +93,23 @@ export function useVoiceSearch(
       const SpeechRec = win.SpeechRecognition || win.webkitSpeechRecognition;
 
       if (!SpeechRec) {
-        onNotify('আপনার ব্রাউজারে সরাসরি ভয়েস সার্চ সাপোর্ট নেই — Chrome বা Safari ব্যবহার করুন', 'info');
+        onNotify('আপনার ব্রাউজারে ভয়েস সার্চ সাপোর্ট নেই। Android-এ Chrome-এর সর্বশেষ সংস্করণ ব্যবহার করুন', 'error');
         options.onErrorFallback?.();
         return;
       }
 
-      // Trigger browser microphone permission prompt reliably inside iframes/webviews
-      if (navigator.mediaDevices?.getUserMedia) {
-        try {
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          for (const track of stream.getTracks()) track.stop();
-          await new Promise((r) => window.setTimeout(r, 60));
-        } catch (err) {
-          const name = err instanceof DOMException ? err.name : '';
-          if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
-            onNotify('মাইক্রোফোনের অনুমতি দেওয়া হয়নি — ব্রাউজার থেকে মাইক্রোফোন Allow করুন', 'error');
-            return;
-          }
-          if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
-            onNotify('আপনার ডিভাইসে কোনো মাইক্রোফোন পাওয়া যায়নি', 'error');
-            return;
-          }
-          // For other transient errors, still attempt SpeechRecognition directly
-        }
-      }
-
+      // Start recognition directly from the tap handler. An async microphone
+      // permission pre-check can consume the browser's user-activation window.
       manualStopRef.current = false;
+      setIsListening(true);
+      setInterimText('');
 
       const launchWithLang = (langIdx: number) => {
         if (manualStopRef.current) return;
 
         let capturedFinal = '';
         let retrying = false;
+        let errorHandled = false;
 
         try {
           const rec = new SpeechRec();
@@ -131,27 +117,34 @@ export function useVoiceSearch(
           rec.lang = VOICE_LANGS[langIdx] ?? 'bn-BD';
           rec.interimResults = true;
           rec.continuous = false;
-          rec.maxAlternatives = 2;
+          rec.maxAlternatives = 3;
 
           rec.onresult = (event) => {
             let finalPart = '';
             let interimPart = '';
-            for (let i = 0; i < event.results.length; i += 1) {
-              const res = event.results[i];
-              const text = res?.[0]?.transcript?.trim() || '';
-              if (!text) continue;
-              if (res.isFinal) finalPart += `${finalPart ? ' ' : ''}${text}`;
-              else interimPart += `${interimPart ? ' ' : ''}${text}`;
-            }
-            const combined = [finalPart, interimPart].filter(Boolean).join(' ').trim();
-            if (combined) {
-              setInterimText(combined);
-              if (finalPart) {
-                capturedFinal = finalPart;
-                options.onTranscript(finalPart, true);
+
+            for (let i = event.resultIndex; i < event.results.length; i += 1) {
+              const result = event.results[i];
+              const transcript = result?.[0]?.transcript?.trim() || '';
+              if (!transcript) continue;
+
+              if (result.isFinal) {
+                finalPart += `${finalPart ? ' ' : ''}${transcript}`;
               } else {
-                options.onTranscript(combined, false);
+                interimPart += `${interimPart ? ' ' : ''}${transcript}`;
               }
+            }
+
+            const finalText = finalPart.trim();
+            const liveText = interimPart.trim();
+
+            if (finalText) {
+              capturedFinal = [capturedFinal, finalText].filter(Boolean).join(' ').trim();
+              setInterimText(capturedFinal);
+              options.onTranscript(capturedFinal, true);
+            } else if (liveText) {
+              setInterimText(liveText);
+              options.onTranscript(liveText, false);
             }
           };
 
@@ -160,50 +153,48 @@ export function useVoiceSearch(
             const code = event?.error || '';
             if (code === 'aborted') return;
 
-            if (
-              (code === 'language-not-supported' || (code === 'network' && langIdx === 0)) &&
-              langIdx + 1 < VOICE_LANGS.length
-            ) {
+            // Retry only when the browser explicitly rejects the locale.
+            // A network error is not evidence that another language will work.
+            if (code === 'language-not-supported' && langIdx + 1 < VOICE_LANGS.length) {
               retrying = true;
               recognitionRef.current = null;
               launchWithLang(langIdx + 1);
               return;
             }
 
+            errorHandled = true;
             if (code === 'not-allowed' || code === 'service-not-allowed') {
-              onNotify('মাইক্রোফোনের অনুমতি দেওয়া হয়নি — ব্রাউজার সেটিংস থেকে Allow করুন', 'error');
+              onNotify('মাইক্রোফোন বা Speech Recognition-এর অনুমতি নেই। Chrome Site Settings থেকে Microphone Allow করুন', 'error');
             } else if (code === 'no-speech') {
-              onNotify('কোনো কথা শোনা যায়নি — আবার স্পষ্টভাবে বলুন', 'info');
+              onNotify('কথা শনাক্ত হয়নি। মাইক্রোফোনের কাছে স্পষ্টভাবে আবার বলুন', 'info');
             } else if (code === 'audio-capture') {
-              onNotify('মাইক্রোফোন চালু করা যায়নি', 'error');
+              onNotify('মাইক্রোফোন থেকে অডিও পাওয়া যাচ্ছে না', 'error');
             } else if (code === 'network') {
-              onNotify('ভয়েস সার্চের জন্য স্থিতিশীল ইন্টারনেট প্রয়োজন', 'error');
+              onNotify('বাংলা ভয়েস শনাক্ত করতে ইন্টারনেট সংযোগ প্রয়োজন হতে পারে। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন', 'error');
             } else {
-              onNotify('ভয়েস সার্চ চালু করা যায়নি, আবার চেষ্টা করুন', 'error');
+              onNotify('ভয়েস শনাক্ত করা যায়নি। আবার চেষ্টা করুন', 'error');
             }
           };
 
           rec.onend = () => {
-            if (retrying) return;
+            if (retrying || manualStopRef.current) return;
             recognitionRef.current = null;
             setIsListening(false);
             setInterimText('');
             if (capturedFinal) {
               onNotify(`খোঁজা হচ্ছে: "${capturedFinal}"`, 'success');
+            } else if (!errorHandled) {
+              onNotify('কোনো কথা শনাক্ত হয়নি। আবার স্পষ্টভাবে বলুন', 'info');
             }
           };
 
-          setIsListening(true);
-          setInterimText('');
           rec.start();
-          if (langIdx === 0) {
-            onNotify('শুনছি... এখন পণ্যের নাম বলুন', 'info');
-          }
+          onNotify('শুনছি... এখন পণ্যের নাম বলুন', 'info');
         } catch {
           recognitionRef.current = null;
           setIsListening(false);
           setInterimText('');
-          onNotify('ভয়েস সার্চ চালু করা যায়নি', 'error');
+          onNotify('ভয়েস সার্চ চালু করা যায়নি। আবার মাইক্রোফোন বাটনে চাপ দিন', 'error');
         }
       };
 
