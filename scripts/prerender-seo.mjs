@@ -181,7 +181,7 @@ async function main() {
       'https://www.tiktok.com/@mmbazaar2026',
       'https://share.google/5HJY8f60n2tOjSrXX',
     ],
-    alternateName: ['MM', 'MM Bazaar', 'এম এম বাজার'], url: SITE + '/',
+    alternateName: ["MM Bazar", "MMBazaar", "এমএম বাজার", "এম এম বাজার"], url: SITE + '/',
     description: 'বাংলাদেশের অনলাইন শপিং মার্কেটপ্লেস।', currenciesAccepted: 'BDT',
     paymentAccepted: 'Cash, bKash, Nagad',
   };
