@@ -169,6 +169,8 @@ body {
   grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
   gap: clamp(14px, 2vw, 26px);
 }
+.mmb-marketplace-hero > .grid > div:first-child,
+.mmb-marketplace-hero > .grid > div:nth-child(2) { grid-column: auto; }
 .mmb-marketplace-hero > .grid > div:first-child {
   position: relative;
   overflow: hidden;
@@ -446,6 +448,8 @@ body {
 @media (max-width: 1023px) {
   .mmb-marketplace-header > div { min-height: 68px; }
   .mmb-marketplace-hero > .grid { grid-template-columns: minmax(0, 1fr); }
+  .mmb-marketplace-hero > .grid > div:first-child,
+  .mmb-marketplace-hero > .grid > div:nth-child(2) { grid-column: auto; }
   .mmb-marketplace-hero > .grid > div:first-child { order: 2; min-height: auto; }
   .mmb-marketplace-hero > .grid > div:nth-child(2) { order: 1; min-height: clamp(250px, 48vw, 430px); }
   .mmb-marketplace-hero h1 { max-width: 18ch; font-size: clamp(1.8rem, 4.5vw, 2.7rem); }
