@@ -122,7 +122,7 @@ export function HeroShowcase({
 
             <p className="text-sm sm:text-base leading-relaxed text-[#5B7266] dark:text-[#B4C9BE] max-w-xl">
               {settings.seo_desc ||
-                'ফ্যাশন, ঘড়ি, সুগন্ধি, গৃহসজ্জা ও নিত্যপ্রয়োজনীয় নির্বাচিত পণ্যের নির্ভরযোগ্য সংগ্রহ—সরাসরি আপনার দোরগোড়ায়।'}
+                'ফ্যাশন, ঘড়ি, সুগন্ধি, গৃহসজ্জা ও নিত্যপ্রয়োজনীয় পণ্যের সংগ্রহ থেকে আপনার পছন্দের পণ্য বেছে নিন।'}
             </p>
 
             {/* Instant Search Bar Above the Fold with Autocomplete Dropdown */}
