@@ -181,13 +181,13 @@ async function main() {
       'https://www.tiktok.com/@mmbazaar2026',
       'https://share.google/5HJY8f60n2tOjSrXX',
     ],
-    alternateName: ['MM', 'MM Bazaar', 'এম এম বাজার'], url: SITE + '/',
-    description: 'বাংলাদেশের অনলাইন শপিং মার্কেটপ্লেস।', currenciesAccepted: 'BDT',
+    alternateName: ["MM Bazar", "MMBazaar", "MM-Bazaar", "MM-Bazar", "এমএম বাজার", "এম এম বাজার"], url: SITE + '/',
+    description: 'MM BAZAAR (এমএম বাজার) বাংলাদেশের অনলাইন শপিং মার্কেটপ্লেস।', currenciesAccepted: 'BDT',
     paymentAccepted: 'Cash, bKash, Nagad',
   };
   fs.writeFileSync(indexPath, makePage(base, {
     title: 'MM BAZAAR | বাংলাদেশের অনলাইন শপ',
-    description: 'MM BAZAAR বাংলাদেশের অনলাইন শপ ও অনলাইন মার্কেটপ্লেস। ফ্যাশন, লাইফস্টাইল, ইলেকট্রনিক্স ও ঘরের প্রয়োজনীয় পণ্য অনলাইনে কিনুন।',
+    description: 'MM BAZAAR (এমএম বাজার) বাংলাদেশের অনলাইন শপ ও অনলাইন মার্কেটপ্লেস। ফ্যাশন, লাইফস্টাইল, ইলেকট্রনিক্স ও ঘরের প্রয়োজনীয় পণ্য অনলাইনে কিনুন.',
     canonical: SITE + '/', schema: homeSchema, body: homeBody,
   }));
 
