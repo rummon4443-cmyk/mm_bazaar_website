@@ -1,6 +1,14 @@
 {
   "name": "MM BAZAAR",
-  "description": "সাশ্রয়ী মূল্যে প্রিমিয়াম পণ্য, ৩ দিনের রিটার্ন পলিসি এবং সারাদেশে দ্রুত ডেলিভারি সুবিধা নিয়ে MM BAZAAR অনলাইন মার্কেটপ্লেস।",
-  "requestFramePermissions": ["microphone"],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "description": "MM BAZAAR is an online shopping store where customers can browse product categories, view product details, and place orders through the live website checkout.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "Online product catalogue",
+    "Product search and voice search",
+    "Shopping cart and checkout",
+    "Customer accounts and order tracking",
+    "Customer support chat and WhatsApp"
+  ]
 }
