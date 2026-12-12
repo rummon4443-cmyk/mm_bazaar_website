@@ -111,12 +111,12 @@ export function HeroShowcase({
   }, [deferredSearchQuery, products, searchResultIds]);
 
   return (
-    <section className="mmb-marketplace-hero max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-8 pt-4 sm:pt-6 pb-5 sm:pb-7">
+    <section className="mmb-marketplace-hero mmb-hero-shell max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-8 pt-4 sm:pt-6 pb-5 sm:pb-7">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-5 items-stretch">
         {/* Left Editorial Focal Column */}
-        <div className="lg:col-span-5 order-2 lg:order-1 flex flex-col justify-between rounded-2xl border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] p-4 sm:p-7 lg:p-9">
+        <div className="mmb-hero-copy lg:col-span-5 order-2 lg:order-1 flex flex-col justify-between rounded-2xl border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] p-4 sm:p-7 lg:p-9">
           <div className="space-y-4 sm:space-y-5">
-            <h1 className="font-display text-[clamp(1.55rem,3.2vw,2.7rem)] leading-[1.15] font-semibold tracking-tight text-[#1F2937] dark:text-[#F9FAFB] [text-wrap:balance]">
+            <h1 className="mmb-hero-title font-display text-[clamp(1.55rem,3.2vw,2.7rem)] leading-[1.15] font-semibold tracking-tight text-[#1F2937] dark:text-[#F9FAFB] [text-wrap:balance]">
               আপনার প্রতিদিনের বিশ্বস্ত ও রুচিশীল অনলাইন বাজার
             </h1>
 
@@ -131,7 +131,7 @@ export function HeroShowcase({
                 e.preventDefault();
                 onSearchSubmit();
               }}
-              className="relative flex items-center gap-2 pt-1"
+              className="mmb-hero-search relative flex items-center gap-2 pt-1"
             >
               <div className="relative flex-1 min-w-0">
                 <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -206,7 +206,7 @@ export function HeroShowcase({
             </form>
 
             {/* Quick Search Suggestions */}
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1 text-xs">
+            <div className="mmb-hero-tags flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1 text-xs">
               <span className="text-[#64748B] dark:text-[#9CA3AF] shrink-0 font-medium">দ্রুত খুঁজুন:</span>
               {['পাঞ্জাবি', 'ঘড়ি', 'ব্যাগ', 'জুতা', 'সুগন্ধি', 'ছাড়'].map((tag) => (
                 <button
@@ -223,7 +223,7 @@ export function HeroShowcase({
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+            <div className="mmb-hero-actions flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
               <button
                 type="button"
                 onClick={onBrowseCatalog}
@@ -242,7 +242,7 @@ export function HeroShowcase({
             </div>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-[#F1F5F9] dark:border-[#374151] flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#64748B] dark:text-[#9CA3AF] tabular-nums">
+          <div className="mmb-hero-stats mt-6 pt-4 border-t border-[#F1F5F9] dark:border-[#374151] flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#64748B] dark:text-[#9CA3AF] tabular-nums">
             <span className="inline-flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4 text-[#475569] dark:text-[#CBD5E1] shrink-0" />
               {totalProducts > 0 ? `${totalProducts}+ নির্বাচিত পণ্য` : 'প্রিমিয়াম কালেকশন'}
@@ -253,7 +253,7 @@ export function HeroShowcase({
         </div>
 
         {/* Right Full-Visibility Campaign Carousel (Fixed Bounded Frame) */}
-        <div className="lg:col-span-7 order-1 lg:order-2 relative rounded-2xl overflow-hidden border border-[#E5E7EB] dark:border-[#374151] bg-[#0B1E17] h-[230px] sm:h-[340px] lg:h-auto lg:min-h-[440px] group">
+        <div className="mmb-hero-campaign lg:col-span-7 order-1 lg:order-2 relative rounded-2xl overflow-hidden border border-[#E5E7EB] dark:border-[#374151] bg-[#0B1E17] h-[230px] sm:h-[340px] lg:h-auto lg:min-h-[440px] group">
           <button
             type="button"
             onClick={onBrowseCatalog}
@@ -269,7 +269,7 @@ export function HeroShowcase({
             />
           </button>
 
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
+          <div className="mmb-hero-campaign-overlay absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
 
           {activeBanners.length > 1 && (
             <div className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/50 backdrop-blur-sm text-[11px] font-medium text-white tabular-nums">
@@ -277,7 +277,7 @@ export function HeroShowcase({
             </div>
           )}
 
-          <div className="absolute inset-x-0 bottom-0 p-4 sm:p-7 flex items-end justify-between gap-4">
+          <div className="mmb-hero-campaign-content absolute inset-x-0 bottom-0 p-4 sm:p-7 flex items-end justify-between gap-4">
             <div className="text-white max-w-md min-w-0">
               <p className="text-[11px] sm:text-xs font-medium tracking-wider uppercase text-[#F4BD59] mb-1">
                 {hasLiveBanners ? 'বিশেষ ক্যাম্পেইন' : 'সিগনেচার কালেকশন'}
@@ -353,7 +353,7 @@ export function HeroShowcase({
       </div>
 
       {/* 4-Column Live Admin Offer & Guarantee Strip */}
-      <div className="mt-3 sm:mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3.5">
+      <div className="mmb-hero-benefits mt-3 sm:mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3.5">
         {adminOffers.map((item) => {
           const Icon = item.icon;
           return (
@@ -361,7 +361,7 @@ export function HeroShowcase({
               key={item.title}
               type="button"
               onClick={item.action}
-              className="flex items-start gap-2.5 sm:gap-3 rounded-xl border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] px-3 py-2.5 sm:px-4 sm:py-3.5 text-left hover:border-[#475569] dark:hover:border-[#CBD5E1] transition-colors"
+              className="mmb-hero-benefit flex items-start gap-2.5 sm:gap-3 rounded-xl border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] px-3 py-2.5 sm:px-4 sm:py-3.5 text-left hover:border-[#475569] dark:hover:border-[#CBD5E1] transition-colors"
             >
               <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#F3F4F6] dark:bg-[#374151] text-[#475569] dark:text-[#CBD5E1] flex items-center justify-center shrink-0 mt-0.5">
                 <Icon className="w-4 h-4" />
