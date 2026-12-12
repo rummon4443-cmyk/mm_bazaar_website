@@ -748,3 +748,63 @@ body {
   .mmb-category-tile,
   .mmb-product-tile { transition: none !important; }
 }
+
+
+/* Specificity guard: component hooks intentionally win over the legacy utility selectors above. */
+.mmb-marketplace-hero > .grid > .mmb-hero-copy {
+  min-height: 470px;
+  padding: clamp(24px, 3.1vw, 48px);
+  border: 1px solid rgba(220, 235, 222, .16);
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(168, 209, 143, .22), transparent 42%),
+    linear-gradient(145deg, #0c6345 0%, #08432f 58%, #062f23 100%);
+  box-shadow: 0 24px 58px rgba(7, 61, 44, .17);
+}
+.mmb-marketplace-hero > .grid > .mmb-hero-campaign {
+  min-height: 470px;
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: 28px;
+  background: #102f21;
+  box-shadow: 0 24px 58px rgba(9, 43, 27, .18);
+}
+.mmb-marketplace-hero .mmb-hero-title { max-width: 12ch; font-size: clamp(2.05rem, 3.3vw, 3.45rem); }
+.mmb-marketplace-hero .mmb-hero-benefits { gap: 12px; margin-top: 16px; }
+.mmb-marketplace-hero .mmb-hero-benefit { border-radius: 18px; background: var(--mmb-paper); }
+.mmb-marketplace-hero .mmb-hero-benefit > div:first-child { background: #eaf4eb; color: #0b6042; }
+.mm-app-shell main > .mmb-discovery-section:has(#mm-cat-strip) { padding: clamp(22px, 3vw, 38px) clamp(14px, 3vw, 42px); }
+#mm-cat-strip > .mmb-category-tile {
+  width: clamp(120px, 10.4vw, 154px);
+  padding: 10px;
+  border-radius: 19px;
+  background: var(--mmb-paper);
+  box-shadow: 0 5px 18px rgba(15, 48, 29, .045);
+}
+#mm-cat-strip > .mmb-category-tile > div:first-child { border-radius: 14px; }
+#mm-cat-strip > .mmb-category-tile:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(15,48,29,.1); }
+#flash-sale.mmb-flash-sale { padding: clamp(15px, 2.2vw, 28px); border-radius: 24px; }
+#catalog .mmb-product-tile .mmb-product-details { padding: 14px; gap: 10px; }
+#catalog .mmb-product-tile .mmb-product-title { min-height: 2.7em; line-height: 1.38; font-size: clamp(.8rem, .95vw, .94rem); }
+#catalog .mmb-product-tile .mmb-product-price > span:first-child { font-size: 1.15rem; font-weight: 800; color: #0b6042; }
+#catalog .mmb-product-tile .mmb-product-actions { gap: 8px; }
+#catalog .mmb-product-tile .mmb-product-actions button { min-height: 43px; border-radius: 12px; font-size: 12px; }
+.dark #catalog .mmb-product-tile .mmb-product-price > span:first-child { color: #b5dfbd; }
+@media (max-width: 1023px) {
+  .mmb-marketplace-hero > .grid > .mmb-hero-copy { min-height: 0; }
+  .mmb-marketplace-hero > .grid > .mmb-hero-campaign { min-height: clamp(260px, 50vw, 430px); }
+  .mmb-marketplace-hero .mmb-hero-title { max-width: 17ch; font-size: clamp(1.9rem, 4.6vw, 2.8rem); }
+  .mmb-marketplace-hero .mmb-hero-benefits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 639px) {
+  .mmb-marketplace-hero > .grid > .mmb-hero-copy { padding: 22px 18px; border-radius: 20px; }
+  .mmb-marketplace-hero .mmb-hero-title { font-size: clamp(1.8rem, 7.2vw, 2.25rem); }
+  .mmb-marketplace-hero > .grid > .mmb-hero-campaign { min-height: 0; height: clamp(230px, 64vw, 340px); border-radius: 20px; }
+  .mmb-marketplace-hero .mmb-hero-benefits { grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
+  #mm-cat-strip > .mmb-category-tile { width: 116px; padding: 8px; border-radius: 16px; }
+  #flash-sale.mmb-flash-sale { padding: 12px; border-radius: 18px; }
+  #catalog .mmb-product-tile .mmb-product-details { padding: 10px; gap: 7px; }
+  #catalog .mmb-product-tile .mmb-product-title { font-size: 12px; min-height: 2.65em; }
+  #catalog .mmb-product-tile .mmb-product-price > span:first-child { font-size: 1rem; }
+  #catalog .mmb-product-tile .mmb-product-actions { gap: 6px; }
+  #catalog .mmb-product-tile .mmb-product-actions button { min-height: 40px; font-size: 11px; }
+}
