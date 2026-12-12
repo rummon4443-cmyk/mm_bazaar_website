@@ -425,3 +425,81 @@ body {
     animation-duration: 0.01ms !important;
   }
 }
+
+
+/* Final mobile polish: safe-area-aware navigation, clearer active state and focus. */
+nav[aria-label="মোবাইল নেভিগেশন"] {
+  height: calc(56px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  border-top-color: var(--mmb-line);
+  box-shadow: 0 -6px 22px rgba(18, 42, 28, .075);
+}
+nav[aria-label="মোবাইল নেভিগেশন"] > button {
+  min-width: 0;
+  min-height: 48px;
+  padding-top: 5px;
+  padding-bottom: 4px;
+  -webkit-tap-highlight-color: transparent;
+}
+nav[aria-label="মোবাইল নেভিগেশন"] > button[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 25%;
+  right: 25%;
+  height: 2px;
+  border-radius: 0 0 4px 4px;
+  background: var(--mmb-accent);
+}
+nav[aria-label="মোবাইল নেভিগেশন"] > button:focus-visible {
+  outline: 2px solid var(--mmb-accent);
+  outline-offset: -3px;
+  border-radius: 9px;
+}
+.dark nav[aria-label="মোবাইল নেভিগেশন"] {
+  border-top-color: #293b31;
+  box-shadow: 0 -6px 22px rgba(0, 0, 0, .25);
+}
+.dark nav[aria-label="মোবাইল নেভিগেশন"] > button[aria-current="page"]::before {
+  background: #42c997;
+}
+@media (max-width: 767px) {
+  .mm-app-shell {
+    padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+  }
+}
+@supports (padding: max(0px)) {
+  nav[aria-label="মোবাইল নেভিগেশন"] {
+    padding-bottom: max(4px, env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Consistent touch feedback for compact horizontal product shelves. */
+.mm-app-shell main section button:focus-visible,
+.mm-app-shell footer button:focus-visible,
+.mm-app-shell footer a:focus-visible {
+  outline: 2px solid var(--mmb-accent);
+  outline-offset: 3px;
+}
+.mm-app-shell main section button,
+.mm-app-shell footer button,
+.mm-app-shell footer a {
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) and (pointer: fine) {
+  .mm-app-shell main section button:not(:disabled):active {
+    transform: translateY(1px);
+  }
+}
+@media (max-width: 639px) {
+  .mm-app-shell footer > div {
+    padding-top: 32px;
+    padding-bottom: 28px;
+  }
+  .mm-app-shell footer ul button,
+  .mm-app-shell footer ul a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+  }
+}
