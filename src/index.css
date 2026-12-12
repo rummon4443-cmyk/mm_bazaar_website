@@ -320,7 +320,7 @@ body {
   border-color: #a9cdb5;
   box-shadow: 0 13px 24px rgba(18, 48, 30, .09);
 }
-#mm-cat-strip > button:has(.text-\[\#475569\]) { border-color: #91bba0; }
+#mm-cat-strip > button[class*="border-[#475569]"] { border-color: #91bba0; background: #f0f7ef; }
 .dark #mm-cat-strip > button { background: var(--mmb-paper); border-color: var(--mmb-line); }
 .dark #mm-cat-strip > button > div:first-child { background: #1b3023; }
 
