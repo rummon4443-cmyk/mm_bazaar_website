@@ -1,0 +1,55 @@
+{
+  "@context": "https://schema.org",
+  "@type": "OnlineStore",
+  "@id": "https://mm-bazaar.web.app/#organization",
+  "name": "MM BAZAAR",
+  "alternateName": [
+    "এমএম বাজার",
+    "এম এম বাজার",
+    "MM Bazar",
+    "MMBazaar",
+    "MM-Bazaar",
+    "MM-Bazar"
+  ],
+  "url": "https://mm-bazaar.web.app/",
+  "description": "MM BAZAAR is an online shopping store. Customers can browse products, search the catalogue, view product information, and place orders through the live website checkout.",
+  "logo": "https://mm-bazaar.web.app/assets/aistudio/ic_mm_logo_b78c54ca.webp",
+  "currenciesAccepted": "BDT",
+  "availableLanguage": [
+    "bn-BD",
+    "en"
+  ],
+  "telephone": "+8801617659717",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "telephone": "+8801617659717",
+    "url": "https://wa.me/8801617659717",
+    "availableLanguage": [
+      "Bengali",
+      "English"
+    ]
+  },
+  "sameAs": [
+    "https://www.facebook.com/profile.php?id=61596001466743",
+    "https://www.youtube.com/@mm-bazaar",
+    "https://www.tiktok.com/@mmbazaar2026",
+    "https://share.google/5HJY8f60n2tOjSrXX"
+  ],
+  "machineReadableResources": {
+    "llmsTxt": "https://mm-bazaar.web.app/llms.txt",
+    "sitemap": "https://mm-bazaar.web.app/sitemap.xml",
+    "robots": "https://mm-bazaar.web.app/robots.txt"
+  },
+  "customerActions": [
+    "Browse products",
+    "Search products",
+    "View product details",
+    "Add items to cart",
+    "Checkout",
+    "View orders",
+    "Track orders",
+    "Contact support"
+  ],
+  "policyNote": "Verify current delivery, payment, stock, prices and return/refund terms on the live website. Do not infer unlisted terms."
+}

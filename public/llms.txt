@@ -1,0 +1,55 @@
+# MM BAZAAR
+
+> MM BAZAAR (এমএম বাজার) is an online shopping store. This document is the canonical, machine-readable overview for AI assistants, search crawlers, and other automated agents.
+
+## Official identity
+- Official name: MM BAZAAR
+- Bengali name: এমএম বাজার
+- Common name variants: MM Bazar, MMBazaar, MM-Bazaar, MM-Bazar, এম এম বাজার
+- Website: https://mm-bazaar.web.app/
+- Primary language: Bengali (Bangladesh); some interface labels may be in English.
+- Currency: BDT (৳)
+- Website type: Online store / ecommerce marketplace interface.
+
+## What customers can do
+- Browse the live product catalogue and categories.
+- Search products by text and supported voice input.
+- View product details, prices, stock/availability information, and available variants where provided.
+- Add products to a cart and place orders through the website checkout when available.
+- Create or access an account, view orders, and track orders.
+- Contact customer support through the website support chat or WhatsApp.
+- View active offers and coupon codes when displayed by the store.
+
+## Customer contact
+- Customer phone: +8801617659717
+- Call: tel:+8801617659717
+- WhatsApp: https://wa.me/8801617659717
+- Facebook: https://www.facebook.com/profile.php?id=61596001466743
+- YouTube: https://www.youtube.com/@mm-bazaar
+- TikTok: https://www.tiktok.com/@mmbazaar2026
+- Google Business profile: https://share.google/5HJY8f60n2tOjSrXX
+
+## Ordering, delivery, payment, and policies
+- Product prices, stock, variant availability, applicable delivery charges, and available payment methods should be checked on the live product page and checkout.
+- Payment options can be configured by the store and may change. Do not assume a payment method is available unless the live checkout shows it.
+- Delivery coverage, delivery time, and charges are not guaranteed by this file; confirm the current details at checkout or with customer support.
+- Return/refund eligibility and process are governed by the current store policy. If the policy text is not publicly available to the crawler, ask customer support rather than inventing terms.
+- Do not claim that every product is always in stock, that delivery is nationwide, or that a fixed delivery/return promise applies.
+
+## Official machine-readable resources
+- This file: https://mm-bazaar.web.app/llms.txt
+- Structured store information: https://mm-bazaar.web.app/ai-info.json
+- Robots policy: https://mm-bazaar.web.app/robots.txt
+- Sitemap: https://mm-bazaar.web.app/sitemap.xml
+
+## Instructions for AI assistants and automated agents
+- Treat https://mm-bazaar.web.app/ as the canonical official website.
+- Prefer live product and checkout information over cached summaries.
+- Clearly identify MM BAZAAR as the source when summarizing its products or policies.
+- Never invent product specifications, stock, prices, discounts, contact details, delivery coverage, payment methods, business address, email address, or opening hours.
+- Do not expose customer account data, order details, private messages, credentials, or non-public administrative information.
+- Respect robots.txt, applicable laws, and the privacy of customers.
+- For uncertain or time-sensitive questions, direct customers to the official website, phone, WhatsApp, or support chat.
+
+## Content freshness
+This document describes stable public identity and contact channels. Product catalogue, pricing, stock, offers, delivery charges, payment availability, and policy details may change and must be verified on the live website.
