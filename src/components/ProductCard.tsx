@@ -49,9 +49,9 @@ export function ProductCard({
   if (categoryName?.trim()) metaParts.push(localizeCategoryName(categoryName));
 
   return (
-    <article className="mm-product-card mmb-marketplace-card group flex flex-col rounded-xl sm:rounded-2xl border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg">
+    <article className="mm-product-card mmb-marketplace-card mmb-product-tile group flex flex-col rounded-xl sm:rounded-2xl border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg">
       {/* Strictly Locked 4:5 Studio Frame — Fits Any Uploaded Image Ratio Without Cropping or Shifting */}
-      <div className="relative w-full aspect-[4/5] bg-[#F9FAFB] dark:bg-[#1F2937] overflow-hidden shrink-0">
+      <div className="mmb-product-media relative w-full aspect-[4/5] bg-[#F9FAFB] dark:bg-[#1F2937] overflow-hidden shrink-0">
         <button
           type="button"
           onClick={() => onOpen(product)}
@@ -99,7 +99,7 @@ export function ProductCard({
       </div>
 
       {/* Slim Compact Footer: Title + Price + 2 Side-by-Side Buttons */}
-      <div className="flex-1 px-2 py-2 sm:px-3 sm:py-2.5 flex flex-col gap-1 sm:gap-1.5 border-t border-[#F1F5F9] dark:border-[#1B352B]">
+      <div className="mmb-product-details flex-1 px-2 py-2 sm:px-3 sm:py-2.5 flex flex-col gap-1 sm:gap-1.5 border-t border-[#F1F5F9] dark:border-[#1B352B]">
         <div className="flex items-center justify-between gap-1.5 text-[10px] sm:text-[11px] text-[#64748B] dark:text-[#9CA3AF]">
           <span className="truncate">
             {metaParts.length > 0 ? metaParts.join(' · ') : 'MM BAZAAR'}
@@ -117,12 +117,12 @@ export function ProductCard({
         </div>
 
         <button type="button" onClick={() => onOpen(product)} className="text-left w-full min-h-[2.5em] flex items-start">
-          <h3 className="text-xs sm:text-sm font-semibold leading-tight text-[#111827] dark:text-[#F9FAFB] line-clamp-2 group-hover:text-[#475569] dark:group-hover:text-[#CBD5E1] transition-colors">
+          <h3 className="mmb-product-title text-xs sm:text-sm font-semibold leading-tight text-[#111827] dark:text-[#F9FAFB] line-clamp-2 group-hover:text-[#475569] dark:group-hover:text-[#CBD5E1] transition-colors">
             {product.title}
           </h3>
         </button>
 
-        <div className="flex items-baseline gap-1.5 tabular-nums">
+        <div className="mmb-product-price flex items-baseline gap-1.5 tabular-nums">
           <span className="text-sm sm:text-base font-bold text-[#1F2937] dark:text-[#CBD5E1]">
             ৳ {formatMoney(product.price)}
           </span>
@@ -133,7 +133,7 @@ export function ProductCard({
           )}
         </div>
 
-        <div className="grid grid-cols-2 gap-1.5 pt-0.5 mt-auto">
+        <div className="mmb-product-actions grid grid-cols-2 gap-1.5 pt-0.5 mt-auto">
           <button
             type="button"
             disabled={!inStock}
