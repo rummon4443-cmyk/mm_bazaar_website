@@ -171,6 +171,7 @@ export function Footer({ settings, onOpenTrack, onOpenAccount }: FooterProps) {
                     Google Business
                   </a>
                 </li>
+                <li><a href="/about.html" className="text-xs font-medium underline underline-offset-4 hover:text-[#087F5B] dark:hover:text-[#42C997]">MM BAZAAR সম্পর্কে বিস্তারিত</a></li>
                 <li className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-xs">
                   <a href="/llms.txt" className="underline underline-offset-4 hover:text-[#087F5B] dark:hover:text-[#42C997]">AI ও রোবট তথ্য</a>
                   <a href="/ai-info.json" className="underline underline-offset-4 hover:text-[#087F5B] dark:hover:text-[#42C997]">Structured তথ্য (JSON)</a>

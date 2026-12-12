@@ -157,7 +157,7 @@ async function main() {
   var categoryById = new Map(categories.map(function (c) { return [c.id, c]; }));
   var base = fs.readFileSync(indexPath, 'utf8');
   if (!base.includes('mmb-seo-fallback-style')) base = base.replace('</head>', style + '\n</head>');
-  var urls = [SITE + '/'];
+  var urls = [SITE + '/', SITE + '/about.html'];
 
   var categoryLinks = categories.map(function (category) {
     var slug = categorySlug(category.name);

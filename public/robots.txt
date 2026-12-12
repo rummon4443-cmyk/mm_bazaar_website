@@ -1,6 +1,23 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mm-bazaar.web.app/sitemap.xml
+# Explicitly allow supported search and AI answer crawlers.
+User-agent: OAI-SearchBot
+Allow: /
 
-# Product and category SEO snapshots are regenerated from Supabase on each deployment.
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://mm-bazaar.web.app/sitemap.xml
