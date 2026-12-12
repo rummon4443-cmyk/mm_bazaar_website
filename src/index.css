@@ -464,8 +464,12 @@ nav[aria-label="মোবাইল নেভিগেশন"] > button:focus-vis
   background: #42c997;
 }
 @media (max-width: 767px) {
+  /* Keep the fixed navigation clear of the footer without adding a blank tail after it. */
   .mm-app-shell {
-    padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: 0;
+  }
+  .mm-app-shell footer > div {
+    padding-bottom: calc(28px + 56px + env(safe-area-inset-bottom, 0px));
   }
 }
 @supports (padding: max(0px)) {
