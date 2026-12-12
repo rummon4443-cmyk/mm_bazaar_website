@@ -141,7 +141,7 @@ export function Header({
     <>
       <header className="mmb-marketplace-header sticky top-0 z-40 border-b border-[#E5E7EB] dark:border-[#374151] bg-white/95 dark:bg-[#111827]/95 backdrop-blur-md">
         <div className="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 min-h-[68px] sm:min-h-[76px] py-2 flex items-center justify-between gap-3 lg:gap-6">
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="mmb-header-brand flex items-center gap-3 shrink-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
@@ -173,7 +173,7 @@ export function Header({
             </button>
           </div>
 
-          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#475569] dark:text-[#CBD5E1]">
+          <nav className="mmb-header-nav hidden md:flex items-center gap-7 text-sm font-medium text-[#475569] dark:text-[#CBD5E1]">
             {navItems.map((item) => (
               <button
                 key={item.label}
@@ -186,7 +186,7 @@ export function Header({
             ))}
           </nav>
 
-          <div className="flex items-center shrink-0">
+          <div className="mmb-header-actions flex items-center shrink-0">
             <button
               type="button"
               onClick={onOpenCart}
@@ -208,7 +208,7 @@ export function Header({
             onClick={() => setMobileMenuOpen(false)}
             aria-label="মেনু বন্ধ করুন"
           />
-          <aside role="dialog" aria-modal="true" aria-label="মোবাইল নেভিগেশন মেনু" className="fixed inset-y-0 left-0 w-[86vw] max-w-sm bg-white dark:bg-[#111827] border-r border-[#E5E7EB] dark:border-[#374151] flex flex-col shadow-2xl">
+          <aside role="dialog" aria-modal="true" aria-label="মোবাইল নেভিগেশন মেনু" className="mmb-mobile-drawer fixed inset-y-0 left-0 w-[86vw] max-w-sm bg-white dark:bg-[#111827] border-r border-[#E5E7EB] dark:border-[#374151] flex flex-col shadow-2xl">
             {/* Drawer Brand Header */}
             <div className="flex items-center justify-between px-4 py-3.5 border-b border-[#E5E7EB] dark:border-[#374151]">
               <div className="flex items-center gap-2.5 min-w-0">
