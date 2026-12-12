@@ -1132,12 +1132,12 @@ export default function App() {
 
         {/* Section 2: Live Category Visual Strip & Conditional Flash Sale */}
         {categoryFilter === 'all' && (categories.length > 0 || flashProducts.length > 0) && (
-          <section className="max-w-[1440px] mx-auto px-2 sm:px-4 lg:px-6 py-2 sm:py-4 space-y-5 sm:space-y-7">
+          <section className="mmb-discovery-section max-w-[1440px] mx-auto px-2 sm:px-4 lg:px-6 py-2 sm:py-4 space-y-5 sm:space-y-7">
             {categories.length > 0 && (
-              <div className="space-y-3">
+              <div className="mmb-category-block space-y-3">
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <h2 className="font-display text-lg sm:text-xl font-semibold text-[#1F2937] dark:text-[#F9FAFB]">
+                    <h2 className="mmb-section-title font-display text-lg sm:text-xl font-semibold text-[#1F2937] dark:text-[#F9FAFB]">
                       ক্যাটাগরি অনুযায়ী ব্রাউজ করুন
                     </h2>
                   </div>
@@ -1187,7 +1187,7 @@ export default function App() {
                       setCategoryFilter('all');
                       scrollToCatalog();
                     }}
-                    className={`group w-[112px] sm:w-[136px] shrink-0 rounded-xl border p-2 text-left transition-all ${
+                    className={`mmb-category-tile group w-[112px] sm:w-[136px] shrink-0 rounded-xl border p-2 text-left transition-all ${
                       categoryFilter === 'all'
                         ? 'border-[#475569] bg-[#F3F4F6] dark:bg-[#16362B] dark:border-[#CBD5E1]'
                         : 'border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] hover:border-[#475569]'
@@ -1216,7 +1216,7 @@ export default function App() {
                           setCategoryFilter(cat.id);
                           scrollToCatalog();
                         }}
-                        className={`group w-[112px] sm:w-[136px] shrink-0 rounded-xl border p-2 text-left transition-all ${
+                        className={`mmb-category-tile group w-[112px] sm:w-[136px] shrink-0 rounded-xl border p-2 text-left transition-all ${
                           active
                             ? 'border-[#475569] bg-[#F3F4F6] dark:bg-[#16362B] dark:border-[#CBD5E1]'
                             : 'border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] hover:border-[#475569]'
@@ -1254,7 +1254,7 @@ export default function App() {
             {flashProducts.length > 0 && (
               <div
                 id="flash-sale"
-                className="rounded-xl sm:rounded-2xl border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] p-2.5 sm:p-5 space-y-3.5"
+                className="mmb-flash-sale rounded-xl sm:rounded-2xl border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] p-2.5 sm:p-5 space-y-3.5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3 px-1">
                   <div className="flex items-center gap-3">
