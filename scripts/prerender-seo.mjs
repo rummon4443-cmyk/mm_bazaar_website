@@ -168,10 +168,10 @@ async function main() {
   }).filter(Boolean).join('');
 
   var homeBody = '<main class="seo-fallback"><h1>MM BAZAAR | বাংলাদেশের অনলাইন শপ</h1>' +
-    '<p>MM BAZAAR-এ ফ্যাশন, লাইফস্টাইল, ইলেকট্রনিক্স এবং ঘরের প্রয়োজনীয় পণ্য অনলাইনে খুঁজুন। পণ্যের দাম ও বিস্তারিত দেখে অর্ডার করুন। বাংলাদেশজুড়ে ডেলিভারি এবং Cash on Delivery সুবিধা রয়েছে।</p>' +
+    '<p>MM BAZAAR-এ ফ্যাশন, লাইফস্টাইল, ইলেকট্রনিক্স এবং ঘরের প্রয়োজনীয় পণ্য অনলাইনে খুঁজুন। পণ্যের দাম ও বিস্তারিত দেখে অর্ডার করুন। ডেলিভারি ও পেমেন্টের প্রযোজ্য তথ্য চেকআউটে দেখুন।</p>' +
     '<h2>পণ্যের ক্যাটাগরি</h2><ul>' + categoryLinks + '</ul><h2>নতুন পণ্য</h2>' +
     '<div class="seo-grid">' + products.slice(0, 12).map(card).join('') + '</div>' +
-    '<p class="seo-muted">MM BAZAAR বাংলাদেশের অনলাইন মার্কেটপ্লেস। অর্ডার, ডেলিভারি ও পেমেন্ট সংক্রান্ত তথ্য ওয়েবসাইটে দেখুন।</p></main>';
+    '<p class="seo-muted">MM BAZAAR বাংলাদেশের একটি অনলাইন শপ। পণ্যের বিবরণ, ডেলিভারি ও পেমেন্টের প্রযোজ্য তথ্য দেখে অর্ডার করুন।</p></main>';
   var homeSchema = {
     '@context': 'https://schema.org', '@type': 'OnlineStore', '@id': SITE + '/#organization', name: 'MM BAZAAR',
     logo: SITE + '/assets/aistudio/ic_mm_logo_b78c54ca.png',
@@ -182,12 +182,11 @@ async function main() {
       'https://share.google/5HJY8f60n2tOjSrXX',
     ],
     alternateName: ["MM Bazar", "MMBazaar", "MM-Bazaar", "MM-Bazar", "এমএম বাজার", "এম এম বাজার"], url: SITE + '/',
-    description: 'MM BAZAAR (এমএম বাজার) বাংলাদেশের অনলাইন শপিং মার্কেটপ্লেস।', currenciesAccepted: 'BDT',
-    paymentAccepted: 'Cash, bKash, Nagad',
+    description: 'MM BAZAAR বাংলাদেশের একটি অনলাইন শপ।', currenciesAccepted: 'BDT',
   };
   fs.writeFileSync(indexPath, makePage(base, {
     title: 'MM BAZAAR | বাংলাদেশের অনলাইন শপ',
-    description: 'MM BAZAAR (এমএম বাজার) বাংলাদেশের অনলাইন শপ ও অনলাইন মার্কেটপ্লেস। ফ্যাশন, লাইফস্টাইল, ইলেকট্রনিক্স ও ঘরের প্রয়োজনীয় পণ্য অনলাইনে কিনুন.',
+    description: 'MM BAZAAR বাংলাদেশের অনলাইন শপ। ফ্যাশন, লাইফস্টাইল, ইলেকট্রনিক্স ও দৈনন্দিন প্রয়োজনের পণ্য দেখুন এবং অনলাইনে অর্ডার করুন।',
     canonical: SITE + '/', schema: homeSchema, body: homeBody,
   }));
 
@@ -248,7 +247,7 @@ async function main() {
       '<p>পণ্যের বর্তমান দাম, স্টক ও অর্ডারের তথ্য জানতে MM BAZAAR-এর পণ্য পেজ দেখুন।</p>' +
       (category ? '<p>ক্যাটাগরি: <a href="/category/' + esc(categorySlug(category.name)) + '/">' + esc(category.name) + '</a></p>' : '') +
       '</article><h2>MM BAZAAR থেকে অনলাইন অর্ডার</h2>' +
-      '<p>পণ্যের বিস্তারিত দেখে অর্ডার করুন। বাংলাদেশজুড়ে ডেলিভারি এবং উপলভ্য পেমেন্ট পদ্ধতির তথ্য চেকআউটে দেখুন।</p>' +
+      '<p>পণ্যের বিস্তারিত দেখে অর্ডার করুন। ডেলিভারি ও উপলভ্য পেমেন্ট পদ্ধতির তথ্য চেকআউটে দেখুন।</p>' +
       '<p><a href="/">MM BAZAAR-এর সব পণ্য দেখুন</a></p>' +
       (related.length ? '<h2>সম্পর্কিত আরও পণ্য</h2><div class="seo-grid">' + related.map(card).join('') + '</div>' : '') +
       '</main>';

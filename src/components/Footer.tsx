@@ -17,7 +17,7 @@ export function Footer({ settings, onOpenTrack, onOpenAccount }: FooterProps) {
   const waUrl = `https://wa.me/${whatsapp.startsWith('88') ? whatsapp : `88${whatsapp}`}`;
 
   const tagline =
-    settings.tagline?.trim() || settings.store_tagline?.trim() || 'আপনার বিশ্বস্ত অনলাইন শপ';
+    settings.tagline?.trim() || settings.store_tagline?.trim() || 'অনলাইনে পছন্দের পণ্য খুঁজুন';
   const activePayLabels = [
     settings.cod_on !== false ? 'ক্যাশ অন ডেলিভারি' : null,
     settings.bkash_on && settings.bkash?.trim() ? 'বিকাশ' : null,
@@ -49,7 +49,7 @@ export function Footer({ settings, onOpenTrack, onOpenAccount }: FooterProps) {
               </div>
               <p className="text-sm leading-relaxed text-[#4C6358] dark:text-[#98B2A5] max-w-md">
                 {settings.seo_desc ||
-                  'সাশ্রয়ী মূল্যে পছন্দের পণ্য এবং সারাদেশে ডেলিভারি সুবিধা নিয়ে MM BAZAAR আপনার পাশে।'}
+                  'MM BAZAAR-এ বিভিন্ন ক্যাটাগরির পণ্য দেখুন এবং পণ্যের বিবরণ জেনে অনলাইনে অর্ডার করুন।'}
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-[#425A4F] dark:text-[#B4C9BE]">
                 <a
@@ -115,7 +115,7 @@ export function Footer({ settings, onOpenTrack, onOpenAccount }: FooterProps) {
                     onClick={() =>
                       setPolicyModal({
                         title: 'আমাদের সম্পর্কে',
-                        body: settings.policy_about || 'MM BAZAAR আপনার বিশ্বস্ত অনলাইন শপিং প্ল্যাটফর্ম।',
+                        body: settings.policy_about || 'MM BAZAAR-এ বিভিন্ন ক্যাটাগরির পণ্য দেখুন এবং পণ্যের বিবরণ জেনে অনলাইনে অর্ডার করুন।',
                       })
                     }
                     className="hover:text-[#087F5B] dark:hover:text-[#42C997]"
@@ -179,7 +179,7 @@ export function Footer({ settings, onOpenTrack, onOpenAccount }: FooterProps) {
             <p>© {new Date().getFullYear()} {settings.store_name || 'MM BAZAAR'}. সর্বস্বত্ব সংরক্ষিত।</p>
             <p className="inline-flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4 text-[#087F5B] dark:text-[#42C997]" />
-              <span>নিরাপদ পেমেন্ট: {activePayLabels || 'ক্যাশ অন ডেলিভারি'}</span>
+              <span>পেমেন্ট পদ্ধতি: {activePayLabels || 'চেকআউটে দেখুন'}</span>
             </p>
           </div>
         </div>
