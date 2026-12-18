@@ -77,7 +77,10 @@ export function SupportChatDrawer({
     };
     setChatPresence({ chatId: userId, userId, role: 'customer', online: true }).catch(() => {});
     update();
-    const interval = window.setInterval(update, 5000);
+    const interval = window.setInterval(() => {
+      setChatPresence({ chatId: userId, userId, role: 'customer', online: true }).catch(() => {});
+      update();
+    }, 20000);
     return () => {
       window.clearInterval(interval);
       setChatPresence({ chatId: userId, userId, role: 'customer', online: false }).catch(() => {});
