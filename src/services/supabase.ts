@@ -523,6 +523,14 @@ export async function sendChatAttachment(params: {
   const type = params.file.type.startsWith('image/') ? 'image'
     : params.file.type.startsWith('video/') ? 'video'
     : params.file.type.startsWith('audio/') ? 'audio' : 'document';
+  await request('/rest/v1/chats', {
+    method: 'POST', prefer: 'resolution=merge-duplicates,return=representation',
+    body: {
+      id: params.userId, user_id: params.userId, user_name: params.userName,
+      phone: params.phone, email: params.email, last_message: '📎 ' + params.file.name,
+      unread_for_admin: true, unread_for_user: false, updated_at: now,
+    },
+  });
   await request('/rest/v1/chat_messages', {
     method: 'POST', prefer: 'return=representation',
     body: {
