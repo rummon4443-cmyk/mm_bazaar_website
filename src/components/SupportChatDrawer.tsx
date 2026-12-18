@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { MessageCircle, Phone, RefreshCw, Send, X } from 'lucide-react';
+import { FileText, MessageCircle, Paperclip, Phone, RefreshCw, Send, X } from 'lucide-react';
 import type { ChatMessage, StoreSettings, UserProfile } from '../types/store';
-import { fetchChatMessages, markChatRead, sendChatMessage } from '../services/supabase';
+import { createChatAttachmentSignedUrl, fetchChatMessages, markChatRead, sendChatAttachment, sendChatMessage, uploadChatAttachment } from '../services/supabase';
 import { formatOrderDate } from '../utils/format';
 
 interface SupportChatDrawerProps {
@@ -37,7 +37,7 @@ export function SupportChatDrawer({
   const [loading, setLoading] = useState(false);
   const [text, setText] = useState('');
   const [sending, setSending] = useState(false);
-  const bottomRef = useRef<HTMLDivElement | null>(null);
+  const bottomRef = useRef<HTMLDivElement | null>(null);\n  const fileInputRef = useRef<HTMLInputElement | null>(null);\n  const [uploading, setUploading] = useState(false);
 
   const loadMessages = async () => {
     if (!userId) return;
@@ -85,6 +85,29 @@ export function SupportChatDrawer({
       onNotify(err instanceof Error ? err.message : 'মেসেজ পাঠানো যায়নি', 'error');
     } finally {
       setSending(false);
+    }
+  };
+
+  const handleFileSelected = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file || !userId) return;
+    setUploading(true);
+    try {
+      const path = await uploadChatAttachment(userId, file);
+      await sendChatAttachment({
+        userId,
+        userName: profile?.name || email || 'গ্রাহক',
+        phone: profile?.phone || '',
+        email: email || '',
+        file,
+        path,
+      });
+      await loadMessages();
+    } catch (err) {
+      onNotify(err instanceof Error ? err.message : 'ফাইল পাঠানো যায়নি', 'error');
+    } finally {
+      setUploading(false);
     }
   };
 
@@ -204,6 +227,30 @@ export function SupportChatDrawer({
                   key={msg.id || `${msg.timestamp}-${idx}`}
                   className={`flex flex-col ${isMine ? 'items-end' : 'items-start'}`}
                 >
+                  {msg.attachment_path ? (
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        try {
+                          const url = await createChatAttachmentSignedUrl(msg.attachment_path!);
+                          const link = document.createElement('a');
+                          link.href = url;
+                          link.target = '_blank';
+                          link.rel = 'noreferrer';
+                          link.click();
+                        } catch {
+                          onNotify('ফাইল খোলা যায়নি', 'error');
+                        }
+                      }}
+                      className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm text-left flex items-center gap-2 ${isMine ? 'bg-[#062F25] dark:bg-[#087F5B] text-white' : 'bg-[#F3F7F5] dark:bg-[#173229] text-[#142B22] dark:text-[#F0F8F3] border border-[#E2E8E4] dark:border-[#234136]'}`}
+                    >
+                      <FileText className="w-5 h-5 shrink-0" />
+                      <span className="min-w-0">
+                        <span className="block font-medium">{msg.attachment_name || (msg.message_type === 'image' ? 'ছবি' : msg.message_type === 'video' ? 'ভিডিও' : msg.message_type === 'audio' || msg.message_type === 'voice' ? 'অডিও' : 'ফাইল')}</span>
+                        <span className="block text-[10px] opacity-70">খুলতে ট্যাপ করুন</span>
+                      </span>
+                    </button>
+                  ) : (
                   <div
                     className={`max-w-[82%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
                       isMine
@@ -213,6 +260,7 @@ export function SupportChatDrawer({
                   >
                     <p>{msg.text}</p>
                   </div>
+                  )}
                   {msg.timestamp && (
                     <span className="text-[10px] text-[#7B8E84] mt-1 px-1 tabular-nums">
                       {formatOrderDate(msg.timestamp)}
@@ -242,7 +290,23 @@ export function SupportChatDrawer({
                 ))}
               </div>
             )}
-            <form onSubmit={handleSend} className="p-3.5 flex gap-2">
+            <form onSubmit={handleSend} className="p-3.5 flex gap-2 items-center">
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt"
+                className="hidden"
+                onChange={handleFileSelected}
+              />
+              <button
+                type="button"
+                disabled={uploading || sending}
+                onClick={() => fileInputRef.current?.click()}
+                className="w-10 h-10 rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#12261F] text-[#087F5B] flex items-center justify-center disabled:opacity-50"
+                aria-label="ফাইল যুক্ত করুন"
+              >
+                <Paperclip className="w-4 h-4" />
+              </button>
               <input
                 type="text"
                 aria-label="আপনার মেসেজ লিখুন"
@@ -254,11 +318,11 @@ export function SupportChatDrawer({
               />
               <button
                 type="submit"
-                disabled={sending || !text.trim()}
+                disabled={sending || uploading || !text.trim()}
                 className="px-4 py-2.5 min-h-[42px] rounded-xl bg-[#062F25] dark:bg-[#087F5B] text-white flex items-center justify-center disabled:opacity-45"
                 aria-label="পাঠান"
               >
-                <Send className="w-4 h-4" />
+                {uploading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
               </button>
             </form>
           </div>
