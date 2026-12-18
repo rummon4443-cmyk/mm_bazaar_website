@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { FileText, MessageCircle, Mic, Paperclip, Phone, RefreshCw, Send, Square, X } from 'lucide-react';
 import type { ChatMessage, StoreSettings, UserProfile } from '../types/store';
-import { createChatAttachmentSignedUrl, fetchChatMessages, fetchChatReactions, markChatRead, sendChatAttachment, sendChatMessage, toggleChatReaction, uploadChatAttachment } from '../services/supabase';
+import { createChatAttachmentSignedUrl, fetchChatMessages, fetchChatPresence, fetchChatReactions, markChatRead, sendChatAttachment, sendChatMessage, setChatPresence, toggleChatReaction, uploadChatAttachment } from '../services/supabase';
 import { formatOrderDate } from '../utils/format';
 
 interface SupportChatDrawerProps {
@@ -43,6 +43,8 @@ export function SupportChatDrawer({
   const [replyTo, setReplyTo] = useState<ChatMessage | null>(null);
   const [reactions, setReactions] = useState<Array<{ id: string; message_id: string; user_id: string; reaction: string }>>([]);
   const [recording, setRecording] = useState(false);
+  const [presence, setPresence] = useState<Array<{ user_id: string; role: string; is_online: boolean; typing_until: string | null; last_seen_at: string | null }>>([]);
+  const lastTypingSentRef = useRef(0);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const recordingStreamRef = useRef<MediaStream | null>(null);
 
@@ -67,6 +69,20 @@ export function SupportChatDrawer({
       loadMessages();
     }
   }, [open, userId, refreshSignal]);
+
+  useEffect(() => {
+    if (!open || !userId) return;
+    const update = () => {
+      fetchChatPresence(userId).then(setPresence).catch(() => {});
+    };
+    setChatPresence({ chatId: userId, userId, role: 'customer', online: true }).catch(() => {});
+    update();
+    const interval = window.setInterval(update, 5000);
+    return () => {
+      window.clearInterval(interval);
+      setChatPresence({ chatId: userId, userId, role: 'customer', online: false }).catch(() => {});
+    };
+  }, [open, userId]);
 
   useEffect(() => () => {
     recorderRef.current?.state === 'recording' && recorderRef.current.stop();
@@ -195,7 +211,7 @@ export function SupportChatDrawer({
               কাস্টমার সাপোর্ট
             </h2>
             <p className="text-xs text-[#5B7266] dark:text-[#98B2A5]">
-              সরাসরি চ্যাট, WhatsApp অথবা হটলাইন সহায়তা
+              {presence.some((p) => p.role === 'staff' && p.is_online && p.typing_until && Date.parse(p.typing_until) > Date.now()) ? 'সাপোর্ট টিম লিখছে...' : presence.some((p) => p.role === 'staff' && p.is_online) ? 'সাপোর্ট টিম অনলাইনে আছে' : 'সরাসরি চ্যাট, WhatsApp অথবা হটলাইন সহায়তা'}
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -389,7 +405,13 @@ export function SupportChatDrawer({
                 aria-label="আপনার মেসেজ লিখুন"
                 autoComplete="off"
                 value={text}
-                onChange={(e) => setText(e.target.value)}
+                onChange={(e) => {
+                  setText(e.target.value);
+                  if (userId && Date.now() - lastTypingSentRef.current > 1500) {
+                    lastTypingSentRef.current = Date.now();
+                    setChatPresence({ chatId: userId, userId, role: 'customer', online: true, typing: true }).catch(() => {});
+                  }
+                }}
                 placeholder="আপনার মেসেজ লিখুন..."
                 className="flex-1 rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#12261F] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
               />
