@@ -111,6 +111,16 @@ export interface ChatMessage {
   sender_id: string;
   text: string;
   timestamp: string;
+  message_type?: 'text' | 'image' | 'video' | 'audio' | 'voice' | 'document';
+  attachment_path?: string | null;
+  attachment_name?: string | null;
+  attachment_mime?: string | null;
+  attachment_size?: number | null;
+  reply_to_id?: string | null;
+  edited_at?: string | null;
+  deleted_at?: string | null;
+  delivered_at?: string | null;
+  read_at?: string | null;
 }
 
 export interface StoreSettings {
