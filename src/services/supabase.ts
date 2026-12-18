@@ -496,6 +496,27 @@ export async function sendChatMessage(params: {
   });
 }
 
+export async function setChatPresence(params: { chatId: string; userId: string; role: 'customer' | 'staff'; online: boolean; typing?: boolean }): Promise<void> {
+  const now = new Date();
+  await request('/rest/v1/chat_presence?on_conflict=chat_id,user_id', {
+    method: 'POST',
+    prefer: 'resolution=merge-duplicates,return=minimal',
+    body: {
+      chat_id: params.chatId,
+      user_id: params.userId,
+      role: params.role,
+      is_online: params.online,
+      typing_until: params.online && params.typing ? new Date(now.getTime() + 5000).toISOString() : null,
+      last_seen_at: params.online ? null : now.toISOString(),
+      updated_at: now.toISOString(),
+    },
+  });
+}
+
+export async function fetchChatPresence(chatId: string): Promise<Array<{ user_id: string; role: string; is_online: boolean; typing_until: string | null; last_seen_at: string | null }>> {
+  return request(`/rest/v1/chat_presence?select=user_id,role,is_online,typing_until,last_seen_at&chat_id=eq.${encodeURIComponent(chatId)}`);
+}
+
 export async function fetchChatReactions(userId: string): Promise<Array<{ id: string; message_id: string; user_id: string; reaction: string }>> {
   return request(`/rest/v1/chat_message_reactions?select=id,message_id,user_id,reaction&chat_id=eq.${encodeURIComponent(userId)}&order=created_at.asc`);
 }
