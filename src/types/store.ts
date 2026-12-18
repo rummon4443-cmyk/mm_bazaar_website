@@ -117,6 +117,7 @@ export interface ChatMessage {
   attachment_mime?: string | null;
   attachment_size?: number | null;
   reply_to_id?: string | null;
+  forwarded_from_id?: string | null;
   edited_at?: string | null;
   deleted_at?: string | null;
   delivered_at?: string | null;
