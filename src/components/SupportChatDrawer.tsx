@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { FileText, MessageCircle, Paperclip, Phone, RefreshCw, Send, X } from 'lucide-react';
+import { FileText, MessageCircle, Mic, Paperclip, Phone, RefreshCw, Send, Square, X } from 'lucide-react';
 import type { ChatMessage, StoreSettings, UserProfile } from '../types/store';
 import { createChatAttachmentSignedUrl, fetchChatMessages, fetchChatReactions, markChatRead, sendChatAttachment, sendChatMessage, toggleChatReaction, uploadChatAttachment } from '../services/supabase';
 import { formatOrderDate } from '../utils/format';
@@ -42,6 +42,9 @@ export function SupportChatDrawer({
   const [uploading, setUploading] = useState(false);
   const [replyTo, setReplyTo] = useState<ChatMessage | null>(null);
   const [reactions, setReactions] = useState<Array<{ id: string; message_id: string; user_id: string; reaction: string }>>([]);
+  const [recording, setRecording] = useState(false);
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const recordingStreamRef = useRef<MediaStream | null>(null);
 
   const loadMessages = async () => {
     if (!userId) return;
@@ -64,6 +67,11 @@ export function SupportChatDrawer({
       loadMessages();
     }
   }, [open, userId, refreshSignal]);
+
+  useEffect(() => () => {
+    recorderRef.current?.state === 'recording' && recorderRef.current.stop();
+    recordingStreamRef.current?.getTracks().forEach((track) => track.stop());
+  }, []);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -116,6 +124,54 @@ export function SupportChatDrawer({
       onNotify(err instanceof Error ? err.message : 'ফাইল পাঠানো যায়নি', 'error');
     } finally {
       setUploading(false);
+    }
+  };
+
+  const toggleVoiceRecording = async () => {
+    if (!userId || uploading || sending) return;
+    if (recording && recorderRef.current) {
+      recorderRef.current.stop();
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      recordingStreamRef.current = stream;
+      const mimeType = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'].find((type) => MediaRecorder.isTypeSupported(type));
+      const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+      const chunks: BlobPart[] = [];
+      recorder.ondataavailable = (event) => { if (event.data.size) chunks.push(event.data); };
+      recorder.onstop = async () => {
+        stream.getTracks().forEach((track) => track.stop());
+        recordingStreamRef.current = null;
+        recorderRef.current = null;
+        setRecording(false);
+        if (!chunks.length) return;
+        const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
+        const extension = blob.type.includes('mp4') ? 'm4a' : 'webm';
+        const file = new File([blob], 'voice-note.' + extension, { type: blob.type });
+        setUploading(true);
+        try {
+          const path = await uploadChatAttachment(userId, file);
+          await sendChatAttachment({
+            userId,
+            userName: profile?.name || email || 'গ্রাহক',
+            phone: profile?.phone || '',
+            email: email || '',
+            file,
+            path,
+          });
+          await loadMessages();
+        } catch (err) {
+          onNotify(err instanceof Error ? err.message : 'ভয়েস মেসেজ পাঠানো যায়নি', 'error');
+        } finally {
+          setUploading(false);
+        }
+      };
+      recorderRef.current = recorder;
+      recorder.start();
+      setRecording(true);
+    } catch {
+      onNotify('মাইক্রোফোন ব্যবহারের অনুমতি দিন', 'error');
     }
   };
 
@@ -321,7 +377,7 @@ export function SupportChatDrawer({
               />
               <button
                 type="button"
-                disabled={uploading || sending}
+                disabled={uploading || sending || recording}
                 onClick={() => fileInputRef.current?.click()}
                 className="w-10 h-10 rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#12261F] text-[#087F5B] flex items-center justify-center disabled:opacity-50"
                 aria-label="ফাইল যুক্ত করুন"
@@ -337,6 +393,15 @@ export function SupportChatDrawer({
                 placeholder="আপনার মেসেজ লিখুন..."
                 className="flex-1 rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#12261F] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
               />
+              <button
+                type="button"
+                disabled={uploading || sending}
+                onClick={toggleVoiceRecording}
+                className={`w-10 h-10 rounded-xl border flex items-center justify-center ${recording ? 'border-red-400 bg-red-50 text-red-600 animate-pulse' : 'border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#12261F] text-[#087F5B]'}`}
+                aria-label={recording ? 'রেকর্ডিং বন্ধ করে পাঠান' : 'ভয়েস মেসেজ রেকর্ড করুন'}
+              >
+                {recording ? <Square className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+              </button>
               <button
                 type="submit"
                 disabled={sending || uploading || !text.trim()}
