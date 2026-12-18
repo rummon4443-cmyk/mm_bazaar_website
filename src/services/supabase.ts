@@ -537,7 +537,7 @@ export async function sendChatAttachment(params: {
   const now = new Date().toISOString();
   const type = params.file.type.startsWith('image/') ? 'image'
     : params.file.type.startsWith('video/') ? 'video'
-    : params.file.type.startsWith('audio/') ? 'audio' : 'document';
+    : params.file.type.startsWith('audio/') ? (params.file.name.startsWith('voice-note.') ? 'voice' : 'audio') : 'document';
   await request('/rest/v1/chats', {
     method: 'POST', prefer: 'resolution=merge-duplicates,return=representation',
     body: {
