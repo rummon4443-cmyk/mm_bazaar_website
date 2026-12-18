@@ -465,6 +465,7 @@ export async function sendChatMessage(params: {
   phone: string;
   email: string;
   text: string;
+  replyToId?: string | null;
 }): Promise<void> {
   const now = new Date().toISOString();
   await request('/rest/v1/chats', {
@@ -489,9 +490,23 @@ export async function sendChatMessage(params: {
       chat_id: params.userId,
       sender_id: params.userId,
       text: params.text,
+      reply_to_id: params.replyToId || null,
       timestamp: now,
     },
   });
+}
+
+export async function fetchChatReactions(userId: string): Promise<Array<{ id: string; message_id: string; user_id: string; reaction: string }>> {
+  return request(`/rest/v1/chat_message_reactions?select=id,message_id,user_id,reaction&chat_id=eq.${encodeURIComponent(userId)}&order=created_at.asc`);
+}
+
+export async function toggleChatReaction(params: { userId: string; messageId: string; reaction: string }): Promise<void> {
+  const existing = await request<Array<{ id: string }>>(`/rest/v1/chat_message_reactions?select=id&chat_id=eq.${encodeURIComponent(params.userId)}&message_id=eq.${encodeURIComponent(params.messageId)}&user_id=eq.${encodeURIComponent(params.userId)}&reaction=eq.${encodeURIComponent(params.reaction)}&limit=1`);
+  if (existing?.[0]?.id) {
+    await request(`/rest/v1/chat_message_reactions?id=eq.${encodeURIComponent(existing[0].id)}`, { method: 'DELETE', prefer: 'return=minimal' });
+  } else {
+    await request('/rest/v1/chat_message_reactions', { method: 'POST', prefer: 'return=minimal', body: { chat_id: params.userId, message_id: params.messageId, user_id: params.userId, reaction: params.reaction } });
+  }
 }
 
 export async function uploadChatAttachment(userId: string, file: File): Promise<string> {
