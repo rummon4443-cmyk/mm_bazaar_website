@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { FileText, MessageCircle, Paperclip, Phone, RefreshCw, Send, X } from 'lucide-react';
 import type { ChatMessage, StoreSettings, UserProfile } from '../types/store';
-import { createChatAttachmentSignedUrl, fetchChatMessages, markChatRead, sendChatAttachment, sendChatMessage, uploadChatAttachment } from '../services/supabase';
+import { createChatAttachmentSignedUrl, fetchChatMessages, fetchChatReactions, markChatRead, sendChatAttachment, sendChatMessage, toggleChatReaction, uploadChatAttachment } from '../services/supabase';
 import { formatOrderDate } from '../utils/format';
 
 interface SupportChatDrawerProps {
@@ -40,6 +40,8 @@ export function SupportChatDrawer({
   const bottomRef = useRef<HTMLDivElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [uploading, setUploading] = useState(false);
+  const [replyTo, setReplyTo] = useState<ChatMessage | null>(null);
+  const [reactions, setReactions] = useState<Array<{ id: string; message_id: string; user_id: string; reaction: string }>>([]);
 
   const loadMessages = async () => {
     if (!userId) return;
@@ -47,6 +49,8 @@ export function SupportChatDrawer({
     try {
       const rows = await fetchChatMessages(userId);
       setMessages(rows || []);
+      const reactionRows = await fetchChatReactions(userId).catch(() => []);
+      setReactions(reactionRows || []);
       await markChatRead(userId).catch(() => {});
     } catch {
       // Keep previous messages on transient error
@@ -80,8 +84,10 @@ export function SupportChatDrawer({
         phone: profile?.phone || '',
         email: email || '',
         text: clean,
+        replyToId: replyTo?.id || null,
       });
       setText('');
+      setReplyTo(null);
       await loadMessages();
     } catch (err) {
       onNotify(err instanceof Error ? err.message : 'মেসেজ পাঠানো যায়নি', 'error');
@@ -229,6 +235,11 @@ export function SupportChatDrawer({
                   key={msg.id || `${msg.timestamp}-${idx}`}
                   className={`flex flex-col ${isMine ? 'items-end' : 'items-start'}`}
                 >
+                  {msg.reply_to_id && (
+                    <div className="max-w-[82%] mb-1 px-3 py-1.5 rounded-lg border-l-2 border-[#087F5B] bg-[#EDF5F0] dark:bg-[#17352B] text-[11px] text-[#425A4F] dark:text-[#B4C9BE]">
+                      উত্তর দেওয়া হয়েছে: {messages.find((item) => item.id === msg.reply_to_id)?.text || 'সংযুক্ত মেসেজ'}
+                    </div>
+                  )}
                   {msg.attachment_path ? (
                     <button
                       type="button"
@@ -263,11 +274,11 @@ export function SupportChatDrawer({
                     <p>{msg.text}</p>
                   </div>
                   )}
-                  {msg.timestamp && (
-                    <span className="text-[10px] text-[#7B8E84] mt-1 px-1 tabular-nums">
-                      {formatOrderDate(msg.timestamp)}
-                    </span>
-                  )}
+                  <div className="max-w-[82%] flex items-center gap-2 mt-1 px-1">
+                    {msg.timestamp && <span className="text-[10px] text-[#7B8E84] tabular-nums">{formatOrderDate(msg.timestamp)}{isMine && (msg.read_at ? '  ✓✓' : '  ✓')}</span>}
+                    {msg.id && <button type="button" onClick={() => setReplyTo(msg)} className="text-[10px] text-[#087F5B] hover:underline">উত্তর</button>}
+                    {msg.id && <button type="button" onClick={async () => { try { await toggleChatReaction({ userId: userId || '', messageId: msg.id!, reaction: '❤️' }); await loadMessages(); } catch { onNotify('রিঅ্যাকশন দেওয়া যায়নি', 'error'); } }} className="text-[10px] text-[#087F5B] hover:underline">❤️ {reactions.filter((r) => r.message_id === msg.id && r.reaction === '❤️').length || ''}</button>}
+                  </div>
                 </div>
               );
             })
@@ -290,6 +301,14 @@ export function SupportChatDrawer({
                     {q}
                   </button>
                 ))}
+              </div>
+            )}
+            {replyTo && (
+              <div className="px-4 pt-3 flex items-center gap-2">
+                <div className="flex-1 min-w-0 border-l-2 border-[#087F5B] pl-2 text-xs text-[#5B7266] dark:text-[#B4C9BE] truncate">
+                  <strong className="block text-[#087F5B]">রিপ্লাই দিচ্ছেন</strong>{replyTo.text || replyTo.attachment_name || 'সংযুক্ত মেসেজ'}
+                </div>
+                <button type="button" onClick={() => setReplyTo(null)} aria-label="রিপ্লাই বাতিল" className="text-[#5B7266]">×</button>
               </div>
             )}
             <form onSubmit={handleSend} className="p-3.5 flex gap-2 items-center">
