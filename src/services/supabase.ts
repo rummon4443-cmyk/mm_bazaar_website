@@ -446,6 +446,11 @@ export async function markChatRead(userId: string): Promise<void> {
     prefer: 'return=representation',
     body: { unread_for_user: false },
   });
+  await request(`/rest/v1/chat_messages?chat_id=eq.${encodeURIComponent(userId)}&sender_id=eq.admin&read_at=is.null`, {
+    method: 'PATCH',
+    prefer: 'return=minimal',
+    body: { read_at: new Date().toISOString() },
+  });
 }
 
 export async function fetchChatMessages(userId: string): Promise<ChatMessage[]> {
