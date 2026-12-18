@@ -489,6 +489,55 @@ export async function sendChatMessage(params: {
   });
 }
 
+export async function uploadChatAttachment(userId: string, file: File): Promise<string> {
+  if (!file.size || file.size > 25 * 1024 * 1024) throw new Error('ফাইল সর্বোচ্চ ২৫ MB হতে পারবে');
+  const safeName = file.name.replace(/[^A-Za-z0-9._-]/g, '_').slice(0, 100) || 'attachment';
+  const path = userId + '/' + crypto.randomUUID() + '-' + safeName;
+  const token = await getValidToken();
+  const response = await fetch(`${SUPABASE_URL}/storage/v1/object/chat-attachments/${path.split('/').map(encodeURIComponent).join('/')}`, {
+    method: 'POST',
+    headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${token}`, 'Content-Type': file.type || 'application/octet-stream', 'x-upsert': 'false' },
+    body: file,
+  });
+  if (!response.ok) throw new Error('ফাইল আপলোড করা যায়নি');
+  return path;
+}
+
+export async function createChatAttachmentSignedUrl(path: string): Promise<string> {
+  const result = await request<{ signedURL: string }>(`/storage/v1/object/sign/chat-attachments/${path.split('/').map(encodeURIComponent).join('/')}`, {
+    method: 'POST',
+    body: { expiresIn: 3600 },
+  });
+  return result.signedURL.startsWith('http') ? result.signedURL : SUPABASE_URL + '/storage/v1' + result.signedURL;
+}
+
+export async function sendChatAttachment(params: {
+  userId: string; userName: string; phone: string; email: string; file: File; path: string;
+}): Promise<void> {
+  const now = new Date().toISOString();
+  const type = params.file.type.startsWith('image/') ? 'image'
+    : params.file.type.startsWith('video/') ? 'video'
+    : params.file.type.startsWith('audio/') ? 'audio' : 'document';
+  await request('/rest/v1/chat_messages', {
+    method: 'POST', prefer: 'return=representation',
+    body: {
+      chat_id: params.userId, sender_id: params.userId, text: '',
+      message_type: type, attachment_path: params.path, attachment_name: params.file.name,
+      attachment_mime: params.file.type || 'application/octet-stream',
+      attachment_size: params.file.size, timestamp: now,
+    },
+  });
+  await request(`/rest/v1/chats?id=eq.${encodeURIComponent(params.userId)}`, {
+    method: 'PATCH', prefer: 'return=representation',
+    body: {
+      id: params.userId, user_id: params.userId, user_name: params.userName,
+      phone: params.phone, email: params.email,
+      last_message: '📎 ' + params.file.name, unread_for_admin: true,
+      unread_for_user: false, updated_at: now,
+    },
+  });
+}
+
 export function subscribeStoreRealtime(
   userId: string | null,
   token: string | null,
