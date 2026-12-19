@@ -70,7 +70,7 @@ export function HeroShowcase({
     if (activeBanners.length <= 1) return;
     const timer = window.setInterval(() => {
       setActiveBannerIdx((prev) => (prev + 1) % activeBanners.length);
-    }, 5000);
+    }, 4500);
     return () => window.clearInterval(timer);
   }, [activeBanners.length]);
 
@@ -122,6 +122,15 @@ export function HeroShowcase({
   };
 
   const displayImage = bannerImageFailed ? '' : resolveBannerImage(currentBanner);
+  const bannerKind = currentBanner?.image_url?.trim().split('mmbazaar-banner://')[1] || 'signature';
+  const bannerOrder = Number(currentBanner?.sort_order || safeIdx + 1);
+  const bannerSubtitle = bannerKind === 'collection'
+    ? 'নতুন ট্রেন্ড, নতুন পছন্দ। সব এক জায়গায়।'
+    : bannerKind === 'deals'
+      ? 'পছন্দের পণ্যে দারুণ সাশ্রয়, প্রতিদিন।'
+      : bannerOrder === 20
+        ? 'নির্ভরযোগ্য পণ্য, সহজ অনলাইন কেনাকাটা।'
+        : 'আপনার প্রতিদিনের পছন্দ, আরও সুন্দর দামে।';
 
   useEffect(() => {
     setBannerImageFailed(false);
@@ -335,8 +344,11 @@ export function HeroShowcase({
                 {hasLiveBanners ? 'বিশেষ ক্যাম্পেইন' : 'সিগনেচার কালেকশন'}
               </p>
               <h2 className="font-display text-lg sm:text-2xl font-semibold leading-snug text-white line-clamp-2">
-                {currentBanner?.title?.trim() || 'নির্বাচিত মানসম্মত লাইফস্টাইল ও ফ্যাশন সংগ্রহ'}
+                {currentBanner?.title?.trim() || settings.store_name || 'MM BAZAAR'}
               </h2>
+              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-white/90 line-clamp-2">
+                {bannerSubtitle}
+              </p>
 
               <div className="mt-2.5 flex flex-wrap items-center gap-3">
                 {currentBanner?.link_url?.startsWith('http') ? (
@@ -355,7 +367,7 @@ export function HeroShowcase({
                     onClick={onBrowseCatalog}
                     className="inline-flex items-center gap-1.5 text-xs font-medium text-white/95 hover:text-[#F4BD59] underline underline-offset-4"
                   >
-                    <span>পণ্যগুলো দেখুন</span>
+                    <span>এখনই দেখুন</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 )}
