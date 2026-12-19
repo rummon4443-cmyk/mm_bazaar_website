@@ -34,6 +34,7 @@ export function SupportChatDrawer({
   onNotify,
 }: SupportChatDrawerProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [attachmentUrls, setAttachmentUrls] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
   const [text, setText] = useState('');
   const [sending, setSending] = useState(false);
@@ -55,6 +56,10 @@ export function SupportChatDrawer({
     try {
       const rows = await fetchChatMessages(userId);
       setMessages(rows || []);
+      const urlPairs = await Promise.all((rows || []).filter((row) => row.attachment_path && !row.deleted_at).map(async (row) => {
+        try { return [row.id, await createChatAttachmentSignedUrl(row.attachment_path!)] as const; } catch { return [row.id, ''] as const; }
+      }));
+      setAttachmentUrls(Object.fromEntries(urlPairs.filter((pair) => pair[1])));
       const reactionRows = await fetchChatReactions(userId).catch(() => []);
       setReactions(reactionRows || []);
       await markChatRead(userId).catch(() => {});
@@ -339,39 +344,31 @@ export function SupportChatDrawer({
                       উত্তর দেওয়া হয়েছে: {messages.find((item) => item.id === msg.reply_to_id)?.text || 'সংযুক্ত মেসেজ'}
                     </div>
                   )}
-                  {msg.attachment_path ? (
-                    <button
-                      type="button"
-                      onClick={async () => {
-                        try {
-                          const url = await createChatAttachmentSignedUrl(msg.attachment_path!);
-                          const link = document.createElement('a');
-                          link.href = url;
-                          link.target = '_blank';
-                          link.rel = 'noreferrer';
-                          link.click();
-                        } catch {
-                          onNotify('ফাইল খোলা যায়নি', 'error');
-                        }
-                      }}
-                      className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm text-left flex items-center gap-2 ${isMine ? 'bg-[#062F25] dark:bg-[#087F5B] text-white' : 'bg-[#F3F7F5] dark:bg-[#173229] text-[#142B22] dark:text-[#F0F8F3] border border-[#E2E8E4] dark:border-[#234136]'}`}
-                    >
-                      <FileText className="w-5 h-5 shrink-0" />
-                      <span className="min-w-0">
-                        <span className="block font-medium">{msg.attachment_name || (msg.message_type === 'image' ? 'ছবি' : msg.message_type === 'video' ? 'ভিডিও' : msg.message_type === 'audio' || msg.message_type === 'voice' ? 'অডিও' : 'ফাইল')}</span>
-                        <span className="block text-[10px] opacity-70">খুলতে ট্যাপ করুন</span>
-                      </span>
-                    </button>
+                  {msg.attachment_path && !msg.deleted_at ? (
+                    <div className={`max-w-[82%] overflow-hidden rounded-2xl ${isMine ? 'bg-[#062F25] dark:bg-[#087F5B]' : 'bg-[#F3F7F5] dark:bg-[#173229] border border-[#E2E8E4] dark:border-[#234136]'}`}>
+                      {msg.message_type === 'image' && attachmentUrls[msg.id] ? (
+                        <a href={attachmentUrls[msg.id]} target="_blank" rel="noreferrer"><img src={attachmentUrls[msg.id]} alt={msg.attachment_name || 'চ্যাট ছবি'} className="max-h-64 max-w-full object-contain" loading="lazy" /></a>
+                      ) : msg.message_type === 'video' && attachmentUrls[msg.id] ? (
+                        <video src={attachmentUrls[msg.id]} controls playsInline preload="metadata" className="max-h-64 max-w-full" />
+                      ) : msg.message_type === 'audio' || msg.message_type === 'voice' ? (
+                        attachmentUrls[msg.id] ? <audio src={attachmentUrls[msg.id]} controls preload="metadata" className="max-w-[250px] p-2" /> : <span className="block px-4 py-3 text-sm">অডিও লোড হচ্ছে…</span>
+                      ) : (
+                        <a href={attachmentUrls[msg.id] || '#'} target="_blank" rel="noreferrer" className="flex items-center gap-2 px-4 py-3 text-sm">
+                          <FileText className="w-5 h-5 shrink-0" />
+                          <span>{msg.attachment_name || 'ফাইল'} <span className="block text-[10px] opacity-70">খুলতে ট্যাপ করুন</span></span>
+                        </a>
+                      )}
+                    </div>
                   ) : (
-                  <div
-                    className={`max-w-[82%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
-                      isMine
-                        ? 'bg-[#062F25] dark:bg-[#087F5B] text-white'
-                        : 'bg-[#F3F7F5] dark:bg-[#173229] text-[#142B22] dark:text-[#F0F8F3] border border-[#E2E8E4] dark:border-[#234136]'
-                    }`}
-                  >
-                    <p>{msg.deleted_at ? 'এই মেসেজটি মুছে ফেলা হয়েছে' : msg.text}</p>
-                  </div>
+                    <div
+                      className={`max-w-[82%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
+                        isMine
+                          ? 'bg-[#062F25] dark:bg-[#087F5B] text-white'
+                          : 'bg-[#F3F7F5] dark:bg-[#173229] text-[#142B22] dark:text-[#F0F8F3] border border-[#E2E8E4] dark:border-[#234136]'
+                      }`}
+                    >
+                      <p>{msg.deleted_at ? 'এই মেসেজটি মুছে ফেলা হয়েছে' : msg.text}</p>
+                    </div>
                   )}
                   <div className="max-w-[82%] flex items-center gap-2 mt-1 px-1">
                     {msg.timestamp && <span className="text-[10px] text-[#7B8E84] tabular-nums">{formatOrderDate(msg.timestamp)}{isMine && (msg.read_at ? '  ✓✓' : '  ✓')}</span>}
