@@ -434,7 +434,7 @@ export function CategoryExplorerModal({
                 onlyInStock,
                 sortMode,
               });
-              onClose();
+              if (!pageMode) onClose();
             }}
             className="px-5 py-2.5 rounded-xl bg-[#062F25] dark:bg-[#087F5B] text-white text-xs sm:text-sm font-semibold hover:bg-[#084436] transition-colors"
           >
