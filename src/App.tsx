@@ -723,7 +723,7 @@ export default function App() {
         window.history.replaceState(null, '', nextPath);
       }
     }
-  }, [categories, categoryFilter, categoryMap]);
+  }, [categories, categoryFilter, categoryMap, activePage]);
 
 
   const categoryCounts = useMemo(() => {
