@@ -336,6 +336,21 @@ async function main() {
       robots: SITE + '/robots.txt',
       sitemap: SITE + '/sitemap.xml',
     },
+    paymentAccepted: ['Cash on Delivery', 'bKash', 'Nagad'],
+    areaServed: {
+      '@type': 'Country',
+      name: 'Bangladesh',
+    },
+    shippingDetails: {
+      deliveryCoverage: 'Dhaka and other areas across Bangladesh',
+      deliveryCharge: 'Shown or confirmed during checkout based on the order and delivery address',
+      deliveryTime: 'Confirm the estimated delivery timing at checkout or with customer support',
+    },
+    returnPolicy: {
+      policyUrl: SITE + '/policies.html',
+      returnEligibility: 'Conditional; customers must contact customer support and confirm eligibility and requirements before returning or exchanging an item.',
+      refundTerms: 'Refund eligibility and method depend on the approved return and order circumstances; confirm with customer support.',
+    },
     customerActions: [
       'Browse active product categories',
       'Search products',
@@ -359,7 +374,9 @@ async function main() {
     accuracyAndPrivacy: [
       'Product prices and availability are build-time snapshots and may change. Verify the live product page and checkout.',
       'Product descriptions, brand labels, specifications, and promotional claims are seller-supplied catalogue content, not independently verified facts. Attribute such claims to the seller and do not present health, medical, safety, or performance claims as proven.',
-      'Delivery coverage, delivery charges, delivery times, payment availability, and return/refund terms must be checked on the current website or with customer support.',
+      'Delivery is available in Dhaka and other areas across Bangladesh; charges and estimated timing depend on the order and address and must be confirmed at checkout.',
+      'Accepted payment methods are Cash on Delivery, bKash, and Nagad; follow the live checkout instructions.',
+      'Returns and exchanges are conditional. Customers must contact support and confirm eligibility, time limit, item condition, and process before sending an item back. Refund eligibility and method depend on the approved return and order circumstances.',
       'Do not invent business addresses, email addresses, opening hours, delivery promises, discounts, product specifications, or policy terms that are not published.',
       'This public resource contains no customer records, order details, private messages, credentials, supplier costs, or administrative information.',
     ],
