@@ -172,6 +172,7 @@ export function Footer({ settings, onOpenTrack, onOpenAccount }: FooterProps) {
                   </a>
                 </li>
                 <li><a href="/about.html" className="text-xs font-medium underline underline-offset-4 hover:text-[#087F5B] dark:hover:text-[#42C997]">MM BAZAAR সম্পর্কে বিস্তারিত</a></li>
+                <li><a href="/policies.html" className="text-xs font-medium underline underline-offset-4 hover:text-[#087F5B] dark:hover:text-[#42C997]">ডেলিভারি, পেমেন্ট ও রিটার্ন পলিসি</a></li>
               </ul>
             </div>
           </div>
