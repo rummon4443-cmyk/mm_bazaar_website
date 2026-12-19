@@ -189,11 +189,15 @@ export function Header({
           <div className="mmb-header-actions flex items-center shrink-0">
             <button
               type="button"
-              onClick={onOpenCart}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[40px] rounded-lg bg-[#1F2937] dark:bg-[#475569] text-white text-sm font-medium hover:bg-[#334155] dark:hover:bg-[#64748B] transition-colors whitespace-nowrap shrink-0 tabular-nums focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#475569]"
+              onClick={onOpenSupport}
+              aria-label={hasUnreadChat ? 'লাইভ চ্যাট খুলুন, নতুন মেসেজ আছে' : 'লাইভ কাস্টমার সাপোর্ট চ্যাট খুলুন'}
+              className="relative inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2.5 min-h-[42px] rounded-lg bg-[#128C7E] hover:bg-[#0F766E] dark:bg-[#128C7E] dark:hover:bg-[#0F766E] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#128C7E]"
             >
-              <ShoppingBag className="w-4 h-4 shrink-0" />
-              <span>ব্যাগ ({cartCount})</span>
+              <MessageSquare className="w-4 h-4 shrink-0" />
+              <span>লাইভ চ্যাট</span>
+              {hasUnreadChat && (
+                <span className="absolute -top-1.5 -right-1.5 min-w-3.5 h-3.5 rounded-full border-2 border-white dark:border-[#111827] bg-[#F59E0B]" aria-label="নতুন মেসেজ" />
+              )}
             </button>
           </div>
         </div>
