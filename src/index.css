@@ -888,3 +888,189 @@ body {
     height: 12px;
   }
 }
+
+
+/* Compact the complete mobile path from campaign banner through the first product grid. */
+@media (max-width: 639px) {
+  .mmb-marketplace-hero { padding-bottom: 8px !important; }
+  .mmb-marketplace-hero .mmb-hero-benefits {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .mmb-marketplace-hero .mmb-hero-benefit {
+    min-height: 0;
+    gap: 5px;
+    padding: 7px 6px;
+    border-radius: 10px;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(15, 48, 29, .04);
+  }
+  .mmb-marketplace-hero .mmb-hero-benefit > div:first-child {
+    width: 25px;
+    height: 25px;
+    border-radius: 7px;
+    margin: 0;
+  }
+  .mmb-marketplace-hero .mmb-hero-benefit > div:first-child svg {
+    width: 13px;
+    height: 13px;
+  }
+  .mmb-marketplace-hero .mmb-hero-benefit p:first-child {
+    font-size: 9px;
+    line-height: 1.2;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .mmb-marketplace-hero .mmb-hero-benefit p:last-child {
+    margin-top: 2px;
+    font-size: 8px;
+    line-height: 1.2;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .mmb-marketplace-hero + .mmb-discovery-section,
+  .mmb-discovery-section {
+    padding: 7px 12px 8px !important;
+    gap: 9px !important;
+  }
+  .mmb-discovery-section .mmb-category-block { gap: 6px !important; }
+  .mmb-discovery-section .mmb-category-block > div:first-child { min-height: 26px; }
+  .mmb-discovery-section .mmb-section-title {
+    font-size: 14px;
+    line-height: 1.25;
+  }
+  .mmb-discovery-section #mm-cat-strip {
+    gap: 6px;
+    padding-bottom: 0;
+  }
+  #mm-cat-strip > .mmb-category-tile {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    grid-template-rows: 1fr 1fr;
+    align-items: center;
+    column-gap: 7px;
+    width: 136px;
+    min-height: 56px;
+    padding: 6px;
+    border-radius: 11px;
+  }
+  #mm-cat-strip > .mmb-category-tile > div:first-child {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 40px;
+    height: 40px;
+    aspect-ratio: auto;
+    border-radius: 8px;
+    margin: 0;
+  }
+  #mm-cat-strip > .mmb-category-tile > p:nth-of-type(1) {
+    align-self: end;
+    min-width: 0;
+    font-size: 10px;
+    line-height: 1.2;
+  }
+  #mm-cat-strip > .mmb-category-tile > p:nth-of-type(2) {
+    align-self: start;
+    font-size: 8px;
+    line-height: 1.15;
+  }
+
+  #flash-sale.mmb-flash-sale {
+    padding: 8px;
+    border-radius: 12px;
+    gap: 8px;
+  }
+  #flash-sale > div:first-child {
+    gap: 7px;
+    padding: 0 1px;
+  }
+  #flash-sale > div:first-child > div:first-child {
+    width: 27px;
+    height: 27px;
+    border-radius: 8px;
+  }
+  #flash-sale > div:first-child > div:first-child svg {
+    width: 14px;
+    height: 14px;
+  }
+  #flash-sale h2 { font-size: 14px; line-height: 1.2; }
+  #flash-sale > div:first-child p { font-size: 9px; line-height: 1.2; }
+  #flash-sale > div:first-child > div:last-child {
+    padding: 4px 6px;
+    border-radius: 7px;
+    font-size: 9px;
+  }
+  #flash-sale .grid { gap: 6px; }
+  #flash-sale .mmb-product-tile { border-radius: 11px; }
+  #flash-sale .mmb-product-media { aspect-ratio: 1 / 1; }
+  #flash-sale .mmb-product-details { padding: 7px; gap: 5px; }
+  #flash-sale .mmb-product-title { min-height: 2.4em; font-size: 10px; }
+  #flash-sale .mmb-product-price > span:first-child { font-size: 12px; }
+  #flash-sale .mmb-product-actions { gap: 4px; }
+  #flash-sale .mmb-product-actions button { min-height: 32px; font-size: 9px; }
+
+  .mmb-coupon-strip {
+    padding: 3px 12px 5px !important;
+  }
+  .mmb-coupon-strip-inner {
+    padding: 7px 8px;
+    gap: 6px;
+    border-radius: 10px;
+  }
+  .mmb-coupon-strip-inner > div:first-child {
+    gap: 5px;
+    font-size: 9px;
+    line-height: 1.2;
+  }
+  .mmb-coupon-strip-inner > div:first-child svg {
+    width: 13px;
+    height: 13px;
+  }
+  .mmb-coupon-strip-inner > div:last-child { gap: 4px; }
+  .mmb-coupon-strip-inner > div:last-child > button {
+    padding: 3px 6px;
+    border-radius: 6px;
+    font-size: 8px;
+    line-height: 1.2;
+  }
+
+  #catalog {
+    padding: 7px 10px 22px !important;
+    scroll-margin-top: 64px;
+  }
+  #catalog > div:first-child { gap: 7px; }
+  #catalog > div:first-child h2 {
+    font-size: 16px;
+    line-height: 1.2;
+  }
+  #catalog > div:first-child p {
+    font-size: 9px;
+    line-height: 1.25;
+  }
+  #catalog > div:first-child > div:last-child { gap: 5px; }
+  #catalog > div:first-child > div:last-child button {
+    min-height: 30px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-size: 10px;
+  }
+  #catalog .mmb-product-card { border-radius: 11px; }
+  #catalog .mmb-product-card .mmb-product-media { aspect-ratio: 1 / 1.08; }
+  #catalog .mmb-product-card .mmb-product-details { padding: 7px; gap: 5px; }
+  #catalog .mmb-product-card .mmb-product-title { min-height: 2.4em; font-size: 10px; }
+  #catalog .mmb-product-card .mmb-product-price > span:first-child { font-size: 12px; }
+  #catalog .mmb-product-card .mmb-product-actions { gap: 4px; }
+  #catalog .mmb-product-card .mmb-product-actions button {
+    min-height: 32px;
+    border-radius: 7px;
+    font-size: 9px;
+  }
+}
