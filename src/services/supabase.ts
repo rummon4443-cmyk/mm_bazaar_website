@@ -542,6 +542,29 @@ export async function toggleChatReaction(params: { userId: string; messageId: st
   }
 }
 
+
+export async function fetchStarredChatMessageIds(chatId: string, userId: string): Promise<string[]> {
+  const rows = await request<Array<{ message_id: string }>>(
+    `/rest/v1/chat_message_stars?select=message_id&chat_id=eq.${encodeURIComponent(chatId)}&user_id=eq.${encodeURIComponent(userId)}&order=created_at.desc`
+  );
+  return (rows || []).map((row) => row.message_id).filter(Boolean);
+}
+
+export async function toggleChatMessageStar(params: { chatId: string; userId: string; messageId: string }): Promise<boolean> {
+  const query = `chat_id=eq.${encodeURIComponent(params.chatId)}&user_id=eq.${encodeURIComponent(params.userId)}&message_id=eq.${encodeURIComponent(params.messageId)}&limit=1`;
+  const existing = await request<Array<{ id: string }>>(`/rest/v1/chat_message_stars?select=id&${query}`);
+  if (existing?.[0]?.id) {
+    await request(`/rest/v1/chat_message_stars?id=eq.${encodeURIComponent(existing[0].id)}`, { method: 'DELETE', prefer: 'return=minimal' });
+    return false;
+  }
+  await request('/rest/v1/chat_message_stars', {
+    method: 'POST',
+    prefer: 'return=minimal',
+    body: { chat_id: params.chatId, user_id: params.userId, message_id: params.messageId },
+  });
+  return true;
+}
+
 export async function uploadChatAttachment(userId: string, file: File): Promise<string> {
   if (!file.size || file.size > 25 * 1024 * 1024) throw new Error('ফাইল সর্বোচ্চ ২৫ MB হতে পারবে');
   const safeName = file.name.replace(/[^A-Za-z0-9._-]/g, '_').slice(0, 100) || 'attachment';
