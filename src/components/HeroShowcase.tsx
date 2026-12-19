@@ -11,7 +11,7 @@ import {
   X,
   Zap,
 } from 'lucide-react';
-import type { Banner, Product, StoreSettings } from '../types/store';
+import type { Banner, Category, Product, StoreSettings } from '../types/store';
 import { SafeImage } from './SafeImage';
 import { formatMoney, getAvailableStock } from '../utils/format';
 import { DebouncedSearchInput } from './DebouncedSearchInput';
@@ -19,6 +19,7 @@ import { DebouncedSearchInput } from './DebouncedSearchInput';
 interface HeroShowcaseProps {
   settings: StoreSettings;
   banners: Banner[];
+  categories: Category[];
   bannersEnabled: boolean;
   totalProducts: number;
   totalCategories: number;
@@ -40,6 +41,7 @@ interface HeroShowcaseProps {
 export function HeroShowcase({
   settings,
   banners,
+  categories,
   bannersEnabled,
   totalProducts,
   totalCategories,
