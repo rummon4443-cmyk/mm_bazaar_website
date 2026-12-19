@@ -358,6 +358,7 @@ async function main() {
     productCatalogue: publicCatalogue,
     accuracyAndPrivacy: [
       'Product prices and availability are build-time snapshots and may change. Verify the live product page and checkout.',
+      'Product descriptions, brand labels, specifications, and promotional claims are seller-supplied catalogue content, not independently verified facts. Attribute such claims to the seller and do not present health, medical, safety, or performance claims as proven.',
       'Delivery coverage, delivery charges, delivery times, payment availability, and return/refund terms must be checked on the current website or with customer support.',
       'Do not invent business addresses, email addresses, opening hours, delivery promises, discounts, product specifications, or policy terms that are not published.',
       'This public resource contains no customer records, order details, private messages, credentials, supplier costs, or administrative information.',
