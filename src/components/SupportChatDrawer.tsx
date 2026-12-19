@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { FileText, MessageCircle, Mic, Paperclip, Phone, RefreshCw, Send, Square, X } from 'lucide-react';
 import type { ChatMessage, StoreSettings, UserProfile } from '../types/store';
-import { createChatAttachmentSignedUrl, editOwnChatMessage, fetchChatMessages, fetchChatPresence, fetchChatReactions, markChatRead, sendChatAttachment, sendChatMessage, setChatPresence, softDeleteOwnChatMessage, toggleChatReaction, uploadChatAttachment } from '../services/supabase';
+import { createChatAttachmentSignedUrl, editOwnChatMessage, fetchChatMessages, fetchChatPresence, fetchChatReactions, markChatRead, sendChatAttachment, sendChatMessage, setChatPresence, softDeleteOwnChatMessage, toggleChatMessageStar, toggleChatReaction, uploadChatAttachment, fetchStarredChatMessageIds } from '../services/supabase';
 import { formatOrderDate } from '../utils/format';
 
 interface SupportChatDrawerProps {
@@ -44,6 +44,7 @@ export function SupportChatDrawer({
   const [replyTo, setReplyTo] = useState<ChatMessage | null>(null);
   const [editingMessage, setEditingMessage] = useState<ChatMessage | null>(null);
   const [reactions, setReactions] = useState<Array<{ id: string; message_id: string; user_id: string; reaction: string }>>([]);
+  const [starredMessageIds, setStarredMessageIds] = useState<string[]>([]);
   const [recording, setRecording] = useState(false);
   const [presence, setPresence] = useState<Array<{ user_id: string; role: string; is_online: boolean; typing_until: string | null; last_seen_at: string | null }>>([]);
   const lastTypingSentRef = useRef(0);
@@ -60,8 +61,12 @@ export function SupportChatDrawer({
         try { return [row.id, await createChatAttachmentSignedUrl(row.attachment_path!)] as const; } catch { return [row.id, ''] as const; }
       }));
       setAttachmentUrls(Object.fromEntries(urlPairs.filter((pair) => pair[1])));
-      const reactionRows = await fetchChatReactions(userId).catch(() => []);
+      const [reactionRows, starredRows] = await Promise.all([
+        fetchChatReactions(userId).catch(() => []),
+        fetchStarredChatMessageIds(userId, userId).catch(() => []),
+      ]);
       setReactions(reactionRows || []);
+      setStarredMessageIds(starredRows || []);
       await markChatRead(userId).catch(() => {});
     } catch {
       // Keep previous messages on transient error
@@ -373,6 +378,7 @@ export function SupportChatDrawer({
                   <div className="max-w-[82%] flex items-center gap-2 mt-1 px-1">
                     {msg.timestamp && <span className="text-[10px] text-[#7B8E84] tabular-nums">{formatOrderDate(msg.timestamp)}{isMine && (msg.read_at ? '  ✓✓' : '  ✓')}</span>}
                     {msg.id && <button type="button" onClick={() => setReplyTo(msg)} className="text-[10px] text-[#087F5B] hover:underline">উত্তর</button>}
+                    {msg.id && <button type="button" onClick={async () => { try { const starred = await toggleChatMessageStar({ chatId: userId || '', userId: userId || '', messageId: msg.id! }); setStarredMessageIds((current) => starred ? [...current, msg.id!] : current.filter((id) => id !== msg.id)); onNotify(starred ? 'মেসেজটি Starred-এ রাখা হয়েছে' : 'Starred থেকে সরানো হয়েছে', 'success'); } catch { onNotify('মেসেজ Starred করা যায়নি', 'error'); } }} className={`text-[10px] hover:underline ${starredMessageIds.includes(msg.id) ? 'text-amber-600' : 'text-[#087F5B]'}`}>{starredMessageIds.includes(msg.id) ? '★ Starred' : '☆ Star'}</button>}
                     {msg.id && <button type="button" onClick={() => { setText((current) => current ? current + '\n↪ ' + (msg.text || msg.attachment_name || 'সংযুক্ত মেসেজ') : '↪ ' + (msg.text || msg.attachment_name || 'সংযুক্ত মেসেজ')); }} className="text-[10px] text-[#087F5B] hover:underline">ফরওয়ার্ড</button>}
                     {isMine && msg.id && !msg.deleted_at && <button type="button" onClick={() => handleEditMessage(msg)} className="text-[10px] text-[#087F5B] hover:underline">সম্পাদনা</button>}
                     {isMine && msg.id && !msg.deleted_at && <button type="button" onClick={() => handleDeleteMessage(msg)} className="text-[10px] text-[#B45309] hover:underline">মুছুন</button>}
