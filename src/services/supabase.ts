@@ -204,7 +204,7 @@ export async function fetchStoreData(): Promise<{
   const [settingsRows, categories, banners, products] = await Promise.all([
     request<Array<{ id: string; data: Record<string, unknown> }>>('/rest/v1/settings?select=*'),
     request<Category[]>('/rest/v1/categories?select=*&order=sort_order.asc'),
-    request<Banner[]>('/rest/v1/banners?select=*&order=sort_order.asc'),
+    request<Banner[]>('/rest/v1/banners?select=*&order=sort_order.asc&limit=100'),
     fetchProductPage(0, INITIAL_PRODUCT_PAGE_SIZE),
   ]);
 
