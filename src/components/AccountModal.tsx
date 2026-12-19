@@ -38,6 +38,7 @@ import { PWAInstallButton } from './PWAInstallButton';
 
 interface AccountModalProps {
   open: boolean;
+  pageMode?: boolean;
   userId: string | null;
   email: string | null;
   profile: UserProfile | null;
@@ -58,6 +59,7 @@ interface AccountModalProps {
 
 export function AccountModal({
   open,
+  pageMode = false,
   userId,
   email,
   profile,
@@ -201,7 +203,7 @@ export function AccountModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4">
       <div className="fixed inset-0 bg-black/55 backdrop-blur-xs" onClick={onClose} />
 
-      <div className="relative w-full max-w-lg h-[100dvh] sm:h-auto sm:max-h-[90vh] bg-[#FAFAF8] dark:bg-[#0B1914] sm:rounded-2xl border border-[#E2E8E4] dark:border-[#234136] shadow-2xl overflow-y-auto flex flex-col">
+      <div className={pageMode ? "relative w-full max-w-5xl min-h-[calc(100dvh-180px)] bg-[#FAFAF8] dark:bg-[#0B1914] border-x border-[#E2E8E4] dark:border-[#234136] shadow-sm overflow-y-auto flex flex-col" : "relative w-full max-w-lg h-[100dvh] sm:h-auto sm:max-h-[90vh] bg-[#FAFAF8] dark:bg-[#0B1914] sm:rounded-2xl border border-[#E2E8E4] dark:border-[#234136] shadow-2xl overflow-y-auto flex flex-col"}>
         {/* Sticky Top Header */}
         <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-3.5 border-b border-[#E2E8E4] dark:border-[#234136] bg-white/95 dark:bg-[#0F211B]/95 backdrop-blur-md">
           <h2 className="font-display text-lg font-semibold text-[#062F25] dark:text-[#F0F8F3]">
