@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { FileText, MessageCircle, Mic, Paperclip, Phone, RefreshCw, Send, Square, X } from 'lucide-react';
 import type { ChatMessage, StoreSettings, UserProfile } from '../types/store';
-import { createChatAttachmentSignedUrl, fetchChatMessages, fetchChatPresence, fetchChatReactions, markChatRead, sendChatAttachment, sendChatMessage, setChatPresence, toggleChatReaction, uploadChatAttachment } from '../services/supabase';
+import { createChatAttachmentSignedUrl, editOwnChatMessage, fetchChatMessages, fetchChatPresence, fetchChatReactions, markChatRead, sendChatAttachment, sendChatMessage, setChatPresence, softDeleteOwnChatMessage, toggleChatReaction, uploadChatAttachment } from '../services/supabase';
 import { formatOrderDate } from '../utils/format';
 
 interface SupportChatDrawerProps {
@@ -41,6 +41,7 @@ export function SupportChatDrawer({
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [uploading, setUploading] = useState(false);
   const [replyTo, setReplyTo] = useState<ChatMessage | null>(null);
+  const [editingMessage, setEditingMessage] = useState<ChatMessage | null>(null);
   const [reactions, setReactions] = useState<Array<{ id: string; message_id: string; user_id: string; reaction: string }>>([]);
   const [recording, setRecording] = useState(false);
   const [presence, setPresence] = useState<Array<{ user_id: string; role: string; is_online: boolean; typing_until: string | null; last_seen_at: string | null }>>([]);
@@ -191,6 +192,29 @@ export function SupportChatDrawer({
       setRecording(true);
     } catch {
       onNotify('মাইক্রোফোন ব্যবহারের অনুমতি দিন', 'error');
+    }
+  };
+
+  const handleEditMessage = async (message: ChatMessage) => {
+    const next = window.prompt('মেসেজ সম্পাদনা করুন', message.text || '');
+    if (next === null || !next.trim()) return;
+    try {
+      await editOwnChatMessage(userId!, message.id, next.trim());
+      await loadMessages();
+      onNotify('মেসেজ সম্পাদনা হয়েছে', 'success');
+    } catch (error) {
+      onNotify(error instanceof Error ? error.message : 'সম্পাদনা করা যায়নি', 'error');
+    }
+  };
+
+  const handleDeleteMessage = async (message: ChatMessage) => {
+    if (!window.confirm('এই মেসেজটি মুছে ফেলবেন?')) return;
+    try {
+      await softDeleteOwnChatMessage(userId!, message.id);
+      await loadMessages();
+      onNotify('মেসেজ মুছে ফেলা হয়েছে', 'success');
+    } catch (error) {
+      onNotify(error instanceof Error ? error.message : 'মুছতে পারেনি', 'error');
     }
   };
 
@@ -346,12 +370,15 @@ export function SupportChatDrawer({
                         : 'bg-[#F3F7F5] dark:bg-[#173229] text-[#142B22] dark:text-[#F0F8F3] border border-[#E2E8E4] dark:border-[#234136]'
                     }`}
                   >
-                    <p>{msg.text}</p>
+                    <p>{msg.deleted_at ? 'এই মেসেজটি মুছে ফেলা হয়েছে' : msg.text}</p>
                   </div>
                   )}
                   <div className="max-w-[82%] flex items-center gap-2 mt-1 px-1">
                     {msg.timestamp && <span className="text-[10px] text-[#7B8E84] tabular-nums">{formatOrderDate(msg.timestamp)}{isMine && (msg.read_at ? '  ✓✓' : '  ✓')}</span>}
                     {msg.id && <button type="button" onClick={() => setReplyTo(msg)} className="text-[10px] text-[#087F5B] hover:underline">উত্তর</button>}
+                    {msg.id && <button type="button" onClick={() => { setText((current) => current ? current + '\n↪ ' + (msg.text || msg.attachment_name || 'সংযুক্ত মেসেজ') : '↪ ' + (msg.text || msg.attachment_name || 'সংযুক্ত মেসেজ')); }} className="text-[10px] text-[#087F5B] hover:underline">ফরওয়ার্ড</button>}
+                    {isMine && msg.id && !msg.deleted_at && <button type="button" onClick={() => handleEditMessage(msg)} className="text-[10px] text-[#087F5B] hover:underline">সম্পাদনা</button>}
+                    {isMine && msg.id && !msg.deleted_at && <button type="button" onClick={() => handleDeleteMessage(msg)} className="text-[10px] text-[#B45309] hover:underline">মুছুন</button>}
                     {msg.id && <button type="button" onClick={async () => { try { await toggleChatReaction({ userId: userId || '', messageId: msg.id!, reaction: '❤️' }); await loadMessages(); } catch { onNotify('রিঅ্যাকশন দেওয়া যায়নি', 'error'); } }} className="text-[10px] text-[#087F5B] hover:underline">❤️ {reactions.filter((r) => r.message_id === msg.id && r.reaction === '❤️').length || ''}</button>}
                   </div>
                 </div>
