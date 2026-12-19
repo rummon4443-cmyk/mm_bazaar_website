@@ -162,22 +162,45 @@ export function SupportChatDrawer({
       recorderRef.current.stop();
       return;
     }
+    let stream: MediaStream | null = null;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+        throw new Error('এই ব্রাউজারে ভয়েস রেকর্ডিং সমর্থিত নয়');
+      }
+      stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
       recordingStreamRef.current = stream;
-      const mimeType = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'].find((type) => MediaRecorder.isTypeSupported(type));
+
+      // Prefer AAC/MP4 where supported for better compatibility with Android players.
+      // Chromium browsers that do not support MP4 fall back to Opus/WebM.
+      const mimeType = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find((type) => MediaRecorder.isTypeSupported(type));
       const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
       const chunks: BlobPart[] = [];
-      recorder.ondataavailable = (event) => { if (event.data.size) chunks.push(event.data); };
-      recorder.onstop = async () => {
-        stream.getTracks().forEach((track) => track.stop());
+      recorder.ondataavailable = (event) => {
+        if (event.data && event.data.size > 0) chunks.push(event.data);
+      };
+      recorder.onerror = () => {
+        stream?.getTracks().forEach((track) => track.stop());
         recordingStreamRef.current = null;
         recorderRef.current = null;
         setRecording(false);
-        if (!chunks.length) return;
-        const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
-        const extension = blob.type.includes('mp4') ? 'm4a' : 'webm';
-        const file = new File([blob], 'voice-note.' + extension, { type: blob.type });
+        onNotify('ভয়েস রেকর্ডিংয়ে সমস্যা হয়েছে। আবার চেষ্টা করুন।', 'error');
+      };
+      recorder.onstop = async () => {
+        stream?.getTracks().forEach((track) => track.stop());
+        recordingStreamRef.current = null;
+        recorderRef.current = null;
+        setRecording(false);
+
+        const blobType = recorder.mimeType || chunks.find((part) => part instanceof Blob && part.type)?.type || 'audio/webm';
+        const blob = new Blob(chunks, { type: blobType });
+        if (!blob.size) {
+          onNotify('রেকর্ডিংয়ে কোনো অডিও পাওয়া যায়নি। আবার রেকর্ড করুন।', 'error');
+          return;
+        }
+
+        const isMp4 = blob.type.toLowerCase().includes('mp4');
+        const extension = isMp4 ? 'm4a' : blob.type.toLowerCase().includes('ogg') ? 'ogg' : 'webm';
+        const file = new File([blob], 'voice-note.' + extension, { type: blob.type || (isMp4 ? 'audio/mp4' : 'audio/webm') });
         setUploading(true);
         try {
           const path = await uploadChatAttachment(userId, file);
@@ -190,6 +213,7 @@ export function SupportChatDrawer({
             path,
           });
           await loadMessages();
+          onNotify('ভয়েস মেসেজ পাঠানো হয়েছে', 'success');
         } catch (err) {
           onNotify(err instanceof Error ? err.message : 'ভয়েস মেসেজ পাঠানো যায়নি', 'error');
         } finally {
@@ -197,10 +221,14 @@ export function SupportChatDrawer({
         }
       };
       recorderRef.current = recorder;
-      recorder.start();
+      recorder.start(250);
       setRecording(true);
-    } catch {
-      onNotify('মাইক্রোফোন ব্যবহারের অনুমতি দিন', 'error');
+    } catch (error) {
+      stream?.getTracks().forEach((track) => track.stop());
+      recordingStreamRef.current = null;
+      recorderRef.current = null;
+      setRecording(false);
+      onNotify(error instanceof Error ? error.message : 'মাইক্রোফোন ব্যবহারের অনুমতি দিন', 'error');
     }
   };
 
@@ -332,7 +360,22 @@ export function SupportChatDrawer({
                       ) : msg.message_type === 'video' && attachmentUrls[msg.id] ? (
                         <video src={attachmentUrls[msg.id]} controls playsInline preload="metadata" className="max-h-64 max-w-full" />
                       ) : msg.message_type === 'audio' || msg.message_type === 'voice' ? (
-                        attachmentUrls[msg.id] ? <audio src={attachmentUrls[msg.id]} controls preload="metadata" className="max-w-[250px] p-2" /> : <span className="block px-4 py-3 text-sm">অডিও লোড হচ্ছে…</span>
+                        attachmentUrls[msg.id] ? (
+                          <div className="min-w-[250px] max-w-[min(82vw,320px)] px-3 py-2.5">
+                            <div className="mb-1.5 flex items-center gap-2 text-xs text-white/90">
+                              <Mic className="h-3.5 w-3.5 shrink-0" />
+                              <span>{msg.message_type === 'voice' ? 'ভয়েস মেসেজ' : 'অডিও'}</span>
+                            </div>
+                            <audio
+                              src={attachmentUrls[msg.id]}
+                              controls
+                              playsInline
+                              preload="metadata"
+                              className="block w-full max-w-full"
+                              onError={() => onNotify('অডিওটি এই ব্রাউজারে চালানো যাচ্ছে না। ফাইলটি আবার পাঠিয়ে দেখুন।', 'error')}
+                            />
+                          </div>
+                        ) : <span className="block px-4 py-3 text-sm">অডিও লোড হচ্ছে…</span>
                       ) : (
                         <a href={attachmentUrls[msg.id] || '#'} target="_blank" rel="noreferrer" className="flex items-center gap-2 px-4 py-3 text-sm">
                           <FileText className="w-5 h-5 shrink-0" />
