@@ -54,7 +54,12 @@ const robots = read('robots.txt');
 assert(robots.includes('Allow: /'), 'robots.txt does not allow crawling');
 assert(robots.includes(SITE + '/sitemap.xml'), 'robots.txt does not declare the sitemap');
 
-const profile = JSON.parse(read('business-profile.json'));\nassert(profile.entity && profile.entity.name === 'MM BAZAAR', 'Canonical business profile identity is missing');\nassert(profile.officialContact && profile.officialContact.whatsapp === 'https://wa.me/8801617659717', 'Canonical WhatsApp contact is missing');\nassert(read('faq.html').includes('FAQPage'), 'FAQ page is missing FAQ structured data');\nassert(read('trust.html').includes('Trust Center'), 'Trust Center page is missing');\n\nconst llms = read('llms.txt');
+const profile = JSON.parse(read('business-profile.json'));\nassert(profile.entity && profile.entity.name === 'MM BAZAAR', 'Canonical business profile identity is missing');\nassert(profile.officialContact && profile.officialContact.whatsapp === 'https://wa.me/8801617659717', 'Canonical WhatsApp contact is missing');
+assert(aiInfo.name === profile.entity.name, 'AI profile name differs from canonical business profile');
+assert(aiInfo.telephone === profile.officialContact.hotline, 'AI profile hotline differs from canonical business profile');
+assert(aiInfo.contactPoint && aiInfo.contactPoint.url === profile.officialContact.whatsapp, 'AI profile WhatsApp differs from canonical business profile');
+assert(JSON.stringify(aiInfo.paymentAccepted) === JSON.stringify(profile.commerce.paymentMethods), 'AI payment methods differ from canonical business profile');
+for (const officialUrl of Object.values(profile.officialSocial)) assert(aiInfo.sameAs.includes(officialUrl), 'AI profile is missing official social URL: ' + officialUrl);\nassert(read('faq.html').includes('FAQPage'), 'FAQ page is missing FAQ structured data');\nassert(read('trust.html').includes('Trust Center'), 'Trust Center page is missing');\n\nconst llms = read('llms.txt');
 assert(llms.includes('seller-supplied catalogue content'), 'llms.txt is missing seller-claim accuracy guidance');
 assert(llms.includes('Do not expose customer account data'), 'llms.txt is missing privacy guidance');\nassert(llms.includes('business-profile.json'), 'llms.txt is missing canonical business profile');
 
