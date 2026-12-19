@@ -15,7 +15,6 @@ import type { Banner, Product, StoreSettings } from '../types/store';
 import { SafeImage } from './SafeImage';
 import { formatMoney, getAvailableStock } from '../utils/format';
 import { DebouncedSearchInput } from './DebouncedSearchInput';
-import heroFlagshipImage from '../assets/images/mm_hero_flagship_1796283502509.webp';
 
 interface HeroShowcaseProps {
   settings: StoreSettings;
@@ -37,8 +36,6 @@ interface HeroShowcaseProps {
   onTrackOrder: () => void;
   onSelectProduct?: (product: Product) => void;
 }
-
-const HERO_GENERATED_IMAGE = heroFlagshipImage;
 
 export function HeroShowcase({
   settings,
@@ -77,11 +74,56 @@ export function HeroShowcase({
 
   const safeIdx = hasLiveBanners ? activeBannerIdx % activeBanners.length : 0;
   const currentBanner = hasLiveBanners ? activeBanners[safeIdx] : null;
-  const displayImage = bannerImageFailed ? HERO_GENERATED_IMAGE : currentBanner?.image_url?.trim() || HERO_GENERATED_IMAGE;
+
+  // Match the Android app's banner image resolver: admin-uploaded URLs win;
+  // seeded mmbazaar-banner:// entries use category-matched catalogue photos.
+  const resolveBannerImage = (banner: Banner | null): string => {
+    if (!banner) return '';
+    const rawImage = banner.image_url?.trim() || '';
+    if (!rawImage.startsWith('mmbazaar-banner://')) return rawImage;
+
+    const order = Number(banner.sort_order || safeIdx + 1);
+    const preferredCategories: Record<number, string[]> = {
+      1: ['man fashion', 'women fashion', 'mobile'],
+      2: ['bags', 'women fashion', 'shoes'],
+      3: ['mobile', 'electronics', 'watches'],
+      4: ['women fashion', 'man fashion'],
+      5: ['man fashion', 'shoes'],
+      6: ['personal care', 'beauty', 'jewelry'],
+      7: ['man fashion', 'shoes', 'watches'],
+      8: ['home', 'kitchen', 'women fashion'],
+      9: ['mobile', 'electronics'],
+      10: ['kitchen', 'home appliances', 'home & living'],
+      11: ['sports', 'bags', 'mobile'],
+      12: ['jewelry', 'watches', 'beauty'],
+      13: ['man fashion', 'shoes'],
+      14: ['women fashion', 'bags'],
+      15: ['kitchen', 'home appliances', 'electronics'],
+      16: ['baby fashion', 'books', 'home'],
+      17: ['baby fashion', 'bags', 'women fashion'],
+      18: ['watches', 'jewelry', 'man fashion'],
+      19: ['mobile', 'women fashion', 'man fashion'],
+    };
+    const safeProducts = products.filter((product) => {
+      const title = product.title?.toLocaleLowerCase() || '';
+      return Boolean(product.image_url?.trim().startsWith('http')) &&
+        !title.includes('penis') && !title.includes('adult') && !title.includes('sex');
+    });
+    const preferred = safeProducts.filter((product) => {
+      const categoryName = categories.find((category) => category.id === product.category_id)?.name?.toLocaleLowerCase() || '';
+      return (preferredCategories[order] || ['bags', 'mobile', 'electronics'])
+        .some((category) => categoryName.includes(category));
+    });
+    const choices = preferred.length ? preferred : safeProducts;
+    if (!choices.length) return '';
+    return choices[Math.max(0, order - 1) % choices.length].image_url?.trim() || '';
+  };
+
+  const displayImage = bannerImageFailed ? '' : resolveBannerImage(currentBanner);
 
   useEffect(() => {
     setBannerImageFailed(false);
-  }, [currentBanner?.id, currentBanner?.image_url]);
+  }, [currentBanner?.id, currentBanner?.image_url, products.length]);
 
   const adminOffers = [
     {
@@ -267,13 +309,13 @@ export function HeroShowcase({
           >
             <SafeImage
               src={displayImage}
-              alt={currentBanner?.title || 'MM BAZAAR ফ্ল্যাগশিপ কালেকশন'}
+              alt={currentBanner?.title || 'MM BAZAAR ক্যাম্পেইন ব্যানার'}
               loading="eager"
               fetchPriority="high"
               onError={() => {
                 if (currentBanner?.image_url?.trim()) setBannerImageFailed(true);
               }}
-              className="w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-[1.01]"
+              className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.01]"
             />
           </button>
 
