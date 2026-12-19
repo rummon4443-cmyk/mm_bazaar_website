@@ -1331,8 +1331,8 @@ export default function App() {
 
         {/* Live Active Coupon Banner Strip (if active coupons exist in Supabase) */}
         {categoryFilter === 'all' && activeCoupons.length > 0 && (
-          <section className="max-w-[1440px] mx-auto px-2 sm:px-4 lg:px-6 pt-2 pb-1">
-            <div className="rounded-xl border border-[#E5E7EB] dark:border-[#374151] bg-[#F3F4F6] dark:bg-[#122820] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+          <section className="mmb-coupon-strip max-w-[1440px] mx-auto px-2 sm:px-4 lg:px-6 pt-2 pb-1">
+            <div className="mmb-coupon-strip-inner rounded-xl border border-[#E5E7EB] dark:border-[#374151] bg-[#F3F4F6] dark:bg-[#122820] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
               <div className="flex items-center gap-2 text-xs font-semibold text-[#1F2937] dark:text-[#CBD5E1]">
                 <Tag className="w-4 h-4 shrink-0" />
                 <span>সক্রিয় কুপন কোড (ট্যাপ করে কপি করুন):</span>
