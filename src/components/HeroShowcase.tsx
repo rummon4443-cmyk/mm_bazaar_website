@@ -61,6 +61,7 @@ export function HeroShowcase({
   onSelectProduct,
 }: HeroShowcaseProps) {
   const [activeBannerIdx, setActiveBannerIdx] = useState(0);
+  const [bannerImageFailed, setBannerImageFailed] = useState(false);
   const deferredSearchQuery = useDeferredValue(searchQuery);
 
   const activeBanners = bannersEnabled && banners.length > 0 ? banners : [];
@@ -76,7 +77,11 @@ export function HeroShowcase({
 
   const safeIdx = hasLiveBanners ? activeBannerIdx % activeBanners.length : 0;
   const currentBanner = hasLiveBanners ? activeBanners[safeIdx] : null;
-  const displayImage = currentBanner?.image_url?.trim() || HERO_GENERATED_IMAGE;
+  const displayImage = bannerImageFailed ? HERO_GENERATED_IMAGE : currentBanner?.image_url?.trim() || HERO_GENERATED_IMAGE;
+
+  useEffect(() => {
+    setBannerImageFailed(false);
+  }, [currentBanner?.id, currentBanner?.image_url]);
 
   const adminOffers = [
     {
@@ -265,6 +270,9 @@ export function HeroShowcase({
               alt={currentBanner?.title || 'MM BAZAAR ফ্ল্যাগশিপ কালেকশন'}
               loading="eager"
               fetchPriority="high"
+              onError={() => {
+                if (currentBanner?.image_url?.trim()) setBannerImageFailed(true);
+              }}
               className="w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-[1.01]"
             />
           </button>
