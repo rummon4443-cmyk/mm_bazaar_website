@@ -808,3 +808,83 @@ body {
   #catalog .mmb-product-tile .mmb-product-actions { gap: 6px; }
   #catalog .mmb-product-tile .mmb-product-actions button { min-height: 40px; font-size: 11px; }
 }
+
+
+/* Compact mobile search panel: keep the first screen focused on products below. */
+@media (max-width: 639px) {
+  .mmb-marketplace-hero > .flex.flex-col > .mmb-hero-copy {
+    min-height: 0 !important;
+    padding: 10px 12px !important;
+    border-radius: 14px;
+    box-shadow: 0 5px 16px rgba(7, 61, 44, .12);
+  }
+  .mmb-marketplace-hero .mmb-hero-copy > div:first-child > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 5px;
+  }
+  .mmb-marketplace-hero .mmb-hero-title {
+    max-width: none;
+    font-size: 17px !important;
+    line-height: 1.22;
+    letter-spacing: -.02em;
+  }
+  .mmb-marketplace-hero .mmb-hero-copy > div:first-child > p {
+    max-width: none;
+    font-size: 10px !important;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .mmb-marketplace-hero .mmb-hero-search > div:first-child,
+  .mmb-marketplace-hero .mmb-hero-search input,
+  .mmb-marketplace-hero .mmb-hero-search > button[type="submit"] {
+    min-height: 36px !important;
+    height: 36px;
+    border-radius: 9px;
+  }
+  .mmb-marketplace-hero .mmb-hero-search input {
+    font-size: 12px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  .mmb-marketplace-hero .mmb-hero-search > button[type="submit"] {
+    padding-inline: 11px;
+    font-size: 11px;
+  }
+  .mmb-marketplace-hero .mmb-hero-tags {
+    gap: 4px;
+    padding-bottom: 0;
+    font-size: 10px;
+  }
+  .mmb-marketplace-hero .mmb-hero-tags > button {
+    padding: 3px 7px;
+    font-size: 10px;
+    line-height: 1.2;
+  }
+  .mmb-marketplace-hero .mmb-hero-actions {
+    gap: 6px;
+  }
+  .mmb-marketplace-hero .mmb-hero-actions > button {
+    min-height: 30px !important;
+    padding: 5px 9px;
+    border-radius: 8px;
+    font-size: 10px;
+    line-height: 1.2;
+  }
+  .mmb-marketplace-hero .mmb-hero-actions > button svg {
+    width: 13px;
+    height: 13px;
+  }
+  .mmb-marketplace-hero .mmb-hero-stats {
+    margin-top: 6px;
+    padding-top: 6px;
+    gap: 4px 10px;
+    font-size: 9px;
+    line-height: 1.2;
+  }
+  .mmb-marketplace-hero .mmb-hero-stats svg {
+    width: 12px;
+    height: 12px;
+  }
+}
