@@ -399,6 +399,35 @@ export default function App() {
     });
   }, [activeProduct?.id, categoryFilter]);
 
+  const openAccount = useCallback(() => {
+    if (accountOpen) return;
+    window.history.pushState(
+      { ...(window.history.state || {}), mmbAccountModal: true },
+      '',
+      window.location.href
+    );
+    setAccountOpen(true);
+  }, [accountOpen]);
+
+  const closeAccount = useCallback(() => {
+    if (window.history.state?.mmbAccountModal === true) {
+      window.history.back();
+    } else {
+      setAccountOpen(false);
+    }
+  }, []);
+
+  // Browser/Android Back should close the profile overlay before leaving the website.
+  useEffect(() => {
+    const handleAccountPopState = () => {
+      if (window.history.state?.mmbAccountModal !== true) {
+        setAccountOpen(false);
+      }
+    };
+    window.addEventListener('popstate', handleAccountPopState);
+    return () => window.removeEventListener('popstate', handleAccountPopState);
+  }, []);
+
   // Open product with a shareable, crawlable product URL.
   const openProduct = useCallback((product: Product) => {
     const currentPath = window.location.pathname;
@@ -1087,7 +1116,7 @@ export default function App() {
           setOrdersOpen(true);
         }}
         onOpenSupport={() => setSupportOpen(true)}
-        onOpenAccount={() => setAccountOpen(true)}
+        onOpenAccount={openAccount}
         onOpenCart={() => {
           setCartInitialStep('cart');
           setCartOpen(true);
@@ -1831,7 +1860,7 @@ export default function App() {
           setCartOpen(true);
         }}
         onWishlist={() => setWishlistOpen(true)}
-        onProfile={() => setAccountOpen(true)}
+        onProfile={openAccount}
       />
 
       {/* Drawers & Modals: load non-critical UI only when opened */}
@@ -1946,7 +1975,7 @@ export default function App() {
         showWishlist={toggles.f_s_wishlist}
         darkMode={darkMode}
         onToggleDarkMode={() => setDarkMode((d) => !d)}
-        onClose={() => setAccountOpen(false)}
+        onClose={closeAccount}
         onAuthChanged={refreshProfile}
         onOpenOrders={() => {
           setOrdersTab('orders');
@@ -1987,7 +2016,7 @@ export default function App() {
           setSupportOpen(false);
           refreshUnreadChat(authUser.userId);
         }}
-        onRequireAuth={() => setAccountOpen(true)}
+        onRequireAuth={openAccount}
         onNotify={notify}
       />}
       </Suspense>
