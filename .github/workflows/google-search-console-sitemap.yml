@@ -1,11 +1,13 @@
 name: Submit sitemap to Google Search Console
 
 on:
-  push:
+  workflow_run:
+    workflows:
+      - Deploy to Firebase Hosting
+    types:
+      - completed
     branches:
       - main
-    paths:
-      - "public/sitemap.xml"
   workflow_dispatch:
 
 permissions:
@@ -17,27 +19,69 @@ concurrency:
 
 jobs:
   submit:
-    name: Submit published sitemap through Search Console API
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    name: Submit the deployed sitemap through Search Console API
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout latest main
         uses: actions/checkout@v4
+        with:
+          ref: main
 
-      - name: Wait until the matching sitemap is live on Firebase Hosting
+      - name: Validate the live deployed sitemap
         shell: bash
         run: |
           set -euo pipefail
-          for attempt in {1..20}; do
-            if curl --fail --silent --show-error https://mm-bazaar.web.app/sitemap.xml -o /tmp/live-sitemap.xml \
-              && cmp -s public/sitemap.xml /tmp/live-sitemap.xml; then
-              echo "Published sitemap matches this commit."
-              exit 0
+          SITEMAP_URL="https://mm-bazaar.web.app/sitemap.xml"
+          for attempt in {1..10}; do
+            if curl --fail --silent --show-error --retry 2 --retry-delay 3 "$SITEMAP_URL" -o /tmp/live-sitemap.xml; then
+              break
             fi
-            echo "Sitemap is not live yet (attempt $attempt/20); waiting 15 seconds."
-            sleep 15
+            echo "Live sitemap is not available yet (attempt $attempt/10)."
+            sleep 10
           done
-          echo "::error::The live sitemap did not match the committed sitemap. Refusing to submit a stale sitemap."
-          exit 1
+          test -s /tmp/live-sitemap.xml || { echo "::error::Live sitemap could not be downloaded."; exit 1; }
+
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from urllib.parse import urlparse
+
+          path = "/tmp/live-sitemap.xml"
+          try:
+              root = ET.parse(path).getroot()
+          except ET.ParseError as exc:
+              raise SystemExit(f"Invalid sitemap XML: {exc}")
+
+          namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          if root.tag != "{http://www.sitemaps.org/schemas/sitemap/0.9}urlset":
+              raise SystemExit("Expected a standard XML sitemap urlset.")
+
+          urls = [node.text.strip() for node in root.findall("sm:url/sm:loc", namespace) if node.text and node.text.strip()]
+          if len(urls) < 8:
+              raise SystemExit(f"Sitemap has too few URLs ({len(urls)}); refusing submission.")
+          if len(urls) != len(set(urls)):
+              raise SystemExit("Sitemap contains duplicate URLs; refusing submission.")
+
+          required = {
+              "https://mm-bazaar.web.app/",
+              "https://mm-bazaar.web.app/about.html",
+              "https://mm-bazaar.web.app/faq.html",
+              "https://mm-bazaar.web.app/policies.html",
+              "https://mm-bazaar.web.app/trust.html",
+              "https://mm-bazaar.web.app/business-profile.json",
+              "https://mm-bazaar.web.app/llms.txt",
+              "https://mm-bazaar.web.app/ai-info.json",
+          }
+          missing = sorted(required - set(urls))
+          if missing:
+              raise SystemExit("Sitemap is missing required official URLs: " + ", ".join(missing))
+
+          invalid = [url for url in urls if urlparse(url).scheme != "https" or urlparse(url).netloc != "mm-bazaar.web.app"]
+          if invalid:
+              raise SystemExit("Sitemap contains URLs outside the official HTTPS domain: " + ", ".join(invalid[:10]))
+
+          print(f"Live sitemap validated: {len(urls)} unique official URLs.")
+          PY
 
       - name: Authenticate with the existing Firebase service account
         id: auth
@@ -64,11 +108,14 @@ jobs:
             --header "Accept: application/json" \
             "https://www.googleapis.com/webmasters/v3/sites/${SITE_ENCODED}/sitemaps/${SITEMAP_ENCODED}")"
 
-          if [ "$HTTP_STATUS" != "200" ]; then
-            echo "::error::Google Search Console API returned HTTP $HTTP_STATUS."
-            cat /tmp/gsc-response.txt
-            exit 1
-          fi
-
-          echo "Google Search Console accepted sitemap submission: $SITEMAP_URL"
-          echo "This confirms submission only, not indexing."
+          case "$HTTP_STATUS" in
+            2??)
+              echo "Google Search Console accepted sitemap submission: $SITEMAP_URL (HTTP $HTTP_STATUS)"
+              echo "This confirms submission only, not indexing."
+              ;;
+            *)
+              echo "::error::Google Search Console API returned HTTP $HTTP_STATUS."
+              cat /tmp/gsc-response.txt
+              exit 1
+              ;;
+          esac
