@@ -175,14 +175,13 @@ async function main() {
   var homeSchema = {
     '@context': 'https://schema.org', '@type': 'OnlineStore', '@id': SITE + '/#organization', name: 'MM BAZAAR',
     logo: SITE + '/assets/aistudio/ic_mm_logo_b78c54ca.webp',
-    sameAs: [
-      'https://www.facebook.com/profile.php?id=61596001466743',
-      'https://www.youtube.com/@mm-bazaar',
-      'https://www.tiktok.com/@mmbazaar2026',
-      'https://share.google/5HJY8f60n2tOjSrXX',
-    ],
     alternateName: ["MM Bazar", "MMBazaar", "MM-Bazaar", "MM-Bazar", "এমএম বাজার", "এম এম বাজার"], url: SITE + '/',
-    description: 'MM BAZAAR বাংলাদেশের একটি অনলাইন শপ।', currenciesAccepted: 'BDT',\n    telephone: '+8801617659717',\n    contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', telephone: '+8801617659717', url: 'https://wa.me/8801617659717', availableLanguage: ['Bengali', 'English'] },\n    paymentAccepted: ['Cash on Delivery', 'bKash', 'Nagad'],\n    areaServed: { '@type': 'Country', name: 'Bangladesh' },\n    sameAs: ['https://www.facebook.com/profile.php?id=61596001466743', 'https://www.tiktok.com/@mmbazaar2026', 'https://www.youtube.com/@mm-bazaar', 'https://share.google/5HJY8f60n2tOjSrXX'],
+    description: 'MM BAZAAR বাংলাদেশের একটি অনলাইন শপ।', currenciesAccepted: 'BDT',
+    telephone: '+8801617659717',
+    contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', telephone: '+8801617659717', url: 'https://wa.me/8801617659717', availableLanguage: ['Bengali', 'English'] },
+    paymentAccepted: ['Cash on Delivery', 'bKash', 'Nagad'],
+    areaServed: { '@type': 'Country', name: 'Bangladesh' },
+    sameAs: ['https://www.facebook.com/profile.php?id=61596001466743', 'https://www.tiktok.com/@mmbazaar2026', 'https://www.youtube.com/@mm-bazaar', 'https://share.google/5HJY8f60n2tOjSrXX'],
   };
   fs.writeFileSync(indexPath, makePage(base, {
     title: 'MM BAZAAR | বাংলাদেশের অনলাইন শপ',
