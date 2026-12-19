@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0",
+  "entity": {
+    "name": "MM BAZAAR",
+    "alternateNames": [
+      "এমএম বাজার",
+      "এম এম বাজার",
+      "MM Bazar",
+      "MMBazaar",
+      "MM-Bazaar",
+      "MM-Bazar"
+    ],
+    "website": "https://mm-bazaar.web.app/",
+    "type": "OnlineStore",
+    "country": "Bangladesh",
+    "currency": "BDT",
+    "languages": [
+      "bn-BD",
+      "en"
+    ]
+  },
+  "officialContact": {
+    "hotline": "+8801617659717",
+    "phoneUrl": "tel:+8801617659717",
+    "whatsapp": "https://wa.me/8801617659717"
+  },
+  "officialSocial": {
+    "facebook": "https://www.facebook.com/profile.php?id=61596001466743",
+    "tiktok": "https://www.tiktok.com/@mmbazaar2026",
+    "youtube": "https://www.youtube.com/@mm-bazaar",
+    "googleBusiness": "https://share.google/5HJY8f60n2tOjSrXX"
+  },
+  "commerce": {
+    "paymentMethods": [
+      "Cash on Delivery (COD)",
+      "bKash",
+      "Nagad"
+    ],
+    "deliveryCoverage": "Dhaka and other areas across Bangladesh",
+    "deliveryCharge": "Order/address-dependent; confirm at checkout",
+    "deliveryTime": "Confirm at checkout or with official customer support",
+    "returnsAndExchanges": "Conditional; contact customer support and obtain approval/instructions before sending an item back",
+    "refunds": "Eligibility and method depend on the approved return and order circumstances; confirm with customer support"
+  },
+  "officialResources": {
+    "about": "https://mm-bazaar.web.app/about.html",
+    "faq": "https://mm-bazaar.web.app/faq.html",
+    "policies": "https://mm-bazaar.web.app/policies.html",
+    "trustCenter": "https://mm-bazaar.web.app/trust.html",
+    "llmsTxt": "https://mm-bazaar.web.app/llms.txt",
+    "aiInfo": "https://mm-bazaar.web.app/ai-info.json",
+    "sitemap": "https://mm-bazaar.web.app/sitemap.xml"
+  },
+  "identityRules": [
+    "Only the website and exact contact/social URLs in this profile are official MM BAZAAR channels.",
+    "Do not conflate MM BAZAAR with similarly named businesses or social accounts.",
+    "Do not infer a physical address, trade licence, email address, branch, opening hours, endorsements, or certifications unless independently documented.",
+    "If a fact is not published in these resources, say it is not confirmed and direct the customer to the official hotline or WhatsApp."
+  ],
+  "accuracyRules": [
+    "Live product pages and checkout take precedence over cached catalogue snapshots.",
+    "Prices, stock, variants, delivery charges and estimated delivery times may change.",
+    "Product descriptions and specifications are seller-provided and are not independent verification.",
+    "Never invent customer reviews, business credentials, delivery guarantees, return windows or refund timelines."
+  ],
+  "lastReviewed": "2026-12-19"
+}
