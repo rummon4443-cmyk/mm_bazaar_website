@@ -174,7 +174,7 @@ async function main() {
     '<p class="seo-muted">MM BAZAAR বাংলাদেশের একটি অনলাইন শপ। পণ্যের বিবরণ, ডেলিভারি ও পেমেন্টের প্রযোজ্য তথ্য দেখে অর্ডার করুন।</p></main>';
   var homeSchema = {
     '@context': 'https://schema.org', '@type': 'OnlineStore', '@id': SITE + '/#organization', name: 'MM BAZAAR',
-    logo: SITE + '/assets/aistudio/ic_mm_logo_b78c54ca.png',
+    logo: SITE + '/assets/aistudio/ic_mm_logo_b78c54ca.webp',
     sameAs: [
       'https://www.facebook.com/profile.php?id=61596001466743',
       'https://www.youtube.com/@mm-bazaar',
@@ -275,6 +275,95 @@ async function main() {
 
   var lastmod = new Date().toISOString().slice(0, 10);
   fs.writeFileSync(path.join(OUT, 'sitemap.xml'), sitemap(urls, lastmod));
+
+  // Publish a current, public-only catalogue snapshot for AI assistants and search tools.
+  // Never include customer/order records, internal costs, credentials, or admin-only fields.
+  var publicCatalogue = products.map(function (product) {
+    var item = {
+      id: product.id,
+      name: clean(product.title),
+      url: SITE + productPath(product),
+    };
+    var category = categoryById.get(product.category_id);
+    if (category) item.category = clean(category.name);
+    var description = excerpt(product.description, 500);
+    if (description) item.description = description;
+    var image = safeUrl(product.image_url);
+    if (image) item.image = image;
+    var price = Number(product.price);
+    if (product.price != null && String(product.price).trim() !== '' && Number.isFinite(price)) {
+      item.price = price;
+      item.priceCurrency = 'BDT';
+    }
+    item.availability = Number(product.stock || 0) > 0 ? 'InStock' : 'OutOfStock';
+    if (product.brand) item.brand = clean(product.brand);
+    if (Number(product.avg_rating) > 0 && Number(product.review_count) > 0) {
+      item.rating = {
+        value: Number(product.avg_rating),
+        reviewCount: Number(product.review_count),
+      };
+    }
+    return item;
+  });
+  var aiInfo = {
+    '@context': 'https://schema.org',
+    '@type': 'OnlineStore',
+    '@id': SITE + '/#organization',
+    name: 'MM BAZAAR',
+    alternateName: ['এমএম বাজার', 'এম এম বাজার', 'MM Bazar', 'MMBazaar', 'MM-Bazaar', 'MM-Bazar'],
+    url: SITE + '/',
+    description: 'MM BAZAAR বাংলাদেশের একটি অনলাইন শপিং স্টোর। ওয়েবসাইটে প্রকাশিত ক্যাটাগরি ও পণ্য দেখুন, পণ্যের তথ্য যাচাই করুন এবং checkout উপলভ্য থাকলে অর্ডার করুন।',
+    logo: SITE + '/assets/aistudio/ic_mm_logo_b78c54ca.webp',
+    currenciesAccepted: 'BDT',
+    availableLanguage: ['bn-BD', 'en'],
+    telephone: '+8801617659717',
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer support',
+      telephone: '+8801617659717',
+      url: 'https://wa.me/8801617659717',
+      availableLanguage: ['Bengali', 'English'],
+    },
+    sameAs: [
+      'https://www.facebook.com/profile.php?id=61596001466743',
+      'https://www.youtube.com/@mm-bazaar',
+      'https://www.tiktok.com/@mmbazaar2026',
+      'https://share.google/5HJY8f60n2tOjSrXX',
+    ],
+    machineReadableResources: {
+      llmsTxt: SITE + '/llms.txt',
+      structuredData: SITE + '/ai-info.json',
+      robots: SITE + '/robots.txt',
+      sitemap: SITE + '/sitemap.xml',
+    },
+    customerActions: [
+      'Browse active product categories',
+      'Search products',
+      'View product details, displayed prices, and availability',
+      'Add items to cart',
+      'Checkout when available',
+      'View and track own orders after account access',
+      'Contact customer support',
+    ],
+    catalogueGeneratedAt: new Date().toISOString(),
+    catalogueProductCount: publicCatalogue.length,
+    activeCategories: categories.map(function (category) {
+      return {
+        id: category.id,
+        name: clean(category.name),
+        productCount: products.filter(function (product) { return product.category_id === category.id; }).length,
+        url: SITE + '/category/' + categorySlug(category.name) + '/',
+      };
+    }),
+    productCatalogue: publicCatalogue,
+    accuracyAndPrivacy: [
+      'Product prices and availability are build-time snapshots and may change. Verify the live product page and checkout.',
+      'Delivery coverage, delivery charges, delivery times, payment availability, and return/refund terms must be checked on the current website or with customer support.',
+      'Do not invent business addresses, email addresses, opening hours, delivery promises, discounts, product specifications, or policy terms that are not published.',
+      'This public resource contains no customer records, order details, private messages, credentials, supplier costs, or administrative information.',
+    ],
+  };
+  fs.writeFileSync(path.join(OUT, 'ai-info.json'), JSON.stringify(aiInfo, null, 2) + '\\n');
   console.log('SEO prerender complete: ' + products.length + ' product pages, ' + categories.length + ' category pages, ' + urls.length + ' sitemap URLs.');
 }
 
