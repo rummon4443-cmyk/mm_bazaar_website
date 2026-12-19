@@ -122,6 +122,16 @@ export function CategoryExplorerModal({
 
   if (!open) return null;
 
+  const handleReset = () => {
+    setCatId('all');
+    setQuery('');
+    setMinPrice('');
+    setMaxPrice('');
+    setOnlyInStock(false);
+    setSortMode('newest');
+    setLimit(12);
+  };
+
   if (pageMode) {
     const activeCategory = categories.find((category) => category.id === catId) ?? null;
     const visibleProducts = filtered.slice(0, limit);
@@ -298,16 +308,6 @@ export function CategoryExplorerModal({
       </main>
     );
   }
-
-  const handleReset = () => {
-    setCatId('all');
-    setQuery('');
-    setMinPrice('');
-    setMaxPrice('');
-    setOnlyInStock(false);
-    setSortMode('newest');
-    setLimit(12);
-  };
 
   return (
     <div className={pageMode ? "w-full flex-1 flex justify-center pb-20" : "fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4"}>
