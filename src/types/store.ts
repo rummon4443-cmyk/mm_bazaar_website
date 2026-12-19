@@ -122,6 +122,7 @@ export interface ChatMessage {
   deleted_at?: string | null;
   delivered_at?: string | null;
   read_at?: string | null;
+  is_starred?: boolean;
 }
 
 export interface StoreSettings {
