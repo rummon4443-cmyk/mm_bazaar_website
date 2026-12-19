@@ -521,6 +521,18 @@ export async function fetchChatReactions(userId: string): Promise<Array<{ id: st
   return request(`/rest/v1/chat_message_reactions?select=id,message_id,user_id,reaction&chat_id=eq.${encodeURIComponent(userId)}&order=created_at.asc`);
 }
 
+export async function editOwnChatMessage(userId: string, messageId: string, text: string): Promise<void> {
+  await request(`/rest/v1/chat_messages?id=eq.${encodeURIComponent(messageId)}&chat_id=eq.${encodeURIComponent(userId)}&sender_id=eq.${encodeURIComponent(userId)}&deleted_at=is.null`, {
+    method: 'PATCH', prefer: 'return=minimal', body: { text, edited_at: new Date().toISOString() },
+  });
+}
+
+export async function softDeleteOwnChatMessage(userId: string, messageId: string): Promise<void> {
+  await request(`/rest/v1/chat_messages?id=eq.${encodeURIComponent(messageId)}&chat_id=eq.${encodeURIComponent(userId)}&sender_id=eq.${encodeURIComponent(userId)}&deleted_at=is.null`, {
+    method: 'PATCH', prefer: 'return=minimal', body: { text: 'এই মেসেজটি মুছে ফেলা হয়েছে', deleted_at: new Date().toISOString() },
+  });
+}
+
 export async function toggleChatReaction(params: { userId: string; messageId: string; reaction: string }): Promise<void> {
   const existing = await request<Array<{ id: string }>>(`/rest/v1/chat_message_reactions?select=id&chat_id=eq.${encodeURIComponent(params.userId)}&message_id=eq.${encodeURIComponent(params.messageId)}&user_id=eq.${encodeURIComponent(params.userId)}&reaction=eq.${encodeURIComponent(params.reaction)}&limit=1`);
   if (existing?.[0]?.id) {
