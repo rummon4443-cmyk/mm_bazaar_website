@@ -32,7 +32,7 @@ export function MobileBottomNav({
   return (
     <nav
       aria-label="মোবাইল নেভিগেশন"
-      className="fixed bottom-0 inset-x-0 z-40 h-14 border-t border-[#E2E8E4] dark:border-[#234136] bg-white/95 dark:bg-[#0F211B]/95 backdrop-blur-md grid"
+      className="fixed bottom-0 inset-x-0 z-40 md:hidden h-14 border-t border-[#E2E8E4] dark:border-[#234136] bg-white/95 dark:bg-[#0F211B]/95 backdrop-blur-md grid"
       style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
     >
       {items.map((item) => {
