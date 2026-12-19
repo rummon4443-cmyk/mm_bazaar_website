@@ -429,6 +429,7 @@ export default function App() {
     setCartOpen(page === 'cart');
     setWishlistOpen(page === 'wishlist');
     setAccountOpen(page === 'profile');
+    setActiveProduct(null);
     if (page === 'cart') setCartInitialStep('cart');
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
@@ -1854,21 +1855,10 @@ export default function App() {
         activeTab={mobileActiveTab}
         cartCount={totalCartItems}
         wishlistCount={wishlistIds.length}
-        showWishlist={toggles.f_s_wishlist}
-        onHome={() => {
-          setCategoryFilter('all');
-          setCatalogModalOpen(false);
-          setCartOpen(false);
-          setWishlistOpen(false);
-          setAccountOpen(false);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
-        onCatalog={() => setCatalogModalOpen(true)}
-        onCart={() => {
-          setCartInitialStep('cart');
-          setCartOpen(true);
-        }}
-        onWishlist={() => setWishlistOpen(true)}
+        onHome={() => { setCategoryFilter('all'); navigatePage('home'); }}
+        onCatalog={() => navigatePage('catalog')}
+        onCart={() => navigatePage('cart')}
+        onWishlist={() => navigatePage('wishlist')}
         onProfile={openAccount}
       />
 
@@ -1901,6 +1891,7 @@ export default function App() {
 
       {catalogModalOpen && <CategoryExplorerModal
         open={catalogModalOpen}
+        pageMode={activePage === 'catalog'}
         categories={categories}
         products={products}
         toggles={toggles}
@@ -1923,6 +1914,7 @@ export default function App() {
 
       {cartOpen && <CartDrawer
         open={cartOpen}
+        pageMode={activePage === 'cart'}
         initialStep={cartInitialStep}
         lines={cartLines}
         activeCoupons={activeCoupons}
@@ -1950,10 +1942,7 @@ export default function App() {
             quantity: line.qty,
           })),
         })}
-        onRequireAuth={() => {
-          setCartOpen(false);
-          setAccountOpen(true);
-        }}
+        onRequireAuth={() => navigatePage('profile')}
         onOpenOrders={() => {
           setOrdersTab('orders');
           setOrdersOpen(true);
@@ -1975,6 +1964,7 @@ export default function App() {
 
       {accountOpen && <AccountModal
         open={accountOpen}
+        pageMode={activePage === 'profile'}
         userId={authUser.userId}
         email={authUser.email}
         profile={userProfile}
@@ -1995,12 +1985,13 @@ export default function App() {
           setOrdersOpen(true);
         }}
         onOpenSupport={() => setSupportOpen(true)}
-        onOpenWishlist={() => setWishlistOpen(true)}
+        onOpenWishlist={() => navigatePage('wishlist')}
         onNotify={notify}
       />}
 
       {wishlistOpen && <WishlistDrawer
         open={wishlistOpen}
+        pageMode={activePage === 'wishlist'}
         products={wishlistProducts}
         onClose={() => activePage === 'wishlist' ? navigatePage('home', true) : setWishlistOpen(false)}
         onOpenProduct={openProduct}
@@ -2011,7 +2002,7 @@ export default function App() {
           setWishlistIds([]);
           notify('পছন্দের তালিকা খালি করা হয়েছে', 'info');
         }}
-        onBrowseCatalog={scrollToCatalog}
+        onBrowseCatalog={() => navigatePage('catalog')}
       />}
 
       {supportOpen && <SupportChatDrawer
