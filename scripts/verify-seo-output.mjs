@@ -37,10 +37,9 @@ for (const product of aiInfo.productCatalogue) {
   assert(fs.existsSync(pagePath), 'Missing prerendered product page: ' + product.url);
   const html = fs.readFileSync(pagePath, 'utf8');
   assert(html.includes('application/ld+json'), 'Product page is missing JSON-LD: ' + product.url);
-  const match = html.match(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/i);
-  assert(match, 'Product page JSON-LD block is missing: ' + product.url);
-  const schema = JSON.parse(match[1]);
-  assert(schema['@type'] === 'Product', 'Product page JSON-LD has the wrong schema type: ' + product.url);
+  const schemaMatches = [...html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+  const schemas = schemaMatches.map(match => JSON.parse(match[1]));
+  assert(schemas.some(schema => schema['@type'] === 'Product'), 'Product page JSON-LD is missing a Product entity: ' + product.url);
   assert(html.includes('rel="canonical"'), 'Product page is missing a canonical link: ' + product.url);
 }
 
