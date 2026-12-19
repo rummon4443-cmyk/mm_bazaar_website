@@ -4,7 +4,6 @@ interface MobileBottomNavProps {
   activeTab: 'home' | 'catalog' | 'cart' | 'wishlist' | 'profile';
   cartCount: number;
   wishlistCount: number;
-  showWishlist: boolean;
   onHome: () => void;
   onCatalog: () => void;
   onCart: () => void;
@@ -16,7 +15,6 @@ export function MobileBottomNav({
   activeTab,
   cartCount,
   wishlistCount,
-  showWishlist,
   onHome,
   onCatalog,
   onCart,
@@ -27,16 +25,14 @@ export function MobileBottomNav({
     { id: 'home' as const, label: 'হোম', icon: Home, onClick: onHome, count: 0 },
     { id: 'catalog' as const, label: 'ক্যাটালগ', icon: Grid2X2, onClick: onCatalog, count: 0 },
     { id: 'cart' as const, label: 'ব্যাগ', icon: ShoppingBag, onClick: onCart, count: cartCount },
-    ...(showWishlist
-      ? [{ id: 'wishlist' as const, label: 'পছন্দ', icon: Heart, onClick: onWishlist, count: wishlistCount }]
-      : []),
+    { id: 'wishlist' as const, label: 'পছন্দ', icon: Heart, onClick: onWishlist, count: wishlistCount },
     { id: 'profile' as const, label: 'প্রোফাইল', icon: User, onClick: onProfile, count: 0 },
   ];
 
   return (
     <nav
       aria-label="মোবাইল নেভিগেশন"
-      className="fixed bottom-0 inset-x-0 z-40 md:hidden h-14 border-t border-[#E2E8E4] dark:border-[#234136] bg-white/95 dark:bg-[#0F211B]/95 backdrop-blur-md grid"
+      className="fixed bottom-0 inset-x-0 z-40 h-14 border-t border-[#E2E8E4] dark:border-[#234136] bg-white/95 dark:bg-[#0F211B]/95 backdrop-blur-md grid"
       style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
     >
       {items.map((item) => {
