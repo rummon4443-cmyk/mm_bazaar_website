@@ -11,6 +11,11 @@ on:
 permissions:
   contents: read
 
+# Prevent older commits from finishing later and replacing the newest live site.
+concurrency:
+  group: firebase-hosting-live
+  cancel-in-progress: true
+
 jobs:
   build_and_deploy:
     runs-on: ubuntu-latest
