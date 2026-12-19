@@ -19,7 +19,7 @@ function normalizeImageUrl(raw?: string | null): string {
   return trimmed;
 }
 
-export function SafeImage({ src, alt, className = '', fallbackLabel, loading = 'lazy', fetchPriority, onError }: SafeImageProps {
+export function SafeImage({ src, alt, className = '', fallbackLabel, loading = 'lazy', fetchPriority, onError }: SafeImageProps) {
   const cleanSrc = normalizeImageUrl(src);
   const [failed, setFailed] = useState(false);
 
