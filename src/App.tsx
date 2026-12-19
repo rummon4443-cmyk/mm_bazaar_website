@@ -1431,8 +1431,6 @@ export default function App() {
                   <ProductCard
                     key={product.id}
                     product={product}
-                    imageLoading={index < 2 ? 'eager' : 'lazy'}
-                    imageFetchPriority={index === 0 ? 'high' : 'auto'}
                     categoryName={product.category_id ? categoryMap.get(product.category_id)?.name : undefined}
                     isWishlisted={wishlistIds.includes(product.id)}
                     showWishlist={toggles.f_s_wishlist}
