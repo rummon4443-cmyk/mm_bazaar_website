@@ -133,10 +133,10 @@ export function CategoryExplorerModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4">
-      <div className="fixed inset-0 bg-black/55 backdrop-blur-xs" onClick={onClose} />
+    <div className={pageMode ? "w-full flex-1 flex justify-center pb-20" : "fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4"}>
+      {!pageMode && <div className="fixed inset-0 bg-black/55 backdrop-blur-xs" onClick={onClose} />}
 
-      <div role="dialog" aria-modal="true" aria-labelledby="mm-category-dialog-title" className={pageMode ? "relative w-full max-w-5xl min-h-[calc(100dvh-180px)] bg-[#FAFAF8] dark:bg-[#0A1813] border-x border-[#E2E8E4] dark:border-[#234136] shadow-sm flex flex-col overflow-hidden" : "relative w-full max-w-6xl h-[100dvh] sm:h-[92vh] bg-[#FAFAF8] dark:bg-[#0A1813] sm:rounded-2xl border border-[#E2E8E4] dark:border-[#234136] shadow-2xl flex flex-col overflow-hidden"}>
+      <div role="dialog" aria-modal="true" aria-labelledby="mm-category-dialog-title" className={pageMode ? "relative w-full max-w-5xl min-h-[calc(100dvh-8rem)] bg-[#FAFAF8] dark:bg-[#0A1813] border-x border-[#E2E8E4] dark:border-[#234136] flex flex-col" : "relative w-full max-w-6xl h-[100dvh] sm:h-[92vh] bg-[#FAFAF8] dark:bg-[#0A1813] sm:rounded-2xl border border-[#E2E8E4] dark:border-[#234136] shadow-2xl flex flex-col overflow-hidden"}>
         {/* Top Sticky Header */}
         <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -362,7 +362,7 @@ export function CategoryExplorerModal({
         </div>
 
         {/* Full 2-Column (Mobile) / 3-Column (Desktop) Uncropped Product Grid */}
-        <div className="flex-1 overflow-y-auto px-2 sm:px-5 py-3 sm:py-5 space-y-4">
+        <div className={pageMode ? "px-2 sm:px-5 py-3 sm:py-5 space-y-4" : "flex-1 overflow-y-auto px-2 sm:px-5 py-3 sm:py-5 space-y-4"}>
           {filtered.length === 0 ? (
             <div className="rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] p-10 text-center space-y-3">
               <p className="text-sm font-semibold text-[#142B22] dark:text-[#F0F8F3]">
