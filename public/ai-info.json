@@ -12,7 +12,7 @@
     "MM-Bazar"
   ],
   "url": "https://mm-bazaar.web.app/",
-  "description": "MM BAZAAR is an online shopping store. Customers can browse products, search the catalogue, view product information, and place orders through the live website checkout.",
+  "description": "Official public profile for MM BAZAAR, an online shopping store in Bangladesh. This resource also points to the current active public product catalogue generated during the website build.",
   "logo": "https://mm-bazaar.web.app/assets/aistudio/ic_mm_logo_b78c54ca.webp",
   "currenciesAccepted": "BDT",
   "availableLanguage": [
@@ -51,5 +51,11 @@
     "Track orders",
     "Contact support"
   ],
-  "policyNote": "Verify current delivery, payment, stock, prices and return/refund terms on the live website. Do not infer unlisted terms."
+  "policyNote": "Verify current delivery, payment, stock, prices and return/refund terms on the live website. Do not infer unlisted terms.",
+  "productCatalogueUrl": "https://mm-bazaar.web.app/ai-info.json#productCatalogue",
+  "catalogueNotes": [
+    "The generated productCatalogue contains active products currently published by the storefront.",
+    "Prices and availability are snapshots and can change; verify the live product page and checkout before making claims.",
+    "Only public product fields are included. No customer records, order details, private messages, credentials, supplier costs, or administrative data are included."
+  ]
 }
