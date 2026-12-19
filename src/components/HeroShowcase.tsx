@@ -68,7 +68,11 @@ export function HeroShowcase({
 
   useEffect(() => {
     if (activeBanners.length <= 1) return;
+    // Avoid downloading a new campaign image while the storefront tab is hidden.
+    // Also respect the visitor's reduced-motion preference.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const timer = window.setInterval(() => {
+      if (document.visibilityState !== 'visible') return;
       setActiveBannerIdx((prev) => (prev + 1) % activeBanners.length);
     }, 4500);
     return () => window.clearInterval(timer);
