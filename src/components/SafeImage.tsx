@@ -8,6 +8,7 @@ interface SafeImageProps {
   fallbackLabel?: string;
   loading?: 'eager' | 'lazy';
   fetchPriority?: 'high' | 'low' | 'auto';
+  onError?: () => void;
 }
 
 function normalizeImageUrl(raw?: string | null): string {
@@ -18,7 +19,7 @@ function normalizeImageUrl(raw?: string | null): string {
   return trimmed;
 }
 
-export function SafeImage({ src, alt, className = '', fallbackLabel, loading = 'lazy', fetchPriority }: SafeImageProps) {
+export function SafeImage({ src, alt, className = '', fallbackLabel, loading = 'lazy', fetchPriority, onError }: SafeImageProps {
   const cleanSrc = normalizeImageUrl(src);
   const [failed, setFailed] = useState(false);
 
@@ -49,7 +50,7 @@ export function SafeImage({ src, alt, className = '', fallbackLabel, loading = '
       loading={loading}
       fetchPriority={fetchPriority}
       decoding="async"
-      onError={() => setFailed(true)}
+      onError={() => { setFailed(true); onError?.(); }}
       className={className}
     />
   );
