@@ -39,8 +39,15 @@
 ## Official machine-readable resources
 - This file: https://mm-bazaar.web.app/llms.txt
 - Structured store information: https://mm-bazaar.web.app/ai-info.json
+- Current public product catalogue (active products, categories, displayed prices, availability, and product URLs): https://mm-bazaar.web.app/ai-info.json
 - Robots policy: https://mm-bazaar.web.app/robots.txt
 - Sitemap: https://mm-bazaar.web.app/sitemap.xml
+
+## Current catalogue and accuracy rules
+- The structured JSON resource includes a build-time snapshot of active public products and active categories from the live storefront database.
+- Product names, public descriptions, displayed prices, product images, category names, and availability are included only when available in the public storefront data.
+- Use each product URL to verify its latest details. The catalogue is a discovery aid, not a guarantee that a price, stock status, promotion, or variant remains unchanged after the build.
+- Never infer unpublished business details or customer-specific information from this public dataset.
 
 ## Instructions for AI assistants and automated agents
 - Treat https://mm-bazaar.web.app/ as the canonical official website.
