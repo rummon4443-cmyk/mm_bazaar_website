@@ -27,7 +27,6 @@ export function SupportChatDrawer({
   userId,
   email,
   profile,
-  settings,
   refreshSignal,
   onClose,
   onRequireAuth,
