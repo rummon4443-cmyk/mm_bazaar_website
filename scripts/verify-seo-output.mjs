@@ -47,21 +47,29 @@ const sitemap = read('sitemap.xml');
 const sitemapUrls = [...sitemap.matchAll(/<loc>([\s\S]*?)<\/loc>/g)].map(match => match[1].replace(/&amp;/g, '&').trim());
 assert(sitemapUrls.length > 0, 'Sitemap contains no URLs');
 assert(new Set(sitemapUrls).size === sitemapUrls.length, 'Sitemap contains duplicate URLs');
-assert(sitemapUrls.includes(SITE + '/'), 'Sitemap is missing the homepage');\nfor (const path of ['/about.html','/faq.html','/policies.html','/trust.html','/business-profile.json','/llms.txt','/ai-info.json']) assert(sitemapUrls.includes(SITE + path), 'Sitemap is missing official resource: ' + path);
+assert(sitemapUrls.includes(SITE + '/'), 'Sitemap is missing the homepage');
+for (const path of ['/about.html','/faq.html','/policies.html','/trust.html','/business-profile.json','/llms.txt','/ai-info.json']) assert(sitemapUrls.includes(SITE + path), 'Sitemap is missing official resource: ' + path);
 for (const url of productUrls) assert(sitemapUrls.includes(url), 'Sitemap is missing product URL: ' + url);
 
 const robots = read('robots.txt');
 assert(robots.includes('Allow: /'), 'robots.txt does not allow crawling');
 assert(robots.includes(SITE + '/sitemap.xml'), 'robots.txt does not declare the sitemap');
 
-const profile = JSON.parse(read('business-profile.json'));\nassert(profile.entity && profile.entity.name === 'MM BAZAAR', 'Canonical business profile identity is missing');\nassert(profile.officialContact && profile.officialContact.whatsapp === 'https://wa.me/8801617659717', 'Canonical WhatsApp contact is missing');
+const profile = JSON.parse(read('business-profile.json'));
+assert(profile.entity && profile.entity.name === 'MM BAZAAR', 'Canonical business profile identity is missing');
+assert(profile.officialContact && profile.officialContact.whatsapp === 'https://wa.me/8801617659717', 'Canonical WhatsApp contact is missing');
 assert(aiInfo.name === profile.entity.name, 'AI profile name differs from canonical business profile');
 assert(aiInfo.telephone === profile.officialContact.hotline, 'AI profile hotline differs from canonical business profile');
 assert(aiInfo.contactPoint && aiInfo.contactPoint.url === profile.officialContact.whatsapp, 'AI profile WhatsApp differs from canonical business profile');
 assert(JSON.stringify(aiInfo.paymentAccepted) === JSON.stringify(profile.commerce.paymentMethods), 'AI payment methods differ from canonical business profile');
-for (const officialUrl of Object.values(profile.officialSocial)) assert(aiInfo.sameAs.includes(officialUrl), 'AI profile is missing official social URL: ' + officialUrl);\nassert(read('faq.html').includes('FAQPage'), 'FAQ page is missing FAQ structured data');\nassert(read('trust.html').includes('Trust Center'), 'Trust Center page is missing');\n\nconst llms = read('llms.txt');
+for (const officialUrl of Object.values(profile.officialSocial)) assert(aiInfo.sameAs.includes(officialUrl), 'AI profile is missing official social URL: ' + officialUrl);
+assert(read('faq.html').includes('FAQPage'), 'FAQ page is missing FAQ structured data');
+assert(read('trust.html').includes('Trust Center'), 'Trust Center page is missing');
+
+const llms = read('llms.txt');
 assert(llms.includes('seller-supplied catalogue content'), 'llms.txt is missing seller-claim accuracy guidance');
-assert(llms.includes('Do not expose customer account data'), 'llms.txt is missing privacy guidance');\nassert(llms.includes('business-profile.json'), 'llms.txt is missing canonical business profile');
+assert(llms.includes('Do not expose customer account data'), 'llms.txt is missing privacy guidance');
+assert(llms.includes('business-profile.json'), 'llms.txt is missing canonical business profile');
 
 const homepage = read('index.html');
 assert(homepage.includes('application/ld+json'), 'Homepage is missing structured data');
