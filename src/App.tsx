@@ -434,7 +434,7 @@ export default function App() {
   }, []);
 
   const openAccount = useCallback(() => navigatePage('profile'), [navigatePage]);
-  const closeAccount = useCallback(() => navigatePage('home'), [navigatePage]);
+  const closeAccount = useCallback(() => navigatePage('home', true), [navigatePage]);
 
   // Keep all five section routes in sync with browser Back/Forward.
   useEffect(() => {
@@ -1912,7 +1912,7 @@ export default function App() {
         toggles={toggles}
         selectedCategory={categoryFilter}
         wishlistIds={wishlistIds}
-        onClose={() => { if (activePage !== 'catalog') setCatalogModalOpen(false); }}
+        onClose={() => activePage === 'catalog' ? navigatePage('home', true) : setCatalogModalOpen(false)}
         onOpenProduct={openProduct}
         onQuickAdd={(p) => addToCart(p)}
         onBuyNow={(p) => handleBuyNow(p)}
@@ -1936,7 +1936,7 @@ export default function App() {
         toggles={toggles}
         userId={authUser.userId}
         userProfile={userProfile}
-        onClose={() => activePage === 'cart' ? navigatePage('home') : setCartOpen(false)}
+        onClose={() => activePage === 'cart' ? navigatePage('home', true) : setCartOpen(false)}
         onUpdateQty={updateCartQty}
         onRemoveLine={removeCartLine}
         onClearCart={() => {
@@ -2008,7 +2008,7 @@ export default function App() {
       {wishlistOpen && <WishlistDrawer
         open={wishlistOpen}
         products={wishlistProducts}
-        onClose={() => activePage === 'wishlist' ? navigatePage('home') : setWishlistOpen(false)}
+        onClose={() => activePage === 'wishlist' ? navigatePage('home', true) : setWishlistOpen(false)}
         onOpenProduct={openProduct}
         onAddToCart={(p) => addToCart(p)}
         onBuyNow={(p) => handleBuyNow(p)}
