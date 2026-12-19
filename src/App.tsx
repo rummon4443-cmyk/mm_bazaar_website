@@ -1114,12 +1114,9 @@ export default function App() {
           setCategoryFilter(catId);
           scrollToCatalog();
         }}
-        onGoHome={() => {
-          setCategoryFilter('all');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
+        onGoHome={() => { setCategoryFilter('all'); navigatePage('home'); }}
         onGoCatalog={scrollToCatalog}
-        onGoCategories={() => setCatalogModalOpen(true)}
+        onGoCategories={() => navigatePage('catalog')}
         onOpenWishlist={() => navigatePage('wishlist')}
         onOpenOrders={() => {
           setOrdersTab('orders');
@@ -1131,10 +1128,7 @@ export default function App() {
         }}
         onOpenSupport={() => setSupportOpen(true)}
         onOpenAccount={openAccount}
-        onOpenCart={() => {
-          setCartInitialStep('cart');
-          setCartOpen(true);
-        }}
+        onOpenCart={() => navigatePage('cart')}
       />
 
       {activePage === 'home' && <main className="flex-1">
@@ -1835,14 +1829,14 @@ export default function App() {
         </section>
       </main>
 
-      <Footer
+      {activePage === 'home' && <Footer
         settings={settings}
         onOpenTrack={() => {
           setOrdersTab('track');
           setOrdersOpen(true);
         }}
-        onOpenAccount={() => setAccountOpen(true)}
-      />
+        onOpenAccount={openAccount}
+      />}
 
       {showScrollTop && (
         <button
