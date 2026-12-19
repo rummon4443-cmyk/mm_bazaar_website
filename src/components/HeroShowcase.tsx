@@ -332,12 +332,6 @@ export function HeroShowcase({
 
           <div className="mmb-hero-campaign-overlay absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
 
-          {activeBanners.length > 1 && (
-            <div className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/50 backdrop-blur-sm text-[11px] font-medium text-white tabular-nums">
-              {safeIdx + 1} / {activeBanners.length}
-            </div>
-          )}
-
           <div className="mmb-hero-campaign-content absolute inset-x-0 bottom-0 p-3 sm:p-5 flex items-end justify-between gap-4">
             <div className="text-white max-w-md min-w-0">
               <p className="text-[11px] sm:text-xs font-medium tracking-wider uppercase text-[#F4BD59] mb-1">
@@ -372,21 +366,6 @@ export function HeroShowcase({
                   </button>
                 )}
 
-                {activeBanners.length > 1 && (
-                  <div className="flex items-center gap-1.5">
-                    {activeBanners.map((b, i) => (
-                      <button
-                        key={b.id || i}
-                        type="button"
-                        onClick={() => setActiveBannerIdx(i)}
-                        aria-label={`ব্যানার ${i + 1}`}
-                        className={`h-1.5 rounded-full transition-all ${
-                          i === safeIdx ? 'w-5 bg-[#F4BD59]' : 'w-1.5 bg-white/45 hover:bg-white/75'
-                        }`}
-                      />
-                    ))}
-                  </div>
-                )}
               </div>
             </div>
 
