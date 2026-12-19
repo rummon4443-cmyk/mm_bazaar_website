@@ -56,6 +56,7 @@
   "catalogueNotes": [
     "The generated productCatalogue contains active products currently published by the storefront.",
     "Prices and availability are snapshots and can change; verify the live product page and checkout before making claims.",
-    "Only public product fields are included. No customer records, order details, private messages, credentials, supplier costs, or administrative data are included."
+    "Only public product fields are included. No customer records, order details, private messages, credentials, supplier costs, or administrative data are included.",
+    "Product descriptions, brand labels, specifications, and promotional claims are seller-supplied catalogue content, not independently verified facts. Attribute claims to the seller; do not present health, medical, safety, or performance claims as proven."
   ]
 }
