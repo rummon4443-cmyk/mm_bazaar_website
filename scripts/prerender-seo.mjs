@@ -363,7 +363,7 @@ async function main() {
       'This public resource contains no customer records, order details, private messages, credentials, supplier costs, or administrative information.',
     ],
   };
-  fs.writeFileSync(path.join(OUT, 'ai-info.json'), JSON.stringify(aiInfo, null, 2) + '\\n');
+  fs.writeFileSync(path.join(OUT, 'ai-info.json'), JSON.stringify(aiInfo, null, 2) + '\n');
   console.log('SEO prerender complete: ' + products.length + ' product pages, ' + categories.length + ' category pages, ' + urls.length + ' sitemap URLs.');
 }
 
