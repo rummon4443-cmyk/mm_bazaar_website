@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ChevronDown, ChevronUp, Grid2X2, Mic, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
+import { ArrowLeft, ChevronDown, ChevronRight, ChevronUp, Grid2X2, Mic, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
 import type { Category, FeatureToggles, Product, SortMode } from '../types/store';
 import {
   expandSmartSearchTokens,
@@ -121,6 +121,149 @@ export function CategoryExplorerModal({
   }, [products, categories, catId, query, minPrice, maxPrice, onlyInStock, sortMode]);
 
   if (!open) return null;
+
+  if (pageMode) {
+    const activeCategory = categories.find((category) => category.id === catId) ?? null;
+    const catalogCategories = categories
+      .map((category) => ({
+        category,
+        items: products.filter((product) => product.category_id === category.id),
+      }))
+      .filter(({ items }) => items.length > 0);
+
+    const renderProduct = (product: Product) => (
+      <ProductCard
+        key={product.id}
+        product={product}
+        categoryName={product.category_id ? categoryMap.get(product.category_id)?.name : undefined}
+        isWishlisted={wishlistIds.includes(product.id)}
+        showWishlist={toggles.f_s_wishlist}
+        showBrand={toggles.f_p_brand}
+        showOldPrice={toggles.f_p_oldprice}
+        onOpen={(item) => {
+          onClose();
+          onOpenProduct(item);
+        }}
+        onQuickAdd={onQuickAdd}
+        onBuyNow={(item) => {
+          onClose();
+          onBuyNow(item);
+        }}
+        onToggleWishlist={onToggleWishlist}
+      />
+    );
+
+    return (
+      <main className="w-full flex-1 bg-[#FAFAF8] dark:bg-[#0A1813] px-3 sm:px-5 lg:px-6 py-4 sm:py-6 pb-24">
+        <div className="max-w-6xl mx-auto space-y-6">
+          <div className="flex items-center gap-3">
+            {activeCategory && (
+              <button
+                type="button"
+                onClick={() => setCatId('all')}
+                className="w-10 h-10 shrink-0 rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#12261F] flex items-center justify-center"
+                aria-label="সব ক্যাটাগরিতে ফিরুন"
+              >
+                <ArrowLeft className="w-4 h-4" />
+              </button>
+            )}
+            <div className="min-w-0">
+              <h1 className="text-xl sm:text-2xl font-bold text-[#062F25] dark:text-[#F0F8F3]">
+                {activeCategory ? localizeCategoryName(activeCategory.name) : 'ক্যাটালগ'}
+              </h1>
+              <p className="text-xs sm:text-sm text-[#64786D] dark:text-[#A8BCAF] mt-1">
+                {activeCategory
+                  ? `${products.filter((product) => product.category_id === activeCategory.id).length} টি পণ্য`
+                  : 'ক্যাটাগরি অনুযায়ী পণ্য দেখুন'}
+              </p>
+            </div>
+          </div>
+
+          {activeCategory ? (
+            <section className="space-y-4">
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="text-base sm:text-lg font-semibold text-[#142B22] dark:text-[#F0F8F3]">
+                  {localizeCategoryName(activeCategory.name)} এর সব পণ্য
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setCatId('all')}
+                  className="text-xs sm:text-sm font-semibold text-[#087F5B] dark:text-[#42C997] whitespace-nowrap"
+                >
+                  সব ক্যাটাগরি
+                </button>
+              </div>
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3.5">
+                {products
+                  .filter((product) => product.category_id === activeCategory.id)
+                  .map(renderProduct)}
+              </div>
+            </section>
+          ) : catalogCategories.length > 0 ? (
+            <div className="space-y-7 sm:space-y-9">
+              {catalogCategories.map(({ category, items }) => (
+                <section key={category.id} className="space-y-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      {category.icon_url?.trim() ? (
+                        <SafeImage
+                          src={category.icon_url}
+                          alt={category.name}
+                          className="w-9 h-9 rounded-xl object-contain bg-white dark:bg-[#12261F] p-1 shrink-0"
+                        />
+                      ) : (
+                        <span className="w-9 h-9 rounded-xl bg-[#E8F2EC] dark:bg-[#17352B] shrink-0" />
+                      )}
+                      <div className="min-w-0">
+                        <h2 className="text-base sm:text-lg font-bold text-[#142B22] dark:text-[#F0F8F3] truncate">
+                          {localizeCategoryName(category.name)}
+                        </h2>
+                        <p className="text-[11px] sm:text-xs text-[#718278] dark:text-[#A8BCAF]">
+                          {items.length} টি পণ্য
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCatId(category.id);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                      className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#087F5B] dark:text-[#42C997] whitespace-nowrap"
+                    >
+                      আরও পণ্য দেখুন
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3.5">
+                    {items.slice(0, 4).map(renderProduct)}
+                  </div>
+                  {items.length > 4 && (
+                    <div className="text-right">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCatId(category.id);
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }}
+                        className="text-xs font-semibold text-[#087F5B] dark:text-[#42C997]"
+                      >
+                        {localizeCategoryName(category.name)} ক্যাটাগরির সব {items.length} টি পণ্য দেখুন
+                      </button>
+                    </div>
+                  )}
+                </section>
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] p-10 text-center">
+              <p className="text-sm font-semibold text-[#142B22] dark:text-[#F0F8F3]">এখনো কোনো ক্যাটাগরিতে পণ্য নেই</p>
+            </div>
+          )}
+        </div>
+      </main>
+    );
+  }
 
   const handleReset = () => {
     setCatId('all');
