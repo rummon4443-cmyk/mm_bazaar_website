@@ -12,6 +12,7 @@ import { SafeImage } from './SafeImage';
 
 interface CategoryExplorerModalProps {
   open: boolean;
+  pageMode?: boolean;
   categories: Category[];
   products: Product[];
   toggles: FeatureToggles;
@@ -33,6 +34,7 @@ interface CategoryExplorerModalProps {
 
 export function CategoryExplorerModal({
   open,
+  pageMode = false,
   categories,
   products,
   toggles,
@@ -134,7 +136,7 @@ export function CategoryExplorerModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4">
       <div className="fixed inset-0 bg-black/55 backdrop-blur-xs" onClick={onClose} />
 
-      <div role="dialog" aria-modal="true" aria-labelledby="mm-category-dialog-title" className="relative w-full max-w-6xl h-[100dvh] sm:h-[92vh] bg-[#FAFAF8] dark:bg-[#0A1813] sm:rounded-2xl border border-[#E2E8E4] dark:border-[#234136] shadow-2xl flex flex-col overflow-hidden">
+      <div role="dialog" aria-modal="true" aria-labelledby="mm-category-dialog-title" className={pageMode ? "relative w-full max-w-5xl min-h-[calc(100dvh-180px)] bg-[#FAFAF8] dark:bg-[#0A1813] border-x border-[#E2E8E4] dark:border-[#234136] shadow-sm flex flex-col overflow-hidden" : "relative w-full max-w-6xl h-[100dvh] sm:h-[92vh] bg-[#FAFAF8] dark:bg-[#0A1813] sm:rounded-2xl border border-[#E2E8E4] dark:border-[#234136] shadow-2xl flex flex-col overflow-hidden"}>
         {/* Top Sticky Header */}
         <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
