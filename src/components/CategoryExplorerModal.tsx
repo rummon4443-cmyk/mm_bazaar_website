@@ -124,12 +124,13 @@ export function CategoryExplorerModal({
 
   if (pageMode) {
     const activeCategory = categories.find((category) => category.id === catId) ?? null;
-    const catalogCategories = categories
-      .map((category) => ({
-        category,
-        items: products.filter((product) => product.category_id === category.id),
-      }))
-      .filter(({ items }) => items.length > 0);
+    const visibleProducts = filtered.slice(0, limit);
+    const activeFilterCount = Number(Boolean(minPrice)) + Number(Boolean(maxPrice)) + Number(onlyInStock);
+
+    const chooseCategory = (id: string) => {
+      setCatId(id);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
 
     const renderProduct = (product: Product) => (
       <ProductCard
@@ -154,112 +155,145 @@ export function CategoryExplorerModal({
     );
 
     return (
-      <main className="w-full flex-1 bg-[#FAFAF8] dark:bg-[#0A1813] px-3 sm:px-5 lg:px-6 py-4 sm:py-6 pb-24">
-        <div className="max-w-6xl mx-auto space-y-6">
-          <div className="flex items-center gap-3">
-            {activeCategory && (
-              <button
-                type="button"
-                onClick={() => setCatId('all')}
-                className="w-10 h-10 shrink-0 rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#12261F] flex items-center justify-center"
-                aria-label="সব ক্যাটাগরিতে ফিরুন"
-              >
-                <ArrowLeft className="w-4 h-4" />
-              </button>
-            )}
-            <div className="min-w-0">
-              <h1 className="text-xl sm:text-2xl font-bold text-[#062F25] dark:text-[#F0F8F3]">
-                {activeCategory ? localizeCategoryName(activeCategory.name) : 'ক্যাটালগ'}
-              </h1>
-              <p className="text-xs sm:text-sm text-[#64786D] dark:text-[#A8BCAF] mt-1">
-                {activeCategory
-                  ? `${products.filter((product) => product.category_id === activeCategory.id).length} টি পণ্য`
-                  : 'ক্যাটাগরি অনুযায়ী পণ্য দেখুন'}
-              </p>
+      <main className="w-full flex-1 bg-[#F6F8F6] dark:bg-[#091710] px-3 sm:px-5 lg:px-7 py-4 sm:py-6 pb-24">
+        <div className="max-w-[1440px] mx-auto">
+          <div className="mb-4 sm:mb-6">
+            <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-[#718278] dark:text-[#9CB2A5] mb-2">
+              <span>হোম</span>
+              <ChevronRight className="w-3 h-3" />
+              <span className="text-[#087F5B] dark:text-[#42C997] font-semibold">ক্যাটালগ</span>
+              {activeCategory && (
+                <>
+                  <ChevronRight className="w-3 h-3" />
+                  <span className="font-semibold text-[#087F5B] dark:text-[#42C997] truncate">{localizeCategoryName(activeCategory.name)}</span>
+                </>
+              )}
+            </div>
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#123629] dark:text-[#F0F8F3]">
+                  {activeCategory ? localizeCategoryName(activeCategory.name) : 'সব পণ্য'}
+                </h1>
+                <p className="text-xs sm:text-sm text-[#718278] dark:text-[#A8BCAF] mt-1">
+                  {filtered.length.toLocaleString('bn-BD')} টি পণ্য থেকে আপনার পছন্দ বেছে নিন
+                </p>
+              </div>
+              {catId !== 'all' && (
+                <button type="button" onClick={() => chooseCategory('all')} className="text-xs font-semibold text-[#087F5B] dark:text-[#42C997] underline underline-offset-4">
+                  সব ক্যাটাগরি দেখুন
+                </button>
+              )}
             </div>
           </div>
 
-          {activeCategory ? (
-            <section className="space-y-4">
-              <div className="flex items-center justify-between gap-3">
-                <h2 className="text-base sm:text-lg font-semibold text-[#142B22] dark:text-[#F0F8F3]">
-                  {localizeCategoryName(activeCategory.name)} এর সব পণ্য
-                </h2>
-                <button
-                  type="button"
-                  onClick={() => setCatId('all')}
-                  className="text-xs sm:text-sm font-semibold text-[#087F5B] dark:text-[#42C997] whitespace-nowrap"
-                >
-                  সব ক্যাটাগরি
+          <div className="flex flex-col lg:flex-row gap-4 lg:gap-6 items-start">
+            <aside className="hidden lg:block w-[245px] shrink-0 rounded-2xl border border-[#E1E9E3] dark:border-[#244437] bg-white dark:bg-[#10231A] p-4 sticky top-24">
+              <div className="flex items-center justify-between mb-3">
+                <h2 className="font-bold text-sm text-[#173A2B] dark:text-[#F0F8F3]">ক্যাটাগরি</h2>
+                <span className="text-[10px] text-[#829188]">{categories.length} টি</span>
+              </div>
+              <div className="space-y-1 max-h-[420px] overflow-y-auto pr-1">
+                <button type="button" onClick={() => chooseCategory('all')} className={`w-full flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left text-xs transition-colors ${catId === 'all' ? 'bg-[#EAF4ED] text-[#075B40] dark:bg-[#174333] dark:text-[#8CE0B7] font-bold' : 'text-[#53675B] dark:text-[#B4C9BE] hover:bg-[#F4F8F5] dark:hover:bg-[#183329]'}`}>
+                  <span>সব পণ্য</span><span>{products.length}</span>
                 </button>
+                {categories.map((category) => (
+                  <button key={category.id} type="button" onClick={() => chooseCategory(category.id)} className={`w-full flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left text-xs transition-colors ${catId === category.id ? 'bg-[#EAF4ED] text-[#075B40] dark:bg-[#174333] dark:text-[#8CE0B7] font-bold' : 'text-[#53675B] dark:text-[#B4C9BE] hover:bg-[#F4F8F5] dark:hover:bg-[#183329]'}`}>
+                    <span className="flex items-center gap-2 min-w-0">
+                      {category.icon_url?.trim() ? <SafeImage src={category.icon_url} alt={category.name} className="w-5 h-5 rounded object-contain shrink-0" /> : <Grid2X2 className="w-4 h-4 shrink-0 opacity-60" />}
+                      <span className="truncate">{localizeCategoryName(category.name)}</span>
+                    </span>
+                    <span className="text-[10px] opacity-70">{categoryCounts.get(category.id) ?? 0}</span>
+                  </button>
+                ))}
               </div>
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3.5">
-                {products
-                  .filter((product) => product.category_id === activeCategory.id)
-                  .map(renderProduct)}
+              <div className="border-t border-[#E8EEE9] dark:border-[#29483B] mt-4 pt-4">
+                <div className="flex items-center justify-between mb-3">
+                  <h3 className="font-bold text-sm text-[#173A2B] dark:text-[#F0F8F3]">দাম ও স্টক</h3>
+                  {activeFilterCount > 0 && <button type="button" onClick={() => { setMinPrice(''); setMaxPrice(''); setOnlyInStock(false); }} className="text-[10px] text-[#087F5B]">রিসেট</button>}
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <input type="number" min={0} value={minPrice} onChange={(e) => setMinPrice(e.target.value)} placeholder="সর্বনিম্ন ৳" aria-label="সর্বনিম্ন দাম" className="min-w-0 w-full rounded-lg border border-[#D8E3DA] dark:border-[#315343] bg-[#FAFCFA] dark:bg-[#142B21] px-2 py-2 text-xs outline-none focus:ring-2 focus:ring-[#087F5B]" />
+                  <input type="number" min={0} value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} placeholder="সর্বোচ্চ ৳" aria-label="সর্বোচ্চ দাম" className="min-w-0 w-full rounded-lg border border-[#D8E3DA] dark:border-[#315343] bg-[#FAFCFA] dark:bg-[#142B21] px-2 py-2 text-xs outline-none focus:ring-2 focus:ring-[#087F5B]" />
+                </div>
+                <label className="flex items-center gap-2 mt-3 text-xs text-[#53675B] dark:text-[#B4C9BE] cursor-pointer">
+                  <input type="checkbox" checked={onlyInStock} onChange={(e) => setOnlyInStock(e.target.checked)} className="w-4 h-4 accent-[#087F5B]" />
+                  শুধু স্টকে থাকা পণ্য
+                </label>
               </div>
-            </section>
-          ) : catalogCategories.length > 0 ? (
-            <div className="space-y-7 sm:space-y-9">
-              {catalogCategories.map(({ category, items }) => (
-                <section key={category.id} className="space-y-3">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      {category.icon_url?.trim() ? (
-                        <SafeImage
-                          src={category.icon_url}
-                          alt={category.name}
-                          className="w-9 h-9 rounded-xl object-contain bg-white dark:bg-[#12261F] p-1 shrink-0"
-                        />
-                      ) : (
-                        <span className="w-9 h-9 rounded-xl bg-[#E8F2EC] dark:bg-[#17352B] shrink-0" />
-                      )}
-                      <div className="min-w-0">
-                        <h2 className="text-base sm:text-lg font-bold text-[#142B22] dark:text-[#F0F8F3] truncate">
-                          {localizeCategoryName(category.name)}
-                        </h2>
-                        <p className="text-[11px] sm:text-xs text-[#718278] dark:text-[#A8BCAF]">
-                          {items.length} টি পণ্য
-                        </p>
-                      </div>
+            </aside>
+
+            <section className="min-w-0 flex-1 w-full">
+              <div className="rounded-2xl border border-[#E1E9E3] dark:border-[#244437] bg-white dark:bg-[#10231A] p-3 sm:p-4 mb-3">
+                <div className="flex flex-col sm:flex-row gap-2.5">
+                  <div className="relative flex-1 min-w-0">
+                    <Search className="w-4 h-4 text-[#819087] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input type="text" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={isListening ? 'শুনছি... পণ্যের নাম বলুন' : 'পণ্য, ব্র্যান্ড বা ক্যাটাগরি খুঁজুন'} className="w-full h-11 rounded-xl border border-[#D8E3DA] dark:border-[#315343] bg-[#FAFCFA] dark:bg-[#142B21] pl-9 pr-16 text-sm outline-none focus:ring-2 focus:ring-[#087F5B]" />
+                    <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                      {query && <button type="button" onClick={() => setQuery('')} className="p-1.5 rounded-lg text-[#718278]" aria-label="সার্চ মুছুন"><X className="w-3.5 h-3.5" /></button>}
+                      <button type="button" onClick={() => startVoiceSearch({ onTranscript: (text) => setQuery(text) })} className={`p-2 rounded-lg ${isListening ? 'bg-red-600 text-white' : 'text-[#087F5B] hover:bg-[#EAF4ED] dark:hover:bg-[#1B3A2C]'}`} aria-label="ভয়েস সার্চ"><Mic className="w-4 h-4" /></button>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setCatId(category.id);
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }}
-                      className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#087F5B] dark:text-[#42C997] whitespace-nowrap"
-                    >
-                      আরও পণ্য দেখুন
-                      <ChevronRight className="w-4 h-4" />
+                  </div>
+                  <div className="flex gap-2">
+                    <select value={sortMode} onChange={(e) => setSortMode(e.target.value as SortMode)} aria-label="পণ্য সাজান" className="h-11 min-w-0 flex-1 sm:w-[190px] rounded-xl border border-[#D8E3DA] dark:border-[#315343] bg-white dark:bg-[#142B21] px-3 text-xs sm:text-sm font-medium text-[#294638] dark:text-[#E3F1E8] outline-none focus:ring-2 focus:ring-[#087F5B]">
+                      <option value="newest">সাজান: নতুন</option>
+                      <option value="price_asc">দাম: কম থেকে বেশি</option>
+                      <option value="price_desc">দাম: বেশি থেকে কম</option>
+                      <option value="rating">সেরা রেটিং</option>
+                    </select>
+                    <button type="button" onClick={() => setShowFilters((v) => !v)} aria-expanded={showFilters} className="lg:hidden inline-flex items-center justify-center gap-1.5 h-11 px-3 rounded-xl border border-[#D8E3DA] dark:border-[#315343] text-xs font-semibold text-[#315343] dark:text-[#D7E8DC]">
+                      <SlidersHorizontal className="w-4 h-4" /> ফিল্টার {activeFilterCount > 0 && <span className="rounded-full bg-[#087F5B] text-white min-w-5 h-5 flex items-center justify-center">{activeFilterCount}</span>}
                     </button>
                   </div>
-                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3.5">
-                    {items.slice(0, 4).map(renderProduct)}
+                </div>
+
+                <div className="lg:hidden mt-3 flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                  <button type="button" onClick={() => chooseCategory('all')} className={`shrink-0 rounded-full px-3.5 py-2 text-[11px] font-semibold ${catId === 'all' ? 'bg-[#075B40] text-white' : 'bg-[#F0F5F1] dark:bg-[#1A3529] text-[#53675B] dark:text-[#C3D5C9]'}`}>সব পণ্য</button>
+                  {categories.map((category) => (
+                    <button key={category.id} type="button" onClick={() => chooseCategory(category.id)} className={`shrink-0 rounded-full px-3.5 py-2 text-[11px] font-semibold ${catId === category.id ? 'bg-[#075B40] text-white' : 'bg-[#F0F5F1] dark:bg-[#1A3529] text-[#53675B] dark:text-[#C3D5C9]'}`}>{localizeCategoryName(category.name)}</button>
+                  ))}
+                </div>
+
+                {showFilters && (
+                  <div className="lg:hidden mt-3 pt-3 border-t border-[#E8EEE9] dark:border-[#29483B] grid grid-cols-2 gap-2">
+                    <input type="number" min={0} value={minPrice} onChange={(e) => setMinPrice(e.target.value)} placeholder="সর্বনিম্ন দাম (৳)" className="min-w-0 rounded-lg border border-[#D8E3DA] dark:border-[#315343] bg-[#FAFCFA] dark:bg-[#142B21] px-3 py-2.5 text-xs" />
+                    <input type="number" min={0} value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} placeholder="সর্বোচ্চ দাম (৳)" className="min-w-0 rounded-lg border border-[#D8E3DA] dark:border-[#315343] bg-[#FAFCFA] dark:bg-[#142B21] px-3 py-2.5 text-xs" />
+                    <label className="col-span-2 flex items-center gap-2 text-xs text-[#53675B] dark:text-[#C3D5C9]"><input type="checkbox" checked={onlyInStock} onChange={(e) => setOnlyInStock(e.target.checked)} className="w-4 h-4 accent-[#087F5B]" /> শুধু স্টকে থাকা পণ্য</label>
                   </div>
-                  {items.length > 4 && (
-                    <div className="text-right">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setCatId(category.id);
-                          window.scrollTo({ top: 0, behavior: 'smooth' });
-                        }}
-                        className="text-xs font-semibold text-[#087F5B] dark:text-[#42C997]"
-                      >
-                        {localizeCategoryName(category.name)} ক্যাটাগরির সব {items.length} টি পণ্য দেখুন
-                      </button>
-                    </div>
-                  )}
-                </section>
-              ))}
-            </div>
-          ) : (
-            <div className="rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] p-10 text-center">
-              <p className="text-sm font-semibold text-[#142B22] dark:text-[#F0F8F3]">এখনো কোনো ক্যাটাগরিতে পণ্য নেই</p>
-            </div>
-          )}
+                )}
+              </div>
+
+              {voiceHint && <p className="text-xs text-[#087F5B] mb-2">{voiceHint}</p>}
+
+              <div className="flex items-center justify-between gap-2 mb-3 px-0.5">
+                <div>
+                  <h2 className="text-sm sm:text-base font-bold text-[#173A2B] dark:text-[#F0F8F3]">{activeCategory ? localizeCategoryName(activeCategory.name) : 'সকল পণ্য'}</h2>
+                  <p className="text-[10px] sm:text-xs text-[#829188] mt-0.5">মোট {filtered.length.toLocaleString('bn-BD')} টি পণ্য</p>
+                </div>
+                {(query || minPrice || maxPrice || onlyInStock) && <button type="button" onClick={() => { setQuery(''); setMinPrice(''); setMaxPrice(''); setOnlyInStock(false); }} className="text-[10px] sm:text-xs font-semibold text-[#087F5B] dark:text-[#42C997] whitespace-nowrap">ফিল্টার মুছুন</button>}
+              </div>
+
+              {filtered.length === 0 ? (
+                <div className="rounded-2xl border border-[#E1E9E3] dark:border-[#244437] bg-white dark:bg-[#10231A] p-12 text-center">
+                  <Search className="w-8 h-8 mx-auto mb-3 text-[#A0B0A5]" />
+                  <p className="text-sm font-semibold text-[#173A2B] dark:text-[#F0F8F3]">কোনো পণ্য পাওয়া যায়নি</p>
+                  <p className="text-xs text-[#829188] mt-1">সার্চ বা ফিল্টার পরিবর্তন করে দেখুন</p>
+                  <button type="button" onClick={handleReset} className="mt-4 px-4 py-2 rounded-lg bg-[#075B40] text-white text-xs font-semibold">সব ফিল্টার রিসেট</button>
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2 sm:gap-3 lg:gap-4">
+                  {visibleProducts.map(renderProduct)}
+                </div>
+              )}
+
+              {filtered.length > limit && (
+                <div className="flex justify-center pt-6 pb-3">
+                  <button type="button" onClick={() => setLimit((current) => current + 12)} className="min-h-11 px-7 rounded-xl border border-[#BFD3C5] dark:border-[#315343] bg-white dark:bg-[#10231A] text-xs sm:text-sm font-bold text-[#075B40] dark:text-[#8CE0B7] hover:bg-[#EFF6F0] dark:hover:bg-[#19382B] transition-colors">
+                    আরও পণ্য দেখুন ({(filtered.length - limit).toLocaleString('bn-BD')} বাকি)
+                  </button>
+                </div>
+              )}
+            </section>
+          </div>
         </div>
       </main>
     );
