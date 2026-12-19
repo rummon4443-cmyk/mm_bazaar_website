@@ -68,10 +68,10 @@ export function WishlistDrawer({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end">
-      <div className="fixed inset-0 bg-black/50 backdrop-blur-xs" onClick={onClose} />
+    <div className={pageMode ? "w-full flex-1 flex justify-center pb-20" : "fixed inset-0 z-50 flex justify-end"}>
+      {!pageMode && <div className="fixed inset-0 bg-black/50 backdrop-blur-xs" onClick={onClose} />}
 
-      <aside role="dialog" aria-modal="true" aria-label="পছন্দের তালিকা" className={pageMode ? "relative w-full max-w-5xl bg-[#FAFAF8] dark:bg-[#0B1914] border-x border-[#E2E8E4] dark:border-[#234136] shadow-sm flex flex-col min-h-[calc(100dvh-180px)]" : "relative w-full max-w-md bg-[#FAFAF8] dark:bg-[#0B1914] border-l border-[#E2E8E4] dark:border-[#234136] shadow-2xl flex flex-col h-full"}>
+      <aside role="dialog" aria-modal="true" aria-label="পছন্দের তালিকা" className={pageMode ? "relative w-full max-w-5xl bg-[#FAFAF8] dark:bg-[#0B1914] border-x border-[#E2E8E4] dark:border-[#234136] flex flex-col min-h-[calc(100dvh-8rem)]" : "relative w-full max-w-md bg-[#FAFAF8] dark:bg-[#0B1914] border-l border-[#E2E8E4] dark:border-[#234136] shadow-2xl flex flex-col h-full"}>
         {/* Top Sticky Header */}
         <div className="flex items-center justify-between gap-2 px-5 py-3.5 border-b border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] shrink-0">
           <div className="min-w-0">
@@ -175,7 +175,7 @@ export function WishlistDrawer({
           </div>
         )}
 
-        <div className="flex-1 overflow-y-auto p-4 space-y-2.5">
+        <div className={pageMode ? "p-4 space-y-2.5" : "flex-1 overflow-y-auto p-4 space-y-2.5"}>
           {products.length === 0 ? (
             <div className="py-16 text-center space-y-3">
               <div className="w-16 h-16 rounded-2xl bg-[#FCEAEA] dark:bg-[#2F1616] text-[#D64545] flex items-center justify-center mx-auto">
