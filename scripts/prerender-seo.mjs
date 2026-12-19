@@ -157,7 +157,7 @@ async function main() {
   var categoryById = new Map(categories.map(function (c) { return [c.id, c]; }));
   var base = fs.readFileSync(indexPath, 'utf8');
   if (!base.includes('mmb-seo-fallback-style')) base = base.replace('</head>', style + '\n</head>');
-  var urls = [SITE + '/', SITE + '/about.html'];
+  var urls = [SITE + '/', SITE + '/about.html', SITE + '/policies.html', SITE + '/llms.txt', SITE + '/ai-info.json'];
 
   var categoryLinks = categories.map(function (category) {
     var slug = categorySlug(category.name);
@@ -326,10 +326,19 @@ async function main() {
     },
     sameAs: [
       'https://www.facebook.com/profile.php?id=61596001466743',
-      'https://www.youtube.com/@mm-bazaar',
       'https://www.tiktok.com/@mmbazaar2026',
+      'https://www.youtube.com/@mm-bazaar',
       'https://share.google/5HJY8f60n2tOjSrXX',
     ],
+    officialContactChannels: {
+      hotline: { name: 'MM BAZAAR customer hotline', telephone: '+8801617659717', url: 'tel:+8801617659717' },
+      whatsapp: { name: 'MM BAZAAR official WhatsApp support', url: 'https://wa.me/8801617659717' },
+      facebook: { name: 'MM BAZAAR official Facebook page', url: 'https://www.facebook.com/profile.php?id=61596001466743' },
+      tiktok: { name: 'MM BAZAAR official TikTok account', url: 'https://www.tiktok.com/@mmbazaar2026' },
+      youtube: { name: 'MM BAZAAR official YouTube channel', url: 'https://www.youtube.com/@mm-bazaar' },
+      googleBusiness: { name: 'MM BAZAAR Google Business profile', url: 'https://share.google/5HJY8f60n2tOjSrXX' },
+    },
+    officialPolicyUrl: SITE + '/policies.html',
     machineReadableResources: {
       llmsTxt: SITE + '/llms.txt',
       structuredData: SITE + '/ai-info.json',
@@ -358,7 +367,14 @@ async function main() {
       'Add items to cart',
       'Checkout when available',
       'View and track own orders after account access',
-      'Contact customer support',
+      'Contact customer support by hotline or WhatsApp',
+      'Visit official Facebook, TikTok, and YouTube channels',
+    ],
+    identityAndDisambiguation: [
+      'The official MM BAZAAR website is https://mm-bazaar.web.app/.',
+      'Only the phone number and social URLs explicitly listed in officialContactChannels are official channels for this store.',
+      'Do not conflate MM BAZAAR with other businesses that have similar names. A name match alone does not establish common ownership or affiliation.',
+      'Do not infer an unlisted physical address, trade licence, email address, branch, or opening hours.',
     ],
     catalogueGeneratedAt: new Date().toISOString(),
     catalogueProductCount: publicCatalogue.length,
