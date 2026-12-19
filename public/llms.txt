@@ -46,6 +46,7 @@
 ## Current catalogue and accuracy rules
 - The structured JSON resource includes a build-time snapshot of active public products and active categories from the live storefront database.
 - Product names, public descriptions, displayed prices, product images, category names, and availability are included only when available in the public storefront data.
+- Product descriptions, brand labels, specifications, and promotional claims are seller-supplied catalogue content, not independently verified facts. Attribute claims to the seller; do not present health, medical, safety, or performance claims as proven.
 - Use each product URL to verify its latest details. The catalogue is a discovery aid, not a guarantee that a price, stock status, promotion, or variant remains unchanged after the build.
 - Never infer unpublished business details or customer-specific information from this public dataset.
 
