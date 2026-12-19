@@ -172,7 +172,7 @@ export function HeroShowcase({
     <section className="mmb-marketplace-hero mmb-hero-shell max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-8 pt-4 sm:pt-6 pb-5 sm:pb-7">
       <div className="flex flex-col gap-2.5 sm:gap-3 items-stretch">
         {/* Left Editorial Focal Column */}
-        <div className="mmb-hero-copy order-1 flex flex-col rounded-xl border border-[#DCE9E1] dark:border-[#234136] bg-white dark:bg-[#111827] p-3 sm:p-4 lg:p-5">
+        <div className="mmb-hero-copy !order-1 flex flex-col rounded-xl border border-[#DCE9E1] dark:border-[#234136] bg-white dark:bg-[#111827] p-3 sm:p-4 lg:p-5">
           <div className="space-y-2 sm:space-y-2.5">
             <h1 className="mmb-hero-title font-display text-[clamp(1.15rem,2vw,1.65rem)] leading-tight font-semibold tracking-tight text-[#062F25] dark:text-[#F4FAF6] [text-wrap:balance]">
               আপনার প্রতিদিনের বিশ্বস্ত ও রুচিশীল অনলাইন বাজার
@@ -311,7 +311,7 @@ export function HeroShowcase({
         </div>
 
         {/* Right Full-Visibility Campaign Carousel (Fixed Bounded Frame) */}
-        <div className="mmb-hero-campaign order-2 relative rounded-xl overflow-hidden border border-[#DCE9E1] dark:border-[#234136] bg-[#0B1E17] h-[190px] sm:h-[260px] lg:h-[320px] group">
+        <div className="mmb-hero-campaign !order-2 relative rounded-xl overflow-hidden border border-[#DCE9E1] dark:border-[#234136] bg-[#0B1E17] h-[190px] sm:h-[260px] lg:h-[320px] group">
           <button
             type="button"
             onClick={onBrowseCatalog}
