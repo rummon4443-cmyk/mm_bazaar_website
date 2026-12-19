@@ -20,24 +20,10 @@ jobs:
     name: Submit published sitemap through Search Console API
     runs-on: ubuntu-latest
     steps:
-      - name: Check Google credentials
-        id: credentials
-        env:
-          GSC_KEY: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
-        shell: bash
-        run: |
-          if [ -n "$GSC_KEY" ]; then
-            echo "configured=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "configured=false" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Checkout
-        if: steps.credentials.outputs.configured == 'true'
         uses: actions/checkout@v4
 
       - name: Wait until the matching sitemap is live on Firebase Hosting
-        if: steps.credentials.outputs.configured == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -53,17 +39,15 @@ jobs:
           echo "::error::The live sitemap did not match the committed sitemap. Refusing to submit a stale sitemap."
           exit 1
 
-      - name: Authenticate to Google
+      - name: Authenticate with the existing Firebase service account
         id: auth
-        if: steps.credentials.outputs.configured == 'true'
         uses: google-github-actions/auth@v2
         with:
-          credentials_json: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_MM_BAZAAR }}
           token_format: access_token
           access_token_scopes: https://www.googleapis.com/auth/webmasters
 
       - name: Submit sitemap using Google Search Console API
-        if: steps.credentials.outputs.configured == 'true'
         env:
           ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
         shell: bash
@@ -88,9 +72,3 @@ jobs:
 
           echo "Google Search Console accepted sitemap submission: $SITEMAP_URL"
           echo "This confirms submission only, not indexing."
-
-      - name: Explain required one-time setup
-        if: steps.credentials.outputs.configured != 'true'
-        run: |
-          echo "::notice::Sitemap submission was not attempted. Add the GSC_SERVICE_ACCOUNT_JSON repository secret after granting the service account access to the Search Console property."
-          echo "See docs/google-search-console-automation.md"
