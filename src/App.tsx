@@ -82,6 +82,24 @@ const STORAGE_THEME = 'mmb_web_theme_v1';
 
 const PAGE_SIZE = 12;
 
+type MainPage = 'home' | 'catalog' | 'cart' | 'wishlist' | 'profile';
+
+function pageFromPath(pathname: string): MainPage {
+  if (/^\/catalog\/?$/.test(pathname)) return 'catalog';
+  if (/^\/bag\/?$/.test(pathname)) return 'cart';
+  if (/^\/wishlist\/?$/.test(pathname)) return 'wishlist';
+  if (/^\/profile\/?$/.test(pathname)) return 'profile';
+  return 'home';
+}
+
+const PAGE_PATHS: Record<MainPage, string> = {
+  home: '/',
+  catalog: '/catalog/',
+  cart: '/bag/',
+  wishlist: '/wishlist/',
+  profile: '/profile/',
+};
+
 function categorySlug(name: string): string {
   return name
     .normalize('NFKD')
@@ -116,6 +134,7 @@ function trackStoreEvent(eventName: string, params: Record<string, unknown>) {
 }
 
 export default function App() {
+  const [activePage, setActivePage] = useState<MainPage>(() => pageFromPath(window.location.pathname));
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     try {
       return localStorage.getItem(STORAGE_THEME) === 'dark';
@@ -209,14 +228,14 @@ export default function App() {
 
   // Overlays & Modals
   const [activeProduct, setActiveProduct] = useState<Product | null>(null);
-  const [cartOpen, setCartOpen] = useState(false);
+  const [cartOpen, setCartOpen] = useState(() => pageFromPath(window.location.pathname) === 'cart');
   const [cartInitialStep, setCartInitialStep] = useState<'cart' | 'checkout'>('cart');
   const [ordersOpen, setOrdersOpen] = useState(false);
   const [ordersTab, setOrdersTab] = useState<'orders' | 'track'>('orders');
-  const [accountOpen, setAccountOpen] = useState(false);
-  const [wishlistOpen, setWishlistOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(() => pageFromPath(window.location.pathname) === 'profile');
+  const [wishlistOpen, setWishlistOpen] = useState(() => pageFromPath(window.location.pathname) === 'wishlist');
   const [supportOpen, setSupportOpen] = useState(false);
-  const [catalogModalOpen, setCatalogModalOpen] = useState(false);
+  const [catalogModalOpen, setCatalogModalOpen] = useState(() => pageFromPath(window.location.pathname) === 'catalog');
   const [activeReceipt, setActiveReceipt] = useState<ReceiptData | null>(null);
   const [chatRefreshSignal, setChatRefreshSignal] = useState(0);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
@@ -399,33 +418,36 @@ export default function App() {
     });
   }, [activeProduct?.id, categoryFilter]);
 
-  const openAccount = useCallback(() => {
-    if (accountOpen) return;
-    window.history.pushState(
-      { ...(window.history.state || {}), mmbAccountModal: true },
-      '',
-      window.location.href
-    );
-    setAccountOpen(true);
-  }, [accountOpen]);
-
-  const closeAccount = useCallback(() => {
-    if (window.history.state?.mmbAccountModal === true) {
-      window.history.back();
-    } else {
-      setAccountOpen(false);
+  const navigatePage = useCallback((page: MainPage, replace = false) => {
+    const nextPath = PAGE_PATHS[page];
+    if (window.location.pathname !== nextPath) {
+      const method = replace ? 'replaceState' : 'pushState';
+      window.history[method]({ ...(window.history.state || {}), mmbPage: page }, '', nextPath);
     }
+    setActivePage(page);
+    setCatalogModalOpen(page === 'catalog');
+    setCartOpen(page === 'cart');
+    setWishlistOpen(page === 'wishlist');
+    setAccountOpen(page === 'profile');
+    if (page === 'cart') setCartInitialStep('cart');
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
-  // Browser/Android Back should close the profile overlay before leaving the website.
+  const openAccount = useCallback(() => navigatePage('profile'), [navigatePage]);
+  const closeAccount = useCallback(() => navigatePage('home'), [navigatePage]);
+
+  // Keep all five section routes in sync with browser Back/Forward.
   useEffect(() => {
-    const handleAccountPopState = () => {
-      if (window.history.state?.mmbAccountModal !== true) {
-        setAccountOpen(false);
-      }
+    const handlePagePopState = () => {
+      const page = pageFromPath(window.location.pathname);
+      setActivePage(page);
+      setCatalogModalOpen(page === 'catalog');
+      setCartOpen(page === 'cart');
+      setWishlistOpen(page === 'wishlist');
+      setAccountOpen(page === 'profile');
     };
-    window.addEventListener('popstate', handleAccountPopState);
-    return () => window.removeEventListener('popstate', handleAccountPopState);
+    window.addEventListener('popstate', handlePagePopState);
+    return () => window.removeEventListener('popstate', handlePagePopState);
   }, []);
 
   // Open product with a shareable, crawlable product URL.
@@ -1005,15 +1027,7 @@ export default function App() {
       ? settings.marquee?.trim() || ''
       : '';
 
-  const mobileActiveTab: 'home' | 'catalog' | 'cart' | 'wishlist' | 'profile' = cartOpen
-    ? 'cart'
-    : wishlistOpen
-      ? 'wishlist'
-      : catalogModalOpen
-        ? 'catalog'
-        : accountOpen
-          ? 'profile'
-          : 'home';
+  const mobileActiveTab: MainPage = activePage;
 
   const phoneNum = (settings.phone || '01617659717').replace(/\D/g, '');
   const waNum = (settings.whatsapp || phoneNum).replace(/\D/g, '');
@@ -1106,7 +1120,7 @@ export default function App() {
         }}
         onGoCatalog={scrollToCatalog}
         onGoCategories={() => setCatalogModalOpen(true)}
-        onOpenWishlist={() => setWishlistOpen(true)}
+        onOpenWishlist={() => navigatePage('wishlist')}
         onOpenOrders={() => {
           setOrdersTab('orders');
           setOrdersOpen(true);
@@ -1123,7 +1137,7 @@ export default function App() {
         }}
       />
 
-      <main className="flex-1">
+      {activePage === 'home' && <main className="flex-1">
         {/* Section 1: Flagship Editorial Hero + Instant Search + 4-Column Admin Offer Strip */}
         <HeroShowcase
           settings={settings}
@@ -1139,7 +1153,7 @@ export default function App() {
           onSearchChange={setSearchQuery}
           onSearchSubmit={scrollToCatalog}
           onVoiceSearch={handleVoiceSearch}
-          onBrowseCatalog={scrollToCatalog}
+          onBrowseCatalog={() => navigatePage('catalog')}
           onBrowseDeals={() => {
             setOnlyDeals(true);
             scrollToCatalog();
@@ -1898,7 +1912,7 @@ export default function App() {
         toggles={toggles}
         selectedCategory={categoryFilter}
         wishlistIds={wishlistIds}
-        onClose={() => setCatalogModalOpen(false)}
+        onClose={() => { if (activePage !== 'catalog') setCatalogModalOpen(false); }}
         onOpenProduct={openProduct}
         onQuickAdd={(p) => addToCart(p)}
         onBuyNow={(p) => handleBuyNow(p)}
@@ -1922,14 +1936,14 @@ export default function App() {
         toggles={toggles}
         userId={authUser.userId}
         userProfile={userProfile}
-        onClose={() => setCartOpen(false)}
+        onClose={() => activePage === 'cart' ? navigatePage('home') : setCartOpen(false)}
         onUpdateQty={updateCartQty}
         onRemoveLine={removeCartLine}
         onClearCart={() => {
           setCart({});
           notify('শপিং ব্যাগ খালি করা হয়েছে', 'info');
         }}
-        onBrowseCatalog={scrollToCatalog}
+        onBrowseCatalog={() => navigatePage('catalog')}
         onOrderSuccess={handleOrderSuccess}
         onCheckoutStarted={(lines) => trackStoreEvent('begin_checkout', {
           currency: 'BDT',
@@ -1994,7 +2008,7 @@ export default function App() {
       {wishlistOpen && <WishlistDrawer
         open={wishlistOpen}
         products={wishlistProducts}
-        onClose={() => setWishlistOpen(false)}
+        onClose={() => activePage === 'wishlist' ? navigatePage('home') : setWishlistOpen(false)}
         onOpenProduct={openProduct}
         onAddToCart={(p) => addToCart(p)}
         onBuyNow={(p) => handleBuyNow(p)}
