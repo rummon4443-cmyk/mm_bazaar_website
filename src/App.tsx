@@ -1827,7 +1827,7 @@ export default function App() {
           )}
 
         </section>
-      </main>
+      </main>}
 
       {activePage === 'home' && <Footer
         settings={settings}
