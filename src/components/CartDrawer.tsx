@@ -326,14 +326,14 @@ export function CartDrawer({
   const activePayObj = paymentMethods.find((m) => m.id === paymentMethod);
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end">
-      <div className="fixed inset-0 bg-black/50 backdrop-blur-xs" onClick={onClose} />
+    <div className={pageMode ? "w-full flex-1 flex justify-center pb-20" : "fixed inset-0 z-50 flex justify-end"}>
+      {!pageMode && <div className="fixed inset-0 bg-black/50 backdrop-blur-xs" onClick={onClose} />}
 
       <aside
         role="dialog"
         aria-modal="true"
         aria-label={step === 'receipt' ? 'অর্ডার নিশ্চিতকরণ' : step === 'checkout' ? 'অর্ডার চেকআউট' : 'শপিং কার্ট'}
-        className={pageMode ? "relative w-full max-w-5xl bg-[#FAFAF8] dark:bg-[#0B1914] border-x border-[#E2E8E4] dark:border-[#234136] shadow-sm flex flex-col min-h-[calc(100dvh-180px)]" : "relative w-full max-w-lg bg-[#FAFAF8] dark:bg-[#0B1914] border-l border-[#E2E8E4] dark:border-[#234136] shadow-2xl flex flex-col h-full"}>
+        className={pageMode ? "relative w-full max-w-5xl bg-[#FAFAF8] dark:bg-[#0B1914] border-x border-[#E2E8E4] dark:border-[#234136] flex flex-col min-h-[calc(100dvh-8rem)]" : "relative w-full max-w-lg bg-[#FAFAF8] dark:bg-[#0B1914] border-l border-[#E2E8E4] dark:border-[#234136] shadow-2xl flex flex-col h-full"}>
         {/* Drawer Header */}
         <div className="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -435,7 +435,7 @@ export function CartDrawer({
         )}
 
         {/* Drawer Body */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+        <div className={pageMode ? "p-4 sm:p-5 space-y-4" : "flex-1 overflow-y-auto p-4 sm:p-5 space-y-4"}>
           {step === 'receipt' ? (
             <div className="py-10 text-center space-y-4">
               <div className="w-14 h-14 rounded-2xl bg-[#EDF5F0] dark:bg-[#17352B] text-[#087F5B] dark:text-[#42C997] flex items-center justify-center mx-auto">
