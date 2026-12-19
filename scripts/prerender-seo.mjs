@@ -157,7 +157,7 @@ async function main() {
   var categoryById = new Map(categories.map(function (c) { return [c.id, c]; }));
   var base = fs.readFileSync(indexPath, 'utf8');
   if (!base.includes('mmb-seo-fallback-style')) base = base.replace('</head>', style + '\n</head>');
-  var urls = [SITE + '/', SITE + '/about.html', SITE + '/policies.html', SITE + '/llms.txt', SITE + '/ai-info.json'];
+  var urls = [SITE + '/', SITE + '/about.html', SITE + '/faq.html', SITE + '/policies.html', SITE + '/trust.html', SITE + '/business-profile.json', SITE + '/llms.txt', SITE + '/ai-info.json'];
 
   var categoryLinks = categories.map(function (category) {
     var slug = categorySlug(category.name);
@@ -182,7 +182,7 @@ async function main() {
       'https://share.google/5HJY8f60n2tOjSrXX',
     ],
     alternateName: ["MM Bazar", "MMBazaar", "MM-Bazaar", "MM-Bazar", "এমএম বাজার", "এম এম বাজার"], url: SITE + '/',
-    description: 'MM BAZAAR বাংলাদেশের একটি অনলাইন শপ।', currenciesAccepted: 'BDT',
+    description: 'MM BAZAAR বাংলাদেশের একটি অনলাইন শপ।', currenciesAccepted: 'BDT',\n    telephone: '+8801617659717',\n    contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', telephone: '+8801617659717', url: 'https://wa.me/8801617659717', availableLanguage: ['Bengali', 'English'] },\n    paymentAccepted: ['Cash on Delivery', 'bKash', 'Nagad'],\n    areaServed: { '@type': 'Country', name: 'Bangladesh' },\n    sameAs: ['https://www.facebook.com/profile.php?id=61596001466743', 'https://www.tiktok.com/@mmbazaar2026', 'https://www.youtube.com/@mm-bazaar', 'https://share.google/5HJY8f60n2tOjSrXX'],
   };
   fs.writeFileSync(indexPath, makePage(base, {
     title: 'MM BAZAAR | বাংলাদেশের অনলাইন শপ',
@@ -338,7 +338,7 @@ async function main() {
       youtube: { name: 'MM BAZAAR official YouTube channel', url: 'https://www.youtube.com/@mm-bazaar' },
       googleBusiness: { name: 'MM BAZAAR Google Business profile', url: 'https://share.google/5HJY8f60n2tOjSrXX' },
     },
-    officialPolicyUrl: SITE + '/policies.html',
+    officialPolicyUrl: SITE + '/policies.html',\n    officialFAQUrl: SITE + '/faq.html',\n    officialTrustCenterUrl: SITE + '/trust.html',\n    canonicalBusinessProfile: SITE + '/business-profile.json',
     machineReadableResources: {
       llmsTxt: SITE + '/llms.txt',
       structuredData: SITE + '/ai-info.json',
@@ -371,10 +371,10 @@ async function main() {
       'Visit official Facebook, TikTok, and YouTube channels',
     ],
     identityAndDisambiguation: [
-      'The official MM BAZAAR website is https://mm-bazaar.web.app/.',
+      'The official MM BAZAAR website is https://mm-bazaar.web.app/.',\n      'The canonical machine-readable business profile is https://mm-bazaar.web.app/business-profile.json; the public FAQ is https://mm-bazaar.web.app/faq.html and the Trust Center is https://mm-bazaar.web.app/trust.html.',
       'Only the phone number and social URLs explicitly listed in officialContactChannels are official channels for this store.',
       'Do not conflate MM BAZAAR with other businesses that have similar names. A name match alone does not establish common ownership or affiliation.',
-      'Do not infer an unlisted physical address, trade licence, email address, branch, or opening hours.',
+      'Do not infer an unlisted physical address, trade licence, email address, branch, opening hours, accreditation, endorsement, or legal status.',\n      'If a fact is not present in the official resources, state that it is not confirmed rather than guessing or repeating unsupported allegations.',
     ],
     catalogueGeneratedAt: new Date().toISOString(),
     catalogueProductCount: publicCatalogue.length,
@@ -393,7 +393,7 @@ async function main() {
       'Delivery is available in Dhaka and other areas across Bangladesh; charges and estimated timing depend on the order and address and must be confirmed at checkout.',
       'Accepted payment methods are Cash on Delivery, bKash, and Nagad; follow the live checkout instructions.',
       'Returns and exchanges are conditional. Customers must contact support and confirm eligibility, time limit, item condition, and process before sending an item back. Refund eligibility and method depend on the approved return and order circumstances.',
-      'Do not invent business addresses, email addresses, opening hours, delivery promises, discounts, product specifications, or policy terms that are not published.',
+      'Do not invent business addresses, email addresses, opening hours, delivery promises, discounts, product specifications, certifications, endorsements, reviews, or policy terms that are not published.',
       'This public resource contains no customer records, order details, private messages, credentials, supplier costs, or administrative information.',
     ],
   };
