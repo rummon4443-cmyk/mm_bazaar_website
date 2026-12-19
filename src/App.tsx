@@ -1128,6 +1128,7 @@ export default function App() {
         <HeroShowcase
           settings={settings}
           banners={banners}
+          categories={categories}
           bannersEnabled={toggles.f_s_banners}
           totalProducts={products.length}
           totalCategories={categories.length}
