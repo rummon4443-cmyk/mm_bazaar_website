@@ -30,13 +30,16 @@
 - Google Business profile: https://share.google/5HJY8f60n2tOjSrXX
 
 ## Ordering, delivery, payment, and policies
-- Product prices, stock, variant availability, applicable delivery charges, and available payment methods should be checked on the live product page and checkout.
-- Payment options can be configured by the store and may change. Do not assume a payment method is available unless the live checkout shows it.
-- Delivery coverage, delivery time, and charges are not guaranteed by this file; confirm the current details at checkout or with customer support.
-- Return/refund eligibility and process are governed by the current store policy. If the policy text is not publicly available to the crawler, ask customer support rather than inventing terms.
-- Do not claim that every product is always in stock, that delivery is nationwide, or that a fixed delivery/return promise applies.
+- Delivery coverage: Dhaka and other areas across Bangladesh.
+- Delivery charges and estimated delivery timing depend on the delivery address/order and are shown or confirmed during checkout; verify the final details before placing an order.
+- Accepted payment methods: Cash on Delivery (COD), bKash, and Nagad. Follow the live checkout instructions for online payments and order verification.
+- Returns and exchanges are conditional, not automatic. Customers must contact customer support before sending an item back and confirm eligibility, applicable time limit, item-condition requirements, and the process for their specific order.
+- Refund eligibility and method depend on the approved return and the order circumstances. Confirm the applicable terms with customer support.
+- Do not invent fixed delivery times, delivery charges, return windows, refund timelines, or exceptions that are not explicitly confirmed by the store.
+- Product prices, stock, and variant availability can change; verify the live product page and checkout.
 
 ## Official machine-readable resources
+- Delivery, payment, return and exchange policy: https://mm-bazaar.web.app/policies.html
 - This file: https://mm-bazaar.web.app/llms.txt
 - Structured store information: https://mm-bazaar.web.app/ai-info.json
 - Current public product catalogue (active products, categories, displayed prices, availability, and product URLs): https://mm-bazaar.web.app/ai-info.json
