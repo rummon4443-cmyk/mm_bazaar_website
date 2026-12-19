@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { FileText, MessageCircle, Mic, Paperclip, Phone, RefreshCw, Send, Square, X } from 'lucide-react';
+import { FileText, MessageCircle, Mic, Paperclip, RefreshCw, Send, Square, X } from 'lucide-react';
 import type { ChatMessage, StoreSettings, UserProfile } from '../types/store';
 import { createChatAttachmentSignedUrl, editOwnChatMessage, fetchChatMessages, fetchChatPresence, fetchChatReactions, markChatRead, sendChatAttachment, sendChatMessage, setChatPresence, softDeleteOwnChatMessage, toggleChatMessageStar, toggleChatReaction, uploadChatAttachment, fetchStarredChatMessageIds } from '../services/supabase';
 import { formatOrderDate } from '../utils/format';
@@ -233,9 +233,6 @@ export function SupportChatDrawer({
     await submitMessage(text);
   };
 
-  const whatsappNum = (settings.whatsapp || settings.phone || '01617659717').replace(/\D/g, '');
-  const waHref = `https://wa.me/${whatsappNum.startsWith('88') ? whatsappNum : `88${whatsappNum}`}`;
-  const telHref = `tel:${(settings.phone || '01617659717').replace(/\D/g, '')}`;
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
@@ -248,7 +245,7 @@ export function SupportChatDrawer({
               কাস্টমার সাপোর্ট
             </h2>
             <p className="text-xs text-[#5B7266] dark:text-[#98B2A5]">
-              {presence.some((p) => p.role === 'staff' && p.is_online && p.typing_until && Date.parse(p.typing_until) > Date.now()) ? 'সাপোর্ট টিম লিখছে...' : presence.some((p) => p.role === 'staff' && p.is_online) ? 'সাপোর্ট টিম অনলাইনে আছে' : 'সরাসরি চ্যাট, WhatsApp অথবা হটলাইন সহায়তা'}
+              {presence.some((p) => p.role === 'staff' && p.is_online && p.typing_until && Date.parse(p.typing_until) > Date.now()) ? 'সাপোর্ট টিম লিখছে...' : presence.some((p) => p.role === 'staff' && p.is_online) ? 'সাপোর্ট টিম অনলাইনে আছে' : 'শুধু MM BAZAAR এডমিনের সঙ্গে ব্যক্তিগত চ্যাট'}
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -273,26 +270,6 @@ export function SupportChatDrawer({
           </div>
         </div>
 
-        {/* Direct Quick Contact Bar */}
-        <div className="px-5 py-3 border-b border-[#E8EEEA] dark:border-[#1E3A2F] grid grid-cols-2 gap-2.5 bg-[#FAFCFB] dark:bg-[#12261F]">
-          <a
-            href={waHref}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center justify-center gap-2 py-2 px-3 rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#0F211B] text-xs font-semibold text-[#087F5B] dark:text-[#42C997] hover:bg-[#EDF5F0] dark:hover:bg-[#17352B]"
-          >
-            <MessageCircle className="w-4 h-4" />
-            <span>WhatsApp সাপোর্ট</span>
-          </a>
-          <a
-            href={telHref}
-            className="inline-flex items-center justify-center gap-2 py-2 px-3 rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#0F211B] text-xs font-semibold text-[#142B22] dark:text-[#F0F8F3] hover:bg-[#F3F7F5] dark:hover:bg-[#173229]"
-          >
-            <Phone className="w-4 h-4" />
-            <span>হটলাইন কল</span>
-          </a>
-        </div>
-
         <div className="flex-1 overflow-y-auto p-5 space-y-3">
           {!userId ? (
             <div className="py-12 text-center space-y-3">
@@ -300,7 +277,7 @@ export function SupportChatDrawer({
                 লাইভ ইন-অ্যাপ চ্যাট শুরু করতে লগইন করুন
               </p>
               <p className="text-xs text-[#5B7266] dark:text-[#98B2A5]">
-                লগইন ছাড়াই উপরের WhatsApp বা হটলাইন বাটনে সরাসরি যোগাযোগ করতে পারবেন।
+                আপনার অ্যাকাউন্টে লগইন করলে সরাসরি এডমিন ইনবক্সে মেসেজ পাঠাতে পারবেন।
               </p>
               <button
                 type="button"
