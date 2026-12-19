@@ -170,15 +170,15 @@ export function HeroShowcase({
 
   return (
     <section className="mmb-marketplace-hero mmb-hero-shell max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-8 pt-4 sm:pt-6 pb-5 sm:pb-7">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-5 items-stretch">
+      <div className="flex flex-col gap-2.5 sm:gap-3 items-stretch">
         {/* Left Editorial Focal Column */}
-        <div className="mmb-hero-copy lg:col-span-5 order-2 lg:order-1 flex flex-col justify-between rounded-2xl border border-[#DCE9E1] dark:border-[#234136] bg-white dark:bg-[#111827] p-4 sm:p-7 lg:p-9">
-          <div className="space-y-4 sm:space-y-5">
-            <h1 className="mmb-hero-title font-display text-[clamp(1.55rem,3.2vw,2.7rem)] leading-[1.15] font-semibold tracking-tight text-[#062F25] dark:text-[#F4FAF6] [text-wrap:balance]">
+        <div className="mmb-hero-copy order-1 flex flex-col rounded-xl border border-[#DCE9E1] dark:border-[#234136] bg-white dark:bg-[#111827] p-3 sm:p-4 lg:p-5">
+          <div className="space-y-2 sm:space-y-2.5">
+            <h1 className="mmb-hero-title font-display text-[clamp(1.15rem,2vw,1.65rem)] leading-tight font-semibold tracking-tight text-[#062F25] dark:text-[#F4FAF6] [text-wrap:balance]">
               আপনার প্রতিদিনের বিশ্বস্ত ও রুচিশীল অনলাইন বাজার
             </h1>
 
-            <p className="text-sm sm:text-base leading-relaxed text-[#5B7266] dark:text-[#B4C9BE] max-w-xl">
+            <p className="text-xs sm:text-sm leading-snug text-[#5B7266] dark:text-[#B4C9BE] max-w-3xl">
               {settings.seo_desc ||
                 'ফ্যাশন, ঘড়ি, সুগন্ধি, গৃহসজ্জা ও নিত্যপ্রয়োজনীয় পণ্যের সংগ্রহ থেকে আপনার পছন্দের পণ্য বেছে নিন।'}
             </p>
@@ -189,7 +189,7 @@ export function HeroShowcase({
                 e.preventDefault();
                 onSearchSubmit();
               }}
-              className="mmb-hero-search relative flex items-center gap-2 pt-1"
+              className="mmb-hero-search relative flex items-center gap-1.5 pt-0"
             >
               <div className="relative flex-1 min-w-0">
                 <Search className="w-4 h-4 text-[#5B7266] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -197,7 +197,7 @@ export function HeroShowcase({
                   value={searchQuery}
                   onChange={onSearchChange}
                   placeholder={isListening ? 'শুনছি... পণ্যের নাম বলুন' : 'কী খুঁজছেন? যেমন: ঘড়ি, পাঞ্জাবি, ব্যাগ...'}
-                  className="w-full min-h-[44px] rounded-xl border border-[#DCE9E1] dark:border-[#4B5563] bg-[#F4FAF6] dark:bg-[#062F25] pl-10 pr-18 py-2 text-sm text-[#111827] dark:text-[#F4FAF6] placeholder:text-[#98B2A5] focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
+                  className="w-full min-h-[40px] rounded-lg border border-[#DCE9E1] dark:border-[#4B5563] bg-[#F4FAF6] dark:bg-[#062F25] pl-10 pr-18 py-2 text-sm text-[#111827] dark:text-[#F4FAF6] placeholder:text-[#98B2A5] focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
                 />
 
                 {matchedSuggestions.length > 0 && (
@@ -257,14 +257,14 @@ export function HeroShowcase({
               </div>
               <button
                 type="submit"
-                className="min-h-[44px] px-4 sm:px-5 rounded-xl bg-[#062F25] dark:bg-[#087F5B] text-white text-xs sm:text-sm font-semibold hover:bg-[#087F5B] dark:hover:bg-[#5B7266] transition-colors whitespace-nowrap shrink-0"
+                className="min-h-[40px] px-3.5 sm:px-4 rounded-lg bg-[#062F25] dark:bg-[#087F5B] text-white text-xs sm:text-sm font-semibold hover:bg-[#087F5B] dark:hover:bg-[#5B7266] transition-colors whitespace-nowrap shrink-0"
               >
                 খুঁজুন
               </button>
             </form>
 
             {/* Quick Search Suggestions */}
-            <div className="mmb-hero-tags flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1 text-xs">
+            <div className="mmb-hero-tags flex items-center gap-1 overflow-x-auto no-scrollbar pt-0 text-[11px]">
               <span className="text-[#5B7266] dark:text-[#98B2A5] shrink-0 font-medium">দ্রুত খুঁজুন:</span>
               {['পাঞ্জাবি', 'ঘড়ি', 'ব্যাগ', 'জুতা', 'সুগন্ধি', 'ছাড়'].map((tag) => (
                 <button
@@ -274,18 +274,18 @@ export function HeroShowcase({
                     onSearchChange(tag);
                     onSearchSubmit();
                   }}
-                  className="px-2.5 py-1 rounded-lg border border-[#DCE9E1] dark:border-[#4B5563] bg-[#F4FAF6] dark:bg-[#062F25] text-[#111827] dark:text-[#E2EFE8] hover:border-[#087F5B] transition-colors whitespace-nowrap shrink-0"
+                  className="px-2 py-0.5 rounded-md border border-[#DCE9E1] dark:border-[#4B5563] bg-[#F4FAF6] dark:bg-[#062F25] text-[#111827] dark:text-[#E2EFE8] hover:border-[#087F5B] transition-colors whitespace-nowrap shrink-0"
                 >
                   #{tag}
                 </button>
               ))}
             </div>
 
-            <div className="mmb-hero-actions flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+            <div className="mmb-hero-actions flex flex-wrap items-center gap-2 pt-0">
               <button
                 type="button"
                 onClick={onBrowseCatalog}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-[#062F25] dark:bg-[#087F5B] text-white text-sm font-medium hover:bg-[#087F5B] dark:hover:bg-[#5B7266] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087F5B]"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[36px] rounded-lg bg-[#062F25] dark:bg-[#087F5B] text-white text-sm font-medium hover:bg-[#087F5B] dark:hover:bg-[#5B7266] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087F5B]"
               >
                 <span>সংগ্রহ দেখুন</span>
                 <ArrowRight className="w-4 h-4" />
@@ -293,14 +293,14 @@ export function HeroShowcase({
               <button
                 type="button"
                 onClick={onTrackOrder}
-                className="inline-flex items-center justify-center px-4 py-2.5 min-h-[44px] rounded-xl border border-[#DCE9E1] dark:border-[#4B5563] bg-transparent text-[#111827] dark:text-[#F4FAF6] text-sm font-medium hover:bg-[#F3F7F5] dark:hover:bg-[#234136] transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center px-3.5 py-2 min-h-[36px] rounded-lg border border-[#DCE9E1] dark:border-[#4B5563] bg-transparent text-[#111827] dark:text-[#F4FAF6] text-sm font-medium hover:bg-[#F3F7F5] dark:hover:bg-[#234136] transition-colors whitespace-nowrap shrink-0"
               >
                 অর্ডার ট্র্যাক করুন
               </button>
             </div>
           </div>
 
-          <div className="mmb-hero-stats mt-6 pt-4 border-t border-[#F1F5F9] dark:border-[#234136] flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#5B7266] dark:text-[#98B2A5] tabular-nums">
+          <div className="mmb-hero-stats mt-2 pt-2 border-t border-[#F1F5F9] dark:border-[#234136] flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#5B7266] dark:text-[#98B2A5] tabular-nums">
             <span className="inline-flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4 text-[#087F5B] dark:text-[#B4C9BE] shrink-0" />
               {totalProducts > 0 ? `${totalProducts}+ নির্বাচিত পণ্য` : 'প্রিমিয়াম কালেকশন'}
@@ -311,7 +311,7 @@ export function HeroShowcase({
         </div>
 
         {/* Right Full-Visibility Campaign Carousel (Fixed Bounded Frame) */}
-        <div className="mmb-hero-campaign lg:col-span-7 order-1 lg:order-2 relative rounded-2xl overflow-hidden border border-[#DCE9E1] dark:border-[#234136] bg-[#0B1E17] h-[230px] sm:h-[340px] lg:h-auto lg:min-h-[440px] group">
+        <div className="mmb-hero-campaign order-2 relative rounded-xl overflow-hidden border border-[#DCE9E1] dark:border-[#234136] bg-[#0B1E17] h-[190px] sm:h-[260px] lg:h-[320px] group">
           <button
             type="button"
             onClick={onBrowseCatalog}
@@ -338,7 +338,7 @@ export function HeroShowcase({
             </div>
           )}
 
-          <div className="mmb-hero-campaign-content absolute inset-x-0 bottom-0 p-4 sm:p-7 flex items-end justify-between gap-4">
+          <div className="mmb-hero-campaign-content absolute inset-x-0 bottom-0 p-3 sm:p-5 flex items-end justify-between gap-4">
             <div className="text-white max-w-md min-w-0">
               <p className="text-[11px] sm:text-xs font-medium tracking-wider uppercase text-[#F4BD59] mb-1">
                 {hasLiveBanners ? 'বিশেষ ক্যাম্পেইন' : 'সিগনেচার কালেকশন'}
@@ -417,7 +417,7 @@ export function HeroShowcase({
       </div>
 
       {/* 4-Column Live Admin Offer & Guarantee Strip */}
-      <div className="mmb-hero-benefits mt-3 sm:mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3.5">
+      <div className="mmb-hero-benefits mt-2.5 sm:mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3.5">
         {adminOffers.map((item) => {
           const Icon = item.icon;
           return (
