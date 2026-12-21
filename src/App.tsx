@@ -847,7 +847,7 @@ export default function App() {
 
     // Apply structured filters only after server-ranked IDs are available.
     const candidates = products.filter((product) => {
-      if (!query && categoryFilter !== 'all' && product.category_id !== categoryFilter) return false;
+      if (categoryFilter !== 'all' && product.category_id !== categoryFilter) return false;
       const price = Number(product.price ?? 0);
       if (price < minVal || price > maxVal) return false;
       if (onlyInStock && getAvailableStock(product) <= 0) return false;
