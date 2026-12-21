@@ -151,10 +151,15 @@ export function useVoiceSearch(
           rec.onerror = (event) => {
             if (manualStopRef.current) return;
             const code = event?.error || '';
-            if (code === 'aborted') return;
+            if (code === 'aborted') {
+              setIsListening(false);
+              setInterimText('');
+              recognitionRef.current = null;
+              return;
+            }
 
             // Retry only when the browser explicitly rejects the locale.
-            // A network error is not evidence that another language will work.
+            // Network/audio errors must end the current session cleanly.
             if (code === 'language-not-supported' && langIdx + 1 < VOICE_LANGS.length) {
               retrying = true;
               recognitionRef.current = null;
@@ -163,6 +168,13 @@ export function useVoiceSearch(
             }
 
             errorHandled = true;
+            // Chrome on Android can emit an error without a reliable follow-up
+            // onend event. Clear the UI here so it cannot remain stuck on
+            // "শুনছি..." after recognition has already failed.
+            recognitionRef.current = null;
+            setIsListening(false);
+            setInterimText('');
+
             if (code === 'not-allowed' || code === 'service-not-allowed') {
               onNotify('মাইক্রোফোন বা Speech Recognition-এর অনুমতি নেই। Chrome Site Settings থেকে Microphone Allow করুন', 'error');
             } else if (code === 'no-speech') {
@@ -170,7 +182,7 @@ export function useVoiceSearch(
             } else if (code === 'audio-capture') {
               onNotify('মাইক্রোফোন থেকে অডিও পাওয়া যাচ্ছে না', 'error');
             } else if (code === 'network') {
-              onNotify('বাংলা ভয়েস শনাক্ত করতে ইন্টারনেট সংযোগ প্রয়োজন হতে পারে। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন', 'error');
+              onNotify('Chrome-এর ভয়েস সার্ভিসে নেটওয়ার্ক সমস্যা হয়েছে। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন', 'error');
             } else {
               onNotify('ভয়েস শনাক্ত করা যায়নি। আবার চেষ্টা করুন', 'error');
             }
