@@ -97,7 +97,7 @@ export function CategoryExplorerModal({
     const maxVal = maxPrice ? Number(maxPrice) : Number.MAX_SAFE_INTEGER;
 
     const list = products.filter((p) => {
-      if (!query.trim() && catId !== 'all' && p.category_id !== catId) return false;
+      if (catId !== 'all' && p.category_id !== catId) return false;
       const price = Number(p.price ?? 0);
       if (price < minVal || price > maxVal) return false;
       if (onlyInStock && getAvailableStock(p) <= 0) return false;
