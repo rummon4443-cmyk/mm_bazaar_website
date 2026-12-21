@@ -1,0 +1,229 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "MM BAZAAR Public Product Search API",
+    "version": "1.0.0",
+    "description": "Read-only public product discovery API for MM BAZAAR. Search returns product IDs and relevance scores. Fetch matching public product records from the products endpoint. No order creation, payment, customer, or private account operations are exposed by this document."
+  },
+  "servers": [
+    {
+      "url": "https://xayxwilczioscmldqxxj.supabase.co"
+    }
+  ],
+  "security": [
+    {
+      "ApiKey": []
+    }
+  ],
+  "paths": {
+    "/rest/v1/rpc/mmb_search_products": {
+      "post": {
+        "operationId": "searchProducts",
+        "summary": "Search public MM BAZAAR products",
+        "description": "Searches the public product catalogue using normalized full-text and similarity matching. The function returns product IDs and relevance scores only. Empty queries return no results. Maximum page size is 500.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "p_query"
+                ],
+                "properties": {
+                  "p_query": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Product name or search phrase."
+                  },
+                  "p_limit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500,
+                    "default": 40
+                  },
+                  "p_offset": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "default": 0
+                  },
+                  "p_category_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Optional exact category ID."
+                  },
+                  "p_min_price": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "p_max_price": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "p_in_stock_only": {
+                    "type": "boolean",
+                    "default": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Matching product IDs ordered by relevance.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "product_id",
+                      "relevance"
+                    ],
+                    "properties": {
+                      "product_id": {
+                        "type": "string"
+                      },
+                      "relevance": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request parameters."
+          },
+          "401": {
+            "description": "Missing or invalid API key."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          }
+        }
+      }
+    },
+    "/rest/v1/products": {
+      "get": {
+        "operationId": "getPublicProductDetails",
+        "summary": "Read public product details",
+        "description": "Fetch public product records after searching. Use the PostgREST id=in.(...) filter with product IDs returned by search. Public read access is governed by the database's public-read policy.",
+        "parameters": [
+          {
+            "name": "select",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "id,title,price,brand,description,stock,image_url,category_id,is_active"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "description": "PostgREST filter, for example in.(id1,id2).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "is_active",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "eq.true"
+              ],
+              "default": "eq.true"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching public product records.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "price": {
+                        "type": "number"
+                      },
+                      "brand": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "description": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "stock": {
+                        "type": "integer"
+                      },
+                      "image_url": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "format": "uri"
+                      },
+                      "category_id": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "is_active": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "apikey",
+        "description": "Supabase publishable/anon API key. Never use a service-role key in a public client."
+      }
+    }
+  }
+}
