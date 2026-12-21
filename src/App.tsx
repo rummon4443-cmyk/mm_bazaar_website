@@ -245,6 +245,7 @@ export default function App() {
   const catalogSectionRef = useRef<HTMLElement | null>(null);
   const footerSentinelRef = useRef<HTMLDivElement | null>(null);
   const [footerVisible, setFooterVisible] = useState(false);
+  const fullCatalogLoadStartedRef = useRef(false);
   const categoryRouteSyncReady = useRef(false);
   const productReturnPathRef = useRef('/');
 
@@ -345,7 +346,10 @@ export default function App() {
 
   const loadStore = useCallback(async (silent = false) => {
     const loadSequence = ++storeLoadSequenceRef.current;
-    if (!silent) setLoadingStore(true);
+    if (!silent) {
+      setLoadingStore(true);
+      fullCatalogLoadStartedRef.current = false;
+    }
     setStoreError(null);
     setLoadingMoreProducts(false);
     try {
@@ -361,24 +365,9 @@ export default function App() {
       const firstProducts = hideOutOfStock
         ? data.products.filter((p) => getAvailableStock(p) > 0)
         : data.products;
+      // Keep the home page lightweight. The full catalogue is fetched only
+      // after a visitor opens the catalogue, searches, filters, or opens a product URL.
       setProducts(firstProducts);
-      setLoadingMoreProducts(true);
-
-      // Render the first product batch immediately, then hydrate the rest in small pages.
-      void fetchRemainingProducts((page) => {
-        if (loadSequence !== storeLoadSequenceRef.current) return;
-        const activePage = hideOutOfStock
-          ? page.filter((p) => getAvailableStock(p) > 0)
-          : page;
-        setProducts((current) => {
-          const knownIds = new Set(current.map((product) => product.id));
-          return [...current, ...activePage.filter((product) => !knownIds.has(product.id))];
-        });
-      }).catch(() => {
-        // Keep the already-rendered catalog usable; a later Realtime refresh can retry missing pages.
-      }).finally(() => {
-        if (loadSequence === storeLoadSequenceRef.current) setLoadingMoreProducts(false);
-      });
     } catch (err) {
       if (loadSequence === storeLoadSequenceRef.current) {
         setStoreError(err instanceof Error ? err.message : 'স্টোরের তথ্য লোড করা যায়নি');
@@ -386,6 +375,29 @@ export default function App() {
     } finally {
       if (loadSequence === storeLoadSequenceRef.current && !silent) setLoadingStore(false);
     }
+  }, []);
+
+  const loadFullCatalog = useCallback((hideOutOfStock: boolean) => {
+    if (fullCatalogLoadStartedRef.current) return;
+    fullCatalogLoadStartedRef.current = true;
+    const loadSequence = storeLoadSequenceRef.current;
+    setLoadingMoreProducts(true);
+
+    void fetchRemainingProducts((page) => {
+      if (loadSequence !== storeLoadSequenceRef.current) return;
+      const activePage = hideOutOfStock
+        ? page.filter((product) => getAvailableStock(product) > 0)
+        : page;
+      setProducts((current) => {
+        const knownIds = new Set(current.map((product) => product.id));
+        return [...current, ...activePage.filter((product) => !knownIds.has(product.id))];
+      });
+    }).catch(() => {
+      // Keep the initial catalogue usable if a background page temporarily fails.
+      fullCatalogLoadStartedRef.current = false;
+    }).finally(() => {
+      if (loadSequence === storeLoadSequenceRef.current) setLoadingMoreProducts(false);
+    });
   }, []);
 
   const refreshUnreadChat = useCallback(async (uid: string | null) => {
@@ -430,6 +442,27 @@ export default function App() {
     loadStore();
     refreshProfile();
   }, [loadStore, refreshProfile]);
+
+  // Defer the remaining catalogue pages until they are actually needed.
+  useEffect(() => {
+    const directProductRoute = /^\/product\//.test(window.location.pathname);
+    const needsCatalog = !loadingStore && (
+      activePage !== 'home' ||
+      categoryFilter !== 'all' ||
+      searchQuery.trim().length >= 2 ||
+      directProductRoute ||
+      recentProductIds.length > 0
+    );
+    if (needsCatalog) loadFullCatalog(toggles.f_s_hide_out_stock);
+  }, [
+    activePage,
+    categoryFilter,
+    searchQuery,
+    loadingStore,
+    recentProductIds.length,
+    toggles.f_s_hide_out_stock,
+    loadFullCatalog,
+  ]);
 
   // Track each distinct SPA page location once, including product and category navigation.
   useEffect(() => {
