@@ -209,14 +209,14 @@ export function HeroShowcase({
                 <DebouncedSearchInput
                   value={searchQuery}
                   onChange={onSearchChange}
-                  placeholder={isListening ? 'শুনছি... পণ্যের নাম বলুন' : 'কী খুঁজছেন? যেমন: ঘড়ি, পাঞ্জাবি, ব্যাগ...'}
+                  placeholder={isListening ? 'শুনছি... পণ্যের নাম বলুন' : 'কী খুঁজছেন? যেমন: শীতের জামা, মেয়েদের ব্যাগ, ঘড়ি...'}
                   className="w-full min-h-[40px] rounded-lg border border-[#DCE9E1] dark:border-[#4B5563] bg-[#F4FAF6] dark:bg-[#062F25] pl-10 pr-18 py-2 text-sm text-[#111827] dark:text-[#F4FAF6] placeholder:text-[#98B2A5] focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
                 />
 
                 {matchedSuggestions.length > 0 && (
                   <div className="absolute left-0 right-0 top-full mt-1.5 z-40 rounded-xl border border-[#DCE9E1] dark:border-[#234136] bg-white dark:bg-[#111827] shadow-2xl p-2 space-y-1">
                     <p className="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#5B7266]">
-                      পরামর্শ ও ফলাফল ({matchedSuggestions.length})
+                      স্মার্ট সাজেশন ({matchedSuggestions.length})
                     </p>
                     {matchedSuggestions.map((item) => (
                       <button
