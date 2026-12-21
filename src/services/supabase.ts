@@ -301,7 +301,24 @@ export async function placeOrder(payload: {
 }): Promise<{
   order_id: string;
   access_token?: string;
-  order?: {
+  total_amount?: number;
+  delivery_charge?: number;
+  discount?: number;
+  items?: Array<{
+    id?: string;
+    title?: string;
+    qty?: number;
+    price?: number;
+    selectedSize?: string;
+    selectedColor?: string;
+    imageUrl?: string;
+  }>;
+  created_at?: string;
+  status?: string;
+}> {
+  return request<{
+    order_id: string;
+    access_token?: string;
     total_amount?: number;
     delivery_charge?: number;
     discount?: number;
@@ -316,28 +333,7 @@ export async function placeOrder(payload: {
     }>;
     created_at?: string;
     status?: string;
-  };
-}> {
-  return request<{
-    order_id: string;
-    access_token?: string;
-    order?: {
-      total_amount?: number;
-      delivery_charge?: number;
-      discount?: number;
-      items?: Array<{
-        id?: string;
-        title?: string;
-        qty?: number;
-        price?: number;
-        selectedSize?: string;
-        selectedColor?: string;
-        imageUrl?: string;
-      }>;
-      created_at?: string;
-      status?: string;
-    };
-  }>(
+  }>
     '/rest/v1/rpc/place_order_with_guest_token',
     {
       method: 'POST',
