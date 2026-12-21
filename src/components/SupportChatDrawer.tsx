@@ -191,7 +191,7 @@ export function SupportChatDrawer({
         recorderRef.current = null;
         setRecording(false);
 
-        const blobType = recorder.mimeType || chunks.find((part) => part instanceof Blob && part.type)?.type || 'audio/webm';
+        const blobType = recorder.mimeType || chunks.find((part): part is Blob => part instanceof Blob && Boolean(part.type))?.type || 'audio/webm';
         const blob = new Blob(chunks, { type: blobType });
         if (!blob.size) {
           onNotify('রেকর্ডিংয়ে কোনো অডিও পাওয়া যায়নি। আবার রেকর্ড করুন।', 'error');
@@ -233,6 +233,7 @@ export function SupportChatDrawer({
   };
 
   const handleEditMessage = async (message: ChatMessage) => {
+    if (!userId || !message.id) return;
     const next = window.prompt('মেসেজ সম্পাদনা করুন', message.text || '');
     if (next === null || !next.trim()) return;
     try {
@@ -245,6 +246,7 @@ export function SupportChatDrawer({
   };
 
   const handleDeleteMessage = async (message: ChatMessage) => {
+    if (!userId || !message.id) return;
     if (!window.confirm('এই মেসেজটি মুছে ফেলবেন?')) return;
     try {
       await softDeleteOwnChatMessage(userId!, message.id);
@@ -342,6 +344,7 @@ export function SupportChatDrawer({
             </div>
           ) : (
             messages.map((msg, idx) => {
+              const attachmentUrl = msg.id ? attachmentUrl : undefined;
               const isMine = msg.sender_id === userId;
               return (
                 <div
@@ -355,19 +358,19 @@ export function SupportChatDrawer({
                   )}
                   {msg.attachment_path && !msg.deleted_at ? (
                     <div className={`max-w-[82%] overflow-hidden rounded-2xl ${isMine ? 'bg-[#062F25] dark:bg-[#087F5B]' : 'bg-[#F3F7F5] dark:bg-[#173229] border border-[#E2E8E4] dark:border-[#234136]'}`}>
-                      {msg.message_type === 'image' && attachmentUrls[msg.id] ? (
-                        <a href={attachmentUrls[msg.id]} target="_blank" rel="noreferrer"><img src={attachmentUrls[msg.id]} alt={msg.attachment_name || 'চ্যাট ছবি'} className="max-h-64 max-w-full object-contain" loading="lazy" /></a>
-                      ) : msg.message_type === 'video' && attachmentUrls[msg.id] ? (
-                        <video src={attachmentUrls[msg.id]} controls playsInline preload="metadata" className="max-h-64 max-w-full" />
+                      {msg.message_type === 'image' && attachmentUrl ? (
+                        <a href={attachmentUrl} target="_blank" rel="noreferrer"><img src={attachmentUrl} alt={msg.attachment_name || 'চ্যাট ছবি'} className="max-h-64 max-w-full object-contain" loading="lazy" /></a>
+                      ) : msg.message_type === 'video' && attachmentUrl ? (
+                        <video src={attachmentUrl} controls playsInline preload="metadata" className="max-h-64 max-w-full" />
                       ) : msg.message_type === 'audio' || msg.message_type === 'voice' ? (
-                        attachmentUrls[msg.id] ? (
+                        attachmentUrl ? (
                           <div className="min-w-[250px] max-w-[min(82vw,320px)] px-3 py-2.5">
                             <div className="mb-1.5 flex items-center gap-2 text-xs text-white/90">
                               <Mic className="h-3.5 w-3.5 shrink-0" />
                               <span>{msg.message_type === 'voice' ? 'ভয়েস মেসেজ' : 'অডিও'}</span>
                             </div>
                             <audio
-                              src={attachmentUrls[msg.id]}
+                              src={attachmentUrl}
                               controls
                               playsInline
                               preload="metadata"
@@ -377,7 +380,7 @@ export function SupportChatDrawer({
                           </div>
                         ) : <span className="block px-4 py-3 text-sm">অডিও লোড হচ্ছে…</span>
                       ) : (
-                        <a href={attachmentUrls[msg.id] || '#'} target="_blank" rel="noreferrer" className="flex items-center gap-2 px-4 py-3 text-sm">
+                        <a href={attachmentUrl || '#'} target="_blank" rel="noreferrer" className="flex items-center gap-2 px-4 py-3 text-sm">
                           <FileText className="w-5 h-5 shrink-0" />
                           <span>{msg.attachment_name || 'ফাইল'} <span className="block text-[10px] opacity-70">খুলতে ট্যাপ করুন</span></span>
                         </a>
