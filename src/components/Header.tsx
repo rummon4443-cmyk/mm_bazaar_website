@@ -158,7 +158,7 @@ export function Header({
               className="inline-flex items-center gap-3 sm:gap-3.5 text-left whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#475569] rounded"
             >
               <img
-                src="/assets/aistudio/ic_mm_logo_b78c54ca.webp"
+                src="/apple-touch-icon.png"
                 alt={storeName || 'MM BAZAAR'}
                 className="w-13 h-13 sm:w-16 sm:h-16 object-contain shrink-0"
               />
@@ -217,7 +217,7 @@ export function Header({
             <div className="flex items-center justify-between px-4 py-3.5 border-b border-[#E5E7EB] dark:border-[#374151]">
               <div className="flex items-center gap-2.5 min-w-0">
                 <img
-                  src="/assets/aistudio/ic_mm_logo_b78c54ca.webp"
+                  src="/apple-touch-icon.png"
                   alt={storeName || 'MM BAZAAR'}
                   className="w-11 h-11 object-contain shrink-0"
                 />
