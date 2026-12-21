@@ -99,3 +99,61 @@ begin
     raise exception 'Could not safely patch footwear search filters';
   end if;
 end $$;
+
+
+-- Final curated aliases: sandals and footwear must not resolve to shoe-care items.
+create or replace function public.mmb_search_query_variants(p_query text)
+returns text[]
+language sql
+immutable
+parallel safe
+set search_path to 'public', 'pg_temp'
+as $function$
+  with q as (
+    select public.mmb_normalize_search(left(coalesce(p_query,''),120)) as term
+  )
+  select case
+    when term = any(array['স্যান্ডেল','sandal','sandals'])
+      then array['স্যান্ডেল','sandal','sandals','slipper','slippers','স্লিপার']
+    when term = any(array['জুতা','জুতো'])
+      then array['জুতা','জুতো','footwear','sneaker','sneakers','slipper','slippers','স্লিপার']
+    when term = any(array['shoe','shoes','footwear','sneaker','sneakers'])
+      then array['footwear','sneaker','sneakers','slipper','slippers','স্লিপার']
+    else public.mmb_search_query_variants_legacy(p_query)
+  end
+  from q;
+$function$;
+
+-- Exclude shoe-care products from footwear intent before ranking.
+do $$
+declare v_def text;
+begin
+ select pg_get_functiondef('public.mmb_search_products(text,integer,integer,text,numeric,numeric,boolean)'::regprocedure) into v_def;
+ v_def := replace(
+   v_def,
+   'and (q.color_intent is null or',
+   'and not (q.query_text in (''shoe'',''shoes'',''জুতা'',''জুতো'',''স্যান্ডেল'',''sandal'',''sandals'',''footwear'')
+     and p.title ~* ''(polish|cream|spray|deodorant|cleaner|protector|massager)'')
+   and (q.color_intent is null or'
+ );
+ if v_def like '%and not (q.query_text in (%' then execute v_def;
+ else raise exception 'Could not safely add footwear product-type exclusion'; end if;
+end $$;
+
+-- Use curated multi-word aliases for phrases such as women's clothing and winter wear.
+do $$
+declare v_def text;
+begin
+ select pg_get_functiondef('public.mmb_search_products(text,integer,integer,text,numeric,numeric,boolean)'::regprocedure) into v_def;
+ v_def := replace(
+   v_def,
+   'case when c.query_text='''' then null::tsquery
+       when cardinality(regexp_split_to_array(c.query_text,''[[:space:]]+''))=1
+         then websearch_to_tsquery(''simple'',array_to_string(public.mmb_search_query_variants(c.query_text),'' OR ''))
+       else plainto_tsquery(''simple'',c.query_text) end tsq',
+   'case when c.query_text='''' then null::tsquery
+       else websearch_to_tsquery(''simple'',array_to_string(public.mmb_search_query_variants(c.query_text),'' OR '')) end tsq'
+ );
+ if v_def like '%else websearch_to_tsquery(''simple'',array_to_string(public.mmb_search_query_variants(c.query_text),'' OR '')) end tsq%' then execute v_def;
+ else raise exception 'Could not safely restore multiword aliases'; end if;
+end $$;
