@@ -243,6 +243,7 @@ export default function App() {
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   const catalogSectionRef = useRef<HTMLElement | null>(null);
+  const homeProductsSentinelRef = useRef<HTMLDivElement | null>(null);
   const footerSentinelRef = useRef<HTMLDivElement | null>(null);
   const [footerVisible, setFooterVisible] = useState(false);
   const fullCatalogLoadStartedRef = useRef(false);
@@ -877,8 +878,26 @@ export default function App() {
   }, [products, categoryFilter, deferredSearchQuery, minPrice, maxPrice, onlyInStock, onlyDeals, sortMode, categoryMap, rankedSearchIds]);
 
   useEffect(() => {
-    setVisibleLimit(PAGE_SIZE);
+    // Search/category results start with a larger batch, then reveal every
+    // matching product progressively while the customer scrolls on Home.
+    setVisibleLimit(searchQuery.trim() || categoryFilter !== 'all' ? 24 : PAGE_SIZE);
   }, [categoryFilter, searchQuery, minPrice, maxPrice, onlyInStock, onlyDeals, sortMode]);
+
+  useEffect(() => {
+    const hasHomeFilter = Boolean(searchQuery.trim()) || categoryFilter !== 'all';
+    if (activePage !== 'home' || !hasHomeFilter || visibleLimit >= filteredProducts.length) return;
+    const sentinel = homeProductsSentinelRef.current;
+    if (!sentinel || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        setVisibleLimit((current) => Math.min(current + 24, filteredProducts.length));
+      }
+    }, { rootMargin: '700px 0px' });
+
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [activePage, categoryFilter, searchQuery, visibleLimit, filteredProducts.length]);
 
   useEffect(() => {
     const query = searchQuery.trim();
@@ -1435,14 +1454,18 @@ export default function App() {
                 MM BAZAAR PICKS
               </p>
               <h2 className="font-display text-xl sm:text-2xl font-semibold text-[#1F2937] dark:text-[#F9FAFB]">
-                {categoryFilter !== 'all'
-                  ? localizeCategoryName(categoryMap.get(categoryFilter)?.name || 'নির্বাচিত পণ্য')
-                  : onlyDeals
-                    ? 'বিশেষ ছাড়ের পণ্য'
-                    : 'আপনার পছন্দের পণ্য'}
+                {searchQuery.trim()
+                  ? `“${searchQuery.trim()}” সার্চের ফলাফল`
+                  : categoryFilter !== 'all'
+                    ? `${localizeCategoryName(categoryMap.get(categoryFilter)?.name || 'নির্বাচিত পণ্য')} ক্যাটাগরির পণ্য`
+                    : onlyDeals
+                      ? 'বিশেষ ছাড়ের পণ্য'
+                      : 'আপনার পছন্দের পণ্য'}
               </h2>
               <p className="text-xs sm:text-sm text-[#64748B] dark:text-[#9CA3AF] mt-1">
-                {onlyDeals ? 'দারুণ দামে বেছে নিন আপনার পছন্দের পণ্য' : 'জনপ্রিয় ও নির্বাচিত পণ্য এক জায়গায়'}
+                {searchQuery.trim() || categoryFilter !== 'all'
+                  ? `মোট ${filteredProducts.length.toLocaleString('bn-BD')} টি মিল পাওয়া পণ্য`
+                  : onlyDeals ? 'দারুণ দামে বেছে নিন আপনার পছন্দের পণ্য' : 'জনপ্রিয় ও নির্বাচিত পণ্য এক জায়গায়'}
               </p>
             </div>
             <button
@@ -1485,7 +1508,7 @@ export default function App() {
           ) : (
             <>
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-1.5 sm:gap-3 lg:gap-4">
-                {filteredProducts.slice(0, 8).map((product, index) => (
+                {(searchQuery.trim() || categoryFilter !== 'all' ? visibleProducts : filteredProducts.slice(0, 8)).map((product) => (
                   <ProductCard
                     key={product.id}
                     product={product}
@@ -1501,7 +1524,23 @@ export default function App() {
                   />
                 ))}
               </div>
-              {filteredProducts.length > 8 && (
+              {(searchQuery.trim() || categoryFilter !== 'all') ? (
+                <>
+                  {visibleLimit < filteredProducts.length && (
+                    <div className="pt-4 text-center">
+                      <button
+                        type="button"
+                        onClick={() => setVisibleLimit((current) => Math.min(current + 24, filteredProducts.length))}
+                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#087F5B] dark:border-[#42C997] px-5 py-2.5 text-sm font-semibold text-[#087F5B] dark:text-[#42C997] hover:bg-[#EAF5EF] dark:hover:bg-[#12382B] transition-colors"
+                      >
+                        আরও {Math.min(24, filteredProducts.length - visibleLimit).toLocaleString('bn-BD')} টি পণ্য দেখুন
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  )}
+                  {visibleLimit < filteredProducts.length && <div ref={homeProductsSentinelRef} className="h-1" aria-hidden="true" />}
+                </>
+              ) : filteredProducts.length > 8 && (
                 <div className="pt-1 text-center">
                   <button
                     type="button"
