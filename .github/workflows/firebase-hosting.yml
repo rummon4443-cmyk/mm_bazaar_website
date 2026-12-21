@@ -6,7 +6,8 @@ on:
     branches:
       - main
   schedule:
-    - cron: '17 2 * * *'
+    # Refresh the build-time public AI catalogue snapshot every six hours.
+    - cron: '0 */6 * * *'
 
 permissions:
   contents: read
