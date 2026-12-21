@@ -1,3 +1,33 @@
 {
-  "entries": []
+  "entries": [
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:mm-bazaar.web.app:api:product-search",
+      "displayName": "MM BAZAAR Public Product Search API",
+      "type": "application/vnd.oai.openapi+json;version=3.1",
+      "version": "1.0.0",
+      "url": "https://mm-bazaar.web.app/.well-known/mm-bazaar-product-search.openapi.json",
+      "description": "Read-only API for searching MM BAZAAR's public product catalogue and retrieving public product details. It does not create orders or expose customer account data.",
+      "capabilities": [
+        "ProductSearch",
+        "ProductCatalogRead",
+        "PriceFilter",
+        "CategoryFilter",
+        "StockFilter"
+      ],
+      "representativeQueries": [
+        "Find men's black cotton t-shirts under 800 taka in MM BAZAAR",
+        "Search MM BAZAAR products by name or category",
+        "Show available products that are currently in stock",
+        "Find products within a specified price range"
+      ],
+      "tags": [
+        "ecommerce",
+        "product-search",
+        "catalog",
+        "Bangladesh",
+        "read-only"
+      ]
+    }
+  ]
 }
