@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -77,6 +77,39 @@ export function ProductDetailModal({
 
   const [selectedImageIdx, setSelectedImageIdx] = useState(0);
   const [zoomOpen, setZoomOpen] = useState(false);
+  const zoomHistoryOpenRef = useRef(false);
+
+  const openImageZoom = () => {
+    if (!zoomHistoryOpenRef.current) {
+      window.history.pushState(
+        { ...(window.history.state || {}), mmbImageZoom: true },
+        '',
+        window.location.href
+      );
+      zoomHistoryOpenRef.current = true;
+    }
+    setZoomOpen(true);
+  };
+
+  const closeImageZoom = () => {
+    setZoomOpen(false);
+    if (zoomHistoryOpenRef.current) {
+      zoomHistoryOpenRef.current = false;
+      // Remove only the lightbox history entry. This keeps the product page
+      // underneath instead of sending the customer back to the homepage.
+      window.history.back();
+    }
+  };
+
+  useEffect(() => {
+    const handleImageZoomBack = () => {
+      if (!zoomHistoryOpenRef.current) return;
+      zoomHistoryOpenRef.current = false;
+      setZoomOpen(false);
+    };
+    window.addEventListener('popstate', handleImageZoomBack);
+    return () => window.removeEventListener('popstate', handleImageZoomBack);
+  }, []);
   const [selectedSize, setSelectedSize] = useState('');
   const [selectedColor, setSelectedColor] = useState('');
   const [qty, setQty] = useState(1);
@@ -250,7 +283,7 @@ export function ProductDetailModal({
               {gallery.length > 0 && (
                 <button
                   type="button"
-                  onClick={() => setZoomOpen(true)}
+                  onClick={openImageZoom}
                   className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-black/60 hover:bg-black/80 text-white text-xs font-medium backdrop-blur-sm transition-colors"
                 >
                   <ZoomIn className="w-3.5 h-3.5" />
@@ -632,7 +665,7 @@ export function ProductDetailModal({
         <div role="dialog" aria-modal="true" aria-label="পণ্যের ছবি বড় করে দেখুন" className="fixed inset-0 z-[60] bg-black/90 flex items-center justify-center p-4">
           <button
             type="button"
-            onClick={() => setZoomOpen(false)}
+            onClick={closeImageZoom}
             className="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center"
             aria-label="জুম বন্ধ করুন"
           >
