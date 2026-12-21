@@ -65,7 +65,7 @@ jobs:
           node --input-type=module -e '
             import fs from "node:fs";
             const xml = fs.readFileSync(0, "utf8");
-            const urls = [...xml.matchAll(/<loc>(.*?)<\\/loc>/g)].map(m => m[1]);
+            const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
             const products = urls.filter(u => u.includes("/product/"));
             if (products.length !== 514) throw new Error("Expected 514 product URLs, got " + products.length);
             if (new Set(urls).size !== urls.length) throw new Error("Sitemap contains duplicate URLs");
