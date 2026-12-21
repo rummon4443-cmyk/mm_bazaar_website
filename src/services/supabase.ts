@@ -739,15 +739,15 @@ export function subscribeStoreRealtime(
 
 
 export async function searchProductIds(query: string, categoryId: string, minPrice: number, maxPrice: number): Promise<string[]> {
-  // Search the original phrase and a bounded set of Bengali/English spelling
-  // aliases. Merge IDs without duplicates while preserving the original query's rank.
-  const expandedTerms = expandSmartSearchTokens(query);
-  const searchTerms = Array.from(new Set([query.trim(), ...expandedTerms]))
-    .filter(Boolean)
-    .slice(0, 10);
+  const term = query.trim();
+  if (term.length < 2) return [];
 
-  const responses = await Promise.all(searchTerms.map((term) =>
-    request<Array<{ product_id: string; relevance: number }>>('/rest/v1/rpc/mmb_search_products', {
+  // Product-specific Bengali, English and Banglish aliases are indexed in
+  // search_keywords, so one ranked RPC is more accurate and avoids up to ten
+  // parallel requests that used to mix unrelated global synonyms into results.
+  const rows = await request<Array<{ product_id: string; relevance: number }>>(
+    '/rest/v1/rpc/mmb_search_products',
+    {
       method: 'POST',
       body: {
         p_query: term,
@@ -758,16 +758,11 @@ export async function searchProductIds(query: string, categoryId: string, minPri
         p_max_price: maxPrice < Number.MAX_SAFE_INTEGER ? maxPrice : null,
         p_in_stock_only: false,
       },
-    })
-  ));
-
-  const ranked = new Map<string, number>();
-  responses.forEach((rows, termIndex) => {
-    for (const row of rows || []) {
-      if (!row.product_id) continue;
-      const score = Number(row.relevance || 0) / (1 + termIndex * 0.08);
-      ranked.set(row.product_id, Math.max(ranked.get(row.product_id) ?? 0, score));
     }
-  });
-  return [...ranked.entries()].sort((a, b) => b[1] - a[1]).map(([id]) => id);
+  );
+
+  return (rows || [])
+    .filter((row) => Boolean(row.product_id))
+    .sort((a, b) => Number(b.relevance || 0) - Number(a.relevance || 0))
+    .map((row) => row.product_id);
 }
