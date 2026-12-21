@@ -1296,7 +1296,7 @@ export default function App() {
                     <p className="text-xs font-semibold text-[#111827] dark:text-[#F9FAFB] line-clamp-1">
                       সকল পণ্য
                     </p>
-                    <p className="text-[11px] text-[#64748B] dark:text-[#9CA3AF] tabular-nums">
+                    <p className="text-[11px] text-[#475569] dark:text-[#CBD5E1] tabular-nums">
                       {products.length} টি পণ্য
                     </p>
                   </button>
@@ -1337,7 +1337,7 @@ export default function App() {
                         <p className="text-xs font-semibold text-[#111827] dark:text-[#F9FAFB] line-clamp-1">
                           {localizeCategoryName(cat.name)}
                         </p>
-                        <p className="text-[11px] text-[#64748B] dark:text-[#9CA3AF] tabular-nums">
+                        <p className="text-[11px] text-[#475569] dark:text-[#CBD5E1] tabular-nums">
                           {count} টি পণ্য
                         </p>
                       </button>
