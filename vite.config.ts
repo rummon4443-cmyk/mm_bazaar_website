@@ -78,8 +78,9 @@ export default defineConfig(() => {
                 },
               },
             },
-            // Supabase REST responses can contain account-specific data. Never cache API responses.\n
-              },
+            {
+              urlPattern: /^https:\/\/xayxwilczioscmldqxxj\.supabase\.co\/rest\/v1\/.*/i,
+              handler: 'NetworkOnly',
             },
           ],
         },
