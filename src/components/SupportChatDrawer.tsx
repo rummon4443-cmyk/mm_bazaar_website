@@ -344,7 +344,7 @@ export function SupportChatDrawer({
             </div>
           ) : (
             messages.map((msg, idx) => {
-              const attachmentUrl = msg.id ? attachmentUrl : undefined;
+              const attachmentUrl = msg.id ? attachmentUrls[msg.id] : undefined;
               const isMine = msg.sender_id === userId;
               return (
                 <div
