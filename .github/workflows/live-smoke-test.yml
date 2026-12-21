@@ -1,0 +1,44 @@
+name: Live Website Smoke Test
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-website-smoke
+  cancel-in-progress: true
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check homepage and public routes from origin
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://mm-bazaar.web.app"
+          home="$(curl -fsSL --retry 3 --retry-delay 2 "$base/")"
+          category="$(curl -fsSL --retry 3 --retry-delay 2 "$base/category/man-fashion/")"
+          product="$(curl -fsSL --retry 3 --retry-delay 2 "$base/product/093ce315-d729-4d25-8856-d7786107109e/dentassure-gano-toothpaste/")"
+          sitemap="$(curl -fsSL --retry 3 --retry-delay 2 "$base/sitemap.xml")"
+          robots="$(curl -fsSL --retry 3 --retry-delay 2 "$base/robots.txt")"
+
+          grep -Fq "MM BAZAAR | বাংলাদেশের অনলাইন শপ" <<< "$home"
+          grep -Fq "Man Fashion" <<< "$category"
+          grep -Fq "DentAssure Gano Toothpaste" <<< "$product"
+          grep -Fq "sitemap.xml" <<< "$robots"
+
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const xml = fs.readFileSync(0, "utf8");
+            const urls = [...xml.matchAll(/<loc>(.*?)<\\/loc>/g)].map(m => m[1]);
+            const products = urls.filter(u => u.includes("/product/"));
+            if (products.length !== 514) throw new Error("Expected 514 product URLs, got " + products.length);
+            if (new Set(urls).size !== urls.length) throw new Error("Sitemap contains duplicate URLs");
+            console.log("Live smoke test passed:", urls.length, "URLs;", products.length, "product routes.");
+          ' <<< "$sitemap"
