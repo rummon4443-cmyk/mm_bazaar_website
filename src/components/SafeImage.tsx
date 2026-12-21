@@ -20,6 +20,19 @@ function normalizeImageUrl(raw?: string | null): string {
   return trimmed;
 }
 
+// Keep the canonical Supabase URL in product data/API responses. Only the
+// storefront image element uses a resized WebP delivery URL. If the optimizer
+// is unavailable for any reason, retry the original public image automatically.
+function getOptimizedImageUrl(src: string, width: number): string {
+  if (
+    !src.startsWith('https://xayxwilczioscmldqxxj.supabase.co/storage/v1/object/public/')
+  ) {
+    return src;
+  }
+
+  return `https://images.weserv.nl/?url=${encodeURIComponent(src)}&w=${width}&fit=inside&output=webp&q=78`;
+}
+
 export function SafeImage({
   src,
   alt,
@@ -27,14 +40,18 @@ export function SafeImage({
   fallbackLabel,
   loading = 'lazy',
   fetchPriority,
+  imageWidth = 640,
   onError,
 }: SafeImageProps) {
   const cleanSrc = normalizeImageUrl(src);
+  const optimizedSrc = cleanSrc ? getOptimizedImageUrl(cleanSrc, imageWidth) : '';
+  const [useOriginal, setUseOriginal] = useState(false);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
+    setUseOriginal(false);
     setFailed(false);
-  }, [cleanSrc]);
+  }, [cleanSrc, imageWidth]);
 
   if (!cleanSrc || failed) {
     return (
@@ -53,13 +70,17 @@ export function SafeImage({
 
   return (
     <img
-      src={cleanSrc}
+      src={useOriginal ? cleanSrc : optimizedSrc}
       alt={alt}
       referrerPolicy="no-referrer"
       loading={loading}
       fetchPriority={fetchPriority}
       decoding="async"
       onError={() => {
+        if (!useOriginal && optimizedSrc !== cleanSrc) {
+          setUseOriginal(true);
+          return;
+        }
         setFailed(true);
         onError?.();
       }}
