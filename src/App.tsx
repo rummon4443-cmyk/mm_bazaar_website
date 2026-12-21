@@ -63,8 +63,8 @@ const WishlistDrawer = lazy(() => import('./components/WishlistDrawer').then((m)
 const SupportChatDrawer = lazy(() => import('./components/SupportChatDrawer').then((m) => ({ default: m.SupportChatDrawer })));
 const CategoryExplorerModal = lazy(() => import('./components/CategoryExplorerModal').then((m) => ({ default: m.CategoryExplorerModal })));
 import { MobileBottomNav } from './components/MobileBottomNav';
-import { Footer } from './components/Footer';
-import { ToastContainer } from './components/Toast';
+const Footer = lazy(() => import('./components/Footer').then((m) => ({ default: m.Footer })));
+const ToastContainer = lazy(() => import('./components/Toast').then((m) => ({ default: m.ToastContainer })));
 import { SafeImage } from './components/SafeImage';
 import { DebouncedSearchInput } from './components/DebouncedSearchInput';
 import type { ReceiptData } from './components/PrintableReceiptModal';
@@ -243,6 +243,8 @@ export default function App() {
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   const catalogSectionRef = useRef<HTMLElement | null>(null);
+  const footerSentinelRef = useRef<HTMLDivElement | null>(null);
+  const [footerVisible, setFooterVisible] = useState(false);
   const categoryRouteSyncReady = useRef(false);
   const productReturnPathRef = useRef('/');
 
@@ -310,6 +312,29 @@ export default function App() {
     const id = window.setInterval(() => setNowMs(Date.now()), 1000);
     return () => window.clearInterval(id);
   }, [hasTimedFlashSale]);
+
+  // Load the long-page footer only when the visitor approaches it.
+  // This keeps footer navigation and policy markup out of the initial JS payload.
+  useEffect(() => {
+    if (activePage !== 'home' || footerVisible) return;
+    const sentinel = footerSentinelRef.current;
+    if (!sentinel) return;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      setFooterVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        setFooterVisible(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: '600px 0px' });
+
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [activePage, footerVisible]);
 
   // Scroll-to-top button visibility
   useEffect(() => {
@@ -1509,14 +1534,23 @@ export default function App() {
         </section>
       </main>}
 
-      {activePage === 'home' && <Footer
-        settings={settings}
-        onOpenTrack={() => {
-          setOrdersTab('track');
-          setOrdersOpen(true);
-        }}
-        onOpenAccount={openAccount}
-      />}
+      {activePage === 'home' && (
+        <>
+          <div ref={footerSentinelRef} aria-hidden="true" />
+          {footerVisible && (
+            <Suspense fallback={null}>
+              <Footer
+                settings={settings}
+                onOpenTrack={() => {
+                  setOrdersTab('track');
+                  setOrdersOpen(true);
+                }}
+                onOpenAccount={openAccount}
+              />
+            </Suspense>
+          )}
+        </>
+      )}
 
       {showScrollTop && (
         <button
@@ -1723,10 +1757,14 @@ export default function App() {
         </div>
       )}
 
-      <ToastContainer
-        toasts={toasts}
-        onDismiss={(id) => setToasts((prev) => prev.filter((t) => t.id !== id))}
-      />
+      {toasts.length > 0 && (
+        <Suspense fallback={null}>
+          <ToastContainer
+            toasts={toasts}
+            onDismiss={(id) => setToasts((prev) => prev.filter((t) => t.id !== id))}
+          />
+        </Suspense>
+      )}
 
       <Suspense fallback={null}>
       {activeReceipt && <PrintableReceiptModal
