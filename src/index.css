@@ -100,7 +100,7 @@
   --mmb-page: #f5f7f4;
   --mmb-paper: #ffffff;
   --mmb-ink: #14271e;
-  --mmb-muted: #718078;
+  --mmb-muted: #52635a;
   --mmb-line: #e2e9e3;
   --mmb-green: #0b6042;
   --mmb-green-deep: #073d2c;
@@ -314,7 +314,7 @@ body {
   overflow: hidden;
 }
 #mm-cat-strip > button > p:first-of-type { font-size: 13px; color: var(--mmb-ink); }
-#mm-cat-strip > button > p:last-of-type { color: var(--mmb-muted); font-size: 11px; }
+#mm-cat-strip > button > p:last-of-type { color: #475569; font-size: 11px; }
 #mm-cat-strip > button:hover {
   transform: translateY(-4px);
   border-color: #a9cdb5;
