@@ -243,28 +243,39 @@ export function CartDrawer({
           selectedColor: l.color,
         })),
       });
+      const savedOrder = res.order;
+      const savedTotal = Number(savedOrder?.total_amount ?? total);
+      const receiptItems = savedOrder?.items?.map((item) => ({
+        id: item.id,
+        title: item.title,
+        qty: item.qty,
+        price: item.price,
+        selectedSize: item.selectedSize,
+        selectedColor: item.selectedColor,
+        image_url: item.imageUrl || undefined,
+      })) ?? lines.map((l) => ({
+        id: l.product.id,
+        title: l.product.title,
+        qty: l.qty,
+        price: l.product.price,
+        selectedSize: l.size,
+        selectedColor: l.color,
+        image_url: l.product.image_url || undefined,
+      }));
       setConfirmedOrderId(res.order_id || '');
-      setConfirmedTotal(total);
+      setConfirmedTotal(savedTotal);
       setLastReceipt({
         orderId: res.order_id || '',
-        createdAt: new Date().toISOString(),
-        status: 'pending',
+        createdAt: savedOrder?.created_at || new Date().toISOString(),
+        status: savedOrder?.status || 'pending',
         customerName: name.trim(),
         phone: cleanPhone,
         address: address.trim(),
         paymentMethod,
-        items: lines.map((l) => ({
-          id: l.product.id,
-          title: l.product.title,
-          qty: l.qty,
-          price: l.product.price,
-          selectedSize: l.size,
-          selectedColor: l.color,
-          image_url: l.product.image_url || undefined,
-        })),
-        deliveryCharge,
-        discountAmount: activeDiscount,
-        totalAmount: total,
+        items: receiptItems,
+        deliveryCharge: Number(savedOrder?.delivery_charge ?? deliveryCharge),
+        discountAmount: Number(savedOrder?.discount ?? activeDiscount),
+        totalAmount: savedTotal,
       });
       setAppliedCoupon('');
       setDiscountAmount(0);
