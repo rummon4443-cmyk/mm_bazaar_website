@@ -173,8 +173,10 @@ async function fetchAllRows<T>(path: string): Promise<T[]> {
 }
 
 const PRODUCT_SELECT = 'id,title,price,old_price,brand,description,category_id,category_review_status,stock,image_url,sizes,colors,variant_stock,is_flash_sale,flash_ends_at,avg_rating,review_count,is_active,created_at';
-const INITIAL_PRODUCT_PAGE_SIZE = 60;
-const BACKGROUND_PRODUCT_PAGE_SIZE = 120;
+// Fetch only the first visible shelf on initial page load. The rest of the
+// catalogue is requested after the visitor opens the catalogue or filters/searches.
+const INITIAL_PRODUCT_PAGE_SIZE = 12;
+const BACKGROUND_PRODUCT_PAGE_SIZE = 60;
 
 async function fetchProductPage(offset: number, limit: number): Promise<Product[]> {
   return request<Product[]>(
