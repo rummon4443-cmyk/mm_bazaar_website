@@ -333,7 +333,7 @@ export async function placeOrder(payload: {
     }>;
     created_at?: string;
     status?: string;
-  }>
+  }>(
     '/rest/v1/rpc/place_order_with_guest_token',
     {
       method: 'POST',
