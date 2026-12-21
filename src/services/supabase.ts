@@ -742,27 +742,41 @@ export async function searchProductIds(query: string, categoryId: string, minPri
   const term = query.trim();
   if (term.length < 2) return [];
 
-  // Product-specific Bengali, English and Banglish aliases are indexed in
-  // search_keywords, so one ranked RPC is more accurate and avoids up to ten
-  // parallel requests that used to mix unrelated global synonyms into results.
-  const rows = await request<Array<{ product_id: string; relevance: number }>>(
-    '/rest/v1/rpc/mmb_search_products',
-    {
-      method: 'POST',
-      body: {
-        p_query: term,
-        p_limit: 500,
-        p_offset: 0,
-        p_category_id: categoryId === 'all' ? null : categoryId,
-        p_min_price: minPrice > 0 ? minPrice : null,
-        p_max_price: maxPrice < Number.MAX_SAFE_INTEGER ? maxPrice : null,
-        p_in_stock_only: false,
-      },
-    }
-  );
+  // Read every ranked page so a growing catalogue never gets silently capped
+  // at the first 500 matches.
+  const pageSize = 500;
+  const allRows: Array<{ product_id: string; relevance: number }> = [];
+  for (let offset = 0; ; offset += pageSize) {
+    const rows = await request<Array<{ product_id: string; relevance: number }>>(
+      '/rest/v1/rpc/mmb_search_products',
+      {
+        method: 'POST',
+        body: {
+          p_query: term,
+          p_limit: pageSize,
+          p_offset: offset,
+          p_category_id: categoryId === 'all' ? null : categoryId,
+          p_min_price: minPrice > 0 ? minPrice : null,
+          p_max_price: maxPrice < Number.MAX_SAFE_INTEGER ? maxPrice : null,
+          p_in_stock_only: false,
+        },
+      }
+    );
 
-  return (rows || [])
-    .filter((row) => Boolean(row.product_id))
-    .sort((a, b) => Number(b.relevance || 0) - Number(a.relevance || 0))
-    .map((row) => row.product_id);
+    const page = rows || [];
+    allRows.push(...page);
+    if (page.length < pageSize) break;
+  }
+
+  const bestRankById = new Map<string, number>();
+  for (const row of allRows) {
+    if (!row.product_id) continue;
+    const score = Number(row.relevance || 0);
+    const previous = bestRankById.get(row.product_id);
+    if (previous === undefined || score > previous) bestRankById.set(row.product_id, score);
+  }
+
+  return [...bestRankById.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .map(([productId]) => productId);
 }
