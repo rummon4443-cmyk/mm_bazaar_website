@@ -63,7 +63,7 @@ export function ProductCard({
             alt={product.title}
             loading={imageLoading}
             fetchPriority={imageFetchPriority}
-            imageWidth={480}
+            imageWidth={320}
             className="w-full h-full object-contain object-center transition-transform duration-300 group-hover:scale-[1.03]"
           />
         </button>
