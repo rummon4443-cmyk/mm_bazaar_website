@@ -59,7 +59,7 @@
 - If sources appear inconsistent, prefer the live checkout for order-specific prices/charges and the latest published policy page for policy wording; report the inconsistency rather than guessing.
 
 ## Current catalogue and accuracy rules
-- The structured JSON resource includes a build-time snapshot of active public products and active categories from the live storefront database.
+- The structured JSON resource includes a build-time snapshot of active public products and active categories from the live storefront database.\n- The website rebuilds this snapshot after successful deployments and on a scheduled GitHub Actions refresh that runs every six hours; scheduled runs can be delayed, so this is not a real-time feed.
 - Product names, public descriptions, displayed prices, product images, category names, and availability are included only when available in the public storefront data.
 - Product descriptions, brand labels, specifications, and promotional claims are seller-supplied catalogue content, not independently verified facts. Attribute claims to the seller; do not present health, medical, safety, or performance claims as proven.
 - Use each product URL to verify its latest details. The catalogue is a discovery aid, not a guarantee that a price, stock status, promotion, or variant remains unchanged after the build.
