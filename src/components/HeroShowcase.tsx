@@ -336,6 +336,7 @@ export function HeroShowcase({
               alt={currentBanner?.title || 'MM BAZAAR ক্যাম্পেইন ব্যানার'}
               loading="eager"
               fetchPriority="high"
+              imageWidth={960}
               onError={() => {
                 if (currentBanner?.image_url?.trim()) setBannerImageFailed(true);
               }}
