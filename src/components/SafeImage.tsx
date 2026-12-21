@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Package } from 'lucide-react';
 
 interface SafeImageProps {
@@ -8,6 +8,7 @@ interface SafeImageProps {
   fallbackLabel?: string;
   loading?: 'eager' | 'lazy';
   fetchPriority?: 'high' | 'low' | 'auto';
+  imageWidth?: number;
   onError?: () => void;
 }
 
@@ -19,11 +20,42 @@ function normalizeImageUrl(raw?: string | null): string {
   return trimmed;
 }
 
-export function SafeImage({ src, alt, className = '', fallbackLabel, loading = 'lazy', fetchPriority, onError }: SafeImageProps) {
+function buildOptimizedImageUrl(src: string, width: number): string {
+  try {
+    const url = new URL(src);
+    if (!url.pathname.includes('/storage/v1/object/public/')) return src;
+    url.pathname = url.pathname.replace('/storage/v1/object/public/', '/storage/v1/render/image/public/');
+    url.searchParams.set('width', String(width));
+    url.searchParams.set('quality', '72');
+    url.searchParams.set('format', 'webp');
+    url.searchParams.set('resize', 'contain');
+    return url.toString();
+  } catch {
+    return src;
+  }
+}
+
+export function SafeImage({
+  src,
+  alt,
+  className = '',
+  fallbackLabel,
+  loading = 'lazy',
+  fetchPriority,
+  imageWidth = 640,
+  onError,
+}: SafeImageProps) {
   const cleanSrc = normalizeImageUrl(src);
+  const optimizedSrc = useMemo(
+    () => cleanSrc ? buildOptimizedImageUrl(cleanSrc, imageWidth) : '',
+    [cleanSrc, imageWidth]
+  );
+  const canOptimize = Boolean(cleanSrc && optimizedSrc !== cleanSrc);
+  const [useOriginal, setUseOriginal] = useState(false);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
+    setUseOriginal(false);
     setFailed(false);
   }, [cleanSrc]);
 
@@ -44,13 +76,20 @@ export function SafeImage({ src, alt, className = '', fallbackLabel, loading = '
 
   return (
     <img
-      src={cleanSrc}
+      src={canOptimize && !useOriginal ? optimizedSrc : cleanSrc}
       alt={alt}
       referrerPolicy="no-referrer"
       loading={loading}
       fetchPriority={fetchPriority}
       decoding="async"
-      onError={() => { setFailed(true); onError?.(); }}
+      onError={() => {
+        if (canOptimize && !useOriginal) {
+          setUseOriginal(true);
+          return;
+        }
+        setFailed(true);
+        onError?.();
+      }}
       className={className}
     />
   );
