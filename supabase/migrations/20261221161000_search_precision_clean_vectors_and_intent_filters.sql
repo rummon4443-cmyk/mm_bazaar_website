@@ -65,6 +65,8 @@ as $function$
       then array['জুতা','জুতো','footwear','sneaker','sneakers','slipper','slippers','স্লিপার']
     when term = any(array['shoe','shoes','footwear','sneaker','sneakers'])
       then array['footwear','sneaker','sneakers','slipper','slippers','স্লিপার']
+    when term = any(array['bag','bags','ব্যাগ','ব্যাকপ্যাক','backpack','handbag','হ্যান্ডব্যাগ'])
+      then array['bag','bags','ব্যাগ','ব্যাকপ্যাক','backpack','handbag','হ্যান্ডব্যাগ','purse','hand bag']
     else public.mmb_search_query_variants_legacy(p_query)
   end
   from q;
