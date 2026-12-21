@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ChevronDown, ChevronRight, ChevronUp, Grid2X2, Mic, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
 import type { Category, FeatureToggles, Product, SortMode } from '../types/store';
 import {
@@ -53,7 +53,8 @@ export function CategoryExplorerModal({
   const [maxPrice, setMaxPrice] = useState('');
   const [onlyInStock, setOnlyInStock] = useState(false);
   const [sortMode, setSortMode] = useState<SortMode>('newest');
-  const [limit, setLimit] = useState(12);
+  const [limit, setLimit] = useState(24);
+  const loadMoreSentinelRef = useRef<HTMLDivElement>(null);
   const [showAllCats, setShowAllCats] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
   const [voiceHint, setVoiceHint] = useState('');
@@ -120,6 +121,27 @@ export function CategoryExplorerModal({
     return sorted;
   }, [products, categories, catId, query, minPrice, maxPrice, onlyInStock, sortMode]);
 
+  useEffect(() => {
+    setLimit(24);
+  }, [catId, query, minPrice, maxPrice, onlyInStock, sortMode]);
+
+  // In the full catalogue, reveal the next batch as customers scroll instead of
+  // making them tap a small "load more" button dozens of times.
+  useEffect(() => {
+    if (!open || !pageMode || limit >= filtered.length) return;
+    const sentinel = loadMoreSentinelRef.current;
+    if (!sentinel || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        setLimit((current) => Math.min(current + 24, filtered.length));
+      }
+    }, { rootMargin: '700px 0px' });
+
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [open, pageMode, limit, filtered.length]);
+
   if (!open) return null;
 
   const handleReset = () => {
@@ -129,7 +151,7 @@ export function CategoryExplorerModal({
     setMaxPrice('');
     setOnlyInStock(false);
     setSortMode('newest');
-    setLimit(12);
+    setLimit(24);
   };
 
   if (pageMode) {
@@ -297,11 +319,12 @@ export function CategoryExplorerModal({
 
               {filtered.length > limit && (
                 <div className="flex justify-center pt-6 pb-3">
-                  <button type="button" onClick={() => setLimit((current) => current + 12)} className="min-h-11 px-7 rounded-xl border border-[#BFD3C5] dark:border-[#315343] bg-white dark:bg-[#10231A] text-xs sm:text-sm font-bold text-[#075B40] dark:text-[#8CE0B7] hover:bg-[#EFF6F0] dark:hover:bg-[#19382B] transition-colors">
-                    আরও পণ্য দেখুন ({(filtered.length - limit).toLocaleString('bn-BD')} বাকি)
+                  <button type="button" onClick={() => setLimit((current) => Math.min(current + 24, filtered.length))} className="min-h-11 px-7 rounded-xl border border-[#BFD3C5] dark:border-[#315343] bg-white dark:bg-[#10231A] text-xs sm:text-sm font-bold text-[#075B40] dark:text-[#8CE0B7] hover:bg-[#EFF6F0] dark:hover:bg-[#19382B] transition-colors">
+                    আরও {Math.min(24, filtered.length - limit).toLocaleString('bn-BD')} টি পণ্য দেখুন ({(filtered.length - limit).toLocaleString('bn-BD')} বাকি)
                   </button>
                 </div>
               )}
+              {filtered.length > limit && <div ref={loadMoreSentinelRef} className="h-1" aria-hidden="true" />}
             </section>
           </div>
         </div>
@@ -583,10 +606,10 @@ export function CategoryExplorerModal({
             <div className="text-center pt-1 pb-2">
               <button
                 type="button"
-                onClick={() => setLimit((n) => n + 12)}
+                onClick={() => setLimit((n) => Math.min(n + 24, filtered.length))}
                 className="px-5 py-2.5 rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#0F211B] text-xs font-semibold hover:bg-[#F3F7F5] dark:hover:bg-[#173229] tabular-nums"
               >
-                আরও দেখুন ({filtered.length - limit} বাকি)
+                আরও {Math.min(24, filtered.length - limit)} টি দেখুন ({filtered.length - limit} বাকি)
               </button>
             </div>
           )}
