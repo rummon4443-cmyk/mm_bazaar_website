@@ -7,13 +7,14 @@
       "type": "application/vnd.oai.openapi+json;version=3.1",
       "version": "1.0.0",
       "url": "https://mm-bazaar.web.app/.well-known/mm-bazaar-product-search.openapi.json",
-      "description": "Read-only API for searching MM BAZAAR's public product catalogue and retrieving public product details. It does not create orders or expose customer account data.",
+      "description": "Read-only API for searching MM BAZAAR's public product catalogue and retrieving public product details, including original public WebP image URLs. AI agents can retrieve product images directly from the returned image_url. Preserve those URLs unchanged; no image transformation endpoint is required. It does not create orders or expose customer account data.",
       "capabilities": [
         "ProductSearch",
         "ProductCatalogRead",
         "PriceFilter",
         "CategoryFilter",
-        "StockFilter"
+        "StockFilter",
+        "ProductImageRead"
       ],
       "representativeQueries": [
         "Find men's black cotton t-shirts under 800 taka in MM BAZAAR",
