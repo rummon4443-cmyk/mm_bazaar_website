@@ -847,7 +847,7 @@ export default function App() {
 
     // Apply structured filters only after server-ranked IDs are available.
     const candidates = products.filter((product) => {
-      if (categoryFilter !== 'all' && product.category_id !== categoryFilter) return false;
+      if (!query && categoryFilter !== 'all' && product.category_id !== categoryFilter) return false;
       const price = Number(product.price ?? 0);
       if (price < minVal || price > maxVal) return false;
       if (onlyInStock && getAvailableStock(product) <= 0) return false;
@@ -908,7 +908,7 @@ export default function App() {
 
     let cancelled = false;
     const timer = window.setTimeout(() => {
-      searchProductIds(query, categoryFilter, minPrice ? Number(minPrice) : 0, maxPrice ? Number(maxPrice) : Number.MAX_SAFE_INTEGER)
+      searchProductIds(query, 'all', minPrice ? Number(minPrice) : 0, maxPrice ? Number(maxPrice) : Number.MAX_SAFE_INTEGER)
         .then((ids) => { if (!cancelled) setRankedSearchIds(ids); })
         .catch(() => { if (!cancelled) setRankedSearchIds(null); });
     }, 400);
