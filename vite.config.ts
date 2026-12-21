@@ -78,16 +78,7 @@ export default defineConfig(() => {
                 },
               },
             },
-            {
-              urlPattern: /^https:\/\/xayxwilczioscmldqxxj\.supabase\.co\/rest\/v1\/.*/i,
-              handler: 'NetworkFirst',
-              options: {
-                cacheName: 'store-api-cache',
-                networkTimeoutSeconds: 4,
-                expiration: {
-                  maxEntries: 40,
-                  maxAgeSeconds: 60 * 60,
-                },
+            // Supabase REST responses can contain account-specific data. Never cache API responses.\n
               },
             },
           ],
