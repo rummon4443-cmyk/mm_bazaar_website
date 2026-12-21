@@ -298,8 +298,46 @@ export async function placeOrder(payload: {
   trxId: string;
   couponCode: string;
   items: Array<{ id: string; qty: number; selectedSize: string; selectedColor: string }>;
-}): Promise<{ order_id: string; access_token?: string }> {
-  return request<{ order_id: string; access_token?: string }>(
+}): Promise<{
+  order_id: string;
+  access_token?: string;
+  order?: {
+    total_amount?: number;
+    delivery_charge?: number;
+    discount?: number;
+    items?: Array<{
+      id?: string;
+      title?: string;
+      qty?: number;
+      price?: number;
+      selectedSize?: string;
+      selectedColor?: string;
+      imageUrl?: string;
+    }>;
+    created_at?: string;
+    status?: string;
+  };
+}> {
+  return request<{
+    order_id: string;
+    access_token?: string;
+    order?: {
+      total_amount?: number;
+      delivery_charge?: number;
+      discount?: number;
+      items?: Array<{
+        id?: string;
+        title?: string;
+        qty?: number;
+        price?: number;
+        selectedSize?: string;
+        selectedColor?: string;
+        imageUrl?: string;
+      }>;
+      created_at?: string;
+      status?: string;
+    };
+  }>(
     '/rest/v1/rpc/place_order_with_guest_token',
     {
       method: 'POST',
