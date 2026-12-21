@@ -1,15 +1,13 @@
 name: Deploy to Firebase Hosting
 
-# One-time approved release: build and deploy the current main branch.
+# Live hosting is manual-only. Never deploy on push or on a schedule.
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:
   contents: read
 
+# Prevent older commits from finishing later and replacing the newest live site.
 concurrency:
   group: firebase-hosting-live
   cancel-in-progress: true
