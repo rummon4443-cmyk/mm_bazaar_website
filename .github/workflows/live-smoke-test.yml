@@ -1,4 +1,4 @@
-name: Live Website Smoke Test
+name: Live Website and TypeScript Checks
 
 on:
   push:
@@ -17,6 +17,35 @@ jobs:
   smoke-test:
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: TypeScript validation
+        run: npm run lint
+
+      - name: Report dependency audit
+        shell: bash
+        run: |
+          npm audit --json > /tmp/npm-audit.json || true
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const audit = JSON.parse(fs.readFileSync("/tmp/npm-audit.json", "utf8"));
+            const meta = audit.metadata?.vulnerabilities || {};
+            console.log("npm audit:", JSON.stringify(meta));
+            for (const [name, item] of Object.entries(audit.vulnerabilities || {})) {
+              console.log(name + ": " + item.severity + " | direct=" + item.isDirect + " | fix=" + JSON.stringify(item.fixAvailable));
+            }
+          '
+
       - name: Check homepage and public routes from origin
         shell: bash
         run: |
@@ -36,7 +65,7 @@ jobs:
           node --input-type=module -e '
             import fs from "node:fs";
             const xml = fs.readFileSync(0, "utf8");
-            const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
+            const urls = [...xml.matchAll(/<loc>(.*?)<\\/loc>/g)].map(m => m[1]);
             const products = urls.filter(u => u.includes("/product/"));
             if (products.length !== 514) throw new Error("Expected 514 product URLs, got " + products.length);
             if (new Set(urls).size !== urls.length) throw new Error("Sitemap contains duplicate URLs");
