@@ -243,7 +243,7 @@ export function CartDrawer({
           selectedColor: l.color,
         })),
       });
-      const savedOrder = res.order;
+      const savedOrder = res;
       const savedTotal = Number(savedOrder?.total_amount ?? total);
       const receiptItems = savedOrder?.items?.map((item) => ({
         id: item.id,
