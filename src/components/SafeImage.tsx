@@ -26,7 +26,7 @@ function buildOptimizedImageUrl(src: string, width: number): string {
     if (!url.pathname.includes('/storage/v1/object/public/')) return src;
     url.pathname = url.pathname.replace('/storage/v1/object/public/', '/storage/v1/render/image/public/');
     url.searchParams.set('width', String(width));
-    url.searchParams.set('quality', '72');
+    url.searchParams.set('quality', '60');
     url.searchParams.set('format', 'webp');
     url.searchParams.set('resize', 'contain');
     return url.toString();
