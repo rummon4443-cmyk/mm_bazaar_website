@@ -1,4 +1,4 @@
-import { memo, startTransition, useEffect, useState } from 'react';
+import { memo } from 'react';
 
 interface DebouncedSearchInputProps {
   value: string;
@@ -17,31 +17,19 @@ export const DebouncedSearchInput = memo(function DebouncedSearchInput({
   onFocus,
   onBlur,
 }: DebouncedSearchInputProps) {
-  const [draft, setDraft] = useState(value);
-
-  useEffect(() => {
-    setDraft(value);
-  }, [value]);
-
-  useEffect(() => {
-    if (draft === value) return;
-    const timer = window.setTimeout(() => startTransition(() => onChange(draft)), 250);
-    return () => window.clearTimeout(timer);
-  }, [draft, value, onChange]);
-
   return (
     <input
-      type="search"
-      value={draft}
-      onChange={(event) => setDraft(event.target.value)}
+      type="text"
+      inputMode="search"
+      value={value}
+      onChange={(event) => onChange(event.target.value)}
       onFocus={onFocus}
-      onBlur={() => {
-        if (draft !== value) startTransition(() => onChange(draft));
-        onBlur?.();
-      }}
+      onBlur={onBlur}
       placeholder={placeholder}
       className={className}
       autoComplete="off"
+      autoCapitalize="off"
+      spellCheck={false}
       enterKeyHint="search"
     />
   );
