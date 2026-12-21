@@ -11,7 +11,7 @@ AS $function$
   extracted as (
     select
       raw_term,
-      regexp_match(raw_term, '([0-9]+)[[:space:]]*-[[:space:]]*([0-9]+)') as range_parts,
+      regexp_match(raw_term, '([0-9]+)[[:space:]]*(?:-|থেকে|to)[[:space:]]*([0-9]+)') as range_parts,
       regexp_match(raw_term, '([0-9]+)[[:space:]]*(টাকার|টাকা|taka|tk)?[[:space:]]*(এর[[:space:]]*মধ্যে|মধ্যে|পর্যন্ত)') as bangla_budget,
       regexp_match(raw_term, '(under|below|within|up to|max(imum)?|less than)[[:space:]]*([0-9]+)') as english_budget,
       (raw_term ~* '(কম[[:space:]]*দামের|সস্তা|cheap|affordable|low[[:space:]]*price|budget)') as prefers_low_price
@@ -31,11 +31,11 @@ AS $function$
         btrim(regexp_replace(
           regexp_replace(
             raw_term,
-            '([0-9]+)[[:space:]]*-[[:space:]]*([0-9]+)',
+            '([0-9]+)[[:space:]]*(?:-|থেকে|to)[[:space:]]*([0-9]+)',
             ' ',
             'gi'
           ),
-          '([0-9]+)[[:space:]]*(টাকার|টাকা|taka|tk)?[[:space:]]*(এর[[:space:]]*মধ্যে|মধ্যে|পর্যন্ত)|(under|below|within|up to|max(imum)?|less than)[[:space:]]*[0-9]+|কম[[:space:]]*দামের|সস্তা|cheap|affordable|low[[:space:]]*price|budget|টাকার|টাকা|taka|tk|এর[[:space:]]*মধ্যে',
+          '([0-9]+)[[:space:]]*(টাকার|টাকা|taka|tk)?[[:space:]]*(এর[[:space:]]*মধ্যে|মধ্যে|পর্যন্ত)|(under|below|within|up to|max(imum)?|less than)[[:space:]]*[0-9]+|কম[[:space:]]*দামের|সস্তা|cheap|affordable|low[[:space:]]*price|budget|টাকার|টাকা|taka|tk|এর[[:space:]]*মধ্যে|মধ্যে|পর্যন্ত',
           ' ',
           'gi'
         ))
