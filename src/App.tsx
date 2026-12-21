@@ -1069,7 +1069,20 @@ export default function App() {
 
   const scrollToCatalog = () => {
     const searchTerm = searchQuery.trim();
-    if (searchTerm) trackStoreEvent('view_search_results', { search_term: searchTerm });
+    if (searchTerm) {
+      const resultsReady = rankedSearchIds !== null;
+      trackStoreEvent('view_search_results', {
+        search_term: searchTerm,
+        results_ready: resultsReady,
+        ...(resultsReady ? {
+          results_count: rankedSearchIds.length,
+          zero_results: rankedSearchIds.length === 0,
+        } : {}),
+      });
+      if (resultsReady && rankedSearchIds.length === 0) {
+        trackStoreEvent('search_no_results', { search_term: searchTerm });
+      }
+    }
     catalogSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
