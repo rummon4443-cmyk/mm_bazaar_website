@@ -739,17 +739,35 @@ export function subscribeStoreRealtime(
 
 
 export async function searchProductIds(query: string, categoryId: string, minPrice: number, maxPrice: number): Promise<string[]> {
-  const rows = await request<Array<{ product_id: string; relevance: number }>>('/rest/v1/rpc/mmb_search_products', {
-    method: 'POST',
-    body: {
-      p_query: query,
-      p_limit: 500,
-      p_offset: 0,
-      p_category_id: categoryId === 'all' ? null : categoryId,
-      p_min_price: minPrice > 0 ? minPrice : null,
-      p_max_price: maxPrice < Number.MAX_SAFE_INTEGER ? maxPrice : null,
-      p_in_stock_only: false,
-    },
+  // Search the original phrase and a bounded set of Bengali/English spelling
+  // aliases. Merge IDs without duplicates while preserving the original query's rank.
+  const expandedTerms = expandSmartSearchTokens(query);
+  const searchTerms = Array.from(new Set([query.trim(), ...expandedTerms]))
+    .filter(Boolean)
+    .slice(0, 10);
+
+  const responses = await Promise.all(searchTerms.map((term) =>
+    request<Array<{ product_id: string; relevance: number }>>('/rest/v1/rpc/mmb_search_products', {
+      method: 'POST',
+      body: {
+        p_query: term,
+        p_limit: 500,
+        p_offset: 0,
+        p_category_id: categoryId === 'all' ? null : categoryId,
+        p_min_price: minPrice > 0 ? minPrice : null,
+        p_max_price: maxPrice < Number.MAX_SAFE_INTEGER ? maxPrice : null,
+        p_in_stock_only: false,
+      },
+    })
+  ));
+
+  const ranked = new Map<string, number>();
+  responses.forEach((rows, termIndex) => {
+    for (const row of rows || []) {
+      if (!row.product_id) continue;
+      const score = Number(row.relevance || 0) / (1 + termIndex * 0.08);
+      ranked.set(row.product_id, Math.max(ranked.get(row.product_id) ?? 0, score));
+    }
   });
-  return (rows || []).map((row) => row.product_id).filter(Boolean);
+  return [...ranked.entries()].sort((a, b) => b[1] - a[1]).map(([id]) => id);
 }
