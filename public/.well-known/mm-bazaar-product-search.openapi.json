@@ -3,7 +3,7 @@
   "info": {
     "title": "MM BAZAAR Public Product Search API",
     "version": "1.0.0",
-    "description": "Read-only public product discovery API for MM BAZAAR. Search returns product IDs and relevance scores. Fetch matching public product records from the products endpoint. No order creation, payment, customer, or private account operations are exposed by this document."
+    "description": "Read-only public product discovery API for MM BAZAAR. Search returns product IDs and relevance scores. Fetch matching public product records from the products endpoint. The image_url field contains the original public WebP object URL from Supabase Storage. Return and use this URL unchanged; do not rewrite it to a render/image transformation endpoint or append width, quality, format, or resize query parameters. AI agents that need to inspect product imagery can retrieve the image directly with HTTP GET from this public URL. No order creation, payment, customer, or private account operations are exposed by this document."
   },
   "servers": [
     {
@@ -120,7 +120,7 @@
       "get": {
         "operationId": "getPublicProductDetails",
         "summary": "Read public product details",
-        "description": "Fetch public product records after searching. Use the PostgREST id=in.(...) filter with product IDs returned by search. Public read access is governed by the database's public-read policy.",
+        "description": "Fetch public product records after searching. Use the PostgREST id=in.(...) filter with product IDs returned by search. Public read access is governed by the database's public-read policy. The image_url value is the canonical original public Storage URL; preserve it exactly and retrieve it directly when visual inspection is needed. Do not route it through Supabase Image Transformation endpoints or add transformation query parameters.",
         "parameters": [
           {
             "name": "select",
@@ -192,7 +192,8 @@
                           "string",
                           "null"
                         ],
-                        "format": "uri"
+                        "format": "uri",
+                        "description": "Canonical original public WebP object URL in the public product-images bucket. Use this exact URL for image retrieval; do not transform or append query parameters."
                       },
                       "category_id": {
                         "type": [
