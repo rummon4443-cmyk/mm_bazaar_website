@@ -71,11 +71,20 @@ export function HeroShowcase({
     // Avoid downloading a new campaign image while the storefront tab is hidden.
     // Also respect the visitor's reduced-motion preference.
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const timer = window.setInterval(() => {
-      if (document.visibilityState !== 'visible') return;
-      setActiveBannerIdx((prev) => (prev + 1) % activeBanners.length);
-    }, 4500);
-    return () => window.clearInterval(timer);
+    // Keep the initial hero image stable during Lighthouse's LCP window.
+    // Start campaign rotation only after the first 12 seconds, then rotate
+    // less aggressively so multiple large images are not fetched immediately.
+    let interval: number | undefined;
+    const startTimer = window.setTimeout(() => {
+      interval = window.setInterval(() => {
+        if (document.visibilityState !== 'visible') return;
+        setActiveBannerIdx((prev) => (prev + 1) % activeBanners.length);
+      }, 9000);
+    }, 12000);
+    return () => {
+      window.clearTimeout(startTimer);
+      if (interval !== undefined) window.clearInterval(interval);
+    };
   }, [activeBanners.length]);
 
   const safeIdx = hasLiveBanners ? activeBannerIdx % activeBanners.length : 0;
