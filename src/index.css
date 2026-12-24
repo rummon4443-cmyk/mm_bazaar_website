@@ -3430,3 +3430,28 @@ body,
 .dark .mmb-catalog-page .mm-product-card .mmb-product-price > span:first-child {
   color: #142B4A !important;
 }
+
+
+/* Footer typography: soft sage and warm stone instead of blue, kept light and understated. */
+.mmb-premium-footer .mmb-footer-title {
+  color: #788778 !important;
+}
+.mmb-premium-footer :is(h3) {
+  color: #929D8E !important;
+}
+.mmb-premium-footer :is(p, ul, ul li, ul li button, ul li a, .mmb-footer-brand > div > div > span, .mmb-footer-legal) {
+  color: #92998D !important;
+}
+.mmb-premium-footer .mmb-footer-brand > p {
+  color: #92998D !important;
+}
+.mmb-premium-footer a:hover,
+.mmb-premium-footer button:hover {
+  color: #788D78 !important;
+}
+.mmb-premium-footer .mmb-footer-legal svg {
+  color: #A2AD91 !important;
+}
+.dark .mmb-premium-footer :is(.mmb-footer-title, h3, p, ul, ul li, ul li button, ul li a, .mmb-footer-brand > div > div > span, .mmb-footer-legal) {
+  color: #AEB8A9 !important;
+}
