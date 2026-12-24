@@ -3781,3 +3781,127 @@ body,
     font-size: 9px !important;
   }
 }
+
+
+/* Final cohesive ivory, navy and champagne storefront finish. */
+:root {
+  --mmb-page: #F8F5ED;
+  --mmb-paper: #FFFEFA;
+  --mmb-ink: #202B3C;
+  --mmb-muted: #68716B;
+  --mmb-line: #E7E0D2;
+}
+html, body { background-color: var(--mmb-page); }
+.mm-app-shell {
+  background: linear-gradient(180deg, #FBF9F3 0%, #F8F5ED 58%, #F7F3E9 100%) !important;
+}
+.mmb-marketplace-header {
+  border-color: #E7E0D2 !important;
+  background: rgba(255,254,250,.96) !important;
+  box-shadow: 0 5px 22px rgba(35,47,67,.07) !important;
+}
+.mmb-marketplace-header::before {
+  background: linear-gradient(90deg, #B89B63, #F0E5CC, #B89B63) !important;
+}
+.mmb-marketplace-header .mmb-premium-wordmark {
+  color: #24364F !important;
+  border-color: #D7C29A !important;
+  background: linear-gradient(135deg, #FFFEFA, #F3EBDD) !important;
+  box-shadow: 0 3px 12px rgba(35,47,67,.08), inset 0 1px 0 #FFFFFF !important;
+}
+.mmb-marketplace-header nav {
+  background: #F7F3E9 !important;
+  border-color: #E7E0D2 !important;
+}
+.mmb-marketplace-header nav button { color: #596273 !important; }
+.mmb-marketplace-header nav button:hover {
+  color: #24364F !important;
+  background: #FFFEFA !important;
+}
+.mmb-marketplace-header > div > div:last-child > button {
+  background: #24364F !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 5px 14px rgba(36,54,79,.18) !important;
+}
+.mmb-marketplace-header > div > div:last-child > button:hover { background: #344B6B !important; }
+.mmb-marketplace-hero .mmb-hero-copy,
+.mmb-marketplace-hero .mmb-hero-benefit {
+  background: #FFFEFA !important;
+  border-color: #E5DCC9 !important;
+  box-shadow: 0 5px 18px rgba(35,47,67,.045);
+}
+.mmb-marketplace-hero .mmb-hero-title { color: #24364F !important; }
+.mmb-marketplace-hero .mmb-hero-search input {
+  background: #FFFFFF !important;
+  border-color: #D9CEB8 !important;
+  color: #202B3C !important;
+}
+.mmb-marketplace-hero .mmb-hero-search input:focus {
+  border-color: #B89B63 !important;
+  --tw-ring-color: #D7C29A !important;
+}
+.mmb-marketplace-hero .mmb-hero-search > button,
+.mmb-marketplace-hero .mmb-hero-actions > button:first-child {
+  background: #24364F !important;
+  color: #FFFFFF !important;
+}
+.mmb-marketplace-hero .mmb-hero-search > button:hover,
+.mmb-marketplace-hero .mmb-hero-actions > button:first-child:hover {
+  background: #344B6B !important;
+}
+.mmb-marketplace-hero .mmb-hero-actions > button:last-child,
+.mmb-marketplace-hero .mmb-hero-tags button {
+  background: #F5F0E5 !important;
+  border-color: #E5DCC9 !important;
+  color: #43516A !important;
+}
+.mmb-marketplace-hero .mmb-hero-benefit > div:first-child {
+  background: #F3EBDD !important;
+  color: #7A633C !important;
+}
+.mmb-marketplace-hero .mmb-hero-benefit p { color: #344054 !important; }
+.mmb-marketplace-hero .mmb-hero-stats { color: #68716B !important; }
+.mmb-daraz-grid .mm-product-card,
+.mmb-catalog-page .mm-product-card {
+  border-color: #E7E0D2 !important;
+  background: #FFFEFA !important;
+}
+.mmb-daraz-grid .mm-product-card .mmb-product-details,
+.mmb-catalog-page .mm-product-card .mmb-product-details {
+  background: #FFFEFA !important;
+}
+.mmb-daraz-grid .mm-product-card .mmb-product-title,
+.mmb-catalog-page .mm-product-card .mmb-product-title { color: #303B4D !important; }
+.mmb-daraz-grid .mm-product-card .mmb-product-price > span:first-child,
+.mmb-catalog-page .mm-product-card .mmb-product-price > span:first-child { color: #24364F !important; }
+.mmb-daraz-grid .mm-product-card .mmb-product-actions button:last-child,
+.mmb-catalog-page .mm-product-card .mmb-product-actions button:last-child {
+  background: #24364F !important;
+  border-color: #24364F !important;
+}
+.mmb-daraz-grid .mm-product-card .mmb-product-actions button:first-child,
+.mmb-catalog-page .mm-product-card .mmb-product-actions button:first-child {
+  background: #F4F0E7 !important;
+  border-color: #E5DCC9 !important;
+  color: #43516A !important;
+}
+.mmb-home-category-showcase > section {
+  background: linear-gradient(145deg, #FFFEFA, #F4EFE4) !important;
+  border-color: #E7E0D2 !important;
+}
+.mmb-bottom-nav {
+  border-color: rgba(184,155,99,.55) !important;
+  box-shadow: 0 8px 22px rgba(36,54,79,.12), inset 0 1px 0 rgba(255,255,255,.96) !important;
+}
+.mmb-bottom-nav-icon.is-active {
+  background: linear-gradient(145deg, #344B6B, #24364F) !important;
+}
+@media (max-width: 639px) {
+  .mmb-daraz-grid .mm-product-card .mmb-product-actions button,
+  .mmb-catalog-page .mm-product-card .mmb-product-actions button {
+    min-height: 34px !important;
+    height: auto !important;
+    padding: 5px 3px !important;
+    font-size: 10px !important;
+  }
+}
