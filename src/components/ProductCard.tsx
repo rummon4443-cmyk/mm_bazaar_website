@@ -139,6 +139,7 @@ export function ProductCard({
             type="button"
             disabled={!inStock}
             onClick={() => onQuickAdd(product)}
+            aria-label={inStock ? `${product.title}, কার্টে রাখুন` : `${product.title}, স্টক নেই`}
             className="inline-flex items-center justify-center gap-1 px-1.5 sm:px-2 py-1 min-h-[40px] rounded-lg border border-[#E5E7EB] dark:border-[#4B5563] bg-[#F3F4F6] dark:bg-[#1F2937] text-[#111827] dark:text-[#F9FAFB] text-[11px] sm:text-xs font-medium hover:bg-[#E5E7EB] dark:hover:bg-[#1A382E] disabled:opacity-45 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
           >
             <ShoppingBag className="w-3 h-3 shrink-0" />
@@ -149,6 +150,7 @@ export function ProductCard({
             type="button"
             disabled={!inStock}
             onClick={() => onBuyNow(product)}
+            aria-label={inStock ? `${product.title}, এখনই কিনুন` : `${product.title}, স্টক নেই`}
             className="inline-flex items-center justify-center gap-1 px-1.5 sm:px-2 py-1 min-h-[40px] rounded-lg bg-[#1F2937] dark:bg-[#475569] text-white text-[11px] sm:text-xs font-medium hover:bg-[#334155] dark:hover:bg-[#64748B] disabled:opacity-45 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
           >
             <Zap className="w-3 h-3 shrink-0" />
