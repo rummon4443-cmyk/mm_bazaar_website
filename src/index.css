@@ -3718,3 +3718,66 @@ body,
     border-radius: 2px !important;
   }
 }
+
+
+/* Homepage category-led storefront: one real in-stock catalog item per category. */
+.mmb-home-category-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.mmb-home-category-showcase > section {
+  min-width: 0;
+  background: linear-gradient(145deg, #FBFAF6 0%, #F5F3EB 100%);
+  border-color: #E8E1D2;
+}
+.mmb-home-category-showcase > section > div:last-child > div {
+  max-width: none !important;
+}
+.mmb-home-category-showcase .mm-product-card {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: stretch;
+  border: 1px solid #E9E7DF !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 10px rgba(20, 43, 74, .055) !important;
+  background: #FFFFFF !important;
+}
+.mmb-home-category-showcase .mm-product-card .mmb-product-media {
+  aspect-ratio: 1 / 1 !important;
+  border: 0 !important;
+  border-right: 1px solid #F0EEE8 !important;
+}
+.mmb-home-category-showcase .mm-product-card .mmb-product-details {
+  justify-content: center;
+  padding: 10px !important;
+  gap: 7px !important;
+}
+.mmb-home-category-showcase .mm-product-card .mmb-product-title {
+  min-height: 0 !important;
+  font-size: 12px !important;
+}
+.mmb-home-category-showcase .mm-product-card .mmb-product-actions {
+  grid-template-columns: minmax(0, 1fr);
+}
+.mmb-home-category-showcase .mm-product-card .mmb-product-actions button {
+  min-height: 32px !important;
+}
+@media (min-width: 760px) {
+  .mmb-home-category-showcase {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+@media (max-width: 420px) {
+  .mmb-home-category-showcase .mm-product-card {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+  .mmb-home-category-showcase .mm-product-card .mmb-product-details {
+    padding: 7px !important;
+    gap: 5px !important;
+  }
+  .mmb-home-category-showcase .mm-product-card .mmb-product-actions button {
+    font-size: 9px !important;
+  }
+}
