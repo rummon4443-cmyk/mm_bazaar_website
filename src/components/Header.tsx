@@ -157,13 +157,8 @@ export function Header({
               onClick={onGoHome}
               className="inline-flex items-center gap-2.5 sm:gap-3.5 text-left whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-blue-500 rounded-xl group"
             >
-              <img
-                src="/apple-touch-icon.png"
-                alt={storeName || 'MM BAZAAR'}
-                className="w-11 h-11 sm:w-14 sm:h-14 object-contain shrink-0 rounded-2xl bg-gradient-to-br from-cyan-50 via-white to-violet-100 dark:from-slate-800 dark:via-slate-800 dark:to-indigo-950 p-1.5 shadow-[0_5px_16px_rgba(37,99,235,0.13)] ring-1 ring-blue-100 dark:ring-slate-700 group-hover:scale-[1.04] transition-transform"
-              />
               <span className="flex flex-col">
-                <span className="mmb-premium-wordmark font-display inline-flex items-center w-fit max-w-full text-[1.35rem] sm:text-[2rem] font-black leading-none tracking-[-0.06em] whitespace-nowrap rounded-xl border border-[#D6C39A] dark:border-[#9B8354] bg-gradient-to-br from-[#FFFEFA] via-[#F7F1E4] to-[#EDE3CF] dark:from-[#1E293B] dark:via-[#263449] dark:to-[#334155] px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-[#172554] dark:text-[#F8FAFC] shadow-[0_3px_12px_rgba(148,121,69,0.14),inset_0_1px_0_rgba(255,255,255,0.9)] ring-1 ring-[#D6C39A]/30 dark:ring-[#9B8354]/30 group-hover:border-[#B89A60] group-hover:shadow-[0_5px_18px_rgba(148,121,69,0.22)] transition-all duration-200">
+                <span className="mmb-premium-wordmark font-display inline-flex items-center justify-center w-fit max-w-full text-[1.35rem] sm:text-[2rem] font-black leading-none tracking-[0.10em] whitespace-nowrap rounded-xl border border-[#D6C39A] dark:border-[#9B8354] bg-gradient-to-br from-[#FFFEFA] via-[#F7F1E4] to-[#EDE3CF] dark:from-[#1E293B] dark:via-[#263449] dark:to-[#334155] px-4 py-2 sm:px-6 sm:py-2.5 text-[#172554] dark:text-[#F8FAFC] shadow-[0_3px_12px_rgba(148,121,69,0.14),inset_0_1px_0_rgba(255,255,255,0.9)] ring-1 ring-[#D6C39A]/30 dark:ring-[#9B8354]/30 group-hover:border-[#B89A60] group-hover:shadow-[0_5px_18px_rgba(148,121,69,0.22)] transition-all duration-200">
                   {storeName || 'MM BAZAAR'}
                 </span>
                 <span className="inline-flex w-fit items-center gap-1.5 text-[9px] sm:text-[10px] font-bold tracking-[0.08em] uppercase text-slate-600 dark:text-slate-300 mt-1.5 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50/90 dark:bg-slate-800/90 px-2.5 py-1 shadow-sm">
