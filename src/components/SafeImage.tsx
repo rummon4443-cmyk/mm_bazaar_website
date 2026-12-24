@@ -6,6 +6,7 @@ interface SafeImageProps {
   alt: string;
   className?: string;
   fallbackLabel?: string;
+  showFallbackLabel?: boolean;
   loading?: 'eager' | 'lazy';
   fetchPriority?: 'high' | 'low' | 'auto';
   imageWidth?: number;
@@ -20,13 +21,12 @@ function normalizeImageUrl(raw?: string | null): string {
   return trimmed;
 }
 
-// Use the canonical public image URL directly. Third-party proxying added
-// another network hop and made the hero image slower; keep AI/API URLs intact.
 export function SafeImage({
   src,
   alt,
   className = '',
   fallbackLabel,
+  showFallbackLabel = true,
   loading = 'lazy',
   fetchPriority,
   onError,
@@ -46,9 +46,11 @@ export function SafeImage({
         aria-label={alt}
       >
         <Package className="w-7 h-7 stroke-[1.5] mb-2 opacity-70" />
-        <span className="text-xs font-medium line-clamp-2 max-w-[16ch]">
-          {fallbackLabel || alt}
-        </span>
+        {showFallbackLabel && (
+          <span className="text-xs font-medium line-clamp-2 max-w-[16ch]">
+            {fallbackLabel || alt}
+          </span>
+        )}
       </div>
     );
   }
@@ -57,7 +59,6 @@ export function SafeImage({
     <img
       src={cleanSrc}
       alt={alt}
-      referrerPolicy="no-referrer"
       loading={loading}
       fetchPriority={fetchPriority}
       decoding="async"
