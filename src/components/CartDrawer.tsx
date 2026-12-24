@@ -344,7 +344,7 @@ export function CartDrawer({
         role="dialog"
         aria-modal="true"
         aria-label={step === 'receipt' ? 'অর্ডার নিশ্চিতকরণ' : step === 'checkout' ? 'অর্ডার চেকআউট' : 'শপিং কার্ট'}
-        className={pageMode ? "relative w-full max-w-5xl bg-[#FAFAF8] dark:bg-[#0B1914] border-x border-[#E2E8E4] dark:border-[#234136] flex flex-col min-h-[calc(100dvh-8rem)]" : "relative w-full max-w-lg bg-[#FAFAF8] dark:bg-[#0B1914] border-l border-[#E2E8E4] dark:border-[#234136] shadow-2xl flex flex-col h-full"}>
+        className={pageMode ? "mmb-cart-page relative w-full max-w-5xl bg-[#FAFAF8] dark:bg-[#0B1914] border-x border-[#E2E8E4] dark:border-[#234136] flex flex-col min-h-[calc(100dvh-8rem)]" : "relative w-full max-w-lg bg-[#FAFAF8] dark:bg-[#0B1914] border-l border-[#E2E8E4] dark:border-[#234136] shadow-2xl flex flex-col h-full"}>
         {/* Drawer Header */}
         <div className="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
