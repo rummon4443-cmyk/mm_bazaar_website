@@ -2544,3 +2544,144 @@ h1, h2, h3, h4, .font-display { font-family: "Plus Jakarta Sans", "Noto Sans Ben
   .mmb-account-page--full .mmb-account-support-list a,
   .mmb-account-page--full .mmb-account-support-list button { min-height: 56px; padding-top: 12px; padding-bottom: 12px; }
 }
+
+
+/* MM BAZAAR account page: one consistent ivory + navy design in both theme settings. */
+.mmb-account-page--full,
+.dark .mmb-account-page--full {
+  background: #F6F4EE !important;
+  color: #24324A !important;
+}
+.mmb-account-page--full > div,
+.dark .mmb-account-page--full > div {
+  background: #F6F4EE !important;
+  color: #24324A !important;
+}
+.mmb-account-page--full > div > .sticky,
+.dark .mmb-account-page--full > div > .sticky {
+  background: rgba(255,254,250,.97) !important;
+  border-color: #E5DDCC !important;
+}
+.mmb-account-page--full > div > .sticky h2,
+.dark .mmb-account-page--full > div > .sticky h2 {
+  color: #172554 !important;
+}
+.mmb-account-page--full .mmb-account-member-card,
+.dark .mmb-account-page--full .mmb-account-member-card {
+  background: linear-gradient(135deg,#FFFDF8 0%,#F1EBDD 100%) !important;
+  color: #172554 !important;
+  border: 1px solid #D8C69F !important;
+  box-shadow: 0 12px 30px rgba(23,37,84,.09), inset 0 1px 0 #FFFFFF !important;
+}
+.mmb-account-page--full .mmb-account-member-card p,
+.mmb-account-page--full .mmb-account-member-card span,
+.dark .mmb-account-page--full .mmb-account-member-card p,
+.dark .mmb-account-page--full .mmb-account-member-card span {
+  color: #334155 !important;
+}
+.mmb-account-page--full .mmb-account-member-card > div > div:first-child > div:first-child,
+.dark .mmb-account-page--full .mmb-account-member-card > div > div:first-child > div:first-child {
+  background: #172554 !important;
+  border: 1px solid #C6A66B !important;
+  color: #FFFFFF !important;
+}
+.mmb-account-page--full .mmb-account-member-card button,
+.dark .mmb-account-page--full .mmb-account-member-card button {
+  background: #172554 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #C6A66B !important;
+}
+.mmb-account-page--full .mmb-account-member-card svg,
+.dark .mmb-account-page--full .mmb-account-member-card svg {
+  color: #A98543 !important;
+}
+.mmb-account-page--full .mmb-account-member-card .bg-black\/20,
+.dark .mmb-account-page--full .mmb-account-member-card .bg-black\/20 {
+  background: rgba(255,255,255,.72) !important;
+  border: 1px solid #E5DDCC;
+}
+.mmb-account-page--full .mmb-account-surface,
+.dark .mmb-account-page--full .mmb-account-surface,
+.mmb-account-page--full .mmb-account-support-list,
+.dark .mmb-account-page--full .mmb-account-support-list {
+  background: #FFFFFF !important;
+  color: #24324A !important;
+  border: 1px solid #E4DED2 !important;
+  box-shadow: 0 8px 24px rgba(23,37,84,.055) !important;
+}
+.mmb-account-page--full .mmb-account-surface h3,
+.mmb-account-page--full .mmb-account-surface p,
+.mmb-account-page--full .mmb-account-surface label,
+.dark .mmb-account-page--full .mmb-account-surface h3,
+.dark .mmb-account-page--full .mmb-account-surface p,
+.dark .mmb-account-page--full .mmb-account-surface label {
+  color: #334155 !important;
+}
+.mmb-account-page--full .mmb-account-surface input,
+.mmb-account-page--full .mmb-account-surface textarea,
+.dark .mmb-account-page--full .mmb-account-surface input,
+.dark .mmb-account-page--full .mmb-account-surface textarea {
+  color: #172554 !important;
+  background: #F8F7F3 !important;
+  border-color: #D8D2C6 !important;
+}
+.mmb-account-page--full .mmb-account-surface input::placeholder,
+.mmb-account-page--full .mmb-account-surface textarea::placeholder,
+.dark .mmb-account-page--full .mmb-account-surface input::placeholder,
+.dark .mmb-account-page--full .mmb-account-surface textarea::placeholder {
+  color: #64748B !important;
+  opacity: 1;
+}
+.mmb-account-page--full .mmb-account-action-card,
+.dark .mmb-account-page--full .mmb-account-action-card {
+  background: #FFFFFF !important;
+  border-color: #E2D9C8 !important;
+  color: #24324A !important;
+  box-shadow: 0 6px 18px rgba(23,37,84,.045);
+}
+.mmb-account-page--full .mmb-account-action-card span,
+.dark .mmb-account-page--full .mmb-account-action-card span {
+  color: #24324A !important;
+}
+.mmb-account-page--full .mmb-account-action-card svg,
+.dark .mmb-account-page--full .mmb-account-action-card svg {
+  color: #52658A !important;
+}
+.mmb-account-page--full .mmb-account-action-card:hover,
+.dark .mmb-account-page--full .mmb-account-action-card:hover {
+  background: #F8F5ED !important;
+  border-color: #C6A66B !important;
+}
+.mmb-account-page--full .mmb-account-install-card,
+.dark .mmb-account-page--full .mmb-account-install-card {
+  background: #FFFFFF !important;
+  border: 1px solid #E2D9C8 !important;
+  color: #172554 !important;
+}
+.mmb-account-page--full .mmb-account-support-list a,
+.mmb-account-page--full .mmb-account-support-list button,
+.mmb-account-page--full .mmb-account-support-list a > span,
+.mmb-account-page--full .mmb-account-support-list button > span,
+.dark .mmb-account-page--full .mmb-account-support-list a,
+.dark .mmb-account-page--full .mmb-account-support-list button,
+.dark .mmb-account-page--full .mmb-account-support-list a > span,
+.dark .mmb-account-page--full .mmb-account-support-list button > span {
+  color: #24324A !important;
+}
+.mmb-account-page--full .mmb-account-support-list a svg,
+.mmb-account-page--full .mmb-account-support-list button svg,
+.dark .mmb-account-page--full .mmb-account-support-list a svg,
+.dark .mmb-account-page--full .mmb-account-support-list button svg {
+  color: #52658A !important;
+}
+.mmb-account-page--full .mmb-account-support-list a:hover,
+.mmb-account-page--full .mmb-account-support-list button:hover,
+.dark .mmb-account-page--full .mmb-account-support-list a:hover,
+.dark .mmb-account-page--full .mmb-account-support-list button:hover {
+  background: #F8F5ED !important;
+}
+.mmb-account-page--full .mmb-account-page--full button[type="submit"],
+.dark .mmb-account-page--full button[type="submit"] {
+  background: #172554 !important;
+  color: #FFFFFF !important;
+}
