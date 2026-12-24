@@ -2974,3 +2974,116 @@ body,
 .mmb-account-page--full .mmb-account-support-list button {
   color: #59472D !important;
 }
+ 
+/* Final customer-page cream corrections: wishlist, shopping bag and profile support links. */
+.mmb-account-page--full .mmb-account-whatsapp-link,
+.mmb-account-page--full .mmb-account-youtube-link,
+.dark .mmb-account-page--full .mmb-account-whatsapp-link,
+.dark .mmb-account-page--full .mmb-account-youtube-link {
+  background: #F0E4CF !important;
+  color: #59472D !important;
+  border: 1px solid #D8C6A7 !important;
+  box-shadow: 0 3px 10px rgba(100,75,39,.07) !important;
+}
+.mmb-account-page--full .mmb-account-whatsapp-link:hover,
+.mmb-account-page--full .mmb-account-youtube-link:hover,
+.dark .mmb-account-page--full .mmb-account-whatsapp-link:hover,
+.dark .mmb-account-page--full .mmb-account-youtube-link:hover {
+  background: #E8D8BC !important;
+}
+.mmb-account-page--full .mmb-account-whatsapp-link svg,
+.mmb-account-page--full .mmb-account-youtube-link svg,
+.dark .mmb-account-page--full .mmb-account-whatsapp-link svg,
+.dark .mmb-account-page--full .mmb-account-youtube-link svg {
+  color: #8A6A35 !important;
+}
+
+/* Page-mode roots must stay ivory even when the global dark theme is enabled. */
+.mmb-wishlist-page,
+.dark .mmb-wishlist-page,
+.mmb-cart-page,
+.dark .mmb-cart-page {
+  background: #F7F1E5 !important;
+  color: #493D2C !important;
+  border-color: #E6D9C3 !important;
+}
+.mmb-wishlist-page > div,
+.mmb-wishlist-page > header,
+.mmb-wishlist-page > section,
+.mmb-cart-page > div,
+.mmb-cart-page > header,
+.mmb-cart-page > section,
+.dark .mmb-wishlist-page > div,
+.dark .mmb-wishlist-page > header,
+.dark .mmb-wishlist-page > section,
+.dark .mmb-cart-page > div,
+.dark .mmb-cart-page > header,
+.dark .mmb-cart-page > section {
+  background-color: #FFFCF5 !important;
+  border-color: #E6D9C3 !important;
+  color: #493D2C !important;
+}
+.mmb-wishlist-page [class*="bg-[#0B1914]"],
+.mmb-wishlist-page [class*="bg-[#0F211B]"],
+.mmb-wishlist-page [class*="bg-[#132922]"],
+.mmb-wishlist-page [class*="bg-[#12261F]"],
+.mmb-wishlist-page [class*="bg-[#F4F9F6]"],
+.mmb-wishlist-page [class*="bg-[#F8FBF9]"],
+.mmb-cart-page [class*="bg-[#0B1914]"],
+.mmb-cart-page [class*="bg-[#0F211B]"],
+.mmb-cart-page [class*="bg-[#132922]"],
+.mmb-cart-page [class*="bg-[#12261F]"],
+.mmb-cart-page [class*="bg-[#F4F9F6]"],
+.mmb-cart-page [class*="bg-[#F8FBF9]"],
+.dark .mmb-wishlist-page [class*="bg-[#0B1914]"],
+.dark .mmb-wishlist-page [class*="bg-[#0F211B]"],
+.dark .mmb-wishlist-page [class*="bg-[#132922]"],
+.dark .mmb-wishlist-page [class*="bg-[#12261F]"],
+.dark .mmb-cart-page [class*="bg-[#0B1914]"],
+.dark .mmb-cart-page [class*="bg-[#0F211B]"],
+.dark .mmb-cart-page [class*="bg-[#132922]"],
+.dark .mmb-cart-page [class*="bg-[#12261F]"] {
+  background: #FFFCF5 !important;
+  color: #493D2C !important;
+  border-color: #E6D9C3 !important;
+}
+.mmb-wishlist-page input,
+.mmb-cart-page input,
+.mmb-cart-page textarea,
+.mmb-cart-page select,
+.dark .mmb-wishlist-page input,
+.dark .mmb-cart-page input,
+.dark .mmb-cart-page textarea,
+.dark .mmb-cart-page select {
+  background: #FBF7EF !important;
+  color: #493D2C !important;
+  border-color: #DCCDB3 !important;
+}
+.mmb-wishlist-page button:not([class*="bg-[#D64545]"]),
+.mmb-cart-page button:not([class*="bg-[#D64545]"]),
+.dark .mmb-wishlist-page button:not([class*="bg-[#D64545]"]),
+.dark .mmb-cart-page button:not([class*="bg-[#D64545]"]) {
+  background-color: #F0E4CF !important;
+  border-color: #D8C6A7 !important;
+  color: #59472D !important;
+}
+.mmb-wishlist-page button:not([class*="bg-[#D64545]"]):hover,
+.mmb-cart-page button:not([class*="bg-[#D64545]"]):hover,
+.dark .mmb-wishlist-page button:not([class*="bg-[#D64545]"]):hover,
+.dark .mmb-cart-page button:not([class*="bg-[#D64545]"]):hover {
+  background-color: #E8D8BC !important;
+}
+.mmb-wishlist-page h2,
+.mmb-wishlist-page h3,
+.mmb-wishlist-page p,
+.mmb-cart-page h2,
+.mmb-cart-page h3,
+.mmb-cart-page p,
+.dark .mmb-wishlist-page h2,
+.dark .mmb-wishlist-page h3,
+.dark .mmb-wishlist-page p,
+.dark .mmb-cart-page h2,
+.dark .mmb-cart-page h3,
+.dark .mmb-cart-page p {
+  color: #493D2C !important;
+}
