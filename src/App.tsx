@@ -1406,7 +1406,7 @@ export default function App() {
                   )}
                 </div>
 
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-1.5 sm:gap-3 lg:gap-4">
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2 sm:gap-3 lg:gap-4">
                   {flashProducts.slice(0, 4).map((product) => (
                     <ProductCard
                       key={product.id}
@@ -1459,7 +1459,7 @@ export default function App() {
         <section
           ref={catalogSectionRef}
           id="catalog"
-          className="max-w-[1440px] mx-auto px-1.5 sm:px-4 lg:px-6 py-4 sm:py-7 space-y-4"
+          className="mmb-daraz-grid max-w-[1440px] mx-auto px-1.5 sm:px-4 lg:px-6 py-4 sm:py-7 space-y-4"
         >
           <div className="flex items-end justify-between gap-3 px-0.5">
             <div className="min-w-0">
@@ -1495,7 +1495,7 @@ export default function App() {
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-1.5 sm:gap-3 lg:gap-4">
               {Array.from({ length: 8 }).map((_, idx) => (
                 <div key={idx} className="rounded-2xl border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] overflow-hidden animate-pulse">
-                  <div className="aspect-[4/5] bg-[#F1F5F9] dark:bg-[#374151]" />
+                  <div className="aspect-square bg-[#F1F5F9] dark:bg-[#374151]" />
                   <div className="p-3 sm:p-4 space-y-2">
                     <div className="h-3 w-20 rounded bg-[#F1F5F9] dark:bg-[#374151]" />
                     <div className="h-4 w-3/4 rounded bg-[#F1F5F9] dark:bg-[#374151]" />
