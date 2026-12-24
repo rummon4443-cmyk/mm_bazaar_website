@@ -605,7 +605,7 @@ export function AccountModal({
                   href={waUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-between px-4 py-3 text-xs sm:text-sm font-medium hover:bg-[#F3F7F5] dark:hover:bg-[#173229]"
+                  className="mmb-account-whatsapp-link flex items-center justify-between px-4 py-3 text-xs sm:text-sm font-medium hover:bg-[#F3F7F5] dark:hover:bg-[#173229]"
                 >
                   <span className="inline-flex items-center gap-2.5">
                     <MessageCircle className="w-4 h-4 text-[#087F5B] dark:text-[#42C997]" />
@@ -682,7 +682,7 @@ export function AccountModal({
                   href="https://www.youtube.com/@mm-bazaar"
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] text-xs font-medium hover:bg-[#F3F7F5] dark:hover:bg-[#173229]"
+                  className="mmb-account-youtube-link flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] text-xs font-medium hover:bg-[#F3F7F5] dark:hover:bg-[#173229]"
                 >
                   <span>ইউটিউব চ্যানেল</span>
                   <ExternalLink className="w-3.5 h-3.5 opacity-60" />
