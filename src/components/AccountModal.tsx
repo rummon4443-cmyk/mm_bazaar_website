@@ -200,7 +200,7 @@ export function AccountModal({
   };
 
   return (
-    <div className={`mmb-account-page ${pageMode ? "w-full flex-1 flex justify-center pb-20" : "fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4"}`}>
+    <div className={`mmb-account-page ${pageMode ? "mmb-account-page--full " : ""}${pageMode ? "w-full flex-1 flex justify-center pb-20" : "fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4"}`}>
       {!pageMode && <div className="fixed inset-0 bg-black/55 backdrop-blur-xs" onClick={onClose} />}
 
       <div className={pageMode ? "relative w-full max-w-5xl min-h-[calc(100dvh-8rem)] bg-[#FAFAF8] dark:bg-[#0B1914] border-x border-[#E2E8E4] dark:border-[#234136] flex flex-col" : "relative w-full max-w-lg h-[100dvh] sm:h-auto sm:max-h-[90vh] bg-[#FAFAF8] dark:bg-[#0B1914] sm:rounded-2xl border border-[#E2E8E4] dark:border-[#234136] shadow-2xl overflow-y-auto flex flex-col"}>
@@ -589,10 +589,10 @@ export function AccountModal({
               <PWAInstallButton variant="card" />
 
               {/* Organized Support & Policies Card */}
-              <div className="rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] overflow-hidden divide-y divide-[#EFF3F0] dark:divide-[#1B352B]">
+              <div className="mmb-account-support-list rounded-2xl border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] overflow-hidden divide-y divide-[#E2E8F0] dark:divide-[#334155]">
                 <a
                   href={`tel:${phoneNum}`}
-                  className="flex items-center justify-between px-4 py-3 text-xs sm:text-sm font-medium hover:bg-[#F3F7F5] dark:hover:bg-[#173229]"
+                  className="flex items-center justify-between gap-3 px-4 py-3.5 min-h-[58px] text-xs sm:text-sm font-medium text-[#263449] dark:text-[#F1F5F9] hover:bg-[#F8FAFC] dark:hover:bg-[#27364B] transition-colors"
                 >
                   <span className="inline-flex items-center gap-2.5 tabular-nums">
                     <Phone className="w-4 h-4 text-[#087F5B] dark:text-[#42C997]" />
@@ -622,7 +622,7 @@ export function AccountModal({
                       body: settings.policy_return || (settings.phone ? `রিটার্ন ও রিফান্ডের শর্ত জানতে কাস্টমার সাপোর্টে যোগাযোগ করুন: ${settings.phone}` : 'রিটার্ন ও রিফান্ডের শর্ত জানতে কাস্টমার সাপোর্টে যোগাযোগ করুন।'),
                     })
                   }
-                  className="w-full flex items-center justify-between px-4 py-3 text-xs sm:text-sm font-medium hover:bg-[#F3F7F5] dark:hover:bg-[#173229]"
+                  className="w-full flex items-center justify-between gap-3 px-4 py-3.5 min-h-[58px] text-xs sm:text-sm font-medium text-[#263449] dark:text-[#F1F5F9] hover:bg-[#F8FAFC] dark:hover:bg-[#27364B] transition-colors"
                 >
                   <span className="inline-flex items-center gap-2.5">
                     <FileText className="w-4 h-4 text-[#5B7266]" />
@@ -672,7 +672,7 @@ export function AccountModal({
                   href="https://www.facebook.com/profile.php?id=61596001466743"
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] text-xs font-medium hover:bg-[#F3F7F5] dark:hover:bg-[#173229]"
+                  className="flex items-center justify-between gap-2 px-3.5 py-3 min-h-[48px] rounded-xl border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] text-[#263449] dark:text-[#F1F5F9] text-xs font-semibold hover:bg-[#F8FAFC] dark:hover:bg-[#27364B] transition-colors"
                 >
                   <span>ফেসবুক পেজ</span>
                   <ExternalLink className="w-3.5 h-3.5 opacity-60" />
