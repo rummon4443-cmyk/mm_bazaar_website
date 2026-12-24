@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import {
-  Award,
   ChevronRight,
   ExternalLink,
   Eye,
@@ -276,17 +275,6 @@ export function AccountModal({
                       </button>
                     </div>
 
-                    <div className="grid grid-cols-1 gap-2.5 pt-3 border-t border-white/15 tabular-nums">
-                      <div className="rounded-xl bg-black/20 px-3.5 py-2.5">
-                        <div className="flex items-center gap-1.5 text-[11px] text-white/75 mb-0.5">
-                          <Award className="w-3.5 h-3.5 text-[#F4BD59]" />
-                          <span>লয়্যালটি পয়েন্ট</span>
-                        </div>
-                        <p className="text-lg font-bold text-[#F4BD59]">
-                          {Number(profile?.loyalty_points ?? 0)}
-                        </p>
-                      </div>
-                    </div>
                   </div>
 
                   {/* Segmented Overview vs Edit Form */}
