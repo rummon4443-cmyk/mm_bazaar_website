@@ -2718,3 +2718,83 @@ h1, h2, h3, h4, .font-display { font-family: "Plus Jakarta Sans", "Noto Sans Ben
 .dark .mmb-account-page--full .mmb-account-support-list button svg {
   color: #9A7842 !important;
 }
+
+
+/* Warm light-surface correction: keep deep brand colors for actions and accents,
+   but remove large dark backgrounds that make the storefront feel gloomy. */
+:root {
+  --mmb-page: #F7F4EC;
+  --mmb-paper: #FFFEFA;
+  --mmb-ink: #24352D;
+  --mmb-muted: #66736A;
+  --mmb-line: #E9E2D5;
+}
+html,
+body,
+.mm-app-shell,
+.dark body,
+.dark .mm-app-shell {
+  background: #F7F4EC !important;
+  color: #24352D;
+}
+.dark {
+  --mmb-page: #F7F4EC;
+  --mmb-paper: #FFFEFA;
+  --mmb-ink: #24352D;
+  --mmb-muted: #66736A;
+  --mmb-line: #E9E2D5;
+}
+.dark .mmb-marketplace-header {
+  background: rgba(255,254,250,.96) !important;
+  border-color: #E9E2D5 !important;
+}
+.dark .mmb-premium-footer,
+.dark .mm-app-shell footer {
+  background: linear-gradient(180deg, #FFFEFA 0%, #F5F1E7 100%) !important;
+  border-color: #E9E2D5 !important;
+}
+.dark .mmb-footer-brand {
+  background: linear-gradient(135deg, #FFFEFA, #F5F1E7) !important;
+}
+.dark .mmb-bottom-nav {
+  background: linear-gradient(155deg, rgba(255,254,250,.98), rgba(245,241,231,.98)) !important;
+  border-color: #E8DFCF !important;
+  box-shadow: 0 10px 30px rgba(49, 43, 30, .16) !important;
+}
+.dark .mmb-account-page--full,
+.dark .mmb-account-page--full > div,
+.dark .mmb-account-page--full > div > .sticky {
+  background: #F7F4EC !important;
+}
+.dark .mmb-account-page--full .mmb-account-support-list {
+  background: #F0EBDF !important;
+  border-color: #E4DCCB !important;
+}
+.dark .mmb-account-page--full .mmb-account-support-list a,
+.dark .mmb-account-page--full .mmb-account-support-list button {
+  color: #33483C !important;
+}
+.dark .mmb-account-page--full .mmb-account-support-list a:hover,
+.dark .mmb-account-page--full .mmb-account-support-list button:hover {
+  background: #E8E0D1 !important;
+}
+/* Large hero copy panel stays ivory; deep green/navy remains only on compact actions. */
+.mmb-marketplace-hero > .grid > .mmb-hero-copy,
+.mmb-marketplace-hero > .flex.flex-col > .mmb-hero-copy {
+  background: linear-gradient(135deg, #FFFEFA 0%, #F8F5ED 58%, #F1EBDD 100%) !important;
+  color: #24352D !important;
+  border: 1px solid #E9E2D5 !important;
+}
+.mmb-marketplace-hero > .grid > .mmb-hero-copy h1,
+.mmb-marketplace-hero > .flex.flex-col > .mmb-hero-copy h1 {
+  color: #24352D !important;
+}
+.mmb-marketplace-hero > .grid > .mmb-hero-copy p,
+.mmb-marketplace-hero > .flex.flex-col > .mmb-hero-copy p {
+  color: #66736A !important;
+}
+.dark .mmb-marketplace-hero > .grid > .mmb-hero-copy,
+.dark .mmb-marketplace-hero > .flex.flex-col > .mmb-hero-copy {
+  background: linear-gradient(135deg, #FFFEFA 0%, #F8F5ED 58%, #F1EBDD 100%) !important;
+  color: #24352D !important;
+}
