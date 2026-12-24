@@ -248,7 +248,7 @@ export function AccountModal({
               {userId ? (
                 <div className="space-y-4">
                   {/* Premium Member Identity Card */}
-                  <div className="rounded-2xl bg-gradient-to-br from-[#062F25] via-[#084436] to-[#0B5C47] text-white p-5 shadow-lg space-y-4">
+                  <div className="mmb-account-member-card rounded-2xl text-[#172554] p-5 shadow-lg space-y-4">
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3.5 min-w-0">
                         <div className="w-14 h-14 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center text-xl font-display font-bold shrink-0">
@@ -359,7 +359,7 @@ export function AccountModal({
                     </form>
                   ) : (
                     profile?.address?.trim() && (
-                      <div className="rounded-xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] px-4 py-3 flex items-start gap-2.5">
+                      <div className="mmb-account-surface rounded-2xl border px-4 py-3 flex items-start gap-2.5">
                         <MapPin className="w-4 h-4 text-[#087F5B] dark:text-[#42C997] shrink-0 mt-0.5" />
                         <div className="min-w-0">
                           <p className="text-[11px] font-semibold text-[#5B7266] dark:text-[#98B2A5]">
@@ -375,7 +375,7 @@ export function AccountModal({
                 </div>
               ) : (
                 /* Guest Sign In / Sign Up Card */
-                <div className="rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] p-4 sm:p-5 space-y-4">
+                <div className="mmb-account-surface rounded-2xl border p-4 sm:p-5 space-y-4">
                   <div className="flex items-center gap-3">
                     <img
                       src="/assets/aistudio/ic_mm_logo_b78c54ca.webp"
@@ -526,14 +526,14 @@ export function AccountModal({
               )}
 
               {/* Quick Action Grid */}
-              <div className={`grid gap-2.5 ${showWishlist ? 'grid-cols-4' : 'grid-cols-3'}`}>
+              <div className={`mmb-account-action-grid grid gap-2.5 ${showWishlist ? 'grid-cols-4' : 'grid-cols-3'}`}>
                 <button
                   type="button"
                   onClick={() => {
                     onClose();
                     onOpenOrders();
                   }}
-                  className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] p-3 text-center hover:border-[#087F5B] transition-colors"
+                  className="mmb-account-action-card flex flex-col items-center justify-center gap-1.5 rounded-2xl border p-3 text-center transition-colors"
                 >
                   <Package className="w-5 h-5 text-[#087F5B] dark:text-[#42C997]" />
                   <span className="text-[11px] font-semibold text-[#142B22] dark:text-[#F0F8F3]">
@@ -577,7 +577,7 @@ export function AccountModal({
                     onClose();
                     onOpenSupport();
                   }}
-                  className="relative flex flex-col items-center justify-center gap-1.5 rounded-xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] p-3 text-center hover:border-[#087F5B] transition-colors"
+                  className="mmb-account-action-card relative flex flex-col items-center justify-center gap-1.5 rounded-2xl border p-3 text-center transition-colors"
                 >
                   <MessageSquare className="w-5 h-5 text-[#087F5B] dark:text-[#42C997]" />
                   <span className="text-[11px] font-semibold text-[#142B22] dark:text-[#F0F8F3]">
