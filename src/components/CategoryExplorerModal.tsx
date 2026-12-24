@@ -187,7 +187,7 @@ export function CategoryExplorerModal({
     );
 
     return (
-      <main className="w-full flex-1 bg-[#F6F8F6] dark:bg-[#091710] px-3 sm:px-5 lg:px-7 py-4 sm:py-6 pb-24">
+      <main className="mmb-catalog-page w-full flex-1 bg-[#F6F8F6] dark:bg-[#091710] px-3 sm:px-5 lg:px-7 py-4 sm:py-6 pb-24">
         <div className="max-w-[1440px] mx-auto">
           <div className="mb-4 sm:mb-6">
             <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-[#718278] dark:text-[#9CB2A5] mb-2">
