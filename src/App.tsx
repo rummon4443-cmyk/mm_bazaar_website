@@ -1162,7 +1162,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen mm-app-shell flex flex-col bg-[#FAFAF8] dark:bg-[#111827] text-[#111827] dark:text-[#F9FAFB] pb-16 md:pb-0">
+    <div className="min-h-screen mm-app-shell flex flex-col bg-[#FAFAF8] dark:bg-[#111827] text-[#111827] dark:text-[#F9FAFB] pb-28 md:pb-0">
       {/* Offline Indicator Banner */}
       {!isOnline && (
         <div className="bg-[#FFF4D9] dark:bg-[#302812] text-[#92400E] dark:text-[#F4BD59] text-xs py-2 px-4 flex items-center justify-center gap-2 border-b border-[#F2D58A] dark:border-[#4D3E16]">

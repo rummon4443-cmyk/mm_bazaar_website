@@ -32,7 +32,7 @@ export function MobileBottomNav({
   return (
     <nav
       aria-label="মোবাইল নেভিগেশন"
-      className="mmb-bottom-nav fixed bottom-0 inset-x-0 z-40 md:hidden grid h-[calc(3.65rem+env(safe-area-inset-bottom))] grid-cols-5 items-center px-2 pb-[env(safe-area-inset-bottom)]"
+      className="mmb-bottom-nav fixed left-1/2 bottom-[calc(12px+env(safe-area-inset-bottom))] z-50 grid h-[68px] w-[min(430px,calc(100vw-28px))] -translate-x-1/2 grid-cols-5 items-center rounded-[25px] px-2"
       style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
     >
       {items.map((item) => {
@@ -46,17 +46,20 @@ export function MobileBottomNav({
             aria-current={active ? "page" : undefined}
             aria-label={`${item.label}${item.count > 0 ? `, ${item.count}টি` : ""}`}
             title={item.label}
-            className={`mmb-bottom-nav-item relative flex h-11 w-full items-center justify-center rounded-2xl transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#A78B5A] ${active ? 'is-active' : ''}`}
+            className={`mmb-bottom-nav-item group relative mx-auto flex h-[54px] w-[54px] items-center justify-center rounded-[19px] transition-all duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A66B] ${active ? 'is-active -translate-y-[7px]' : 'hover:-translate-y-0.5'}`}
           >
-            {active && <span className="mmb-bottom-nav-active absolute inset-x-3 -top-1 h-[2px] rounded-full" />}
-            <span className="relative flex h-10 w-11 items-center justify-center rounded-2xl">
-              <Icon className={`h-[22px] w-[22px] transition-transform duration-200 ${active ? 'scale-105' : ''}`} strokeWidth={1.75} />
+            <span className={`mmb-bottom-nav-icon relative flex h-[48px] w-[48px] items-center justify-center rounded-[17px] transition-all duration-300 ${active ? 'is-active' : ''}`}>
+              <Icon
+                className={`h-[23px] w-[23px] transition-transform duration-300 ${active ? 'scale-105' : 'group-hover:scale-105'}`}
+                strokeWidth={active ? 2 : 1.8}
+              />
               {item.count > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 flex min-w-[17px] h-[17px] items-center justify-center rounded-full border-2 border-white bg-[#B68B45] px-1 text-[9px] font-bold leading-none text-white shadow-sm dark:border-[#172033]">
+                <span className="absolute -right-1 -top-1 flex min-w-[18px] h-[18px] items-center justify-center rounded-full border-2 border-[#FFFEFA] bg-[#B68B45] px-1 text-[9px] font-bold leading-none text-white shadow-md dark:border-[#172033]">
                   {item.count > 99 ? '99+' : item.count}
                 </span>
               )}
             </span>
+            {active && <span className="mmb-bottom-nav-dot absolute -bottom-[5px] h-[4px] w-[4px] rounded-full" />}
           </button>
         );
       })}

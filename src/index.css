@@ -2305,28 +2305,37 @@ h1, h2, h3, h4, .font-display { font-family: "Plus Jakarta Sans", "Noto Sans Ben
   -webkit-text-fill-color: #F8FAFC !important;
 }
 
-/* Slim luxury mobile dock: icon-only navigation with ivory glass and champagne accents. */
+/* Floating premium dock: detached capsule, raised active control and no visible labels. */
 .mmb-bottom-nav {
-  min-height: calc(3.65rem + env(safe-area-inset-bottom));
-  background: rgba(255, 254, 250, .94);
-  border-top: 1px solid rgba(214, 195, 154, .58);
-  box-shadow: 0 -8px 28px rgba(30, 41, 59, .075);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  backdrop-filter: blur(18px) saturate(150%);
+  min-height: 68px;
+  background: linear-gradient(155deg, rgba(255,255,255,.97), rgba(248,245,237,.96));
+  border: 1px solid rgba(214,195,154,.68);
+  box-shadow: 0 12px 34px rgba(23,37,84,.14), 0 3px 9px rgba(23,37,84,.07), inset 0 1px 0 rgba(255,255,255,.95);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  backdrop-filter: blur(22px) saturate(165%);
 }
-.mmb-bottom-nav-item { color: #64748B; }
-.mmb-bottom-nav-item.is-active {
-  color: #172554;
-  background: linear-gradient(145deg, rgba(237,227,207,.72), rgba(255,254,250,.92));
+.mmb-bottom-nav-item { color: #718096; -webkit-tap-highlight-color: transparent; }
+.mmb-bottom-nav-item:active { transform: scale(.94); }
+.mmb-bottom-nav-icon { background: transparent; }
+.mmb-bottom-nav-icon.is-active {
+  color: #FFFDF7;
+  background: linear-gradient(145deg, #34466E 0%, #172554 72%, #101B3D 100%);
+  border: 3px solid #FFFDF7;
+  box-shadow: 0 7px 18px rgba(23,37,84,.28), 0 0 0 1px rgba(198,166,107,.72), inset 0 1px 0 rgba(255,255,255,.22);
 }
-.mmb-bottom-nav-active { background: linear-gradient(90deg, #B68B45, #E2C995); }
+.mmb-bottom-nav-dot { background: linear-gradient(90deg, #B68B45, #E7D4A8); box-shadow: 0 1px 5px rgba(182,139,69,.35); }
 .dark .mmb-bottom-nav {
-  background: rgba(15, 23, 42, .94);
-  border-top-color: rgba(155, 131, 84, .42);
-  box-shadow: 0 -8px 28px rgba(0,0,0,.24);
+  background: linear-gradient(155deg, rgba(30,41,59,.97), rgba(15,23,42,.97));
+  border-color: rgba(198,166,107,.4);
+  box-shadow: 0 12px 34px rgba(0,0,0,.38), 0 3px 9px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.08);
 }
-.dark .mmb-bottom-nav-item { color: #94A3B8; }
-.dark .mmb-bottom-nav-item.is-active {
-  color: #F3E6C9;
-  background: linear-gradient(145deg, rgba(155,131,84,.22), rgba(30,41,59,.72));
+.dark .mmb-bottom-nav-item { color: #A8B3C7; }
+.dark .mmb-bottom-nav-icon.is-active {
+  color: #FFFDF7;
+  background: linear-gradient(145deg, #596B91, #26385F 72%, #172554);
+  border-color: #1E293B;
+  box-shadow: 0 7px 18px rgba(0,0,0,.42), 0 0 0 1px rgba(198,166,107,.72), inset 0 1px 0 rgba(255,255,255,.18);
+}
+@media (max-width: 639px) {
+  .mm-app-shell { padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important; }
 }
