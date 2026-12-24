@@ -3960,3 +3960,53 @@ html, body { background-color: var(--mmb-page); }
   color: #F3EBDD !important;
 }
 .dark .mmb-marketplace-hero .mmb-hero-stats { color: #B6C0CD !important; }
+
+
+/* Homepage category sections now show a compact, browsable multi-product grid. */
+.mmb-home-category-showcase .mmb-category-products .mm-product-card {
+  display: flex !important;
+  grid-template-columns: none !important;
+  min-width: 0;
+  flex-direction: column !important;
+  border: 1px solid #E7E0D2 !important;
+  border-radius: 8px !important;
+  background: #FFFEFA !important;
+  box-shadow: 0 1px 4px rgba(36,54,79,.055) !important;
+}
+.mmb-home-category-showcase .mmb-category-products .mm-product-card .mmb-product-media {
+  aspect-ratio: 1 / 1 !important;
+  border: 0 !important;
+  border-bottom: 1px solid #F0EBDD !important;
+}
+.mmb-home-category-showcase .mmb-category-products .mm-product-card .mmb-product-details {
+  justify-content: flex-start !important;
+  padding: 7px 7px 8px !important;
+  gap: 4px !important;
+  background: #FFFEFA !important;
+}
+.mmb-home-category-showcase .mmb-category-products .mm-product-card .mmb-product-title {
+  min-height: 2.35em !important;
+  font-size: 11px !important;
+}
+.mmb-home-category-showcase .mmb-category-products .mm-product-card .mmb-product-actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+.mmb-home-category-showcase .mmb-category-products .mm-product-card .mmb-product-actions button {
+  min-height: 34px !important;
+  height: auto !important;
+  padding: 5px 3px !important;
+}
+@media (min-width: 640px) {
+  .mmb-home-category-showcase .mmb-category-products .mm-product-card .mmb-product-details {
+    padding: 10px !important;
+    gap: 6px !important;
+  }
+  .mmb-home-category-showcase .mmb-category-products .mm-product-card .mmb-product-title {
+    font-size: 12px !important;
+  }
+}
+.dark .mmb-home-category-showcase .mmb-category-products .mm-product-card,
+.dark .mmb-home-category-showcase .mmb-category-products .mm-product-card .mmb-product-details {
+  background: #FFFEFA !important;
+  color: #303B4D !important;
+}
