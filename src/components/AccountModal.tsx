@@ -586,7 +586,7 @@ export function AccountModal({
                 </button>
               </div>
 
-              <PWAInstallButton variant="card" />
+              <PWAInstallButton variant="card" className="mmb-account-install-card" />
 
               {/* Organized Support & Policies Card */}
               <div className="mmb-account-support-list rounded-2xl border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] overflow-hidden divide-y divide-[#E2E8F0] dark:divide-[#334155]">
