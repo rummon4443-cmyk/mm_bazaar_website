@@ -3423,3 +3423,10 @@ body,
   .mmb-catalog-page > div > div:first-child { border-radius: 17px; padding: 17px 15px; }
   .mmb-catalog-page .mm-product-card { border-radius: 14px !important; }
 }
+
+
+/* Catalog product prices: deep navy for strong contrast and a clear price hierarchy. */
+.mmb-catalog-page .mm-product-card .mmb-product-price > span:first-child,
+.dark .mmb-catalog-page .mm-product-card .mmb-product-price > span:first-child {
+  color: #142B4A !important;
+}
