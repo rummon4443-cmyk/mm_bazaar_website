@@ -185,7 +185,7 @@ export function HeroShowcase({
     <section className="mmb-marketplace-hero mmb-hero-shell max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-8 pt-4 sm:pt-6 pb-5 sm:pb-7">
       <div className="flex flex-col gap-2.5 sm:gap-3 items-stretch">
         {/* Left Editorial Focal Column */}
-        <div className="mmb-hero-copy !order-1 flex flex-col rounded-xl border border-[#DCE9E1] dark:border-[#234136] bg-white dark:bg-[#111827] p-3 sm:p-4 lg:p-5">
+        <div className="mmb-hero-copy !order-1 flex flex-col rounded-xl border border-[#CBD5E1] dark:border-[#475569] bg-white dark:bg-[#111827] p-3 sm:p-4 lg:p-5">
           <div className="space-y-2 sm:space-y-2.5">
             <h1 className="mmb-hero-title font-display text-[clamp(1.15rem,2vw,1.65rem)] leading-tight font-semibold tracking-tight text-[#062F25] dark:text-[#F4FAF6] [text-wrap:balance]">
               আপনার প্রতিদিনের বিশ্বস্ত ও রুচিশীল অনলাইন বাজার
@@ -205,17 +205,17 @@ export function HeroShowcase({
               className="mmb-hero-search relative flex items-center gap-1.5 pt-0"
             >
               <div className="relative flex-1 min-w-0">
-                <Search className="w-4 h-4 text-[#5B7266] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <DebouncedSearchInput
                   value={searchQuery}
                   onChange={onSearchChange}
                   placeholder={isListening ? 'শুনছি... পণ্যের নাম বলুন' : 'কী খুঁজছেন? যেমন: শীতের জামা, মেয়েদের ব্যাগ, ঘড়ি...'}
-                  className="w-full min-h-[40px] rounded-lg border border-[#DCE9E1] dark:border-[#4B5563] bg-[#F4FAF6] dark:bg-[#062F25] pl-10 pr-18 py-2 text-sm text-[#111827] dark:text-[#F4FAF6] placeholder:text-[#98B2A5] focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
+                  className="w-full min-h-[40px] rounded-lg border border-[#CBD5E1] dark:border-[#475569] bg-[#F8FAFC] dark:bg-[#1F2937] pl-10 pr-18 py-2 text-sm text-[#111827] dark:text-[#F4FAF6] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#64748B]"
                 />
 
                 {matchedSuggestions.length > 0 && (
                   <div className="absolute left-0 right-0 top-full mt-1.5 z-40 rounded-xl border border-[#DCE9E1] dark:border-[#234136] bg-white dark:bg-[#111827] shadow-2xl p-2 space-y-1">
-                    <p className="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#5B7266]">
+                    <p className="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
                       স্মার্ট সাজেশন ({matchedSuggestions.length})
                     </p>
                     {matchedSuggestions.map((item) => (
@@ -226,16 +226,16 @@ export function HeroShowcase({
                           onSelectProduct?.(item);
                           onSearchChange('');
                         }}
-                        className="w-full flex items-center gap-3 p-2 rounded-lg hover:bg-[#F3F7F5] dark:hover:bg-[#234136] text-left transition-colors"
+                        className="w-full flex items-center gap-3 p-2 rounded-lg hover:bg-[#F1F5F9] dark:hover:bg-[#334155] text-left transition-colors"
                       >
-                        <div className="w-10 h-10 rounded-lg bg-[#F8FAF8] dark:bg-[#062F25] overflow-hidden shrink-0">
+                        <div className="w-10 h-10 rounded-lg bg-[#F1F5F9] dark:bg-[#273449] overflow-hidden shrink-0">
                           <SafeImage src={item.image_url} alt={item.title} className="w-full h-full object-contain" />
                         </div>
                         <div className="flex-1 min-w-0">
                           <p className="text-xs font-semibold text-[#111827] dark:text-[#F4FAF6] truncate">
                             {item.title}
                           </p>
-                          <p className="text-xs font-bold text-[#087F5B] dark:text-[#B4C9BE] tabular-nums">
+                          <p className="text-xs font-bold text-[#334155] dark:text-[#CBD5E1] tabular-nums">
                             ৳ {formatMoney(item.price)}
                           </p>
                         </div>
@@ -248,7 +248,7 @@ export function HeroShowcase({
                     <button
                       type="button"
                       onClick={() => onSearchChange('')}
-                      className="p-1.5 rounded-lg text-[#5B7266] hover:text-[#111827] dark:hover:text-white"
+                      className="p-1.5 rounded-lg text-[#64748B] hover:text-[#1E293B] dark:hover:text-white"
                       aria-label="সার্চ মুছুন"
                     >
                       <X className="w-3.5 h-3.5" />
@@ -260,7 +260,7 @@ export function HeroShowcase({
                     className={`p-1.5 rounded-lg transition-colors ${
                       isListening
                         ? 'bg-[#D64545] text-white'
-                        : 'text-[#087F5B] dark:text-[#B4C9BE] hover:bg-[#EDF5EF] dark:hover:bg-[#234136]'
+                        : 'text-[#475569] dark:text-[#CBD5E1] hover:bg-[#E2E8F0] dark:hover:bg-[#334155]'
                     }`}
                     aria-label={isListening ? 'ভয়েস সার্চ বন্ধ করুন' : 'ভয়েস সার্চ'}
                   >
@@ -270,7 +270,7 @@ export function HeroShowcase({
               </div>
               <button
                 type="submit"
-                className="min-h-[40px] px-3.5 sm:px-4 rounded-lg bg-[#062F25] dark:bg-[#087F5B] text-white text-xs sm:text-sm font-semibold hover:bg-[#087F5B] dark:hover:bg-[#5B7266] transition-colors whitespace-nowrap shrink-0"
+                className="min-h-[40px] px-3.5 sm:px-4 rounded-lg bg-[#334155] dark:bg-[#475569] text-white text-xs sm:text-sm font-semibold hover:bg-[#1E293B] dark:hover:bg-[#64748B] transition-colors whitespace-nowrap shrink-0"
               >
                 খুঁজুন
               </button>
