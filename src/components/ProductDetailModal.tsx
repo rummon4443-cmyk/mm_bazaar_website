@@ -224,7 +224,7 @@ export function ProductDetailModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-6">
       <div className="fixed inset-0 bg-black/55 backdrop-blur-xs" onClick={onClose} />
 
-      <div role="dialog" aria-modal="true" aria-labelledby="mm-product-detail-title" className="relative w-full max-w-5xl max-h-[100dvh] sm:max-h-[90vh] bg-white dark:bg-[#0F211B] sm:rounded-2xl border border-[#E2E8E4] dark:border-[#234136] shadow-2xl overflow-y-auto flex flex-col">
+      <div role="dialog" aria-modal="true" aria-labelledby="mm-product-detail-title" className="mmb-product-detail-page relative w-full max-w-5xl max-h-[100dvh] sm:max-h-[90vh] bg-white dark:bg-[#0F211B] sm:rounded-2xl border border-[#E2E8E4] dark:border-[#234136] shadow-2xl overflow-y-auto flex flex-col">
         {/* Top Modal Header */}
         <div className="sticky top-0 z-20 flex items-center justify-between gap-4 px-5 sm:px-8 py-4 border-b border-[#E2E8E4] dark:border-[#234136] bg-white/95 dark:bg-[#0F211B]/95 backdrop-blur-md">
           <div className="min-w-0 text-xs sm:text-sm text-[#5B7266] dark:text-[#98B2A5] truncate">
