@@ -1,7 +1,10 @@
 name: Deploy to Firebase Hosting
 
-# Live hosting is manual-only. Never deploy on push or on a schedule.
+# Deploy the live site on every update to main, and allow manual runs too.
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
