@@ -2685,3 +2685,36 @@ h1, h2, h3, h4, .font-display { font-family: "Plus Jakarta Sans", "Noto Sans Ben
   background: #172554 !important;
   color: #FFFFFF !important;
 }
+
+
+/* Account page palette refinement: remove deep filled accents in favor of warm cream. */
+.mmb-account-page--full .mmb-account-member-card > div > div:first-child > div:first-child,
+.dark .mmb-account-page--full .mmb-account-member-card > div > div:first-child > div:first-child,
+.mmb-account-page--full .mmb-account-member-card button,
+.dark .mmb-account-page--full .mmb-account-member-card button,
+.mmb-account-page--full button[type="submit"],
+.dark .mmb-account-page--full button[type="submit"] {
+  background: #F2EBDD !important;
+  color: #55452D !important;
+  border: 1px solid #D8C69F !important;
+  box-shadow: 0 4px 12px rgba(120,94,51,.08) !important;
+}
+.mmb-account-page--full .mmb-account-member-card button:hover,
+.dark .mmb-account-page--full .mmb-account-member-card button:hover,
+.mmb-account-page--full button[type="submit"]:hover,
+.dark .mmb-account-page--full button[type="submit"]:hover {
+  background: #EDE2CD !important;
+  border-color: #C6A66B !important;
+}
+.mmb-account-page--full .mmb-account-member-card > div > div:first-child > div:first-child svg,
+.dark .mmb-account-page--full .mmb-account-member-card > div > div:first-child > div:first-child svg {
+  color: #8A6A35 !important;
+}
+.mmb-account-page--full .mmb-account-action-card svg,
+.dark .mmb-account-page--full .mmb-account-action-card svg,
+.mmb-account-page--full .mmb-account-support-list a svg,
+.mmb-account-page--full .mmb-account-support-list button svg,
+.dark .mmb-account-page--full .mmb-account-support-list a svg,
+.dark .mmb-account-page--full .mmb-account-support-list button svg {
+  color: #9A7842 !important;
+}
