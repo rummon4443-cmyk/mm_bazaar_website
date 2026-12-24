@@ -62,15 +62,6 @@ export function PrintableReceiptModal({
       <div className="no-print fixed inset-0 bg-black/60 backdrop-blur-xs" onClick={onClose} />
 
       <div role="dialog" aria-modal="true" aria-labelledby="mm-receipt-dialog-title" className="mm-print-sheet relative w-full max-w-xl max-h-[100dvh] sm:max-h-[90vh] bg-white text-[#142B22] sm:rounded-2xl border border-[#E2E8E4] shadow-2xl flex flex-col overflow-hidden">
-        {/* Brand Watermark / ঝলছাপ in Center */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0 overflow-hidden">
-          <img
-            src="/assets/aistudio/ic_mm_logo_b78c54ca.png"
-            alt="" aria-hidden="true"
-            className="w-80 h-80 object-contain opacity-[0.04] transform -rotate-12 select-none"
-          />
-        </div>
-
         <div className="no-print relative z-10 flex items-center justify-between px-5 py-3.5 border-b border-[#E2E8E4] bg-[#FAFAF8]">
           <span id="mm-receipt-dialog-title" className="text-sm font-semibold text-[#062F25]">
             অর্ডার ইনভয়েস #{shortId}
@@ -133,7 +124,7 @@ export function PrintableReceiptModal({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs bg-[#FAFAF8] rounded-xl p-4 border border-[#E8EEEA]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs bg-white rounded-xl p-4 border border-[#E8EEEA]">
             <div className="space-y-1">
               <p className="font-semibold text-[#5B7266]">গ্রাহকের তথ্য</p>
               <p className="font-semibold text-[#142B22]">{receipt.customerName || 'সম্মানিত গ্রাহক'}</p>
@@ -142,7 +133,7 @@ export function PrintableReceiptModal({
             </div>
             <div className="space-y-1 sm:text-right">
               <p className="font-semibold text-[#5B7266]">পেমেন্ট তথ্য</p>
-              <p className="font-semibold text-[#142B22] uppercase">
+              <p className="font-semibold text-[#142B22] normal-case whitespace-normal break-words leading-relaxed max-w-full">
                 {receipt.paymentMethod === 'bkash'
                   ? 'বিকাশ (bKash)'
                   : receipt.paymentMethod === 'nagad'
@@ -225,9 +216,15 @@ export function PrintableReceiptModal({
             </div>
           </div>
 
-          <div className="pt-4 border-t border-[#EFF3F0] flex items-center justify-between text-[11px] text-[#5B7266]">
-            <p>{settings.store_name || 'MM BAZAAR'}-এর সাথে কেনাকাটার জন্য ধন্যবাদ।</p>
-            <p className="font-mono">অফিসিয়াল ইনভয়েস</p>
+          <div className="pt-4 border-t border-[#EFF3F0] flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 text-[11px] text-[#5B7266]">
+            <div className="space-y-1">
+              <p className="font-semibold text-[#142B22]">MM BAZAAR থেকে কেনাকাটা করার জন্য ধন্যবাদ।</p>
+              <p className="font-mono">অফিসিয়াল ইনভয়েস</p>
+            </div>
+            <div className="w-full sm:w-48 shrink-0">
+              <div className="h-12 bg-white border-b border-dashed border-[#AEB8B0]" aria-label="গ্রাহকের স্বাক্ষরের জন্য খালি জায়গা" />
+              <p className="pt-1 text-center text-[10px] text-[#66736A]">গ্রাহকের স্বাক্ষর</p>
+            </div>
           </div>
         </div>
       </div>
