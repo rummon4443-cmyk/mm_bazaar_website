@@ -1074,3 +1074,65 @@ body {
     font-size: 9px;
   }
 }
+
+
+/* Cross-browser responsive baseline: prevent viewport overflow and intrinsic-width leaks. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  width: 100%;
+  min-width: 320px;
+}
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+body {
+  width: 100%;
+  min-width: 320px;
+  margin: 0;
+  overflow-x: hidden;
+}
+#root, .mm-app-shell, .mm-app-shell main,
+.mmb-marketplace-header, .mmb-marketplace-hero,
+.mmb-discovery-section, #catalog {
+  min-width: 0;
+  max-width: 100%;
+}
+.mm-app-shell img, .mm-app-shell video, .mm-app-shell canvas {
+  max-width: 100%;
+}
+.mm-app-shell main > section,
+.mm-app-shell main > div,
+.mmb-marketplace-header > div,
+.mmb-marketplace-hero > .grid,
+.mmb-discovery-section,
+#catalog {
+  min-width: 0;
+}
+.mmb-marketplace-header nav,
+.mmb-marketplace-header button,
+#catalog input,
+#catalog select {
+  min-width: 0;
+}
+#catalog .grid,
+#flash-sale .grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 640px) {
+  #catalog .grid,
+  #flash-sale .grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  }
+}
+@media (max-width: 380px) {
+  .mmb-header-brand { gap: 5px; }
+  .mmb-header-brand img { width: 36px; height: 36px; }
+  .mmb-header-brand > button:last-child > span > span:first-child { font-size: 1.12rem; }
+  .mmb-header-brand > button:last-child > span > span:last-child { display: none; }
+  .mmb-header-actions > button { min-height: 36px; padding-inline: 8px; font-size: 10px; }
+  #catalog { padding-left: 8px !important; padding-right: 8px !important; }
+}
+@supports (overflow: clip) {
+  body { overflow-x: clip; }
+}
