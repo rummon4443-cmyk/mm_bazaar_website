@@ -3087,3 +3087,150 @@ body,
 .dark .mmb-cart-page p {
   color: #493D2C !important;
 }
+
+/* MM BAZAAR storefront page system: ivory surfaces, navy typography,
+   champagne borders and restrained gold accents, matching the home-page identity. */
+:root {
+  --mmb-store-ivory: #F7F4EC;
+  --mmb-store-paper: #FFFEFA;
+  --mmb-store-soft: #F5EBDD;
+  --mmb-store-navy: #24324A;
+  --mmb-store-muted: #687386;
+  --mmb-store-gold: #9A7842;
+  --mmb-store-line: #E8DFCF;
+  --mmb-store-button: #F2EBDD;
+}
+.mmb-catalog-page,
+.mmb-account-page--full,
+.mmb-wishlist-page,
+.mmb-cart-page,
+.mmb-product-detail-page,
+.dark .mmb-catalog-page,
+.dark .mmb-account-page--full,
+.dark .mmb-wishlist-page,
+.dark .mmb-cart-page,
+.dark .mmb-product-detail-page {
+  background: var(--mmb-store-ivory) !important;
+  color: var(--mmb-store-navy) !important;
+  border-color: var(--mmb-store-line) !important;
+}
+.mmb-catalog-page :is(aside, section, article, .mm-product-card, .mmb-product-details, .mmb-product-media),
+.mmb-account-page--full :is(.mmb-account-surface, .mmb-account-support-list, .mmb-account-action-card, section),
+.mmb-wishlist-page :is(header, section, article),
+.mmb-cart-page :is(header, section, article),
+.mmb-product-detail-page :is(header, section, article) {
+  background-color: var(--mmb-store-paper) !important;
+  border-color: var(--mmb-store-line) !important;
+  color: var(--mmb-store-navy) !important;
+}
+.mmb-wishlist-page > div,
+.mmb-cart-page > div,
+.dark .mmb-wishlist-page > div,
+.dark .mmb-cart-page > div {
+  background-color: var(--mmb-store-paper) !important;
+  border-color: var(--mmb-store-line) !important;
+}
+.mmb-catalog-page :is(input, select, textarea),
+.mmb-account-page--full :is(input, select, textarea),
+.mmb-wishlist-page :is(input, select, textarea),
+.mmb-cart-page :is(input, select, textarea),
+.mmb-product-detail-page :is(input, select, textarea),
+.dark .mmb-catalog-page :is(input, select, textarea),
+.dark .mmb-account-page--full :is(input, select, textarea),
+.dark .mmb-wishlist-page :is(input, select, textarea),
+.dark .mmb-cart-page :is(input, select, textarea),
+.dark .mmb-product-detail-page :is(input, select, textarea) {
+  background: #FBF8F1 !important;
+  color: var(--mmb-store-navy) !important;
+  border-color: #D8C9AE !important;
+}
+.mmb-catalog-page :is(h1,h2,h3,h4,p,label,span),
+.mmb-account-page--full :is(h1,h2,h3,h4,p,label,span),
+.mmb-wishlist-page :is(h1,h2,h3,h4,p,label,span),
+.mmb-cart-page :is(h1,h2,h3,h4,p,label,span),
+.mmb-product-detail-page :is(h1,h2,h3,h4,p,label,span) {
+  --mmb-store-text: var(--mmb-store-navy);
+}
+.mmb-catalog-page :is(button,a),
+.mmb-account-page--full :is(button,a),
+.mmb-wishlist-page :is(button,a),
+.mmb-cart-page :is(button,a),
+.mmb-product-detail-page :is(button,a) {
+  border-color: #D8C69F;
+}
+.mmb-catalog-page button:not([class*="bg-[#D64545"]),
+.mmb-account-page--full button:not([aria-label="বন্ধ করুন"]),
+.mmb-wishlist-page button:not([class*="bg-[#D64545"]),
+.mmb-cart-page button:not([class*="bg-[#D64545"]),
+.mmb-product-detail-page button:not([class*="bg-[#D64545"]) {
+  box-shadow: 0 3px 10px rgba(120,94,51,.07);
+}
+.mmb-catalog-page :is(button,a)[class*="bg-[#062F25]"],
+.mmb-catalog-page :is(button,a)[class*="bg-[#087F5B]"],
+.mmb-account-page--full :is(button,a)[class*="bg-[#062F25]"],
+.mmb-account-page--full :is(button,a)[class*="bg-[#087F5B]"],
+.mmb-wishlist-page :is(button,a)[class*="bg-[#062F25]"],
+.mmb-wishlist-page :is(button,a)[class*="bg-[#087F5B]"],
+.mmb-cart-page :is(button,a)[class*="bg-[#062F25]"],
+.mmb-cart-page :is(button,a)[class*="bg-[#087F5B]"],
+.mmb-product-detail-page :is(button,a)[class*="bg-[#062F25]"],
+.mmb-product-detail-page :is(button,a)[class*="bg-[#087F5B]"] {
+  background: linear-gradient(135deg,#24324A 0%,#354766 100%) !important;
+  color: #FFFEFA !important;
+  border: 1px solid #B89A60 !important;
+}
+.mmb-catalog-page :is(button,a)[class*="bg-[#F0E4CF]"],
+.mmb-account-page--full :is(button,a)[class*="bg-[#F0E4CF]"],
+.mmb-wishlist-page :is(button,a)[class*="bg-[#F0E4CF]"],
+.mmb-cart-page :is(button,a)[class*="bg-[#F0E4CF]"],
+.mmb-product-detail-page :is(button,a)[class*="bg-[#F0E4CF]"] {
+  background: var(--mmb-store-button) !important;
+  color: var(--mmb-store-navy) !important;
+  border: 1px solid #D8C69F !important;
+}
+.mmb-catalog-page :is(button,a):hover,
+.mmb-account-page--full :is(button,a):hover,
+.mmb-wishlist-page :is(button,a):hover,
+.mmb-cart-page :is(button,a):hover,
+.mmb-product-detail-page :is(button,a):hover {
+  border-color: #B89A60 !important;
+}
+.mmb-catalog-page :is(button,a):focus-visible,
+.mmb-account-page--full :is(button,a):focus-visible,
+.mmb-wishlist-page :is(button,a):focus-visible,
+.mmb-cart-page :is(button,a):focus-visible,
+.mmb-product-detail-page :is(button,a):focus-visible {
+  outline: 2px solid #B89A60 !important;
+  outline-offset: 2px;
+}
+.mmb-account-page--full .mmb-account-member-card {
+  background: linear-gradient(135deg,#FFFEFA 0%,#F2EBDD 100%) !important;
+  border-color: #D8C69F !important;
+  color: var(--mmb-store-navy) !important;
+}
+.mmb-account-page--full .mmb-account-whatsapp-link,
+.mmb-account-page--full .mmb-account-youtube-link {
+  background: var(--mmb-store-button) !important;
+  color: var(--mmb-store-navy) !important;
+  border-color: #D8C69F !important;
+}
+.mmb-account-page--full .mmb-account-whatsapp-link svg,
+.mmb-account-page--full .mmb-account-youtube-link svg,
+.mmb-account-page--full .mmb-account-action-card svg {
+  color: var(--mmb-store-gold) !important;
+}
+.mmb-wishlist-page [class*="bg-[#0B1914]"],
+.mmb-wishlist-page [class*="bg-[#0F211B]"],
+.mmb-wishlist-page [class*="bg-[#132922]"],
+.mmb-wishlist-page [class*="bg-[#12261F]"],
+.mmb-cart-page [class*="bg-[#0B1914]"],
+.mmb-cart-page [class*="bg-[#0F211B]"],
+.mmb-cart-page [class*="bg-[#132922]"],
+.mmb-cart-page [class*="bg-[#12261F]"],
+.mmb-product-detail-page [class*="bg-[#0B1914]"],
+.mmb-product-detail-page [class*="bg-[#0F211B]"],
+.mmb-product-detail-page [class*="bg-[#132922]"] {
+  background: var(--mmb-store-paper) !important;
+  color: var(--mmb-store-navy) !important;
+  border-color: var(--mmb-store-line) !important;
+}
