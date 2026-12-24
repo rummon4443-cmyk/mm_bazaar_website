@@ -2441,3 +2441,106 @@ h1, h2, h3, h4, .font-display { font-family: "Plus Jakarta Sans", "Noto Sans Ben
 .dark .mmb-account-page input::placeholder, .dark .mmb-account-page textarea::placeholder {
   color: #94A3B8 !important;
 }
+
+
+/* Account page repair: readable dark surfaces, compact rows and a unified premium canvas. */
+.mmb-account-page--full {
+  width: 100%;
+  min-width: 0;
+  background: #F7F8FB;
+  color: #263449;
+}
+.mmb-account-page--full > div {
+  min-height: 0 !important;
+  width: 100%;
+  max-width: 1120px;
+  overflow: visible;
+  background: #F7F8FB !important;
+  border: 0 !important;
+  color: #263449;
+}
+.mmb-account-page--full > div > .sticky {
+  background: rgba(255,254,250,.94) !important;
+  border-color: #E5E0D5 !important;
+}
+.mmb-account-page--full > div > .sticky h2 { color: #172554 !important; }
+.mmb-account-page--full .mmb-account-support-list {
+  border-radius: 20px;
+  box-shadow: 0 10px 28px rgba(23,37,84,.07);
+}
+.mmb-account-page--full .mmb-account-support-list a,
+.mmb-account-page--full .mmb-account-support-list button {
+  color: #263449 !important;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.mmb-account-page--full .mmb-account-support-list svg {
+  flex: 0 0 auto;
+}
+.mmb-account-page--full .mmb-account-support-list a > span,
+.mmb-account-page--full .mmb-account-support-list button > span {
+  min-width: 0;
+}
+.mmb-account-page--full .mmb-account-support-list a > span,
+.mmb-account-page--full .mmb-account-support-list button > span {
+  color: inherit !important;
+}
+.mmb-account-page--full .mmb-account-support-list a svg,
+.mmb-account-page--full .mmb-account-support-list button svg {
+  color: #52658A !important;
+}
+.mmb-account-page--full .mmb-account-support-list a:hover,
+.mmb-account-page--full .mmb-account-support-list button:hover {
+  background: #F1F4F9 !important;
+}
+.mmb-account-page--full .mmb-account-support-list a > svg:last-child,
+.mmb-account-page--full .mmb-account-support-list button > svg:last-child {
+  opacity: .75;
+}
+.mmb-account-page--full .mmb-account-support-list button,
+.mmb-account-page--full .mmb-account-support-list a {
+  min-height: 60px;
+}
+.mmb-account-page--full .mmb-account-support-list button:focus-visible,
+.mmb-account-page--full .mmb-account-support-list a:focus-visible {
+  outline: 2px solid #C6A66B;
+  outline-offset: -3px;
+}
+.dark .mmb-account-page--full {
+  background: #0F172A;
+  color: #E2E8F0;
+}
+.dark .mmb-account-page--full > div {
+  background: #0F172A !important;
+  color: #E2E8F0;
+}
+.dark .mmb-account-page--full > div > .sticky {
+  background: rgba(15,23,42,.94) !important;
+  border-color: #334155 !important;
+}
+.dark .mmb-account-page--full > div > .sticky h2 { color: #F8FAFC !important; }
+.dark .mmb-account-page--full .mmb-account-support-list {
+  background: #1E293B !important;
+  border-color: #334155 !important;
+  box-shadow: 0 12px 30px rgba(0,0,0,.2);
+}
+.dark .mmb-account-page--full .mmb-account-support-list a,
+.dark .mmb-account-page--full .mmb-account-support-list button,
+.dark .mmb-account-page--full .mmb-account-support-list a > span,
+.dark .mmb-account-page--full .mmb-account-support-list button > span {
+  color: #F1F5F9 !important;
+}
+.dark .mmb-account-page--full .mmb-account-support-list a svg,
+.dark .mmb-account-page--full .mmb-account-support-list button svg {
+  color: #A5B4FC !important;
+}
+.dark .mmb-account-page--full .mmb-account-support-list a:hover,
+.dark .mmb-account-page--full .mmb-account-support-list button:hover {
+  background: #27364B !important;
+}
+@media (max-width: 639px) {
+  .mmb-account-page--full { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important; }
+  .mmb-account-page--full > div > .p-4 { padding: 14px !important; }
+  .mmb-account-page--full .mmb-account-support-list a,
+  .mmb-account-page--full .mmb-account-support-list button { min-height: 56px; padding-top: 12px; padding-bottom: 12px; }
+}
