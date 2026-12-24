@@ -1520,23 +1520,65 @@ export default function App() {
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-1.5 sm:gap-3 lg:gap-4">
-                {(searchQuery.trim() || categoryFilter !== 'all' ? visibleProducts : filteredProducts.slice(0, 8)).map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                    categoryName={product.category_id ? categoryMap.get(product.category_id)?.name : undefined}
-                    isWishlisted={wishlistIds.includes(product.id)}
-                    showWishlist={toggles.f_s_wishlist}
-                    showBrand={toggles.f_p_brand}
-                    showOldPrice={toggles.f_p_oldprice}
-                    onOpen={openProduct}
-                    onQuickAdd={(p) => addToCart(p)}
-                    onBuyNow={(p) => handleBuyNow(p)}
-                    onToggleWishlist={toggleWishlist}
-                  />
-                ))}
-              </div>
+              {(searchQuery.trim() || categoryFilter !== 'all' || onlyDeals) ? (
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-1.5 sm:gap-3 lg:gap-4">
+                  {visibleProducts.map((product) => (
+                    <ProductCard
+                      key={product.id}
+                      product={product}
+                      categoryName={product.category_id ? categoryMap.get(product.category_id)?.name : undefined}
+                      isWishlisted={wishlistIds.includes(product.id)}
+                      showWishlist={toggles.f_s_wishlist}
+                      showBrand={toggles.f_p_brand}
+                      showOldPrice={toggles.f_p_oldprice}
+                      onOpen={openProduct}
+                      onQuickAdd={(p) => addToCart(p)}
+                      onBuyNow={(p) => handleBuyNow(p)}
+                      onToggleWishlist={toggleWishlist}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <div className="mmb-home-category-showcase space-y-5 sm:space-y-7">
+                  {categories.map((category) => {
+                    const featuredProduct = filteredProducts.find((product) => product.category_id === category.id);
+                    if (!featuredProduct) return null;
+                    return (
+                      <section key={category.id} className="rounded-xl sm:rounded-2xl overflow-hidden border border-[#E8E4D9] bg-[#FBFAF6]">
+                        <div className="flex items-center justify-between gap-3 px-3 sm:px-5 py-3 sm:py-4">
+                          <div className="min-w-0">
+                            <p className="text-[10px] sm:text-xs uppercase tracking-[0.16em] font-semibold text-[#8A795B]">EXPLORE CATEGORY</p>
+                            <h3 className="mt-0.5 text-base sm:text-lg font-semibold text-[#142B4A] truncate">{localizeCategoryName(category.name)}</h3>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => { setCategoryFilter(category.id); setVisibleLimit(PAGE_SIZE); navigatePage('catalog'); }}
+                            className="shrink-0 inline-flex items-center gap-1 rounded-full border border-[#D8C9A8] bg-white px-3 py-2 text-[11px] sm:text-xs font-semibold text-[#142B4A] hover:bg-[#F3EFE5] transition-colors"
+                          >
+                            সব পণ্য <ArrowRight className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                        <div className="px-2 pb-2 sm:px-4 sm:pb-4">
+                          <div className="max-w-[340px]">
+                            <ProductCard
+                              product={featuredProduct}
+                              categoryName={category.name}
+                              isWishlisted={wishlistIds.includes(featuredProduct.id)}
+                              showWishlist={toggles.f_s_wishlist}
+                              showBrand={toggles.f_p_brand}
+                              showOldPrice={toggles.f_p_oldprice}
+                              onOpen={openProduct}
+                              onQuickAdd={(p) => addToCart(p)}
+                              onBuyNow={(p) => handleBuyNow(p)}
+                              onToggleWishlist={toggleWishlist}
+                            />
+                          </div>
+                        </div>
+                      </section>
+                    );
+                  })}
+                </div>
+              )}
               {(searchQuery.trim() || categoryFilter !== 'all') ? (
                 <>
                   {visibleLimit < filteredProducts.length && (
