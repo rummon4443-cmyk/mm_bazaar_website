@@ -2842,3 +2842,135 @@ body,
 :where(div, section, article, aside, header, footer, main)[class*="to-[#312E81]"] {
   --tw-gradient-to: var(--mmb-cream-surface-soft) var(--tw-gradient-to-position) !important;
 }
+
+
+/* MM BAZAAR unified cream palette: customer catalog, category filters and profile.
+   This scope deliberately overrides legacy green/slate fills across these pages. */
+.mmb-catalog-page,
+.dark .mmb-catalog-page {
+  background: #F7F1E5 !important;
+  color: #3D3428 !important;
+}
+.mmb-catalog-page aside,
+.mmb-catalog-page section > div,
+.mmb-catalog-page .mm-product-card,
+.mmb-catalog-page .mmb-product-details,
+.mmb-catalog-page .mmb-product-media {
+  background-color: #FFFCF5 !important;
+  border-color: #E6D9C3 !important;
+  color: #3D3428 !important;
+}
+.mmb-catalog-page input,
+.mmb-catalog-page select {
+  background: #FBF7EF !important;
+  border-color: #DCCDB3 !important;
+  color: #493D2C !important;
+}
+.mmb-catalog-page input::placeholder { color: #8B7D69 !important; }
+.mmb-catalog-page button {
+  border-color: #D8C6A7;
+}
+.mmb-catalog-page button[class*="bg-[#075B40]"],
+.mmb-catalog-page button[class*="bg-[#087F5B]"],
+.mmb-catalog-page button[class*="bg-[#1F2937]"],
+.mmb-catalog-page button[class*="bg-[#334155]"],
+.mmb-catalog-page button[class*="bg-[#475569]"] {
+  background: #F0E4CF !important;
+  color: #59472D !important;
+  border: 1px solid #D8C6A7 !important;
+  box-shadow: 0 3px 10px rgba(100,75,39,.07);
+}
+.mmb-catalog-page button[class*="bg-[#075B40]"]:hover,
+.mmb-catalog-page button[class*="bg-[#087F5B]"]:hover,
+.mmb-catalog-page button[class*="bg-[#1F2937]"]:hover,
+.mmb-catalog-page button[class*="bg-[#334155]"]:hover,
+.mmb-catalog-page button[class*="bg-[#475569]"]:hover {
+  background: #E8D8BC !important;
+}
+.mmb-catalog-page button[class*="bg-[#F0F5F1]"],
+.mmb-catalog-page button[class*="bg-[#EAF4ED]"],
+.mmb-catalog-page button[class*="bg-[#F3F4F6]"] {
+  background: #F8F2E7 !important;
+  color: #66543B !important;
+  border-color: #E5D8C2 !important;
+}
+.mmb-catalog-page [class*="text-[#087F5B]"],
+.mmb-catalog-page [class*="text-[#075B40]"],
+.mmb-catalog-page [class*="text-[#123629]"],
+.mmb-catalog-page [class*="text-[#173A2B]"] {
+  color: #665239 !important;
+}
+.mmb-catalog-page .mmb-product-price > span:first-child,
+.mmb-catalog-page .mmb-product-price > span {
+  color: #6E542F !important;
+}
+.mmb-catalog-page .mmb-product-title { color: #3D3428 !important; }
+.mmb-catalog-page .mmb-product-actions button:first-child {
+  background: #F5EBDD !important;
+  color: #665239 !important;
+  border: 1px solid #E3D4BC !important;
+}
+.mmb-catalog-page .mmb-product-actions button:last-child {
+  background: #EADCC5 !important;
+  color: #55452D !important;
+  border: 1px solid #D7C3A0 !important;
+}
+.mmb-catalog-page button:focus-visible,
+.mmb-catalog-page input:focus-visible,
+.mmb-catalog-page select:focus-visible {
+  outline: 2px solid #B99A68 !important;
+  outline-offset: 2px;
+}
+.mmb-account-page--full,
+.dark .mmb-account-page--full,
+.mmb-account-page--full > div,
+.dark .mmb-account-page--full > div {
+  background: #F7F1E5 !important;
+  color: #3D3428 !important;
+}
+.mmb-account-page--full .mmb-account-surface,
+.mmb-account-page--full .mmb-account-support-list,
+.mmb-account-page--full .mmb-account-action-card,
+.mmb-account-page--full > div > div > section {
+  background: #FFFCF5 !important;
+  border-color: #E6D9C3 !important;
+  color: #493D2C !important;
+}
+.mmb-account-page--full input,
+.mmb-account-page--full textarea,
+.mmb-account-page--full select {
+  background: #FBF7EF !important;
+  border-color: #DCCDB3 !important;
+  color: #493D2C !important;
+}
+.mmb-account-page--full button:not([aria-label="বন্ধ করুন"]) {
+  background: #F0E4CF !important;
+  border-color: #D8C6A7 !important;
+  color: #59472D !important;
+  box-shadow: 0 3px 10px rgba(100,75,39,.06);
+}
+.mmb-account-page--full button:hover {
+  background: #E8D8BC !important;
+}
+.mmb-account-page--full h2,
+.mmb-account-page--full h3,
+.mmb-account-page--full p,
+.mmb-account-page--full label,
+.mmb-account-page--full span {
+  --mmb-account-text: #493D2C;
+}
+.mmb-account-page--full .mmb-account-member-card {
+  background: linear-gradient(135deg,#FFFCF5,#F0E4CF) !important;
+  border-color: #D8C6A7 !important;
+  color: #493D2C !important;
+}
+.mmb-account-page--full .mmb-account-member-card p,
+.mmb-account-page--full .mmb-account-member-card span {
+  color: #665239 !important;
+}
+.dark .mmb-account-page--full .mmb-account-support-list a,
+.dark .mmb-account-page--full .mmb-account-support-list button,
+.mmb-account-page--full .mmb-account-support-list a,
+.mmb-account-page--full .mmb-account-support-list button {
+  color: #59472D !important;
+}
