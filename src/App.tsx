@@ -1546,8 +1546,10 @@ export default function App() {
               ) : (
                 <div className="mmb-home-category-showcase space-y-5 sm:space-y-7">
                   {categories.map((category) => {
-                    const featuredProduct = filteredProducts.find((product) => product.category_id === category.id);
-                    if (!featuredProduct) return null;
+                    const categoryProducts = filteredProducts
+                      .filter((product) => product.category_id === category.id)
+                      .slice(0, 4);
+                    if (categoryProducts.length === 0) return null;
                     return (
                       <section key={category.id} className="rounded-xl sm:rounded-2xl overflow-hidden border border-[#E8E4D9] bg-[#FBFAF6]">
                         <div className="flex items-center justify-between gap-3 px-3 sm:px-5 py-3 sm:py-4">
@@ -1563,12 +1565,13 @@ export default function App() {
                             সব পণ্য <ArrowRight className="w-3.5 h-3.5" />
                           </button>
                         </div>
-                        <div className="px-2 pb-2 sm:px-4 sm:pb-4">
-                          <div className="max-w-[340px]">
+                        <div className="mmb-category-products grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-1.5 sm:gap-3 px-2 pb-2 sm:px-4 sm:pb-4">
+                          {categoryProducts.map((product) => (
                             <ProductCard
-                              product={featuredProduct}
+                              key={product.id}
+                              product={product}
                               categoryName={category.name}
-                              isWishlisted={wishlistIds.includes(featuredProduct.id)}
+                              isWishlisted={wishlistIds.includes(product.id)}
                               showWishlist={toggles.f_s_wishlist}
                               showBrand={toggles.f_p_brand}
                               showOldPrice={toggles.f_p_oldprice}
@@ -1577,7 +1580,7 @@ export default function App() {
                               onBuyNow={(p) => handleBuyNow(p)}
                               onToggleWishlist={toggleWishlist}
                             />
-                          </div>
+                          ))}
                         </div>
                       </section>
                     );
