@@ -580,10 +580,10 @@ export default function App() {
   // Keep category landing pages distinct in search metadata and canonical URLs.
   useEffect(() => {
     const category = categoryFilter === 'all' ? null : categoryMap.get(categoryFilter) ?? null;
-    const storeTitle = settings.seo_title?.trim() || settings.store_name?.trim() || 'MM BAZAAR';
+    const storeTitle = settings.store_name?.trim() || 'MM BAZAAR';
     const title = fitSeoTitle(category
       ? `MM BAZAAR | ${localizeCategoryName(category.name)} | বাংলাদেশের অনলাইন শপ`
-      : `${storeTitle} — ${settings.tagline?.trim() || settings.store_tagline?.trim() || 'আপনার বিশ্বস্ত অনলাইন শপ'}`);
+      : `${storeTitle} | বাংলাদেশের অনলাইন শপিং`);
     const description = category
       ? `${localizeCategoryName(category.name)} ক্যাটাগরির পণ্য MM BAZAAR-এ দেখুন। বাংলাদেশে অনলাইন শপিং, পণ্যের বিস্তারিত, দাম ও অর্ডারের সুবিধা এক জায়গায়।`
       : settings.seo_desc?.trim() || 'MM BAZAAR বাংলাদেশের অনলাইন শপ ও অনলাইন মার্কেটপ্লেস।';
