@@ -2798,3 +2798,47 @@ body,
   background: linear-gradient(135deg, #FFFEFA 0%, #F8F5ED 58%, #F1EBDD 100%) !important;
   color: #24352D !important;
 }
+
+
+/* MM BAZAAR: soften large deep-blue background surfaces with warm cream. Keep compact action buttons and small accent chips deep for contrast. */
+:root {
+  --mmb-cream-surface: #F5EBDD;
+  --mmb-cream-surface-soft: #FBF7EF;
+  --mmb-cream-ink: #3D3428;
+}
+/* Large non-interactive surfaces that inherited the former indigo/navy palette. */
+:where(div, section, article, aside, header, footer, main)[class*="bg-[#172554]"],
+:where(div, section, article, aside, header, footer, main)[class*="bg-[#1E3A8A]"],
+:where(div, section, article, aside, header, footer, main)[class*="bg-[#1D4ED8]"],
+:where(div, section, article, aside, header, footer, main)[class*="bg-[#4F46E5]"],
+:where(div, section, article, aside, header, footer, main)[class*="bg-[#4338CA]"],
+:where(div, section, article, aside, header, footer, main)[class*="bg-[#3730A3]"],
+:where(div, section, article, aside, header, footer, main)[class*="bg-[#312E81]"],
+:where(div, section, article, aside, header, footer, main)[class*="bg-indigo-900"],
+:where(div, section, article, aside, header, footer, main)[class*="bg-indigo-950"],
+:where(div, section, article, aside, header, footer, main)[class*="bg-blue-900"],
+:where(div, section, article, aside, header, footer, main)[class*="bg-blue-950"] {
+  background-color: var(--mmb-cream-surface) !important;
+  background-image: none !important;
+  color: var(--mmb-cream-ink);
+}
+/* Replace deep-blue gradient surfaces without changing text/icon accents or CTA buttons. */
+:where(div, section, article, aside, header, footer, main)[class*="from-[#172554]"],
+:where(div, section, article, aside, header, footer, main)[class*="from-[#1E3A8A]"],
+:where(div, section, article, aside, header, footer, main)[class*="from-[#1D4ED8]"],
+:where(div, section, article, aside, header, footer, main)[class*="from-[#4F46E5]"],
+:where(div, section, article, aside, header, footer, main)[class*="from-[#4338CA]"],
+:where(div, section, article, aside, header, footer, main)[class*="from-[#3730A3]"],
+:where(div, section, article, aside, header, footer, main)[class*="from-[#312E81]"] {
+  --tw-gradient-from: var(--mmb-cream-surface) var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(245 235 221 / 0) var(--tw-gradient-to-position) !important;
+}
+:where(div, section, article, aside, header, footer, main)[class*="to-[#172554]"],
+:where(div, section, article, aside, header, footer, main)[class*="to-[#1E3A8A]"],
+:where(div, section, article, aside, header, footer, main)[class*="to-[#1D4ED8]"],
+:where(div, section, article, aside, header, footer, main)[class*="to-[#4F46E5]"],
+:where(div, section, article, aside, header, footer, main)[class*="to-[#4338CA]"],
+:where(div, section, article, aside, header, footer, main)[class*="to-[#3730A3]"],
+:where(div, section, article, aside, header, footer, main)[class*="to-[#312E81]"] {
+  --tw-gradient-to: var(--mmb-cream-surface-soft) var(--tw-gradient-to-position) !important;
+}
