@@ -2,8 +2,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-display: "Fraunces", "Hind Siliguri", Georgia, serif;
-  --font-sans: "Hind Siliguri", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
 }
 
@@ -1502,3 +1502,8 @@ body {
     margin-right: auto;
   }
 }
+
+
+/* MM BAZAAR typography refresh: Plus Jakarta Sans (Latin) + Noto Sans Bengali. */
+html, body, button, input, select, textarea { font-family: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, -apple-system, sans-serif; }
+h1, h2, h3, h4, .font-display { font-family: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, sans-serif; }
