@@ -186,7 +186,7 @@ async function main() {
     sameAs: Object.values(businessProfile.officialSocial),
   };
   fs.writeFileSync(indexPath, makePage(base, {
-    title: 'MM BAZAAR | বাংলাদেশের অনলাইন শপ',
+    title: 'MM BAZAAR | অনলাইন শপিং বাংলাদেশ',
     description: 'MM BAZAAR বাংলাদেশের অনলাইন শপ। ফ্যাশন, লাইফস্টাইল, ইলেকট্রনিক্স ও দৈনন্দিন প্রয়োজনের পণ্য দেখুন এবং অনলাইনে অর্ডার করুন।',
     canonical: SITE + '/', schema: homeSchema, body: homeBody,
   }));
