@@ -55,7 +55,7 @@ export function ProductCard({
         <button
           type="button"
           onClick={() => onOpen(product)}
-          className="absolute inset-0 w-full h-full p-1.5 sm:p-2 flex items-center justify-center focus-visible:outline-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#475569]"
+          className="absolute inset-0 w-full h-full p-1.5 sm:p-2 flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#475569]"
           aria-label={`${product.title} বিস্তারিত দেখুন`}
         >
           <SafeImage
