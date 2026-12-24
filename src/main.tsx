@@ -4,6 +4,27 @@ import { registerSW } from 'virtual:pwa-register';
 import App from './App.tsx';
 import './index.css';
 
+const CHUNK_RECOVERY_KEY = 'mmb_chunk_recovery_at';
+
+function recoverFromStaleChunk(): boolean {
+  try {
+    const previousAttempt = Number(sessionStorage.getItem(CHUNK_RECOVERY_KEY) || 0);
+    if (previousAttempt && Date.now() - previousAttempt < 30_000) return false;
+    sessionStorage.setItem(CHUNK_RECOVERY_KEY, String(Date.now()));
+  } catch {
+    // Continue with a reload even when browser storage is unavailable.
+  }
+  window.location.reload();
+  return true;
+}
+
+// Vite emits this event when a lazy-loaded chunk belongs to an older deploy.
+// Recover automatically instead of leaving the visitor on a broken screen.
+window.addEventListener('vite:preloadError', (event) => {
+  event.preventDefault();
+  recoverFromStaleChunk();
+});
+
 class AppErrorBoundary extends Component<
   { children: ReactNode },
   { hasError: boolean; errorMessage: string }
@@ -31,7 +52,10 @@ class AppErrorBoundary extends Component<
             <p style={{ fontSize: 12, marginBottom: 18, padding: 12, borderRadius: 8, background: '#F0ECE5', color: '#7C2D12', overflowWrap: 'anywhere' }}>
               ত্রুটির বিবরণ: {this.state.errorMessage}
             </p>
-            <button type="button" onClick={() => window.location.reload()} style={{ border: 0, borderRadius: 10, padding: '12px 20px', background: '#062F25', color: '#fff', fontWeight: 600 }}>আবার লোড করুন</button>
+            <button type="button" onClick={() => {
+              try { sessionStorage.removeItem(CHUNK_RECOVERY_KEY); } catch { /* Ignore storage errors */ }
+              window.location.reload();
+            }} style={{ border: 0, borderRadius: 10, padding: '12px 20px', background: '#062F25', color: '#fff', fontWeight: 600 }}>আবার লোড করুন</button>
           </div>
         </div>
       );
