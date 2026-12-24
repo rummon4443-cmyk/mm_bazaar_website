@@ -334,6 +334,7 @@ export function HeroShowcase({
             <SafeImage
               src={displayImage}
               alt={currentBanner?.title || 'MM BAZAAR ক্যাম্পেইন ব্যানার'}
+              showFallbackLabel={false}
               loading="eager"
               fetchPriority="high"
               imageWidth={960}
