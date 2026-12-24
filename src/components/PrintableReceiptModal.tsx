@@ -135,12 +135,14 @@ export function PrintableReceiptModal({
               <p className="font-semibold text-[#5B7266]">পেমেন্ট তথ্য</p>
               <p className="font-semibold text-[#142B22] normal-case whitespace-normal break-words leading-relaxed max-w-full">
                 {receipt.paymentMethod === 'bkash'
-                  ? 'বিকাশ (bKash)'
+                  ? 'bKash'
                   : receipt.paymentMethod === 'nagad'
-                    ? 'নগদ (Nagad)'
-                    : receipt.paymentMethod || 'ক্যাশ অন ডেলিভারি'}
+                    ? 'Nagad'
+                    : receipt.paymentMethod === 'cod' || !receipt.paymentMethod
+                      ? 'Cash on Delivery'
+                      : receipt.paymentMethod}
               </p>
-              <p className="text-[#425A4F]">রিটার্ন পলিসি: {settings.policy_return || (settings.phone ? `শর্ত জানতে কাস্টমার সাপোর্টে যোগাযোগ করুন: ${settings.phone}` : "শর্ত জানতে কাস্টমার সাপোর্টে যোগাযোগ করুন।")}</p>
+              <p className="text-[#425A4F] break-words leading-relaxed">রিটার্ন পলিসি: {settings.policy_return || (settings.phone ? `শর্ত জানতে কাস্টমার সাপোর্টে যোগাযোগ করুন: ${settings.phone}` : "শর্ত জানতে কাস্টমার সাপোর্টে যোগাযোগ করুন।")}</p>
             </div>
           </div>
 
