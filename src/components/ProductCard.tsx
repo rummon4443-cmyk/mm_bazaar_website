@@ -55,7 +55,7 @@ export function ProductCard({
         <button
           type="button"
           onClick={() => onOpen(product)}
-          className="absolute inset-0 w-full h-full p-1.5 sm:p-2 flex items-center justify-center focus-visible:outline-2 focus-visible:outline-[#475569]"
+          className="absolute inset-0 w-full h-full p-1.5 sm:p-2 flex items-center justify-center focus-visible:outline-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#475569]"
           aria-label={`${product.title} বিস্তারিত দেখুন`}
         >
           <SafeImage
@@ -75,7 +75,7 @@ export function ProductCard({
               e.stopPropagation();
               onToggleWishlist(product);
             }}
-            aria-label={isWishlisted ? 'পছন্দের তালিকা থেকে সরান' : 'পছন্দের তালিকায় যোগ করুন'}
+            aria-label={isWishlisted ? `${product.title}, পছন্দের তালিকা থেকে সরান` : `${product.title}, পছন্দের তালিকায় যোগ করুন`}\n            aria-pressed={isWishlisted}
             className={`absolute top-1.5 right-1.5 sm:top-2 sm:right-2 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center backdrop-blur-md transition-colors ${
               isWishlisted
                 ? 'bg-[#D64545] text-white'
