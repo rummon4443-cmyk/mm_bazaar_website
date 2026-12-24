@@ -90,7 +90,7 @@ export function PrintableReceiptModal({
           <div className="flex items-start justify-between gap-4 border-b border-[#E2E8E4] pb-5">
             <div className="flex items-center gap-3.5">
               <img
-                src="/assets/aistudio/ic_mm_logo_b78c54ca.png"
+                src="/assets/aistudio/ic_mm_logo_b78c54ca.webp"
                 alt={settings.store_name || 'MM BAZAAR'}
                 className="w-14 h-14 object-contain shrink-0"
               />
