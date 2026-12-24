@@ -24,8 +24,8 @@ export default defineConfig(() => {
           short_name: 'MM BAZAAR',
           description:
             'MM BAZAAR-এ ফ্যাশন, লাইফস্টাইল ও ঘরের প্রয়োজনীয় পণ্য অনলাইনে খুঁজুন এবং আপনার পছন্দের পণ্য অর্ডার করুন।',
-          theme_color: '#062F25',
-          background_color: '#FAFAF8',
+          theme_color: '#24364F',
+          background_color: '#F8F5ED',
           display: 'standalone',
           orientation: 'portrait',
           scope: '/',
