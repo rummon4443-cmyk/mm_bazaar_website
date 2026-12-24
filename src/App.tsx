@@ -1163,6 +1163,11 @@ export default function App() {
 
   return (
     <div className="min-h-screen mm-app-shell flex flex-col bg-[#FAFAF8] dark:bg-[#111827] text-[#111827] dark:text-[#F9FAFB] pb-28 md:pb-0">
+      {activePage === 'home' && (
+        <a href="#main-content" className="fixed left-3 top-3 z-[100] -translate-y-[160%] rounded-lg bg-[#142B4A] px-4 py-3 text-sm font-semibold text-white shadow-lg transition-transform focus:translate-y-0 focus:outline-2 focus:outline-offset-2 focus:outline-[#C6A66B]">
+          মূল কনটেন্টে যান
+        </a>
+      )}
       {/* Offline Indicator Banner */}
       {!isOnline && (
         <div className="bg-[#FFF4D9] dark:bg-[#302812] text-[#92400E] dark:text-[#F4BD59] text-xs py-2 px-4 flex items-center justify-center gap-2 border-b border-[#F2D58A] dark:border-[#4D3E16]">
@@ -1222,7 +1227,7 @@ export default function App() {
         onOpenCart={() => navigatePage('cart')}
       />
 
-      {activePage === 'home' && <main className="flex-1">
+      {activePage === 'home' && <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
         {/* Section 1: Flagship Editorial Hero + Instant Search + 4-Column Admin Offer Strip */}
         <HeroShowcase
           settings={settings}
