@@ -2291,3 +2291,16 @@ h1, h2, h3, h4, .font-display { font-family: "Plus Jakarta Sans", "Noto Sans Ben
 .dark .mmb-marketplace-hero .mmb-hero-tags > button { background: #334155 !important; color: #F1F5F9 !important; border-color: #475569 !important; }
 .dark .mmb-marketplace-hero .mmb-hero-actions > button:last-child { background: #1E293B !important; color: #F1F5F9 !important; border-color: #475569 !important; }
 .dark .mmb-marketplace-hero .mmb-hero-stats { color: #CBD5E1 !important; border-color: #475569 !important; }
+
+
+/* Keep the header wordmark readable: use solid text, not clipped gradient text. */
+.mmb-premium-wordmark {
+  color: #172554 !important;
+  -webkit-text-fill-color: #172554 !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+}
+.dark .mmb-premium-wordmark {
+  color: #F8FAFC !important;
+  -webkit-text-fill-color: #F8FAFC !important;
+}
