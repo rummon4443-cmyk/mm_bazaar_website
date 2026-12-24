@@ -1530,3 +1530,16 @@ h1, h2, h3, h4, .font-display { font-family: "Plus Jakarta Sans", "Noto Sans Ben
     font-size: 1.08rem;
   }
 }
+
+
+/* Premium indigo-slate storefront palette: global legacy-green overrides. */
+:root { --mmb-primary: #4338CA; --mmb-primary-strong: #3730A3; --mmb-accent: #6366F1; --mmb-paper: #F8FAFC; --mmb-ink: #172554; }
+.dark { --mmb-paper: #111827; --mmb-ink: #E2E8F0; }
+[class*="bg-[#062F25]"], [class*="bg-[#064E3B]"], [class*="bg-[#065F46]"] { background-color: #172554 !important; }
+[class*="bg-[#087F5B]"], [class*="bg-[#128C7E]"], [class*="bg-[#0F766E]"] { background-color: #4F46E5 !important; }
+[class*="text-[#062F25]"], [class*="text-[#064E3B]"], [class*="text-[#065F46]"] { color: #172554 !important; }
+[class*="text-[#087F5B]"], [class*="text-[#128C7E]"], [class*="text-[#0F766E]"] { color: #4F46E5 !important; }
+[class*="border-[#087F5B]"], [class*="border-[#DCE9E1]"], [class*="border-[#B7D5C5]"] { border-color: #C7D2FE !important; }
+[class*="bg-[#F4FAF6]"], [class*="bg-[#EAF4EE]"], [class*="bg-[#E2EFE8]"] { background-color: #EEF2FF !important; }
+[class*="from-[#062F25]"] { --tw-gradient-from: #172554 var(--tw-gradient-from-position) !important; --tw-gradient-to: rgb(23 37 84 / 0) var(--tw-gradient-to-position) !important; }
+[class*="to-[#087F5B]"] { --tw-gradient-to: #4F46E5 var(--tw-gradient-to-position) !important; }
