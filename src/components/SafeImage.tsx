@@ -29,6 +29,7 @@ export function SafeImage({
   showFallbackLabel = true,
   loading = 'lazy',
   fetchPriority,
+  imageWidth,
   onError,
 }: SafeImageProps) {
   const cleanSrc = normalizeImageUrl(src);
@@ -59,6 +60,7 @@ export function SafeImage({
     <img
       src={cleanSrc}
       alt={alt}
+      width={imageWidth}
       loading={loading}
       fetchPriority={fetchPriority}
       decoding="async"
