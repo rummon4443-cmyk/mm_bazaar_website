@@ -3455,3 +3455,142 @@ body,
 .dark .mmb-premium-footer :is(.mmb-footer-title, h3, p, ul, ul li, ul li button, ul li a, .mmb-footer-brand > div > div > span, .mmb-footer-legal) {
   color: #AEB8A9 !important;
 }
+
+
+/* Daraz-inspired marketplace product grid for the homepage and full catalog.
+   Keep the existing MM BAZAAR palette and all product actions intact. */
+.mmb-daraz-grid .mm-product-card,
+.mmb-catalog-page .mm-product-card {
+  min-width: 0;
+  border: 1px solid #E7E8E4 !important;
+  border-radius: 10px !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 1px 4px rgba(27, 43, 34, .055) !important;
+  transition: box-shadow .18s ease, border-color .18s ease, transform .18s ease !important;
+}
+.mmb-daraz-grid .mm-product-card:hover,
+.mmb-catalog-page .mm-product-card:hover {
+  border-color: #D7C7A6 !important;
+  box-shadow: 0 7px 18px rgba(34, 48, 38, .10) !important;
+  transform: translateY(-2px);
+}
+.mmb-daraz-grid .mm-product-card .mmb-product-media,
+.mmb-catalog-page .mm-product-card .mmb-product-media {
+  aspect-ratio: 1 / 1 !important;
+  background: #FFFFFF !important;
+  border-bottom: 1px solid #F0F0EC !important;
+}
+.mmb-daraz-grid .mm-product-card .mmb-product-media > button,
+.mmb-catalog-page .mm-product-card .mmb-product-media > button {
+  padding: 8px !important;
+}
+.mmb-daraz-grid .mm-product-card .mmb-product-details,
+.mmb-catalog-page .mm-product-card .mmb-product-details {
+  padding: 9px 10px 10px !important;
+  gap: 5px !important;
+  border-top: 0 !important;
+  background: #FFFFFF !important;
+}
+.mmb-daraz-grid .mm-product-card .mmb-product-title,
+.mmb-catalog-page .mm-product-card .mmb-product-title {
+  min-height: 2.5em;
+  color: #303B35 !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+}
+.mmb-daraz-grid .mm-product-card .mmb-product-price > span:first-child,
+.mmb-catalog-page .mm-product-card .mmb-product-price > span:first-child {
+  color: #142B4A !important;
+  font-size: 15px !important;
+  font-weight: 750 !important;
+}
+.mmb-daraz-grid .mm-product-card .mmb-product-price > span:last-child,
+.mmb-catalog-page .mm-product-card .mmb-product-price > span:last-child {
+  color: #92958F !important;
+  font-size: 10px !important;
+}
+.mmb-daraz-grid .mm-product-card .mmb-product-actions,
+.mmb-catalog-page .mm-product-card .mmb-product-actions {
+  gap: 5px !important;
+  padding-top: 3px !important;
+}
+.mmb-daraz-grid .mm-product-card .mmb-product-actions button,
+.mmb-catalog-page .mm-product-card .mmb-product-actions button {
+  min-height: 34px !important;
+  border-radius: 7px !important;
+  font-size: 10px !important;
+  box-shadow: none !important;
+}
+.mmb-daraz-grid .mm-product-card .mmb-product-actions button:first-child,
+.mmb-catalog-page .mm-product-card .mmb-product-actions button:first-child {
+  background: #F4F5F1 !important;
+  border: 1px solid #E5E7DF !important;
+  color: #48564B !important;
+}
+.mmb-daraz-grid .mm-product-card .mmb-product-actions button:last-child,
+.mmb-catalog-page .mm-product-card .mmb-product-actions button:last-child {
+  background: #263B32 !important;
+  border: 1px solid #263B32 !important;
+  color: #FFFFFF !important;
+}
+.mmb-daraz-grid .mm-product-card [class*="bg-[#FFF4D9]"],
+.mmb-catalog-page .mm-product-card [class*="bg-[#FFF4D9]"] {
+  background: #FFF0D8 !important;
+  border: 1px solid #F2D7A7 !important;
+  color: #A85D16 !important;
+  border-radius: 4px !important;
+}
+.mmb-daraz-grid .mm-product-card button[aria-label*="পছন্দের"],
+.mmb-catalog-page .mm-product-card button[aria-label*="পছন্দের"] {
+  width: 29px !important;
+  height: 29px !important;
+  border-radius: 50% !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,.10) !important;
+}
+.mmb-daraz-grid .mm-product-card .mmb-product-details > div:first-child,
+.mmb-catalog-page .mm-product-card .mmb-product-details > div:first-child {
+  color: #899187 !important;
+  font-size: 10px !important;
+}
+@media (min-width: 640px) {
+  .mmb-daraz-grid .mm-product-card .mmb-product-details,
+  .mmb-catalog-page .mm-product-card .mmb-product-details {
+    padding: 11px 12px 12px !important;
+  }
+  .mmb-daraz-grid .mm-product-card .mmb-product-title,
+  .mmb-catalog-page .mm-product-card .mmb-product-title {
+    font-size: 13px !important;
+  }
+}
+@media (max-width: 639px) {
+  .mmb-daraz-grid .mm-product-card,
+  .mmb-catalog-page .mm-product-card {
+    border-radius: 8px !important;
+  }
+  .mmb-daraz-grid .mm-product-card .mmb-product-media > button,
+  .mmb-catalog-page .mm-product-card .mmb-product-media > button {
+    padding: 6px !important;
+  }
+  .mmb-daraz-grid .mm-product-card .mmb-product-details,
+  .mmb-catalog-page .mm-product-card .mmb-product-details {
+    padding: 7px 7px 8px !important;
+    gap: 4px !important;
+  }
+  .mmb-daraz-grid .mm-product-card .mmb-product-actions button,
+  .mmb-catalog-page .mm-product-card .mmb-product-actions button {
+    min-height: 32px !important;
+    font-size: 9px !important;
+  }
+}
+.dark .mmb-daraz-grid .mm-product-card,
+.dark .mmb-catalog-page .mm-product-card,
+.dark .mmb-daraz-grid .mm-product-card .mmb-product-details,
+.dark .mmb-catalog-page .mm-product-card .mmb-product-details {
+  background: #FFFFFF !important;
+  color: #303B35 !important;
+}
+.dark .mmb-daraz-grid .mm-product-card .mmb-product-title,
+.dark .mmb-catalog-page .mm-product-card .mmb-product-title {
+  color: #303B35 !important;
+}
