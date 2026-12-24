@@ -1507,3 +1507,5 @@ body {
 /* MM BAZAAR typography refresh: Plus Jakarta Sans (Latin) + Noto Sans Bengali. */
 html, body, button, input, select, textarea { font-family: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, -apple-system, sans-serif; }
 h1, h2, h3, h4, .font-display { font-family: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, sans-serif; }
+
+/* Typography release build trigger. */
