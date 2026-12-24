@@ -2365,3 +2365,79 @@ h1, h2, h3, h4, .font-display { font-family: "Plus Jakarta Sans", "Noto Sans Ben
 @media (max-width: 639px) {
   .mm-app-shell { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important; }
 }
+
+
+/* Premium footer identity: restrained frame around the mark, clear hierarchy and calm spacing. */
+.mmb-premium-footer {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid #E7E0D2;
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(198,166,107,.13), transparent 34%),
+    linear-gradient(180deg, #FFFEFA 0%, #F7F5EF 100%);
+  color: #334155;
+}
+.mmb-footer-brand {
+  padding: 18px;
+  border: 1px solid rgba(214,195,154,.52);
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(255,255,255,.94), rgba(248,245,237,.88));
+  box-shadow: 0 12px 30px rgba(23,37,84,.055), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.mmb-footer-logo {
+  padding: 7px;
+  border: 1px solid rgba(198,166,107,.45);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #FFFFFF, #F2EBDD);
+  box-shadow: 0 6px 18px rgba(23,37,84,.09);
+}
+.mmb-footer-title { letter-spacing: -.045em; }
+.mmb-footer-legal { border-top: 1px solid #E2DCCF; }
+.mmb-premium-footer h3 { color: #334155 !important; }
+.mmb-premium-footer ul { color: #334155 !important; }
+.mmb-premium-footer a, .mmb-premium-footer button { color: #334155; }
+.mmb-premium-footer a:hover, .mmb-premium-footer button:hover { color: #172554 !important; }
+.dark .mmb-premium-footer {
+  border-top-color: rgba(198,166,107,.28);
+  background: radial-gradient(ellipse at 8% 0%, rgba(198,166,107,.10), transparent 34%), linear-gradient(180deg,#111B2D,#0B1220);
+  color: #E2E8F0;
+}
+.dark .mmb-footer-brand {
+  background: linear-gradient(135deg, rgba(30,41,59,.94), rgba(15,23,42,.92));
+  border-color: rgba(198,166,107,.30);
+  box-shadow: 0 12px 30px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.dark .mmb-footer-logo { background: linear-gradient(145deg,#F8F5ED,#E7DDC8); border-color: rgba(198,166,107,.65); }
+.dark .mmb-premium-footer h3, .dark .mmb-premium-footer ul,
+.dark .mmb-premium-footer a, .dark .mmb-premium-footer button { color: #E2E8F0 !important; }
+.dark .mmb-footer-legal { border-top-color: #334155; }
+
+/* Readability pass: replace muted, low-contrast legacy text colors on all customer-facing pages. */
+[class*="text-[#5B7266]"], [class*="text-[#6D8076]"], [class*="text-[#7B8E84]"],
+[class*="text-[#6E887B]"], [class*="text-[#4C6358]"], [class*="text-[#425A4F]"] {
+  color: #475569 !important;
+}
+.dark [class*="text-[#98B2A5]"], .dark [class*="text-[#B4C9BE]"],
+.dark [class*="text-[#6E887B]"], .dark [class*="text-[#7B8E84]"],
+.dark [class*="text-[#5B7266]"], .dark [class*="text-[#6D8076]"] {
+  color: #CBD5E1 !important;
+}
+.mmb-account-page { color: #1E293B; }
+.mmb-account-page p, .mmb-account-page label, .mmb-account-page span { text-rendering: optimizeLegibility; }
+.mmb-account-page input, .mmb-account-page textarea {
+  color: #1E293B !important;
+  caret-color: #172554;
+}
+.mmb-account-page input::placeholder, .mmb-account-page textarea::placeholder {
+  color: #64748B !important;
+  opacity: 1;
+}
+.dark .mmb-account-page { color: #F1F5F9; }
+.dark .mmb-account-page input, .dark .mmb-account-page textarea {
+  color: #F1F5F9 !important;
+  background-color: #1E293B !important;
+  border-color: #475569 !important;
+}
+.dark .mmb-account-page input::placeholder, .dark .mmb-account-page textarea::placeholder {
+  color: #94A3B8 !important;
+}

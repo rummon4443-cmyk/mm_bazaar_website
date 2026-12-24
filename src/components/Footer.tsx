@@ -28,26 +28,26 @@ export function Footer({ settings, onOpenTrack, onOpenAccount }: FooterProps) {
 
   return (
     <>
-      <footer className="mt-10 border-t border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0B1914]">
-        <div className="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 py-10 sm:py-14">
+      <footer className="mmb-premium-footer mt-10 bg-white dark:bg-[#0B1220]">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 py-9 sm:py-12">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10">
-            <div className="md:col-span-5 space-y-4">
+            <div className="mmb-footer-brand md:col-span-5 space-y-4">
               <div className="flex items-center gap-3.5">
                 <img
                   src="/assets/aistudio/ic_mm_logo_b78c54ca.webp"
                   alt={settings.store_name || 'MM BAZAAR'}
-                  className="w-16 h-16 object-contain shrink-0"
+                  className="mmb-footer-logo w-16 h-16 object-contain shrink-0"
                 />
                 <div className="flex flex-col">
-                  <span className="font-display text-2xl sm:text-3xl font-bold leading-none text-[#062F25] dark:text-[#F0F8F3]">
+                  <span className="mmb-footer-title font-display text-2xl sm:text-3xl font-extrabold leading-none text-[#172554] dark:text-[#F8FAFC]">
                     {settings.store_name || 'MM BAZAAR'}
                   </span>
-                  <span className="text-xs sm:text-sm font-medium text-[#087F5B] dark:text-[#42C997] mt-1.5">
+                  <span className="text-xs sm:text-sm font-semibold text-[#64748B] dark:text-[#CBD5E1] mt-1.5">
                     {tagline}
                   </span>
                 </div>
               </div>
-              <p className="text-sm leading-relaxed text-[#4C6358] dark:text-[#98B2A5] max-w-md">
+              <p className="text-sm leading-7 text-[#475569] dark:text-[#CBD5E1] max-w-md">
                 {settings.seo_desc ||
                   'MM BAZAAR-এ বিভিন্ন ক্যাটাগরির পণ্য দেখুন এবং পণ্যের বিবরণ জেনে অনলাইনে অর্ডার করুন।'}
               </p>
@@ -177,7 +177,7 @@ export function Footer({ settings, onOpenTrack, onOpenAccount }: FooterProps) {
             </div>
           </div>
 
-          <div className="mt-8 pt-6 border-t border-[#E8EEEA] dark:border-[#1E3A2F] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#5B7266] dark:text-[#98B2A5]">
+          <div className="mmb-footer-legal mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#475569] dark:text-[#CBD5E1]">
             <p>© {new Date().getFullYear()} {settings.store_name || 'MM BAZAAR'}. সর্বস্বত্ব সংরক্ষিত।</p>
             <p className="inline-flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4 text-[#087F5B] dark:text-[#42C997]" />
