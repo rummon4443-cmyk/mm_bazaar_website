@@ -1509,3 +1509,24 @@ html, body, button, input, select, textarea { font-family: "Plus Jakarta Sans", 
 h1, h2, h3, h4, .font-display { font-family: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, sans-serif; }
 
 /* Typography release build trigger. */
+
+/* Header wordmark sizing: keep MM BAZAAR prominent on compact screens. */
+.mmb-header-brand > button:last-child > span > span:first-child {
+  font-size: 2rem;
+  line-height: 1;
+}
+@media (max-width: 767px) {
+  .mmb-header-brand > button:last-child > span > span:first-child {
+    font-size: 1.35rem;
+  }
+}
+@media (max-width: 520px) {
+  .mmb-header-brand > button:last-child > span > span:first-child {
+    font-size: 1.22rem;
+  }
+}
+@media (max-width: 359px) {
+  .mmb-header-brand > button:last-child > span > span:first-child {
+    font-size: 1.08rem;
+  }
+}
