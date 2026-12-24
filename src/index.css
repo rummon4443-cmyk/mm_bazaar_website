@@ -1352,3 +1352,153 @@ a, button, p, h1, h2, h3, span {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Final responsive guardrails for the real component structure (flex-based hero). */
+html, body, #root {
+  max-width: 100%;
+}
+body {
+  overflow-wrap: break-word;
+}
+.mmb-marketplace-header > div {
+  width: 100%;
+  min-width: 0;
+}
+.mmb-header-brand {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.mmb-header-brand > button:last-child {
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.mmb-header-brand > button:last-child > span {
+  min-width: 0;
+}
+.mmb-header-nav {
+  flex: 1 1 auto;
+  min-width: 0;
+  justify-content: center;
+}
+.mmb-header-actions {
+  flex: 0 0 auto;
+}
+.mmb-hero-shell,
+.mmb-hero-shell > .flex,
+.mmb-hero-copy,
+.mmb-hero-campaign,
+.mmb-hero-benefits {
+  width: 100%;
+  min-width: 0;
+}
+.mmb-hero-campaign > button {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+.mmb-hero-campaign > button img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mmb-hero-benefit > div:last-child {
+  min-width: 0;
+}
+#catalog .grid,
+#flash-sale .grid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#catalog .mmb-product-tile,
+#flash-sale .mmb-product-tile,
+#catalog .mm-product-card {
+  min-width: 0;
+  max-width: 100%;
+}
+#catalog .mmb-product-title,
+#catalog .mm-product-card h3 {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.mmb-discovery-section,
+.mmb-category-block,
+.mmb-flash-sale,
+#catalog {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Use ordinary percentage/fixed fallbacks before newer fluid sizing functions. */
+.mmb-hero-title { font-size: 2rem; }
+.mmb-hero-campaign { height: 320px; }
+@media (max-width: 1023px) {
+  .mmb-header-nav { display: none; }
+  .mmb-hero-campaign { height: 48vw; min-height: 240px; max-height: 430px; }
+  .mmb-hero-copy { min-height: 0; }
+}
+@media (max-width: 767px) {
+  .mmb-marketplace-header > div {
+    min-height: 60px;
+    padding-left: 10px;
+    padding-right: 10px;
+    gap: 7px;
+  }
+  .mmb-header-brand { gap: 6px; }
+  .mmb-header-brand img { width: 42px; height: 42px; }
+  .mmb-header-brand > button:last-child > span > span:first-child {
+    font-size: 1.15rem;
+    white-space: nowrap;
+  }
+  .mmb-header-actions > button {
+    min-height: 38px;
+    padding: 7px 9px;
+    border-radius: 11px;
+  }
+  .mmb-hero-shell { padding: 12px 12px 18px; }
+  .mmb-hero-copy { padding: 16px 14px; border-radius: 16px; }
+  .mmb-hero-title { font-size: 1.6rem; }
+  .mmb-hero-campaign { height: 58vw; min-height: 220px; max-height: 340px; border-radius: 16px; }
+  .mmb-hero-campaign-content { padding: 14px; }
+  .mmb-hero-benefits { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  .mmb-hero-benefit { min-height: 0; padding: 8px; gap: 6px; }
+  .mmb-hero-benefit > div:first-child { width: 30px; height: 30px; flex: 0 0 30px; }
+  .mmb-hero-benefit p { overflow-wrap: anywhere; }
+  .mmb-discovery-section { padding-left: 12px; padding-right: 12px; }
+  #catalog { padding-left: 10px; padding-right: 10px; }
+}
+@media (max-width: 520px) {
+  .mmb-header-brand img { width: 38px; height: 38px; }
+  .mmb-header-brand > button:last-child > span > span:first-child { font-size: 1rem; }
+  .mmb-header-brand > button:last-child > span > span:last-child { display: none; }
+  .mmb-header-actions > button { padding-left: 8px; padding-right: 8px; }
+  .mmb-header-actions > button > span { display: none; }
+  .mmb-hero-benefits { grid-template-columns: 1fr; }
+  .mmb-hero-benefit { min-height: 56px; padding: 8px 10px; }
+}
+@media (max-width: 360px) {
+  .mmb-marketplace-header > div { gap: 4px; padding-left: 7px; padding-right: 7px; }
+  .mmb-header-brand { gap: 4px; }
+  .mmb-header-brand img { width: 34px; height: 34px; }
+  .mmb-header-brand > button:last-child > span > span:first-child { font-size: .92rem; }
+  .mmb-header-actions > button { min-width: 36px; padding: 6px; }
+  .mmb-hero-shell { padding-left: 8px; padding-right: 8px; }
+  .mmb-hero-benefits { grid-template-columns: 1fr; }
+  #catalog .grid, #flash-sale .grid { gap: 7px; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .mmb-hero-shell { padding-left: 20px; padding-right: 20px; }
+  .mmb-hero-campaign { height: 42vw; min-height: 300px; max-height: 430px; }
+}
+@media (min-width: 1024px) {
+  .mmb-marketplace-header > div,
+  .mmb-hero-shell,
+  .mmb-discovery-section,
+  #catalog {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
