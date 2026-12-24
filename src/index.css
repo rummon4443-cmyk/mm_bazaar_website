@@ -2237,3 +2237,57 @@ h1, h2, h3, h4, .font-display { font-family: "Plus Jakarta Sans", "Noto Sans Ben
 [class*="accent-[#EDF4EE]"]{accent-color:#EEF2FF!important}
 [class*="from-[#EDF4EE]"]{--tw-gradient-from:#EEF2FF var(--tw-gradient-from-position)!important}
 [class*="to-[#EDF4EE]"]{--tw-gradient-to:#EEF2FF var(--tw-gradient-to-position)!important}
+
+
+/* MM BAZAAR ivory hero refresh: warm premium cream, clean contrast, no green tint. */
+.mmb-marketplace-hero > .flex.flex-col > .mmb-hero-copy,
+.mmb-marketplace-hero > .grid > .mmb-hero-copy {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(224, 214, 190, .24), transparent 44%),
+    linear-gradient(135deg, #FFFEFA 0%, #F8F5ED 58%, #F3EFE5 100%) !important;
+  border: 1px solid #E7E0D2 !important;
+  box-shadow: 0 16px 42px rgba(51, 45, 32, .08) !important;
+}
+.mmb-marketplace-hero .mmb-hero-title { color: #1E293B !important; }
+.mmb-marketplace-hero .mmb-hero-copy > div:first-child > p { color: #64748B !important; }
+.mmb-marketplace-hero .mmb-hero-search > button[type="submit"] {
+  background: #E9E1D0 !important; color: #263449 !important;
+  border: 1px solid #D8CEBA !important; box-shadow: none !important;
+}
+.mmb-marketplace-hero .mmb-hero-search > button[type="submit"]:hover { background: #DDD2BC !important; }
+.mmb-marketplace-hero .mmb-hero-tags > span { color: #64748B !important; }
+.mmb-marketplace-hero .mmb-hero-tags > button {
+  background: #F3EFE5 !important; color: #334155 !important;
+  border: 1px solid #DED6C6 !important;
+}
+.mmb-marketplace-hero .mmb-hero-tags > button:hover {
+  background: #E9E1D0 !important; border-color: #A5B4FC !important;
+}
+.mmb-marketplace-hero .mmb-hero-actions > button:first-child {
+  background: #263449 !important; color: #FFFFFF !important;
+}
+.mmb-marketplace-hero .mmb-hero-actions > button:first-child:hover { background: #334B68 !important; }
+.mmb-marketplace-hero .mmb-hero-actions > button:last-child {
+  background: #FFFFFF !important; color: #334155 !important;
+  border: 1px solid #D8CEBA !important;
+}
+.mmb-marketplace-hero .mmb-hero-actions > button:last-child:hover { background: #F3EFE5 !important; }
+.mmb-marketplace-hero .mmb-hero-stats {
+  color: #64748B !important; border-color: #E7E0D2 !important;
+}
+.mmb-marketplace-hero .mmb-hero-stats svg { color: #64748B !important; }
+.mmb-marketplace-hero .mmb-hero-benefit > div:first-child {
+  background: #EEF2FF !important; color: #4F46E5 !important;
+}
+.mmb-marketplace-hero > .flex.flex-col > .mmb-hero-campaign,
+.mmb-marketplace-hero > .grid > .mmb-hero-campaign { background: #172554 !important; }
+.dark .mmb-marketplace-hero > .flex.flex-col > .mmb-hero-copy,
+.dark .mmb-marketplace-hero > .grid > .mmb-hero-copy {
+  background: linear-gradient(135deg, #1E293B 0%, #263449 100%) !important;
+  border-color: #475569 !important;
+}
+.dark .mmb-marketplace-hero .mmb-hero-title { color: #F8FAFC !important; }
+.dark .mmb-marketplace-hero .mmb-hero-copy > div:first-child > p { color: #CBD5E1 !important; }
+.dark .mmb-marketplace-hero .mmb-hero-tags > button { background: #334155 !important; color: #F1F5F9 !important; border-color: #475569 !important; }
+.dark .mmb-marketplace-hero .mmb-hero-actions > button:last-child { background: #1E293B !important; color: #F1F5F9 !important; border-color: #475569 !important; }
+.dark .mmb-marketplace-hero .mmb-hero-stats { color: #CBD5E1 !important; border-color: #475569 !important; }
