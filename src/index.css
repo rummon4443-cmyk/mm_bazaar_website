@@ -1136,3 +1136,59 @@ body {
 @supports (overflow: clip) {
   body { overflow-x: clip; }
 }
+
+
+/* Real-device responsive pass: Android browsers can report a wider CSS
+   viewport than their apparent handset width. Keep the layout fluid there. */
+@media (max-width: 767px) {
+  .mmb-marketplace-header > div {
+    gap: 8px;
+    padding-inline: 12px;
+  }
+  .mmb-header-brand { gap: 7px; min-width: 0; }
+  .mmb-header-brand img { width: clamp(38px, 8vw, 48px); height: clamp(38px, 8vw, 48px); }
+  .mmb-header-brand > button:last-child { min-width: 0; }
+  .mmb-header-brand > button:last-child > span > span:first-child {
+    font-size: clamp(1rem, 3.6vw, 1.35rem);
+    white-space: nowrap;
+  }
+  .mmb-header-actions { flex: 0 0 auto; }
+  .mmb-header-actions > button { min-height: 40px; padding: 8px 10px; gap: 6px; }
+  .mmb-header-actions > button span { font-size: clamp(10px, 2.3vw, 13px); }
+
+  .mmb-hero-shell {
+    width: 100%;
+    max-width: 100%;
+    padding: 12px clamp(10px, 2.5vw, 18px) 18px;
+  }
+  .mmb-hero-shell > .flex.flex-col { gap: 12px; min-width: 0; }
+  .mmb-hero-copy { min-height: 0; padding: 18px 16px; border-radius: 18px; }
+  .mmb-hero-title { max-width: 100%; font-size: clamp(1.55rem, 5.5vw, 2.2rem); }
+  .mmb-hero-campaign {
+    width: 100%;
+    min-height: 0;
+    height: clamp(230px, 52vw, 340px);
+    border-radius: 18px;
+  }
+  .mmb-hero-campaign > button { width: 100%; height: 100%; }
+  .mmb-hero-campaign-content { padding: clamp(14px, 3vw, 20px); }
+  .mmb-hero-campaign-content h2 { font-size: clamp(1.15rem, 4vw, 1.55rem); }
+  .mmb-hero-benefits {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .mmb-hero-benefit { min-width: 0; min-height: 68px; padding: 9px 8px; gap: 7px; }
+  .mmb-hero-benefit > div:first-child { width: 34px; height: 34px; flex: 0 0 34px; }
+  .mmb-hero-benefit p { overflow-wrap: anywhere; }
+  .mmb-discovery-section, .mm-app-shell main > section { min-width: 0; max-width: 100%; }
+  .mm-app-shell main { overflow-x: clip; }
+}
+
+@media (max-width: 520px) {
+  .mmb-header-brand > button:last-child > span > span:last-child { display: none; }
+  .mmb-header-actions > button { padding-inline: 8px; }
+  .mmb-hero-benefits { grid-template-columns: 1fr; }
+  .mmb-hero-benefit { min-height: 62px; padding: 10px 12px; }
+}
