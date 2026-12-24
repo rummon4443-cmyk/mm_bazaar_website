@@ -312,7 +312,7 @@ export function CategoryExplorerModal({
                   <button type="button" onClick={handleReset} className="mt-4 px-4 py-2 rounded-lg bg-[#075B40] text-white text-xs font-semibold">সব ফিল্টার রিসেট</button>
                 </div>
               ) : (
-                <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2 sm:gap-3 lg:gap-4">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-2 sm:gap-3 lg:gap-4">
                   {visibleProducts.map(renderProduct)}
                 </div>
               )}
