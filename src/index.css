@@ -3594,3 +3594,127 @@ body,
 .dark .mmb-catalog-page .mm-product-card .mmb-product-title {
   color: #303B35 !important;
 }
+
+
+/* Edge-to-edge, image-first product grid: approximately 70% media / 30% details. */
+.mmb-daraz-grid#catalog {
+  width: 100%;
+  max-width: 1500px;
+  padding-left: 0;
+  padding-right: 0;
+}
+.mmb-daraz-grid > .grid.grid-cols-2,
+.mmb-catalog-page section > .grid.grid-cols-2 {
+  gap: 2px !important;
+}
+.mmb-daraz-grid .mm-product-card,
+.mmb-catalog-page .mm-product-card {
+  border-radius: 3px !important;
+  border: 1px solid #E8ECE7 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.mmb-daraz-grid .mm-product-card .mmb-product-media,
+.mmb-catalog-page .mm-product-card .mmb-product-media {
+  aspect-ratio: 1 / 1 !important;
+  border: 0 !important;
+  background: #FFFFFF !important;
+}
+.mmb-daraz-grid .mm-product-card .mmb-product-media > button,
+.mmb-catalog-page .mm-product-card .mmb-product-media > button {
+  padding: 0 !important;
+}
+.mmb-daraz-grid .mm-product-card .mmb-product-media img,
+.mmb-catalog-page .mm-product-card .mmb-product-media img {
+  object-fit: contain !important;
+  object-position: center !important;
+}
+.mmb-daraz-grid .mm-product-card .mmb-product-details,
+.mmb-catalog-page .mm-product-card .mmb-product-details {
+  padding: 5px 6px 6px !important;
+  gap: 3px !important;
+}
+.mmb-daraz-grid .mm-product-card .mmb-product-details > div:first-child,
+.mmb-catalog-page .mm-product-card .mmb-product-details > div:first-child {
+  display: none !important;
+}
+.mmb-daraz-grid .mm-product-card .mmb-product-title,
+.mmb-catalog-page .mm-product-card .mmb-product-title {
+  min-height: 2.35em !important;
+  max-height: 2.7em;
+  overflow: hidden;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+}
+.mmb-daraz-grid .mm-product-card .mmb-product-price,
+.mmb-catalog-page .mm-product-card .mmb-product-price {
+  gap: 5px !important;
+  line-height: 1.15 !important;
+}
+.mmb-daraz-grid .mm-product-card .mmb-product-price > span:first-child,
+.mmb-catalog-page .mm-product-card .mmb-product-price > span:first-child {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+.mmb-daraz-grid .mm-product-card .mmb-product-price > span:last-child,
+.mmb-catalog-page .mm-product-card .mmb-product-price > span:last-child {
+  font-size: 9px !important;
+}
+.mmb-daraz-grid .mm-product-card .mmb-product-actions,
+.mmb-catalog-page .mm-product-card .mmb-product-actions {
+  gap: 3px !important;
+  padding-top: 1px !important;
+}
+.mmb-daraz-grid .mm-product-card .mmb-product-actions button,
+.mmb-catalog-page .mm-product-card .mmb-product-actions button {
+  min-height: 27px !important;
+  height: 27px !important;
+  padding: 2px 3px !important;
+  border-radius: 5px !important;
+  font-size: 9px !important;
+  line-height: 1 !important;
+}
+.mmb-daraz-grid .mm-product-card .mmb-product-actions button svg,
+.mmb-catalog-page .mm-product-card .mmb-product-actions button svg {
+  width: 11px !important;
+  height: 11px !important;
+}
+.mmb-daraz-grid .mm-product-card button[aria-label*="পছন্দের"],
+.mmb-catalog-page .mm-product-card button[aria-label*="পছন্দের"] {
+  width: 25px !important;
+  height: 25px !important;
+  top: 5px !important;
+  right: 5px !important;
+}
+@media (max-width: 639px) {
+  .mmb-daraz-grid#catalog {
+    padding-top: 16px;
+    padding-bottom: 24px;
+  }
+  .mmb-daraz-grid#catalog > div:first-child {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .mmb-catalog-page {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  .mmb-catalog-page > div > div:first-child,
+  .mmb-catalog-page > div > div:nth-child(2) {
+    margin-left: 8px;
+    margin-right: 8px;
+  }
+  .mmb-catalog-page section > div:first-child {
+    margin-left: 8px;
+    margin-right: 8px;
+  }
+  .mmb-daraz-grid > .grid.grid-cols-2,
+  .mmb-catalog-page section > .grid.grid-cols-2 {
+    gap: 1px !important;
+  }
+  .mmb-daraz-grid .mm-product-card,
+  .mmb-catalog-page .mm-product-card {
+    border-radius: 2px !important;
+  }
+}
