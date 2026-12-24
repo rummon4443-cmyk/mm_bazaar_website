@@ -251,7 +251,7 @@ export function Header({
                       {userName || userEmail || 'স্বাগতম! অ্যাকাউন্টে প্রবেশ করুন'}
                     </p>
                     <p className="text-[11px] text-[#64748B] dark:text-[#9CA3AF] truncate">
-                      {userEmail || 'লগইন, ওয়ালেট ও প্রোফাইল দেখুন'}
+                      {userEmail || 'লগইন ও প্রোফাইলের তথ্য দেখুন'}
                     </p>
                   </div>
                 </div>
