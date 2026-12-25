@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Package } from 'lucide-react';
 
 interface SafeImageProps {
@@ -33,11 +33,8 @@ export function SafeImage({
   onError,
 }: SafeImageProps) {
   const cleanSrc = normalizeImageUrl(src);
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    setFailed(false);
-  }, [cleanSrc]);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const failed = failedSrc === cleanSrc;
 
   if (!cleanSrc || failed) {
     return (
@@ -65,7 +62,7 @@ export function SafeImage({
       fetchPriority={fetchPriority}
       decoding="async"
       onError={() => {
-        setFailed(true);
+        setFailedSrc(cleanSrc);
         onError?.();
       }}
       className={className}
