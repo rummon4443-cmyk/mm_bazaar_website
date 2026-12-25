@@ -361,17 +361,24 @@ export default function App() {
     setStoreError(null);
     setLoadingMoreProducts(false);
     try {
+      // Start independent Supabase requests together. Previously the homepage
+      // waited for settings/categories/banners before even requesting products,
+      // adding a full network round-trip to the first meaningful product paint.
       const couponsRequest = fetchActiveCoupons();
-      const data = await fetchStoreData();
+      const storeRequest = fetchStoreData();
+      const firstProductsRequest = fetchInitialProducts();
+
+      const data = await storeRequest;
       if (loadSequence !== storeLoadSequenceRef.current) return;
       setSettings(data.settings);
       setToggles(data.toggles);
       setCategories(data.categories);
       setBanners(data.banners);
-      void couponsRequest.then(setActiveCoupons);
-      setProducts([]);
-      // Render the store shell first, then commit the first product batch atomically.
-      const firstProducts = await fetchInitialProducts();
+      void couponsRequest.then((coupons) => {
+        if (loadSequence === storeLoadSequenceRef.current) setActiveCoupons(coupons);
+      });
+
+      const firstProducts = await firstProductsRequest;
       if (loadSequence !== storeLoadSequenceRef.current) return;
       const visibleProducts = data.toggles.f_s_hide_out_stock
         ? firstProducts.filter((product) => getAvailableStock(product) > 0)
