@@ -4045,3 +4045,56 @@ html, body { background-color: var(--mmb-page); }
     z-index: 3;
   }
 }
+
+
+/* Highlight the homepage all-products CTA and the footer store wordmark. */
+.mmb-home-all-products-cta {
+  position: relative;
+  isolation: isolate;
+  color: #24364F !important;
+  border: 1px solid #B89B63 !important;
+  background: linear-gradient(135deg, #FFF9E9 0%, #F0DFB9 52%, #E7D3A5 100%) !important;
+  box-shadow: 0 5px 16px rgba(145, 112, 53, .18), inset 0 1px 0 rgba(255,255,255,.92) !important;
+  letter-spacing: .005em;
+}
+.mmb-home-all-products-cta:hover {
+  color: #172B46 !important;
+  background: linear-gradient(135deg, #FFFDF5 0%, #EBD6A8 100%) !important;
+  border-color: #987943 !important;
+  box-shadow: 0 7px 20px rgba(145, 112, 53, .24), inset 0 1px 0 rgba(255,255,255,.96) !important;
+  transform: translateY(-1px);
+}
+.mmb-home-all-products-cta:focus-visible {
+  outline: 3px solid rgba(184, 155, 99, .42) !important;
+  outline-offset: 3px;
+}
+.dark .mmb-home-all-products-cta {
+  color: #F8E8C4 !important;
+  border-color: #A88A52 !important;
+  background: linear-gradient(135deg, #34435A 0%, #26364B 100%) !important;
+  box-shadow: 0 5px 16px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+.dark .mmb-home-all-products-cta:hover {
+  color: #FFF3D6 !important;
+  background: linear-gradient(135deg, #40516A 0%, #2D405A 100%) !important;
+}
+.mmb-premium-footer .mmb-footer-title {
+  color: #FFF4D8 !important;
+  border: 1px solid #B89B63 !important;
+  background: linear-gradient(135deg, #344B6B 0%, #24364F 58%, #1B2B42 100%) !important;
+  box-shadow: 0 5px 16px rgba(36,54,79,.22), inset 0 1px 0 rgba(255,255,255,.16) !important;
+  text-shadow: 0 1px 1px rgba(0,0,0,.18);
+  padding: 9px 14px !important;
+}
+.dark .mmb-premium-footer .mmb-footer-title {
+  color: #FFF0C8 !important;
+  border-color: #B89B63 !important;
+  background: linear-gradient(135deg, #3C4E66 0%, #26364B 100%) !important;
+}
+@media (max-width: 420px) {
+  .mmb-home-all-products-cta {
+    max-width: calc(100% - 20px);
+    text-align: center;
+    line-height: 1.45;
+  }
+}
