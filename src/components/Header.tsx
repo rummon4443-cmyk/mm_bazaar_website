@@ -74,20 +74,35 @@ export function Header({
 }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  const closeMobileMenu = () => {
+    if (window.history.state?.mmbMobileMenu) {
+      window.history.back();
+    } else {
+      setMobileMenuOpen(false);
+    }
+  };
+
   useEffect(() => {
     if (!mobileMenuOpen) return;
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    window.history.pushState(
+      { ...(window.history.state || {}), mmbMobileMenu: true },
+      '',
+      window.location.href
+    );
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMobileMenuOpen(false);
+      if (event.key === 'Escape') closeMobileMenu();
     };
-
+    const handleBack = () => setMobileMenuOpen(false);
     window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('popstate', handleBack, true);
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('popstate', handleBack, true);
     };
   }, [mobileMenuOpen]);
 
@@ -100,7 +115,7 @@ export function Header({
   ];
 
   const handleNavClick = (action: () => void) => {
-    setMobileMenuOpen(false);
+    closeMobileMenu();
     action();
   };
 
@@ -204,7 +219,7 @@ export function Header({
           <button
             type="button"
             className="fixed inset-0 w-full h-full bg-black/50 backdrop-blur-xs cursor-default"
-            onClick={() => setMobileMenuOpen(false)}
+            onClick={closeMobileMenu}
             aria-label="মেনু বন্ধ করুন"
           />
           <aside role="dialog" aria-modal="true" aria-label="মোবাইল নেভিগেশন মেনু" className="mmb-mobile-drawer fixed inset-y-0 left-0 w-[86vw] max-w-sm bg-white dark:bg-[#44372F] border-r border-[#E6DCCB] dark:border-[#725746] flex flex-col shadow-2xl">
