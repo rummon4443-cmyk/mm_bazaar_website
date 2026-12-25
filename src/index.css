@@ -4098,3 +4098,13 @@ html, body { background-color: var(--mmb-page); }
     line-height: 1.45;
   }
 }
+
+
+/* Smooth product-to-product transition for the homepage catalogue carousel. */
+@keyframes mmbHeroFade {
+  from { opacity: .35; transform: scale(.99); }
+  to { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mmb-hero-campaign img { animation: none !important; }
+}
