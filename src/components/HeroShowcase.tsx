@@ -361,25 +361,25 @@ export function HeroShowcase({
             </div>
 
             {carouselProducts.length > 1 && (
-              <div className="flex items-center gap-2 shrink-0 rounded-full bg-black/25 p-1.5 backdrop-blur-sm">
+              <div className="flex items-center gap-1 shrink-0 rounded-full bg-black/25 p-1 backdrop-blur-sm">
                 <button
                   type="button"
                   onClick={() =>
                     setActiveBannerIdx((prev) => (prev - 1 + carouselProducts.length) % carouselProducts.length)
                   }
-                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-white/50 bg-[#172554]/90 hover:bg-[#243B70] text-white shadow-lg flex items-center justify-center backdrop-blur-sm transition-colors"
+                  className="!w-6 !h-6 min-w-6 min-h-6 rounded-full border border-white/40 bg-[#172554]/90 hover:bg-[#243B70] text-white shadow-sm flex items-center justify-center backdrop-blur-sm transition-colors"
                   aria-label="আগের পণ্য"
                 >
-                  <ChevronLeft className="w-4 h-4" />
+                  <ChevronLeft className="w-3 h-3" />
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsCarouselPaused((paused) => !paused)}
-                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-black/45 hover:bg-black/75 text-white flex items-center justify-center backdrop-blur-sm transition-colors"
+                  className="!w-6 !h-6 min-w-6 min-h-6 rounded-md bg-black/55 hover:bg-black/75 text-white flex items-center justify-center backdrop-blur-sm transition-colors"
                   aria-label={isCarouselPaused ? 'স্লাইড চালু করুন' : 'স্লাইড থামান'}
                   aria-pressed={isCarouselPaused}
                 >
-                  {isCarouselPaused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
+                  {isCarouselPaused ? <Play className="w-3 h-3" /> : <Pause className="w-3 h-3" />}
                 </button>
                 <button
                   type="button"
@@ -387,7 +387,7 @@ export function HeroShowcase({
                   className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-black/45 hover:bg-black/75 text-white flex items-center justify-center backdrop-blur-sm transition-colors"
                   aria-label="পরের পণ্য"
                 >
-                  <ChevronRight className="w-4 h-4" />
+                  <ChevronRight className="w-3 h-3" />
                 </button>
               </div>
             )}
