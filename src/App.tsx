@@ -867,10 +867,35 @@ export default function App() {
     // Keep the database's relevance order. Do not rescore or resort the
     // catalog on the browser's main thread for every search term.
     if (query) {
-      const rank = new Map((rankedSearchIds ?? []).map((id, index) => [id, index]));
-      return candidates
-        .filter((product) => rank.has(product.id))
-        .sort((a, b) => rank.get(a.id)! - rank.get(b.id)!);
+      const rank = new Map((rankedSearchIds ?? []).map((id, index) => [String(id).toLowerCase(), index]));
+      const rankedMatches = candidates
+        .filter((product) => rank.has(String(product.id).toLowerCase()))
+        .sort((a, b) => rank.get(String(a.id).toLowerCase())! - rank.get(String(b.id).toLowerCase())!);
+
+      // Resilient client-side fallback: the search RPC can return IDs before
+      // the corresponding product page is present in the local catalogue (or
+      // a transient RPC/RLS issue can return no IDs). Never show a false
+      // "zero results" when the loaded products contain a textual match.
+      if (rankedMatches.length > 0) return rankedMatches;
+
+      const normalize = (value: unknown) => String(value ?? '')
+        .normalize('NFKC')
+        .toLocaleLowerCase('bn-BD')
+        .replace(/[০-৯]/g, (digit) => String('০১২৩৪৫৬৭৮৯'.indexOf(digit)))
+        .replace(/[^\\p{L}\\p{N}]+/gu, ' ')
+        .trim()
+        .replace(/\\s+/g, ' ');
+      const terms = normalize(query).split(' ').filter(Boolean);
+      if (!terms.length) return [];
+      return candidates.filter((product) => {
+        const searchable = normalize([
+          product.title,
+          product.brand,
+          product.description,
+          categoryMap.get(product.category_id)?.name,
+        ].join(' '));
+        return terms.every((term) => searchable.includes(term));
+      });
     }
 
     if (sortMode === 'price_asc') {
