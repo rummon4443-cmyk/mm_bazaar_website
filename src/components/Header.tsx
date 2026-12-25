@@ -140,7 +140,7 @@ export function Header({
   return (
     <>
       <header className="mmb-marketplace-header relative sticky top-0 z-40 overflow-visible border-b border-slate-200/80 dark:border-slate-700/80 bg-white/95 dark:bg-[#111827]/95 backdrop-blur-xl shadow-[0_8px_28px_rgba(15,23,42,0.08)] before:absolute before:inset-x-0 before:top-0 before:h-[3px] before:bg-gradient-to-r before:from-cyan-500 before:via-blue-600 before:to-violet-600">
-        <div className="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 min-h-[68px] sm:min-h-[76px] py-2 flex items-center justify-between gap-3 lg:gap-6">
+        <div className="relative max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 min-h-[68px] sm:min-h-[76px] py-2 flex items-center justify-between gap-3 lg:gap-6">
           <div className="mmb-header-brand flex items-center gap-3 shrink-0">
             <button
               type="button"
