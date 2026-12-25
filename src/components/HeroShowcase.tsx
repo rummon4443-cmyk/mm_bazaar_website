@@ -321,7 +321,7 @@ export function HeroShowcase({
                   setFailedCarouselImageIds((current) => new Set(current).add(currentProduct.id));
                 }
               }}
-              className="w-full h-full object-contain object-center p-2 sm:p-4 lg:p-5 animate-[mmbHeroFade_.35s_ease-out] transition-transform duration-500 group-hover:scale-[1.01]"
+              className="w-full h-full object-cover object-center p-0 animate-[mmbHeroFade_.35s_ease-out] transition-transform duration-500 group-hover:scale-[1.015]"
             />
           </button>
 
