@@ -414,7 +414,7 @@ export function SupportChatDrawer({
         </div>
 
         {userId && (
-          <div className="border-t border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#0C1B15]">
+          <div className="border-t border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#44372F]">
             {messages.length > 0 && (
               <div className="px-4 pt-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
                 {QUICK_PROMPTS.map((q) => (
