@@ -39,8 +39,8 @@ import {
   fetchChatUnread,
   fetchStoreData,
   fetchInitialProducts,
+  fetchProductsPage,
   fetchProductById,
-  fetchRemainingProducts,
   fetchUserProfile,
   getStoredAuthUser,
   searchProductIds,
@@ -151,6 +151,7 @@ export default function App() {
   const [activeCoupons, setActiveCoupons] = useState<Coupon[]>([]);
   const [loadingStore, setLoadingStore] = useState(true);
   const [loadingMoreProducts, setLoadingMoreProducts] = useState(false);
+  const [initialProductsLoaded, setInitialProductsLoaded] = useState(false);
   const [storeError, setStoreError] = useState<string | null>(null);
   const [bannerDismissed, setBannerDismissed] = useState(false);
   const isOnline = useOnlineStatus();
@@ -246,9 +247,12 @@ export default function App() {
 
   const catalogSectionRef = useRef<HTMLElement | null>(null);
   const homeProductsSentinelRef = useRef<HTMLDivElement | null>(null);
+  const homeCategorySentinelRef = useRef<HTMLDivElement | null>(null);
   const footerSentinelRef = useRef<HTMLDivElement | null>(null);
   const [footerVisible, setFooterVisible] = useState(false);
-  const fullCatalogLoadStartedRef = useRef(false);
+  const catalogOffsetRef = useRef(12);
+  const catalogHasMoreRef = useRef(true);
+  const catalogPageLoadingRef = useRef(false);
   const categoryRouteSyncReady = useRef(false);
   const productReturnPathRef = useRef('/');
 
@@ -347,10 +351,11 @@ export default function App() {
 
   const loadStore = useCallback(async (silent = false) => {
     const loadSequence = ++storeLoadSequenceRef.current;
-    if (!silent) {
-      setLoadingStore(true);
-      fullCatalogLoadStartedRef.current = false;
-    }
+    if (!silent) setLoadingStore(true);
+    catalogOffsetRef.current = 12;
+    catalogHasMoreRef.current = true;
+    catalogPageLoadingRef.current = false;
+    setInitialProductsLoaded(false);
     setStoreError(null);
     setLoadingMoreProducts(false);
     try {
@@ -363,16 +368,16 @@ export default function App() {
       setBanners(data.banners);
       void couponsRequest.then(setActiveCoupons);
       setProducts([]);
-      // Render the homepage shell before waiting for the product table.
-      void fetchInitialProducts().then((firstProducts) => {
-        if (loadSequence !== storeLoadSequenceRef.current) return;
-        const visibleProducts = data.toggles.f_s_hide_out_stock
-          ? firstProducts.filter((product) => getAvailableStock(product) > 0)
-          : firstProducts;
-        setProducts(visibleProducts);
-      }).catch((error) => {
-        console.warn('MM BAZAAR initial product shelf failed:', error);
-      });
+      // Render the store shell first, then commit the first product batch atomically.
+      const firstProducts = await fetchInitialProducts();
+      if (loadSequence !== storeLoadSequenceRef.current) return;
+      const visibleProducts = data.toggles.f_s_hide_out_stock
+        ? firstProducts.filter((product) => getAvailableStock(product) > 0)
+        : firstProducts;
+      setProducts(visibleProducts);
+      catalogOffsetRef.current = firstProducts.length;
+      catalogHasMoreRef.current = firstProducts.length === 12;
+      setInitialProductsLoaded(true);
     } catch (err) {
       if (loadSequence === storeLoadSequenceRef.current) {
         setStoreError(err instanceof Error ? err.message : 'স্টোরের তথ্য লোড করা যায়নি');
@@ -382,36 +387,54 @@ export default function App() {
     }
   }, []);
 
-  const loadFullCatalog = useCallback((hideOutOfStock: boolean) => {
-    if (fullCatalogLoadStartedRef.current) return;
-    fullCatalogLoadStartedRef.current = true;
+  const loadNextCatalogPage = useCallback(async () => {
+    if (!initialProductsLoaded || !catalogHasMoreRef.current || catalogPageLoadingRef.current) return;
     const loadSequence = storeLoadSequenceRef.current;
+    const offset = catalogOffsetRef.current;
+    catalogPageLoadingRef.current = true;
     setLoadingMoreProducts(true);
-
-    void fetchRemainingProducts((page) => {
+    try {
+      // Fetch one bounded page at a time. The next page is requested only
+      // when the visitor approaches the end of the current content.
+      const page = await fetchProductsPage(offset);
       if (loadSequence !== storeLoadSequenceRef.current) return;
-      const activePage = hideOutOfStock
+      catalogOffsetRef.current = offset + page.length;
+      catalogHasMoreRef.current = page.length === 60;
+      const activePageProducts = toggles.f_s_hide_out_stock
         ? page.filter((product) => getAvailableStock(product) > 0)
         : page;
       setProducts((current) => {
         const knownIds = new Set(current.map((product) => product.id));
-        return [...current, ...activePage.filter((product) => !knownIds.has(product.id))];
+        return [...current, ...activePageProducts.filter((product) => !knownIds.has(product.id))];
       });
-    }).catch(() => {
-      // Keep the initial catalogue usable if a background page temporarily fails.
-      fullCatalogLoadStartedRef.current = false;
-    }).finally(() => {
+    } catch (error) {
+      console.warn('MM BAZAAR next product page failed:', error);
+    } finally {
+      catalogPageLoadingRef.current = false;
       if (loadSequence === storeLoadSequenceRef.current) setLoadingMoreProducts(false);
-    });
-  }, []);
+    }
+  }, [initialProductsLoaded, toggles.f_s_hide_out_stock]);
 
-  // Populate every homepage category shelf progressively after the shell is visible.
-  // The initial 12-product batch is only a fast first paint; it cannot represent
-  // the full category catalogue, so continue paging in the background.
+  // Home shelves fetch more products only as the visitor scrolls near their end.
   useEffect(() => {
-    if (activePage !== 'home' || loadingStore || categories.length === 0) return;
-    loadFullCatalog(toggles.f_s_hide_out_stock);
-  }, [activePage, loadingStore, categories.length, loadFullCatalog, toggles.f_s_hide_out_stock]);
+    if (activePage !== 'home' || loadingStore || !initialProductsLoaded ||
+        searchQuery.trim() || categoryFilter !== 'all' || !catalogHasMoreRef.current) return;
+    const sentinel = homeCategorySentinelRef.current;
+    if (!sentinel || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) void loadNextCatalogPage();
+    }, { rootMargin: '900px 0px' });
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [activePage, loadingStore, initialProductsLoaded, searchQuery, categoryFilter,
+      products.length, loadingMoreProducts, loadNextCatalogPage]);
+
+  // The full catalogue is progressively completed when its dedicated page opens.
+  useEffect(() => {
+    if (activePage !== 'catalog' || !initialProductsLoaded || !catalogHasMoreRef.current ||
+        loadingMoreProducts) return;
+    void loadNextCatalogPage();
+  }, [activePage, initialProductsLoaded, products.length, loadingMoreProducts, loadNextCatalogPage]);
 
   const refreshUnreadChat = useCallback(async (uid: string | null) => {
     if (!uid) {
@@ -902,8 +925,7 @@ export default function App() {
   }, [products, categoryFilter, deferredSearchQuery, minPrice, maxPrice, onlyInStock, onlyDeals, sortMode, categoryMap, rankedSearchIds]);
 
   useEffect(() => {
-    // Search/category results start with a larger batch, then reveal every
-    // matching product progressively while the customer scrolls on Home.
+    // Reveal already-fetched search/category matches in small render batches.
     setVisibleLimit(searchQuery.trim() || categoryFilter !== 'all' ? 24 : PAGE_SIZE);
   }, [categoryFilter, searchQuery, minPrice, maxPrice, onlyInStock, onlyDeals, sortMode]);
 
@@ -934,12 +956,8 @@ export default function App() {
     // silently hide valid matches from the full catalogue.
     if (categoryFilter !== 'all') setCategoryFilter('all');
 
-    // Search results are IDs from the indexed database RPC, while cards are
-    // rendered from the in-memory catalogue. Ensure the full product records
-    // are being loaded as soon as a customer starts searching, so a match
-    // outside the initial lightweight batch is not mistaken for zero results.
-    loadFullCatalog(toggles.f_s_hide_out_stock);
-
+    // Fetch exact matching product records directly; do not download the
+    // entire catalogue just because a visitor starts a search.
     let cancelled = false;
     const timer = window.setTimeout(() => {
       searchProductIds(query, 'all', minPrice ? Number(minPrice) : 0, maxPrice ? Number(maxPrice) : Number.MAX_SAFE_INTEGER)
@@ -964,7 +982,7 @@ export default function App() {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [searchQuery, categoryFilter, minPrice, maxPrice, loadFullCatalog, toggles.f_s_hide_out_stock]);
+  }, [searchQuery, categoryFilter, minPrice, maxPrice]);
 
   const visibleProducts = useMemo(
     () => filteredProducts.slice(0, visibleLimit),
@@ -1649,6 +1667,9 @@ export default function App() {
                     );
                   })}
                 </div>
+              )}
+              {!searchQuery.trim() && categoryFilter === 'all' && (
+                <div ref={homeCategorySentinelRef} className="h-2" aria-hidden="true" />
               )}
               {(searchQuery.trim() || categoryFilter !== 'all') ? (
                 <>
