@@ -152,7 +152,7 @@ export default function App() {
   const [loadingStore, setLoadingStore] = useState(true);
   const [loadingMoreProducts, setLoadingMoreProducts] = useState(false);
   const [initialProductsLoaded, setInitialProductsLoaded] = useState(false);
-  const [storeError, setStoreError] = useState<string | null>(null);
+  const [initialProductsError, setInitialProductsError] = useState<string | null>(null);
   const [bannerDismissed, setBannerDismissed] = useState(false);
   const isOnline = useOnlineStatus();
 
@@ -358,7 +358,7 @@ export default function App() {
     catalogHasMoreRef.current = true;
     catalogPageLoadingRef.current = false;
     setInitialProductsLoaded(false);
-    setStoreError(null);
+    setInitialProductsError(null);
     setLoadingMoreProducts(false);
     try {
       // Render the first product shelf as soon as its own request finishes.
@@ -392,18 +392,19 @@ export default function App() {
         catalogOffsetRef.current = firstProducts.length;
         catalogHasMoreRef.current = firstProducts.length === 12;
         setInitialProductsLoaded(true);
+      }).catch((error: unknown) => {
+        if (loadSequence === storeLoadSequenceRef.current) {
+          setInitialProductsError(error instanceof Error
+            ? error.message
+            : 'পণ্য লোড করা যায়নি। আবার চেষ্টা করুন।');
+        }
+        throw error;
       });
 
       // Each request is allowed to finish independently. A slow or failed
       // settings query must not hold back the product shelf.
-      const results = await Promise.allSettled([storeRequest, firstProductsRequest, couponsRequest]);
+      await Promise.allSettled([storeRequest, firstProductsRequest, couponsRequest]);
       if (loadSequence !== storeLoadSequenceRef.current) return;
-      const failedRequest = results.find((result) => result.status === 'rejected');
-      if (failedRequest?.status === 'rejected') {
-        setStoreError(failedRequest.reason instanceof Error
-          ? failedRequest.reason.message
-          : 'স্টোরের কিছু তথ্য লোড করা যায়নি');
-      }
     } finally {
       if (loadSequence === storeLoadSequenceRef.current && !silent) setLoadingStore(false);
     }
@@ -1660,7 +1661,7 @@ export default function App() {
             </div>
           </div>
 
-          {loadingStore ? (
+          {!initialProductsLoaded && !initialProductsError ? (
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-1.5 sm:gap-3 lg:gap-4">
               {Array.from({ length: 8 }).map((_, idx) => (
                 <div key={idx} className="rounded-2xl border border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] overflow-hidden animate-pulse">
@@ -1673,9 +1674,9 @@ export default function App() {
                 </div>
               ))}
             </div>
-          ) : storeError ? (
+          ) : initialProductsError ? (
             <div className="rounded-2xl border border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] p-8 text-center space-y-3">
-              <p className="text-sm font-semibold text-[#713D45] dark:text-[#C99C96]">{storeError}</p>
+              <p className="text-sm font-semibold text-[#713D45] dark:text-[#C99C96]">{initialProductsError}</p>
               <button type="button" onClick={() => loadStore()} className="px-4 py-2 rounded-xl bg-[#A9874F] text-white text-sm font-semibold">
                 পুনরায় চেষ্টা করুন
               </button>
@@ -1707,7 +1708,7 @@ export default function App() {
                     />
                   ))}
                 </div>
-              ) : (
+              ) : categories.length > 0 ? (
                 <div className="mmb-home-category-showcase space-y-5 sm:space-y-7">
                   {categories.map((category) => {
                     const categoryProducts = products
@@ -1755,6 +1756,24 @@ export default function App() {
                       </section>
                     );
                   })}
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-1.5 sm:gap-3 lg:gap-4">
+                  {visibleProducts.map((product) => (
+                    <ProductCard
+                      key={product.id}
+                      product={product}
+                      categoryName={product.category_id ? categoryMap.get(product.category_id)?.name : undefined}
+                      isWishlisted={wishlistIds.includes(product.id)}
+                      showWishlist={toggles.f_s_wishlist}
+                      showBrand={toggles.f_p_brand}
+                      showOldPrice={toggles.f_p_oldprice}
+                      onOpen={openProduct}
+                      onQuickAdd={(p) => addToCart(p)}
+                      onBuyNow={(p) => handleBuyNow(p)}
+                      onToggleWishlist={toggleWishlist}
+                    />
+                  ))}
                 </div>
               )}
               {!searchQuery.trim() && categoryFilter === 'all' && (
