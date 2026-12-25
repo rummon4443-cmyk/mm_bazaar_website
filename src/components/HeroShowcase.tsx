@@ -5,6 +5,8 @@ import {
   ChevronRight,
   Gift,
   Mic,
+  Pause,
+  Play,
   RotateCcw,
   Search,
   ShieldCheck,
@@ -60,6 +62,8 @@ export function HeroShowcase({
   onSelectProduct,
 }: HeroShowcaseProps) {
   const [activeBannerIdx, setActiveBannerIdx] = useState(0);
+  const [isCarouselPaused, setIsCarouselPaused] = useState(false);
+  const [failedCarouselImageIds, setFailedCarouselImageIds] = useState<Set<string>>(() => new Set());
   const deferredSearchQuery = useDeferredValue(searchQuery);
 
   // The homepage carousel is driven by the live product catalogue, not the
@@ -67,9 +71,11 @@ export function HeroShowcase({
   // usable image are included; the catalogue arrives in small background pages.
   const carouselProducts = useMemo(
     () => products.filter((product) =>
-      product.is_active !== false && Boolean(product.image_url?.trim().startsWith('http'))
+      product.is_active !== false &&
+      Boolean(product.image_url?.trim().startsWith('http')) &&
+      !failedCarouselImageIds.has(product.id)
     ),
-    [products]
+    [products, failedCarouselImageIds]
   );
   const hasCarouselProducts = carouselProducts.length > 0;
   const safeIdx = hasCarouselProducts ? activeBannerIdx % carouselProducts.length : 0;
@@ -80,7 +86,7 @@ export function HeroShowcase({
   }, [carouselProducts.length]);
 
   useEffect(() => {
-    if (carouselProducts.length <= 1 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (carouselProducts.length <= 1 || isCarouselPaused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let interval: number | undefined;
     const startTimer = window.setTimeout(() => {
       interval = window.setInterval(() => {
@@ -93,7 +99,16 @@ export function HeroShowcase({
       window.clearTimeout(startTimer);
       if (interval !== undefined) window.clearInterval(interval);
     };
-  }, [carouselProducts.length]);
+  }, [carouselProducts.length, isCarouselPaused]);
+
+  // Fetch the next slide before it becomes active, without preloading the whole catalogue.
+  useEffect(() => {
+    if (carouselProducts.length <= 1) return;
+    const nextProduct = carouselProducts[(safeIdx + 1) % carouselProducts.length];
+    if (!nextProduct?.image_url) return;
+    const image = new Image();
+    image.src = nextProduct.image_url;
+  }, [carouselProducts, safeIdx]);
 
   const bannerSubtitle = currentProduct
     ? `৳ ${formatMoney(currentProduct.price)} · পণ্যটি দেখতে ট্যাপ করুন`
@@ -274,7 +289,17 @@ export function HeroShowcase({
         </div>
 
         {/* Right Full-Visibility Campaign Carousel (Fixed Bounded Frame) */}
-        <div className="mmb-hero-campaign !order-2 relative rounded-2xl overflow-hidden border border-[#DCE6DD] dark:border-[#234136] bg-gradient-to-br from-[#F5F4EE] via-[#ECEFE8] to-[#E3EAE2] dark:from-[#15251E] dark:via-[#102019] dark:to-[#0B1712] h-[220px] sm:h-[300px] lg:h-[380px] group">
+        <div
+          className="mmb-hero-campaign !order-2 relative rounded-2xl overflow-hidden border border-[#DCE6DD] dark:border-[#234136] bg-gradient-to-br from-[#F5F4EE] via-[#ECEFE8] to-[#E3EAE2] dark:from-[#15251E] dark:via-[#102019] dark:to-[#0B1712] h-[220px] sm:h-[300px] lg:h-[380px] group"
+          onMouseEnter={() => setIsCarouselPaused(true)}
+          onMouseLeave={() => setIsCarouselPaused(false)}
+          onFocusCapture={() => setIsCarouselPaused(true)}
+          onBlurCapture={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsCarouselPaused(false);
+          }}
+          onTouchStart={() => setIsCarouselPaused(true)}
+          onTouchEnd={() => setIsCarouselPaused(false)}
+        >
           <button
             type="button"
             onClick={() => currentProduct && onSelectProduct?.(currentProduct)}
@@ -283,6 +308,7 @@ export function HeroShowcase({
             disabled={!currentProduct}
           >
             <SafeImage
+              key={currentProduct?.id || 'empty-carousel'}
               src={currentProduct?.image_url || ''}
               alt={currentProduct?.title || 'MM BAZAAR পণ্য'}
               showFallbackLabel={false}
@@ -290,11 +316,20 @@ export function HeroShowcase({
               fetchPriority="high"
               imageWidth={960}
               onError={() => {
-                // SafeImage displays its standard fallback if an image is unavailable.
+                if (currentProduct) {
+                  setFailedCarouselImageIds((current) => new Set(current).add(currentProduct.id));
+                }
               }}
-              className="relative z-[1] w-full h-full object-contain object-center p-3 sm:p-5 lg:p-6 transition-transform duration-500 group-hover:scale-[1.015]"
+              className="relative z-[1] w-full h-full object-contain object-center p-3 sm:p-5 lg:p-6 animate-[mmbHeroFade_.45s_ease-out] transition-transform duration-500 group-hover:scale-[1.015]"
             />
           </button>
+
+          {!currentProduct && (
+            <div className="absolute inset-0 z-[2] flex flex-col items-center justify-center gap-2 px-6 text-center text-[#52635A] dark:text-[#D6E4D9]">
+              <span className="text-sm font-semibold">পণ্যের ছবি প্রস্তুত হচ্ছে</span>
+              <span className="text-xs opacity-80">কিছুক্ষণ পর আবার চেষ্টা করুন</span>
+            </div>
+          )}
 
           <div className="mmb-hero-campaign-overlay absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent pointer-events-none" />
 
@@ -335,6 +370,15 @@ export function HeroShowcase({
                   aria-label="আগের পণ্য"
                 >
                   <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsCarouselPaused((paused) => !paused)}
+                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-black/45 hover:bg-black/75 text-white flex items-center justify-center backdrop-blur-sm transition-colors"
+                  aria-label={isCarouselPaused ? 'স্লাইড চালু করুন' : 'স্লাইড থামান'}
+                  aria-pressed={isCarouselPaused}
+                >
+                  {isCarouselPaused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
                 </button>
                 <button
                   type="button"
