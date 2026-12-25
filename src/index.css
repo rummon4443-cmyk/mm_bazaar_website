@@ -4010,3 +4010,38 @@ html, body { background-color: var(--mmb-page); }
   background: #FFFEFA !important;
   color: #303B4D !important;
 }
+
+
+/* Keep the mobile wordmark mathematically centered between the side controls. */
+@media (max-width: 767px) {
+  .mmb-marketplace-header > div {
+    position: relative;
+  }
+  .mmb-header-brand {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .mmb-header-brand > button:last-child {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    max-width: calc(100% - 112px);
+    justify-content: center;
+  }
+  .mmb-header-brand > button:last-child > span {
+    align-items: center;
+  }
+  .mmb-header-brand > button:last-child .mmb-premium-wordmark {
+    max-width: 100%;
+    padding-left: clamp(10px, 3vw, 16px);
+    padding-right: clamp(10px, 3vw, 16px);
+    font-size: clamp(.95rem, 4.8vw, 1.25rem);
+    letter-spacing: .06em;
+  }
+  .mmb-header-actions {
+    position: relative;
+    z-index: 3;
+  }
+}
