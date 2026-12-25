@@ -1900,7 +1900,7 @@ export default function App() {
         toggles={toggles}
         selectedCategory={categoryFilter}
         wishlistIds={wishlistIds}
-        onClose={() => activePage === 'catalog' ? navigatePage('home', true) : setCatalogModalOpen(false)}
+        onClose={() => activePage === 'catalog' ? navigatePage('home', true) : dismissBackLayer(() => setCatalogModalOpen(false))}
         onOpenProduct={openProduct}
         onQuickAdd={(p) => addToCart(p)}
         onBuyNow={(p) => handleBuyNow(p)}
@@ -1925,7 +1925,7 @@ export default function App() {
         toggles={toggles}
         userId={authUser.userId}
         userProfile={userProfile}
-        onClose={() => activePage === 'cart' ? navigatePage('home', true) : setCartOpen(false)}
+        onClose={() => activePage === 'cart' ? navigatePage('home', true) : dismissBackLayer(() => setCartOpen(false))}
         onUpdateQty={updateCartQty}
         onRemoveLine={removeCartLine}
         onClearCart={() => {
