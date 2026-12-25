@@ -53,6 +53,7 @@ import {
   getAvailableStock,
   getDiscountPercent,
   localizeCategoryName,
+  matchesProductSearch,
 } from './utils/format';
 import { Header } from './components/Header';
 import { HeroShowcase } from './components/HeroShowcase';
@@ -878,24 +879,12 @@ export default function App() {
       // "zero results" when the loaded products contain a textual match.
       if (rankedMatches.length > 0) return rankedMatches;
 
-      const normalize = (value: unknown) => String(value ?? '')
-        .normalize('NFKC')
-        .toLocaleLowerCase('bn-BD')
-        .replace(/[০-৯]/g, (digit) => String('০১২৩৪৫৬৭৮৯'.indexOf(digit)))
-        .replace(/[^\\p{L}\\p{N}]+/gu, ' ')
-        .trim()
-        .replace(/\\s+/g, ' ');
-      const terms = normalize(query).split(' ').filter(Boolean);
-      if (!terms.length) return [];
-      return candidates.filter((product) => {
-        const searchable = normalize([
-          product.title,
-          product.brand,
-          product.description,
-          categoryMap.get(product.category_id)?.name,
-        ].join(' '));
-        return terms.every((term) => searchable.includes(term));
-      });
+      return candidates.filter((product) => matchesProductSearch(query, [
+        product.title,
+        product.brand,
+        product.description,
+        categoryMap.get(product.category_id)?.name,
+      ]));
     }
 
     if (sortMode === 'price_asc') {
