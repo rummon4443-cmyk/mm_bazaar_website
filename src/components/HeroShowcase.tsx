@@ -102,13 +102,19 @@ export function HeroShowcase({
     };
   }, [carouselProducts.length, isCarouselPaused, isCarouselInteractionPaused]);
 
-  // Fetch the next slide before it becomes active, without preloading the whole catalogue.
+  // Delay the next-slide request so the hero and first product content get the
+  // network first. Only one upcoming image is ever preloaded.
   useEffect(() => {
     if (carouselProducts.length <= 1) return;
     const nextProduct = carouselProducts[(safeIdx + 1) % carouselProducts.length];
     if (!nextProduct?.image_url) return;
-    const image = new Image();
-    image.src = nextProduct.image_url;
+    const timer = window.setTimeout(() => {
+      if (document.visibilityState !== 'visible') return;
+      const image = new Image();
+      image.decoding = 'async';
+      image.src = nextProduct.image_url || '';
+    }, 1400);
+    return () => window.clearTimeout(timer);
   }, [carouselProducts, safeIdx]);
 
   const bannerSubtitle = currentProduct
