@@ -21,7 +21,6 @@ import {
   Zap,
 } from 'lucide-react';
 import type {
-  Banner,
   CartLine,
   Category,
   Coupon,
@@ -57,7 +56,6 @@ import {
   matchesProductSearch,
 } from './utils/format';
 import { Header } from './components/Header';
-import { HeroShowcase } from './components/HeroShowcase';
 import { ProductCard } from './components/ProductCard';
 const ProductDetailModal = lazy(() => import('./components/ProductDetailModal').then((m) => ({ default: m.ProductDetailModal })));
 const CartDrawer = lazy(() => import('./components/CartDrawer').then((m) => ({ default: m.CartDrawer })));
@@ -146,7 +144,6 @@ export default function App() {
   const storeLoadSequenceRef = useRef(0);
   const [toggles, setToggles] = useState<FeatureToggles>(DEFAULT_TOGGLES);
   const [categories, setCategories] = useState<Category[]>([]);
-  const [banners, setBanners] = useState<Banner[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [activeCoupons, setActiveCoupons] = useState<Coupon[]>([]);
   const [loadingStore, setLoadingStore] = useState(true);
@@ -389,7 +386,6 @@ export default function App() {
         setSettings(data.settings);
         setToggles(data.toggles);
         setCategories(data.categories);
-        setBanners(data.banners);
         // If store settings arrive after products, apply the stock visibility
         // rule immediately without delaying the first product paint.
         if (hideOutOfStock) {
@@ -1443,42 +1439,6 @@ export default function App() {
       />
 
       {activePage === 'home' && <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
-        {/* Section 1: Flagship Editorial Hero + Instant Search + 4-Column Admin Offer Strip */}
-        <HeroShowcase
-          settings={settings}
-          banners={banners}
-          categories={categories}
-          bannersEnabled={toggles.f_s_banners}
-          totalProducts={products.length}
-          totalCategories={categories.length}
-          searchQuery={searchQuery}
-          searchResultIds={rankedSearchIds}
-          isListening={isVoiceListening}
-          products={products}
-          onSearchChange={setSearchQuery}
-          onSearchSubmit={scrollToCatalog}
-          onVoiceSearch={handleVoiceSearch}
-          onBrowseCatalog={() => navigatePage('catalog')}
-          onBrowseDeals={() => {
-            setOnlyDeals(true);
-            scrollToCatalog();
-          }}
-          onBrowseFlash={() => {
-            if (flashProducts.length > 0) {
-              document.getElementById('flash-sale')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            } else {
-              setOnlyDeals(true);
-              scrollToCatalog();
-            }
-          }}
-          onOpenSupport={() => setSupportOpen(true)}
-          onTrackOrder={() => {
-            setOrdersTab('track');
-            setOrdersOpen(true);
-          }}
-          onSelectProduct={openProduct}
-        />
-
         {/* Section 2: Live Category Visual Strip & Conditional Flash Sale */}
         {categoryFilter === 'all' && (categories.length > 0 || flashProducts.length > 0) && (
           <section className="mmb-discovery-section max-w-[1440px] mx-auto px-2 sm:px-4 lg:px-6 py-2 sm:py-4 space-y-5 sm:space-y-7">
