@@ -236,7 +236,7 @@ export function ProductDetailModal({
             <button
               type="button"
               onClick={handleShare}
-              className="w-10 h-10 rounded-lg border border-[#E2E8E4] dark:border-[#234136] flex items-center justify-center text-[#142B22] dark:text-[#F0F8F3] hover:bg-[#F3F7F5] dark:hover:bg-[#173229] transition-colors"
+              className="mmb-pdp-header-action w-10 h-10 rounded-lg border border-[#D8C9AE] bg-[#24364F] text-white flex items-center justify-center hover:bg-[#344B6B] transition-colors"
               aria-label="পণ্য শেয়ার করুন"
             >
               <Share2 className="w-4 h-4" />
@@ -245,10 +245,10 @@ export function ProductDetailModal({
               <button
                 type="button"
                 onClick={() => onToggleWishlist(product)}
-                className={`w-10 h-10 rounded-lg border flex items-center justify-center transition-colors ${
+                className={`mmb-pdp-header-action w-10 h-10 rounded-lg border flex items-center justify-center transition-colors ${
                   isWishlisted
                     ? 'border-[#D64545] bg-[#D64545] text-white'
-                    : 'border-[#E2E8E4] dark:border-[#234136] text-[#142B22] dark:text-[#F0F8F3] hover:bg-[#F3F7F5] dark:hover:bg-[#173229]'
+                    : 'border-[#D8C9AE] bg-[#24364F] text-white hover:bg-[#344B6B]'
                 }`}
                 aria-label="পছন্দের তালিকা"
                 aria-pressed={isWishlisted}
@@ -420,7 +420,7 @@ export function ProductDetailModal({
                   type="button"
                   onClick={() => setQty((q) => Math.max(1, q - 1))}
                   disabled={qty <= 1}
-                  className="w-10 h-10 flex items-center justify-center text-[#142B22] dark:text-[#F0F8F3] hover:bg-[#E8F0EB] dark:hover:bg-[#1C3B31] rounded-l-xl"
+                  className="mmb-pdp-qty-button w-10 h-10 flex items-center justify-center bg-[#24364F] text-white hover:bg-[#344B6B] rounded-l-xl"
                   aria-label="পরিমাণ কমান"
                 >
                   <Minus className="w-4 h-4" />
@@ -432,7 +432,7 @@ export function ProductDetailModal({
                   type="button"
                   onClick={() => setQty((q) => Math.min(Math.max(1, stock), q + 1))}
                   disabled={qty >= stock}
-                  className="w-10 h-10 flex items-center justify-center text-[#142B22] dark:text-[#F0F8F3] hover:bg-[#E8F0EB] dark:hover:bg-[#1C3B31] rounded-r-xl"
+                  className="mmb-pdp-qty-button w-10 h-10 flex items-center justify-center bg-[#24364F] text-white hover:bg-[#344B6B] rounded-r-xl"
                   aria-label="পরিমাণ বাড়ান"
                 >
                   <Plus className="w-4 h-4" />
@@ -446,7 +446,7 @@ export function ProductDetailModal({
                 type="button"
                 disabled={!inStock}
                 onClick={() => onAddToCart(product, selectedSize, selectedColor, qty)}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[46px] rounded-xl border border-[#062F25] dark:border-[#42C997] text-[#062F25] dark:text-[#42C997] font-semibold text-sm hover:bg-[#EDF5F0] dark:hover:bg-[#17352B] disabled:opacity-45 disabled:cursor-not-allowed transition-colors"
+                className="mmb-pdp-cart-button inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[46px] rounded-xl border border-[#24364F] bg-[#24364F] text-white font-semibold text-sm hover:bg-[#344B6B] disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
               >
                 <ShoppingBag className="w-4 h-4" />
                 <span>কার্টে যোগ করুন</span>
@@ -455,7 +455,7 @@ export function ProductDetailModal({
                 type="button"
                 disabled={!inStock}
                 onClick={() => onBuyNow(product, selectedSize, selectedColor, qty)}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[46px] rounded-xl bg-[#062F25] dark:bg-[#087F5B] text-white font-semibold text-sm hover:bg-[#084436] dark:hover:bg-[#099268] disabled:opacity-45 disabled:cursor-not-allowed transition-colors"
+                className="mmb-pdp-buy-button inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[46px] rounded-xl border border-[#B89B63] bg-[#24364F] text-white font-semibold text-sm hover:bg-[#344B6B] disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
               >
                 <Zap className="w-4 h-4" />
                 <span>এখনই কিনুন</span>
