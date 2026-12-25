@@ -588,6 +588,18 @@ export default function App() {
   // Synchronize routes and dismiss only the highest-priority transient layer.
   useEffect(() => {
     const handlePagePopState = () => {
+      const currentPath = window.location.pathname;
+      const isProductRoute = currentPath.startsWith('/product/');
+
+      // A product detail opened from the catalog is a route layered over the
+      // existing page/modal. When Back returns to that non-product URL, close
+      // the product first and preserve the underlying catalog/search state.
+      if (activeProduct && !isProductRoute) {
+        setActiveProduct(null);
+        setRouteLocation(currentPath + window.location.search);
+        return;
+      }
+
       const layer = activeBackLayer;
       if (layer) {
         suppressBackLayerSyncRef.current = true;
@@ -604,15 +616,15 @@ export default function App() {
           case 'account': setAccountOpen(false); break;
         }
       } else {
-        const page = pageFromPath(window.location.pathname);
-        if (!window.location.pathname.startsWith('/product/')) setActiveProduct(null);
+        const page = pageFromPath(currentPath);
+        if (!isProductRoute) setActiveProduct(null);
         setActivePage(page);
         setCatalogModalOpen(page === 'catalog');
         setCartOpen(page === 'cart');
         setWishlistOpen(page === 'wishlist');
         setAccountOpen(page === 'profile');
       }
-      setRouteLocation(window.location.pathname + window.location.search);
+      setRouteLocation(currentPath + window.location.search);
     };
     window.addEventListener('popstate', handlePagePopState);
     return () => window.removeEventListener('popstate', handlePagePopState);
@@ -626,7 +638,7 @@ export default function App() {
     const nextPath = productPath(product);
     if (currentPath !== nextPath) {
       if (isProductPath) window.history.replaceState(null, '', nextPath);
-      else window.history.pushState(null, '', nextPath);
+      else window.history.pushState({ ...(window.history.state || {}), mmbProduct: true }, '', nextPath);
     }
     setActiveProduct(product);
     trackStoreEvent('view_item', {
@@ -1938,8 +1950,20 @@ export default function App() {
         deliveryIn={settings.del_in}
         deliveryOut={settings.del_out}
         onClose={() => {
+          if (window.history.state?.mmbProduct) {
+            // Restore the exact page beneath the product, including catalog
+            // filters and search state, instead of replacing it with homepage.
+            window.history.back();
+            return;
+          }
           const returnPath = productReturnPathRef.current || '/';
           window.history.replaceState(null, '', returnPath);
+          const returnPage = pageFromPath(returnPath.split('?')[0]);
+          setActivePage(returnPage);
+          setCatalogModalOpen(returnPage === 'catalog');
+          setCartOpen(returnPage === 'cart');
+          setWishlistOpen(returnPage === 'wishlist');
+          setAccountOpen(returnPage === 'profile');
           setRouteLocation(returnPath);
           setActiveProduct(null);
         }}
