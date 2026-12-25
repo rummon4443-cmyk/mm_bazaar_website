@@ -40,7 +40,7 @@ export function ToastContainer({ toasts, onDismiss }: ToastContainerProps) {
             <button
               type="button"
               onClick={() => onDismiss(toast.id)}
-              className="p-1 rounded-md text-[#6D8076] hover:text-[#44372F] dark:text-[#A99B88] dark:hover:text-white transition-colors shrink-0"
+              className="p-1 rounded-md text-[#817970] hover:text-[#44372F] dark:text-[#A99B88] dark:hover:text-white transition-colors shrink-0"
               aria-label="বার্তা বন্ধ করুন"
             >
               <X className="w-4 h-4" />
