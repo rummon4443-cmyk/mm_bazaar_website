@@ -1586,7 +1586,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => setVisibleLimit((current) => Math.min(current + 24, filteredProducts.length))}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#087F5B] dark:border-[#42C997] px-5 py-2.5 text-sm font-semibold text-[#087F5B] dark:text-[#42C997] hover:bg-[#EAF5EF] dark:hover:bg-[#12382B] transition-colors"
+                        className="mmb-home-all-products-cta inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold transition-all"
                       >
                         আরও {Math.min(24, filteredProducts.length - visibleLimit).toLocaleString('bn-BD')} টি পণ্য দেখুন
                         <ArrowRight className="w-4 h-4" />
@@ -1600,7 +1600,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => navigatePage('catalog')}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#087F5B] dark:border-[#42C997] px-5 py-2.5 text-sm font-semibold text-[#087F5B] dark:text-[#42C997] hover:bg-[#EAF5EF] dark:hover:bg-[#12382B] transition-colors"
+                    className="mmb-home-all-products-cta inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold transition-all"
                   >
                     আরও {Math.min(filteredProducts.length - 8, filteredProducts.length)} টি পণ্যসহ সব দেখুন
                     <ArrowRight className="w-4 h-4" />
