@@ -231,7 +231,7 @@ export function CategoryExplorerModal({
     );
 
     return (
-      <main className="mmb-catalog-page w-full flex-1 bg-[#F6F8F6] dark:bg-[#091710] px-3 sm:px-5 lg:px-7 py-4 sm:py-6 pb-24">
+      <main className="mmb-catalog-page w-full flex-1 bg-[#F6F8F6] dark:bg-[#44372F] px-3 sm:px-5 lg:px-7 py-4 sm:py-6 pb-24">
         <div className="max-w-[1440px] mx-auto">
           <div className="mb-4 sm:mb-6">
             <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-[#718278] dark:text-[#9CB2A5] mb-2">
@@ -247,7 +247,7 @@ export function CategoryExplorerModal({
             </div>
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#123629] dark:text-[#F8F5EF]">
+                <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#725746] dark:text-[#F8F5EF]">
                   {query.trim() ? `“${query.trim()}” সার্চের ফলাফল` : (activeCategory ? localizeCategoryName(activeCategory.name) : 'সব পণ্য')}
                 </h1>
                 <p className="text-xs sm:text-sm text-[#718278] dark:text-[#A8BCAF] mt-1">
@@ -263,17 +263,17 @@ export function CategoryExplorerModal({
           </div>
 
           <div className="flex flex-col lg:flex-row gap-4 lg:gap-6 items-start">
-            <aside className="hidden lg:block w-[245px] shrink-0 rounded-2xl border border-[#E1E9E3] dark:border-[#244437] bg-white dark:bg-[#10231A] p-4 sticky top-24">
+            <aside className="hidden lg:block w-[245px] shrink-0 rounded-2xl border border-[#E1E9E3] dark:border-[#725746] bg-white dark:bg-[#44372F] p-4 sticky top-24">
               <div className="flex items-center justify-between mb-3">
-                <h2 className="font-bold text-sm text-[#173A2B] dark:text-[#F8F5EF]">ক্যাটাগরি</h2>
+                <h2 className="font-bold text-sm text-[#725746] dark:text-[#F8F5EF]">ক্যাটাগরি</h2>
                 <span className="text-[10px] text-[#829188]">{categories.length} টি</span>
               </div>
               <div className="space-y-1 max-h-[420px] overflow-y-auto pr-1">
-                <button type="button" onClick={() => chooseCategory('all')} className={`w-full flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left text-xs transition-colors ${catId === 'all' ? 'bg-[#EAF4ED] text-[#075B40] dark:bg-[#174333] dark:text-[#8CE0B7] font-bold' : 'text-[#53675B] dark:text-[#D8C6A7] hover:bg-[#F4F8F5] dark:hover:bg-[#183329]'}`}>
+                <button type="button" onClick={() => chooseCategory('all')} className={`w-full flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left text-xs transition-colors ${catId === 'all' ? 'bg-[#EAF4ED] text-[#A9874F] dark:bg-[#725746] dark:text-[#8CE0B7] font-bold' : 'text-[#53675B] dark:text-[#D8C6A7] hover:bg-[#F4F8F5] dark:hover:bg-[#725746]'}`}>
                   <span>সব পণ্য</span><span>{products.length}</span>
                 </button>
                 {categories.map((category) => (
-                  <button key={category.id} type="button" onClick={() => chooseCategory(category.id)} className={`w-full flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left text-xs transition-colors ${catId === category.id ? 'bg-[#EAF4ED] text-[#075B40] dark:bg-[#174333] dark:text-[#8CE0B7] font-bold' : 'text-[#53675B] dark:text-[#D8C6A7] hover:bg-[#F4F8F5] dark:hover:bg-[#183329]'}`}>
+                  <button key={category.id} type="button" onClick={() => chooseCategory(category.id)} className={`w-full flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left text-xs transition-colors ${catId === category.id ? 'bg-[#EAF4ED] text-[#A9874F] dark:bg-[#725746] dark:text-[#8CE0B7] font-bold' : 'text-[#53675B] dark:text-[#D8C6A7] hover:bg-[#F4F8F5] dark:hover:bg-[#725746]'}`}>
                     <span className="flex items-center gap-2 min-w-0">
                       {category.icon_url?.trim() ? <SafeImage src={category.icon_url} alt={category.name} className="w-5 h-5 rounded object-contain shrink-0" /> : <Grid2X2 className="w-4 h-4 shrink-0 opacity-60" />}
                       <span className="truncate">{localizeCategoryName(category.name)}</span>
@@ -282,14 +282,14 @@ export function CategoryExplorerModal({
                   </button>
                 ))}
               </div>
-              <div className="border-t border-[#E8EEE9] dark:border-[#29483B] mt-4 pt-4">
+              <div className="border-t border-[#E8EEE9] dark:border-[#725746] mt-4 pt-4">
                 <div className="flex items-center justify-between mb-3">
-                  <h3 className="font-bold text-sm text-[#173A2B] dark:text-[#F8F5EF]">দাম ও স্টক</h3>
+                  <h3 className="font-bold text-sm text-[#725746] dark:text-[#F8F5EF]">দাম ও স্টক</h3>
                   {activeFilterCount > 0 && <button type="button" onClick={() => { setMinPrice(''); setMaxPrice(''); setOnlyInStock(false); }} className="text-[10px] text-[#A9874F]">রিসেট</button>}
                 </div>
                 <div className="grid grid-cols-2 gap-2">
-                  <input type="number" min={0} value={minPrice} onChange={(e) => setMinPrice(e.target.value)} placeholder="সর্বনিম্ন ৳" aria-label="সর্বনিম্ন দাম" className="min-w-0 w-full rounded-lg border border-[#D8E3DA] dark:border-[#315343] bg-[#FAFCFA] dark:bg-[#142B21] px-2 py-2 text-xs outline-none focus:ring-2 focus:ring-[#A9874F]" />
-                  <input type="number" min={0} value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} placeholder="সর্বোচ্চ ৳" aria-label="সর্বোচ্চ দাম" className="min-w-0 w-full rounded-lg border border-[#D8E3DA] dark:border-[#315343] bg-[#FAFCFA] dark:bg-[#142B21] px-2 py-2 text-xs outline-none focus:ring-2 focus:ring-[#A9874F]" />
+                  <input type="number" min={0} value={minPrice} onChange={(e) => setMinPrice(e.target.value)} placeholder="সর্বনিম্ন ৳" aria-label="সর্বনিম্ন দাম" className="min-w-0 w-full rounded-lg border border-[#D8E3DA] dark:border-[#725746] bg-[#FAFCFA] dark:bg-[#44372F] px-2 py-2 text-xs outline-none focus:ring-2 focus:ring-[#A9874F]" />
+                  <input type="number" min={0} value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} placeholder="সর্বোচ্চ ৳" aria-label="সর্বোচ্চ দাম" className="min-w-0 w-full rounded-lg border border-[#D8E3DA] dark:border-[#725746] bg-[#FAFCFA] dark:bg-[#44372F] px-2 py-2 text-xs outline-none focus:ring-2 focus:ring-[#A9874F]" />
                 </div>
                 <label className="flex items-center gap-2 mt-3 text-xs text-[#53675B] dark:text-[#D8C6A7] cursor-pointer">
                   <input type="checkbox" checked={onlyInStock} onChange={(e) => setOnlyInStock(e.target.checked)} className="w-4 h-4 accent-[#A9874F]" />
@@ -299,40 +299,40 @@ export function CategoryExplorerModal({
             </aside>
 
             <section className="min-w-0 flex-1 w-full">
-              <div className="rounded-2xl border border-[#E1E9E3] dark:border-[#244437] bg-white dark:bg-[#10231A] p-3 sm:p-4 mb-3">
+              <div className="rounded-2xl border border-[#E1E9E3] dark:border-[#725746] bg-white dark:bg-[#44372F] p-3 sm:p-4 mb-3">
                 <div className="flex flex-col sm:flex-row gap-2.5">
                   <div className="relative flex-1 min-w-0">
                     <Search className="w-4 h-4 text-[#819087] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    <input type="text" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={isListening ? 'শুনছি... পণ্যের নাম বলুন' : 'পণ্য, ব্র্যান্ড বা ক্যাটাগরি খুঁজুন'} className="w-full h-11 rounded-xl border border-[#D8E3DA] dark:border-[#315343] bg-[#FAFCFA] dark:bg-[#142B21] pl-9 pr-16 text-sm outline-none focus:ring-2 focus:ring-[#A9874F]" />
+                    <input type="text" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={isListening ? 'শুনছি... পণ্যের নাম বলুন' : 'পণ্য, ব্র্যান্ড বা ক্যাটাগরি খুঁজুন'} className="w-full h-11 rounded-xl border border-[#D8E3DA] dark:border-[#725746] bg-[#FAFCFA] dark:bg-[#44372F] pl-9 pr-16 text-sm outline-none focus:ring-2 focus:ring-[#A9874F]" />
                     <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
                       {query && <button type="button" onClick={() => setQuery('')} className="p-1.5 rounded-lg text-[#718278]" aria-label="সার্চ মুছুন"><X className="w-3.5 h-3.5" /></button>}
-                      <button type="button" onClick={() => startVoiceSearch({ onTranscript: (text) => setQuery(text) })} className={`p-2 rounded-lg ${isListening ? 'bg-red-600 text-white' : 'text-[#A9874F] hover:bg-[#EAF4ED] dark:hover:bg-[#1B3A2C]'}`} aria-label="ভয়েস সার্চ"><Mic className="w-4 h-4" /></button>
+                      <button type="button" onClick={() => startVoiceSearch({ onTranscript: (text) => setQuery(text) })} className={`p-2 rounded-lg ${isListening ? 'bg-red-600 text-white' : 'text-[#A9874F] hover:bg-[#EAF4ED] dark:hover:bg-[#725746]'}`} aria-label="ভয়েস সার্চ"><Mic className="w-4 h-4" /></button>
                     </div>
                   </div>
                   <div className="flex gap-2">
-                    <select value={sortMode} onChange={(e) => setSortMode(e.target.value as SortMode)} aria-label="পণ্য সাজান" className="h-11 min-w-0 flex-1 sm:w-[190px] rounded-xl border border-[#D8E3DA] dark:border-[#315343] bg-white dark:bg-[#142B21] px-3 text-xs sm:text-sm font-medium text-[#294638] dark:text-[#E3F1E8] outline-none focus:ring-2 focus:ring-[#A9874F]">
+                    <select value={sortMode} onChange={(e) => setSortMode(e.target.value as SortMode)} aria-label="পণ্য সাজান" className="h-11 min-w-0 flex-1 sm:w-[190px] rounded-xl border border-[#D8E3DA] dark:border-[#725746] bg-white dark:bg-[#44372F] px-3 text-xs sm:text-sm font-medium text-[#725746] dark:text-[#E3F1E8] outline-none focus:ring-2 focus:ring-[#A9874F]">
                       <option value="newest">সাজান: নতুন</option>
                       <option value="price_asc">দাম: কম থেকে বেশি</option>
                       <option value="price_desc">দাম: বেশি থেকে কম</option>
                       <option value="rating">সেরা রেটিং</option>
                     </select>
-                    <button type="button" onClick={() => setShowFilters((v) => !v)} aria-expanded={showFilters} className="lg:hidden inline-flex items-center justify-center gap-1.5 h-11 px-3 rounded-xl border border-[#D8E3DA] dark:border-[#315343] text-xs font-semibold text-[#315343] dark:text-[#D7E8DC]">
+                    <button type="button" onClick={() => setShowFilters((v) => !v)} aria-expanded={showFilters} className="lg:hidden inline-flex items-center justify-center gap-1.5 h-11 px-3 rounded-xl border border-[#D8E3DA] dark:border-[#725746] text-xs font-semibold text-[#725746] dark:text-[#D7E8DC]">
                       <SlidersHorizontal className="w-4 h-4" /> ফিল্টার {activeFilterCount > 0 && <span className="rounded-full bg-[#A9874F] text-white min-w-5 h-5 flex items-center justify-center">{activeFilterCount}</span>}
                     </button>
                   </div>
                 </div>
 
                 <div className="lg:hidden mt-3 flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
-                  <button type="button" onClick={() => chooseCategory('all')} className={`shrink-0 rounded-full px-3.5 py-2 text-[11px] font-semibold ${catId === 'all' ? 'bg-[#075B40] text-white' : 'bg-[#F0F5F1] dark:bg-[#1A3529] text-[#53675B] dark:text-[#C3D5C9]'}`}>সব পণ্য</button>
+                  <button type="button" onClick={() => chooseCategory('all')} className={`shrink-0 rounded-full px-3.5 py-2 text-[11px] font-semibold ${catId === 'all' ? 'bg-[#A9874F] text-white' : 'bg-[#F0F5F1] dark:bg-[#725746] text-[#53675B] dark:text-[#C3D5C9]'}`}>সব পণ্য</button>
                   {categories.map((category) => (
-                    <button key={category.id} type="button" onClick={() => chooseCategory(category.id)} className={`shrink-0 rounded-full px-3.5 py-2 text-[11px] font-semibold ${catId === category.id ? 'bg-[#075B40] text-white' : 'bg-[#F0F5F1] dark:bg-[#1A3529] text-[#53675B] dark:text-[#C3D5C9]'}`}>{localizeCategoryName(category.name)}</button>
+                    <button key={category.id} type="button" onClick={() => chooseCategory(category.id)} className={`shrink-0 rounded-full px-3.5 py-2 text-[11px] font-semibold ${catId === category.id ? 'bg-[#A9874F] text-white' : 'bg-[#F0F5F1] dark:bg-[#725746] text-[#53675B] dark:text-[#C3D5C9]'}`}>{localizeCategoryName(category.name)}</button>
                   ))}
                 </div>
 
                 {showFilters && (
-                  <div className="lg:hidden mt-3 pt-3 border-t border-[#E8EEE9] dark:border-[#29483B] grid grid-cols-2 gap-2">
-                    <input type="number" min={0} value={minPrice} onChange={(e) => setMinPrice(e.target.value)} placeholder="সর্বনিম্ন দাম (৳)" className="min-w-0 rounded-lg border border-[#D8E3DA] dark:border-[#315343] bg-[#FAFCFA] dark:bg-[#142B21] px-3 py-2.5 text-xs" />
-                    <input type="number" min={0} value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} placeholder="সর্বোচ্চ দাম (৳)" className="min-w-0 rounded-lg border border-[#D8E3DA] dark:border-[#315343] bg-[#FAFCFA] dark:bg-[#142B21] px-3 py-2.5 text-xs" />
+                  <div className="lg:hidden mt-3 pt-3 border-t border-[#E8EEE9] dark:border-[#725746] grid grid-cols-2 gap-2">
+                    <input type="number" min={0} value={minPrice} onChange={(e) => setMinPrice(e.target.value)} placeholder="সর্বনিম্ন দাম (৳)" className="min-w-0 rounded-lg border border-[#D8E3DA] dark:border-[#725746] bg-[#FAFCFA] dark:bg-[#44372F] px-3 py-2.5 text-xs" />
+                    <input type="number" min={0} value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} placeholder="সর্বোচ্চ দাম (৳)" className="min-w-0 rounded-lg border border-[#D8E3DA] dark:border-[#725746] bg-[#FAFCFA] dark:bg-[#44372F] px-3 py-2.5 text-xs" />
                     <label className="col-span-2 flex items-center gap-2 text-xs text-[#53675B] dark:text-[#C3D5C9]"><input type="checkbox" checked={onlyInStock} onChange={(e) => setOnlyInStock(e.target.checked)} className="w-4 h-4 accent-[#A9874F]" /> শুধু স্টকে থাকা পণ্য</label>
                   </div>
                 )}
@@ -342,20 +342,20 @@ export function CategoryExplorerModal({
 
               <div className="flex items-center justify-between gap-2 mb-3 px-0.5">
                 <div>
-                  <h2 className="text-sm sm:text-base font-bold text-[#173A2B] dark:text-[#F8F5EF]">{query.trim() ? `“${query.trim()}” সার্চের ফলাফল` : (activeCategory ? localizeCategoryName(activeCategory.name) : 'সকল পণ্য')}</h2>
+                  <h2 className="text-sm sm:text-base font-bold text-[#725746] dark:text-[#F8F5EF]">{query.trim() ? `“${query.trim()}” সার্চের ফলাফল` : (activeCategory ? localizeCategoryName(activeCategory.name) : 'সকল পণ্য')}</h2>
                   <p className="text-[10px] sm:text-xs text-[#829188] mt-0.5">{remoteSearchLoading ? 'পণ্য খোঁজা হচ্ছে…' : `মোট ${filtered.length.toLocaleString('bn-BD')} টি পণ্য`}</p>
                 </div>
                 {(query || minPrice || maxPrice || onlyInStock) && <button type="button" onClick={() => { setQuery(''); setMinPrice(''); setMaxPrice(''); setOnlyInStock(false); }} className="text-[10px] sm:text-xs font-semibold text-[#A9874F] dark:text-[#C5A46D] whitespace-nowrap">ফিল্টার মুছুন</button>}
               </div>
 
               {remoteSearchLoading ? (
-                <div className="rounded-2xl border border-[#E1E9E3] dark:border-[#244437] bg-white dark:bg-[#10231A] p-12 text-center text-sm text-[#60766A]" role="status">পণ্য খোঁজা হচ্ছে…</div>
+                <div className="rounded-2xl border border-[#E1E9E3] dark:border-[#725746] bg-white dark:bg-[#44372F] p-12 text-center text-sm text-[#60766A]" role="status">পণ্য খোঁজা হচ্ছে…</div>
               ) : filtered.length === 0 ? (
-                <div className="rounded-2xl border border-[#E1E9E3] dark:border-[#244437] bg-white dark:bg-[#10231A] p-12 text-center">
+                <div className="rounded-2xl border border-[#E1E9E3] dark:border-[#725746] bg-white dark:bg-[#44372F] p-12 text-center">
                   <Search className="w-8 h-8 mx-auto mb-3 text-[#A0B0A5]" />
-                  <p className="text-sm font-semibold text-[#173A2B] dark:text-[#F8F5EF]">কোনো পণ্য পাওয়া যায়নি</p>
+                  <p className="text-sm font-semibold text-[#725746] dark:text-[#F8F5EF]">কোনো পণ্য পাওয়া যায়নি</p>
                   <p className="text-xs text-[#829188] mt-1">সার্চ বা ফিল্টার পরিবর্তন করে দেখুন</p>
-                  <button type="button" onClick={handleReset} className="mt-4 px-4 py-2 rounded-lg bg-[#075B40] text-white text-xs font-semibold">সব ফিল্টার রিসেট</button>
+                  <button type="button" onClick={handleReset} className="mt-4 px-4 py-2 rounded-lg bg-[#A9874F] text-white text-xs font-semibold">সব ফিল্টার রিসেট</button>
                 </div>
               ) : (
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-2 sm:gap-3 lg:gap-4">
@@ -365,7 +365,7 @@ export function CategoryExplorerModal({
 
               {filtered.length > limit && (
                 <div className="flex justify-center pt-6 pb-3">
-                  <button type="button" onClick={() => setLimit((current) => Math.min(current + 24, filtered.length))} className="min-h-11 px-7 rounded-xl border border-[#BFD3C5] dark:border-[#315343] bg-white dark:bg-[#10231A] text-xs sm:text-sm font-bold text-[#075B40] dark:text-[#8CE0B7] hover:bg-[#EFF6F0] dark:hover:bg-[#19382B] transition-colors">
+                  <button type="button" onClick={() => setLimit((current) => Math.min(current + 24, filtered.length))} className="min-h-11 px-7 rounded-xl border border-[#BFD3C5] dark:border-[#725746] bg-white dark:bg-[#44372F] text-xs sm:text-sm font-bold text-[#A9874F] dark:text-[#8CE0B7] hover:bg-[#EFF6F0] dark:hover:bg-[#725746] transition-colors">
                     আরও {Math.min(24, filtered.length - limit).toLocaleString('bn-BD')} টি পণ্য দেখুন ({(filtered.length - limit).toLocaleString('bn-BD')} বাকি)
                   </button>
                 </div>
@@ -382,7 +382,7 @@ export function CategoryExplorerModal({
     <div className={pageMode ? "w-full flex-1 flex justify-center pb-20" : "fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4"}>
       {!pageMode && <div className="fixed inset-0 bg-black/55 backdrop-blur-xs" onClick={onClose} />}
 
-      <div role="dialog" aria-modal="true" aria-labelledby="mm-category-dialog-title" className={pageMode ? "relative w-full max-w-5xl min-h-[calc(100dvh-8rem)] bg-[#F8F5EF] dark:bg-[#0A1813] border-x border-[#E2E8E4] dark:border-[#725746] flex flex-col" : "relative w-full max-w-6xl h-[100dvh] sm:h-[92vh] bg-[#F8F5EF] dark:bg-[#0A1813] sm:rounded-2xl border border-[#E2E8E4] dark:border-[#725746] shadow-2xl flex flex-col overflow-hidden"}>
+      <div role="dialog" aria-modal="true" aria-labelledby="mm-category-dialog-title" className={pageMode ? "relative w-full max-w-5xl min-h-[calc(100dvh-8rem)] bg-[#F8F5EF] dark:bg-[#44372F] border-x border-[#E2E8E4] dark:border-[#725746] flex flex-col" : "relative w-full max-w-6xl h-[100dvh] sm:h-[92vh] bg-[#F8F5EF] dark:bg-[#44372F] sm:rounded-2xl border border-[#E2E8E4] dark:border-[#725746] shadow-2xl flex flex-col overflow-hidden"}>
         {/* Top Sticky Header */}
         <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-[#E2E8E4] dark:border-[#725746] bg-white dark:bg-[#44372F] shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -416,7 +416,7 @@ export function CategoryExplorerModal({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={isListening ? 'শুনছি... পণ্যের নাম বলুন' : 'ক্যাটালগে পণ্য খুঁজুন...'}
-                className="w-full min-h-[38px] rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#12261F] pl-9 pr-16 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#A9874F]"
+                className="w-full min-h-[38px] rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#44372F] pl-9 pr-16 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#A9874F]"
               />
               <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-0.5">
                 {query && (
@@ -452,7 +452,7 @@ export function CategoryExplorerModal({
               value={sortMode}
               onChange={(e) => setSortMode(e.target.value as SortMode)}
               aria-label="সাজানোর ধরন"
-              className="min-h-[38px] rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#12261F] px-2.5 py-1.5 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#A9874F]"
+              className="min-h-[38px] rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#44372F] px-2.5 py-1.5 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#A9874F]"
             >
               <option value="newest">নতুন পণ্য</option>
               <option value="price_asc">দাম: কম → বেশি</option>
@@ -468,7 +468,7 @@ export function CategoryExplorerModal({
               className={`inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-xl border text-xs font-medium transition-colors ${
                 showFilters || minPrice || maxPrice || onlyInStock
                   ? 'border-[#725746] bg-[#725746] text-white dark:border-[#C5A46D] dark:bg-[#A9874F]'
-                  : 'border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#12261F]'
+                  : 'border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#44372F]'
               }`}
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -491,7 +491,7 @@ export function CategoryExplorerModal({
                 onChange={(e) => setMinPrice(e.target.value)}
                 placeholder="সর্বনিম্ন দাম (৳)"
                 aria-label="সর্বনিম্ন দাম"
-                className="rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#12261F] px-3 py-1.5 text-xs sm:text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-[#A9874F]"
+                className="rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#44372F] px-3 py-1.5 text-xs sm:text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-[#A9874F]"
               />
               <input
                 type="number"
@@ -500,7 +500,7 @@ export function CategoryExplorerModal({
                 onChange={(e) => setMaxPrice(e.target.value)}
                 placeholder="সর্বোচ্চ দাম (৳)"
                 aria-label="সর্বোচ্চ দাম"
-                className="rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#12261F] px-3 py-1.5 text-xs sm:text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-[#A9874F]"
+                className="rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#44372F] px-3 py-1.5 text-xs sm:text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-[#A9874F]"
               />
               <label className="inline-flex items-center gap-2 text-xs sm:text-sm px-1 cursor-pointer">
                 <input
@@ -587,7 +587,7 @@ export function CategoryExplorerModal({
                   className={`p-2 rounded-xl border text-left transition-colors flex items-center gap-2 ${
                     catId === c.id
                       ? 'border-[#725746] bg-[#725746] text-white dark:border-[#C5A46D] dark:bg-[#A9874F]'
-                      : 'border-[#E2E8E4] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#12261F]'
+                      : 'border-[#E2E8E4] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#44372F]'
                   }`}
                 >
                   {c.icon_url?.trim() && (
