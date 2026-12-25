@@ -443,12 +443,8 @@ export default function App() {
     refreshProfile();
   }, [loadStore, refreshProfile]);
 
-  // Load the remaining product pages in the background on the home page too,
-  // so every category can display its real available products instead of only
-  // the first 12 products returned during the lightweight initial request.
-  useEffect(() => {
-    if (!loadingStore) loadFullCatalog(toggles.f_s_hide_out_stock);
-  }, [loadingStore, toggles.f_s_hide_out_stock, loadFullCatalog]);
+  // Keep the first home render lightweight. The complete catalogue is fetched
+  // only when the visitor enters catalogue/search flows, not during homepage load.
 
   // Track each distinct SPA page location once, including product and category navigation.
   useEffect(() => {
