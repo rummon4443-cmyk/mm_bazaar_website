@@ -4206,3 +4206,199 @@ html, body { background-color: var(--mmb-page); }
 .mmb-product-detail-page .mmb-pdp-qty-button:disabled,
 .mmb-product-detail-page .mmb-pdp-cart-button:disabled,
 .mmb-product-detail-page .mmb-pdp-buy-button:disabled { opacity: .58 !important; }
+
+
+/* MM BAZAAR LIGHT-ONLY PALETTE: remove navy and dark slate surfaces across every route and overlay. */
+:root {
+  color-scheme: light;
+  --mmb-page: #F8F7F0;
+  --mmb-paper: #FFFEFA;
+  --mmb-ink: #34443A;
+  --mmb-muted: #68766C;
+  --mmb-line: #E3E9DF;
+}
+html, body, #root, .mm-app-shell {
+  background-color: #F8F7F0 !important;
+  color: #34443A;
+}
+[class*="bg-[#111827]"], [class*="dark:bg-[#111827]"], [class*="from-[#111827]"], [class*="to-[#111827]"],
+[class*="bg-[#1E293B]"], [class*="dark:bg-[#1E293B]"], [class*="from-[#1E293B]"], [class*="to-[#1E293B]"],
+[class*="bg-[#0F172A]"], [class*="dark:bg-[#0F172A]"], [class*="from-[#0F172A]"], [class*="to-[#0F172A]"],
+[class*="bg-[#1E3A8A]"], [class*="dark:bg-[#1E3A8A]"], [class*="from-[#1E3A8A]"], [class*="to-[#1E3A8A]"],
+[class*="bg-[#172554]"], [class*="dark:bg-[#172554]"], [class*="from-[#172554]"], [class*="to-[#172554]"],
+[class*="bg-[#1D4ED8]"], [class*="dark:bg-[#1D4ED8]"], [class*="from-[#1D4ED8]"], [class*="to-[#1D4ED8]"],
+[class*="bg-[#312E81]"], [class*="dark:bg-[#312E81]"], [class*="from-[#312E81]"], [class*="to-[#312E81]"],
+[class*="bg-[#3730A3]"], [class*="dark:bg-[#3730A3]"], [class*="from-[#3730A3]"], [class*="to-[#3730A3]"],
+[class*="bg-[#4338CA]"], [class*="dark:bg-[#4338CA]"], [class*="from-[#4338CA]"], [class*="to-[#4338CA]"],
+[class*="bg-[#263449]"], [class*="dark:bg-[#263449]"], [class*="from-[#263449]"], [class*="to-[#263449]"],
+[class*="bg-[#24364F]"], [class*="dark:bg-[#24364F]"], [class*="from-[#24364F]"], [class*="to-[#24364F]"],
+[class*="bg-[#344B6B]"], [class*="dark:bg-[#344B6B]"], [class*="from-[#344B6B]"], [class*="to-[#344B6B]"],
+[class*="bg-[#172B46]"], [class*="dark:bg-[#172B46]"], [class*="from-[#172B46]"], [class*="to-[#172B46]"],
+[class*="bg-[#26364B]"], [class*="dark:bg-[#26364B]"], [class*="from-[#26364B]"], [class*="to-[#26364B]"],
+[class*="bg-[#334B68]"], [class*="dark:bg-[#334B68]"], [class*="from-[#334B68]"], [class*="to-[#334B68]"],
+[class*="bg-[#34466E]"], [class*="dark:bg-[#34466E]"], [class*="from-[#34466E]"], [class*="to-[#34466E]"],
+[class*="bg-[#101B3D]"], [class*="dark:bg-[#101B3D]"], [class*="from-[#101B3D]"], [class*="to-[#101B3D]"],
+[class*="bg-[#26385F]"], [class*="dark:bg-[#26385F]"], [class*="from-[#26385F]"], [class*="to-[#26385F]"],
+[class*="bg-[#111B2D]"], [class*="dark:bg-[#111B2D]"], [class*="from-[#111B2D]"], [class*="to-[#111B2D]"],
+[class*="bg-[#0B1220]"], [class*="dark:bg-[#0B1220]"], [class*="from-[#0B1220]"], [class*="to-[#0B1220]"],
+[class*="bg-[#27364B]"], [class*="dark:bg-[#27364B]"], [class*="from-[#27364B]"], [class*="to-[#27364B]"],
+[class*="bg-[#24324A]"], [class*="dark:bg-[#24324A]"], [class*="from-[#24324A]"], [class*="to-[#24324A]"],
+[class*="bg-[#1F2937]"], [class*="dark:bg-[#1F2937]"], [class*="from-[#1F2937]"], [class*="to-[#1F2937]"],
+[class*="bg-[#354766]"], [class*="dark:bg-[#354766]"], [class*="from-[#354766]"], [class*="to-[#354766]"],
+[class*="bg-[#142B4A]"], [class*="dark:bg-[#142B4A]"], [class*="from-[#142B4A]"], [class*="to-[#142B4A]"],
+[class*="bg-[#334155]"], [class*="dark:bg-[#334155]"], [class*="from-[#334155]"], [class*="to-[#334155]"],
+[class*="bg-[#0D1724]"], [class*="dark:bg-[#0D1724]"], [class*="from-[#0D1724]"], [class*="to-[#0D1724]"],
+[class*="bg-[#152235]"], [class*="dark:bg-[#152235]"], [class*="from-[#152235]"], [class*="to-[#152235]"],
+[class*="bg-[#101C2B]"], [class*="dark:bg-[#101C2B]"], [class*="from-[#101C2B]"], [class*="to-[#101C2B]"],
+[class*="bg-[#111E2D]"], [class*="dark:bg-[#111E2D]"], [class*="from-[#111E2D]"], [class*="to-[#111E2D]"],
+[class*="bg-[#1A293D]"], [class*="dark:bg-[#1A293D]"], [class*="from-[#1A293D]"], [class*="to-[#1A293D]"],
+[class*="bg-[#17263A]"], [class*="dark:bg-[#17263A]"], [class*="from-[#17263A]"], [class*="to-[#17263A]"],
+[class*="bg-[#35465B]"], [class*="dark:bg-[#35465B]"], [class*="from-[#35465B]"], [class*="to-[#35465B]"],
+[class*="bg-[#0F1B2B]"], [class*="dark:bg-[#0F1B2B]"], [class*="from-[#0F1B2B]"], [class*="to-[#0F1B2B]"],
+[class*="bg-[#34435A]"], [class*="dark:bg-[#34435A]"], [class*="from-[#34435A]"], [class*="to-[#34435A]"],
+[class*="bg-[#2D405A]"], [class*="dark:bg-[#2D405A]"], [class*="from-[#2D405A]"], [class*="to-[#2D405A]"],
+[class*="bg-[#1B2B42]"], [class*="dark:bg-[#1B2B42]"], [class*="from-[#1B2B42]"], [class*="to-[#1B2B42]"],
+[class*="bg-[#3C4E66]"], [class*="dark:bg-[#3C4E66]"], [class*="from-[#3C4E66]"], [class*="to-[#3C4E66]"] {
+  background-color: #E8F0E6 !important;
+  background-image: none !important;
+  color: #34443A !important;
+}
+[class*="border-[#111827]"], [class*="dark:border-[#111827]"], [class*="ring-[#111827]"],
+[class*="border-[#1E293B]"], [class*="dark:border-[#1E293B]"], [class*="ring-[#1E293B]"],
+[class*="border-[#0F172A]"], [class*="dark:border-[#0F172A]"], [class*="ring-[#0F172A]"],
+[class*="border-[#1E3A8A]"], [class*="dark:border-[#1E3A8A]"], [class*="ring-[#1E3A8A]"],
+[class*="border-[#172554]"], [class*="dark:border-[#172554]"], [class*="ring-[#172554]"],
+[class*="border-[#1D4ED8]"], [class*="dark:border-[#1D4ED8]"], [class*="ring-[#1D4ED8]"],
+[class*="border-[#312E81]"], [class*="dark:border-[#312E81]"], [class*="ring-[#312E81]"],
+[class*="border-[#3730A3]"], [class*="dark:border-[#3730A3]"], [class*="ring-[#3730A3]"],
+[class*="border-[#4338CA]"], [class*="dark:border-[#4338CA]"], [class*="ring-[#4338CA]"],
+[class*="border-[#263449]"], [class*="dark:border-[#263449]"], [class*="ring-[#263449]"],
+[class*="border-[#24364F]"], [class*="dark:border-[#24364F]"], [class*="ring-[#24364F]"],
+[class*="border-[#344B6B]"], [class*="dark:border-[#344B6B]"], [class*="ring-[#344B6B]"],
+[class*="border-[#172B46]"], [class*="dark:border-[#172B46]"], [class*="ring-[#172B46]"],
+[class*="border-[#26364B]"], [class*="dark:border-[#26364B]"], [class*="ring-[#26364B]"],
+[class*="border-[#334B68]"], [class*="dark:border-[#334B68]"], [class*="ring-[#334B68]"],
+[class*="border-[#34466E]"], [class*="dark:border-[#34466E]"], [class*="ring-[#34466E]"],
+[class*="border-[#101B3D]"], [class*="dark:border-[#101B3D]"], [class*="ring-[#101B3D]"],
+[class*="border-[#26385F]"], [class*="dark:border-[#26385F]"], [class*="ring-[#26385F]"],
+[class*="border-[#111B2D]"], [class*="dark:border-[#111B2D]"], [class*="ring-[#111B2D]"],
+[class*="border-[#0B1220]"], [class*="dark:border-[#0B1220]"], [class*="ring-[#0B1220]"],
+[class*="border-[#27364B]"], [class*="dark:border-[#27364B]"], [class*="ring-[#27364B]"],
+[class*="border-[#24324A]"], [class*="dark:border-[#24324A]"], [class*="ring-[#24324A]"],
+[class*="border-[#1F2937]"], [class*="dark:border-[#1F2937]"], [class*="ring-[#1F2937]"],
+[class*="border-[#354766]"], [class*="dark:border-[#354766]"], [class*="ring-[#354766]"],
+[class*="border-[#142B4A]"], [class*="dark:border-[#142B4A]"], [class*="ring-[#142B4A]"],
+[class*="border-[#334155]"], [class*="dark:border-[#334155]"], [class*="ring-[#334155]"],
+[class*="border-[#0D1724]"], [class*="dark:border-[#0D1724]"], [class*="ring-[#0D1724]"],
+[class*="border-[#152235]"], [class*="dark:border-[#152235]"], [class*="ring-[#152235]"],
+[class*="border-[#101C2B]"], [class*="dark:border-[#101C2B]"], [class*="ring-[#101C2B]"],
+[class*="border-[#111E2D]"], [class*="dark:border-[#111E2D]"], [class*="ring-[#111E2D]"],
+[class*="border-[#1A293D]"], [class*="dark:border-[#1A293D]"], [class*="ring-[#1A293D]"],
+[class*="border-[#17263A]"], [class*="dark:border-[#17263A]"], [class*="ring-[#17263A]"],
+[class*="border-[#35465B]"], [class*="dark:border-[#35465B]"], [class*="ring-[#35465B]"],
+[class*="border-[#0F1B2B]"], [class*="dark:border-[#0F1B2B]"], [class*="ring-[#0F1B2B]"],
+[class*="border-[#34435A]"], [class*="dark:border-[#34435A]"], [class*="ring-[#34435A]"],
+[class*="border-[#2D405A]"], [class*="dark:border-[#2D405A]"], [class*="ring-[#2D405A]"],
+[class*="border-[#1B2B42]"], [class*="dark:border-[#1B2B42]"], [class*="ring-[#1B2B42]"],
+[class*="border-[#3C4E66]"], [class*="dark:border-[#3C4E66]"], [class*="ring-[#3C4E66]"] {
+  border-color: #D5E1D2 !important;
+  --tw-ring-color: #C6D8C4 !important;
+}
+[class*="text-[#111827]"], [class*="dark:text-[#111827]"],
+[class*="text-[#1E293B]"], [class*="dark:text-[#1E293B]"],
+[class*="text-[#0F172A]"], [class*="dark:text-[#0F172A]"],
+[class*="text-[#1E3A8A]"], [class*="dark:text-[#1E3A8A]"],
+[class*="text-[#172554]"], [class*="dark:text-[#172554]"],
+[class*="text-[#1D4ED8]"], [class*="dark:text-[#1D4ED8]"],
+[class*="text-[#312E81]"], [class*="dark:text-[#312E81]"],
+[class*="text-[#3730A3]"], [class*="dark:text-[#3730A3]"],
+[class*="text-[#4338CA]"], [class*="dark:text-[#4338CA]"],
+[class*="text-[#263449]"], [class*="dark:text-[#263449]"],
+[class*="text-[#24364F]"], [class*="dark:text-[#24364F]"],
+[class*="text-[#344B6B]"], [class*="dark:text-[#344B6B]"],
+[class*="text-[#172B46]"], [class*="dark:text-[#172B46]"],
+[class*="text-[#26364B]"], [class*="dark:text-[#26364B]"],
+[class*="text-[#334B68]"], [class*="dark:text-[#334B68]"],
+[class*="text-[#34466E]"], [class*="dark:text-[#34466E]"],
+[class*="text-[#101B3D]"], [class*="dark:text-[#101B3D]"],
+[class*="text-[#26385F]"], [class*="dark:text-[#26385F]"],
+[class*="text-[#111B2D]"], [class*="dark:text-[#111B2D]"],
+[class*="text-[#0B1220]"], [class*="dark:text-[#0B1220]"],
+[class*="text-[#27364B]"], [class*="dark:text-[#27364B]"],
+[class*="text-[#24324A]"], [class*="dark:text-[#24324A]"],
+[class*="text-[#1F2937]"], [class*="dark:text-[#1F2937]"],
+[class*="text-[#354766]"], [class*="dark:text-[#354766]"],
+[class*="text-[#142B4A]"], [class*="dark:text-[#142B4A]"],
+[class*="text-[#334155]"], [class*="dark:text-[#334155]"],
+[class*="text-[#0D1724]"], [class*="dark:text-[#0D1724]"],
+[class*="text-[#152235]"], [class*="dark:text-[#152235]"],
+[class*="text-[#101C2B]"], [class*="dark:text-[#101C2B]"],
+[class*="text-[#111E2D]"], [class*="dark:text-[#111E2D]"],
+[class*="text-[#1A293D]"], [class*="dark:text-[#1A293D]"],
+[class*="text-[#17263A]"], [class*="dark:text-[#17263A]"],
+[class*="text-[#35465B]"], [class*="dark:text-[#35465B]"],
+[class*="text-[#0F1B2B]"], [class*="dark:text-[#0F1B2B]"],
+[class*="text-[#34435A]"], [class*="dark:text-[#34435A]"],
+[class*="text-[#2D405A]"], [class*="dark:text-[#2D405A]"],
+[class*="text-[#1B2B42]"], [class*="dark:text-[#1B2B42]"],
+[class*="text-[#3C4E66]"], [class*="dark:text-[#3C4E66]"] {
+  color: #34443A !important;
+}
+[class*="bg-[#24364F]"] :is(span,svg),
+[class*="bg-[#344B6B]"] :is(span,svg),
+[class*="bg-[#172B46]"] :is(span,svg),
+[class*="bg-[#263449]"] :is(span,svg),
+[class*="bg-[#111827]"] :is(span,svg),
+[class*="bg-[#1E293B]"] :is(span,svg) {
+  color: #34443A !important;
+  stroke: currentColor;
+}
+.mmb-marketplace-header > div > div:last-child > button,
+.mmb-marketplace-hero .mmb-hero-search > button,
+.mmb-marketplace-hero .mmb-hero-actions > button:first-child,
+.mmb-daraz-grid .mm-product-card .mmb-product-actions button:last-child,
+.mmb-catalog-page .mm-product-card .mmb-product-actions button:last-child,
+.mmb-product-detail-page .mmb-pdp-header-action,
+.mmb-product-detail-page .mmb-pdp-qty-button,
+.mmb-product-detail-page .mmb-pdp-cart-button,
+.mmb-product-detail-page .mmb-pdp-buy-button {
+  background: #E3EDE0 !important;
+  background-color: #E3EDE0 !important;
+  color: #34443A !important;
+  border-color: #C8D9C5 !important;
+  box-shadow: 0 2px 7px rgba(77, 104, 76, .08) !important;
+}
+.mmb-marketplace-header > div > div:last-child > button :is(span,svg),
+.mmb-marketplace-hero .mmb-hero-search > button :is(span,svg),
+.mmb-marketplace-hero .mmb-hero-actions > button:first-child :is(span,svg),
+.mmb-daraz-grid .mm-product-card .mmb-product-actions button:last-child :is(span,svg),
+.mmb-catalog-page .mm-product-card .mmb-product-actions button:last-child :is(span,svg),
+.mmb-product-detail-page .mmb-pdp-header-action :is(span,svg),
+.mmb-product-detail-page .mmb-pdp-qty-button :is(span,svg),
+.mmb-product-detail-page .mmb-pdp-cart-button :is(span,svg),
+.mmb-product-detail-page .mmb-pdp-buy-button :is(span,svg) {
+  color: #34443A !important;
+  stroke: currentColor !important;
+}
+.mmb-premium-footer .mmb-footer-title {
+  color: #435447 !important;
+  background: linear-gradient(135deg, #F1F4E9 0%, #E5EEDC 100%) !important;
+  border-color: #CFDCC8 !important;
+  text-shadow: none !important;
+  box-shadow: 0 3px 12px rgba(77, 104, 76, .08) !important;
+}
+.mmb-bottom-nav-icon.is-active {
+  color: #435447 !important;
+  background: #E3EDE0 !important;
+  box-shadow: inset 0 0 0 1px #CFDCC8 !important;
+}
+.mmb-hero-campaign {
+  background: #F4F5EC !important;
+  border-color: #DDE5D7 !important;
+}
+.mmb-hero-campaign-overlay {
+  background: linear-gradient(0deg, rgba(66, 83, 67, .20), transparent 65%) !important;
+}
+@media (prefers-color-scheme: dark) {
+  html, body, #root, .mm-app-shell { color-scheme: light; background-color: #F8F7F0 !important; }
+}
