@@ -34,6 +34,7 @@ export function SafeImage({
 }: SafeImageProps) {
   const cleanSrc = normalizeImageUrl(src);
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const [failedAvifSrc, setFailedAvifSrc] = useState<string | null>(null);
   const failed = failedSrc === cleanSrc;
 
   if (!cleanSrc || failed) {
@@ -62,7 +63,7 @@ export function SafeImage({
 
   return (
     <picture>
-      {avifSrc && <source srcSet={avifSrc} type="image/avif" />}
+      {avifSrc && failedAvifSrc !== cleanSrc && <source srcSet={avifSrc} type="image/avif" />}
       <img
         src={cleanSrc}
         alt={alt}
@@ -70,7 +71,11 @@ export function SafeImage({
         loading={loading}
         fetchPriority={fetchPriority}
         decoding="async"
-        onError={() => {
+        onError={(event) => {
+          if (avifSrc && event.currentTarget.currentSrc === avifSrc && failedAvifSrc !== cleanSrc) {
+            setFailedAvifSrc(cleanSrc);
+            return;
+          }
           setFailedSrc(cleanSrc);
           onError?.();
         }}
