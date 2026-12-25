@@ -3,8 +3,8 @@ import { ArrowLeft, ChevronDown, ChevronRight, ChevronUp, Grid2X2, Mic, RotateCc
 import type { Category, FeatureToggles, Product, SortMode } from '../types/store';
 import { fetchProductsByIds, searchProductIds } from '../services/supabase';
 import {
-  expandSmartSearchTokens,
   getAvailableStock,
+  matchesProductSearch,
   localizeCategoryName,
 } from '../utils/format';
 import { useVoiceSearch } from '../hooks/useVoiceSearch';
@@ -135,7 +135,6 @@ export function CategoryExplorerModal({
   }, [query]);
 
   const filtered = useMemo(() => {
-    const tokens = expandSmartSearchTokens(query);
     const minVal = minPrice ? Number(minPrice) : 0;
     const maxVal = maxPrice ? Number(maxPrice) : Number.MAX_SAFE_INTEGER;
     const searching = query.trim().length >= 2;
@@ -148,14 +147,12 @@ export function CategoryExplorerModal({
       const price = Number(p.price ?? 0);
       if (price < minVal || price > maxVal) return false;
       if (onlyInStock && getAvailableStock(p) <= 0) return false;
-      if (tokens.length > 0 && (!searching || remoteSearchProducts.length === 0)) {
+      // If the database result rows are unavailable, use strict query matching.
+      // Never expand a customer's query into dozens of loose synonyms here:
+      // that was causing unrelated products to appear as search results.
+      if (searching && remoteSearchProducts.length === 0) {
         const catName = categories.find((c) => c.id === p.category_id)?.name ?? '';
-        const haystack = [p.title, p.brand, p.description, catName, localizeCategoryName(catName)]
-          .filter(Boolean)
-          .join(' ')
-          .normalize('NFKC')
-          .toLowerCase();
-        if (!tokens.some((tok) => haystack.includes(tok))) return false;
+        if (!matchesProductSearch(query, [p.title, p.brand, p.description, catName, localizeCategoryName(catName)])) return false;
       }
       return true;
     });
