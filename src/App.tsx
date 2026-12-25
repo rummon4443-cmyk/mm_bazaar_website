@@ -701,6 +701,22 @@ export default function App() {
     return map;
   }, [categories]);
 
+  const homeCategorySections = useMemo(() => {
+    const productsByCategory = new Map<string, Product[]>();
+    for (const product of products) {
+      if (!product.category_id) continue;
+      const bucket = productsByCategory.get(product.category_id) || [];
+      if (bucket.length < 4) {
+        bucket.push(product);
+        productsByCategory.set(product.category_id, bucket);
+      }
+    }
+    return categories.map((category) => ({
+      category,
+      products: productsByCategory.get(category.id) || [],
+    }));
+  }, [categories, products]);
+
   // Keep category landing pages distinct in search metadata and canonical URLs.
   useEffect(() => {
     const category = categoryFilter === 'all' ? null : categoryMap.get(categoryFilter) ?? null;
@@ -1714,10 +1730,7 @@ export default function App() {
                 </div>
               ) : categories.length > 0 ? (
                 <div className="mmb-home-category-showcase space-y-5 sm:space-y-7">
-                  {categories.map((category, categoryIndex) => {
-                    const categoryProducts = products
-                      .filter((product) => product.category_id === category.id)
-                      .slice(0, 4);
+                  {homeCategorySections.map(({ category, products: categoryProducts }, categoryIndex) => { 
                     return (
                       <section key={category.id} className="rounded-xl sm:rounded-2xl overflow-hidden border border-[#E8E4D9] bg-[#FBFAF6]">
                         <div className="flex items-center justify-between gap-3 px-3 sm:px-5 py-3 sm:py-4">
