@@ -255,6 +255,20 @@ export default function App() {
   const catalogPageLoadingRef = useRef(false);
   const categoryRouteSyncReady = useRef(false);
   const productReturnPathRef = useRef('/');
+  const productReturnUiRef = useRef({
+    activePage,
+    catalogModalOpen,
+    cartOpen,
+    wishlistOpen,
+    accountOpen,
+  });
+  productReturnUiRef.current = {
+    activePage,
+    catalogModalOpen,
+    cartOpen,
+    wishlistOpen,
+    accountOpen,
+  };
   const previousBackLayerRef = useRef<string | null>(null);
   const suppressBackLayerSyncRef = useRef(false);
 
@@ -1950,20 +1964,20 @@ export default function App() {
         deliveryIn={settings.del_in}
         deliveryOut={settings.del_out}
         onClose={() => {
-          if (window.history.state?.mmbProduct) {
-            // Restore the exact page beneath the product, including catalog
-            // filters and search state, instead of replacing it with homepage.
-            window.history.back();
-            return;
-          }
           const returnPath = productReturnPathRef.current || '/';
-          window.history.replaceState(null, '', returnPath);
-          const returnPage = pageFromPath(returnPath.split('?')[0]);
-          setActivePage(returnPage);
-          setCatalogModalOpen(returnPage === 'catalog');
-          setCartOpen(returnPage === 'cart');
-          setWishlistOpen(returnPage === 'wishlist');
-          setAccountOpen(returnPage === 'profile');
+          // Close the modal deterministically. The underlying catalog/search
+          // state remains mounted, so restoring its route must not reset filters.
+          window.history.replaceState(
+            { ...(window.history.state || {}), mmbProduct: false },
+            '',
+            returnPath
+          );
+          const returnUi = productReturnUiRef.current;
+          setActivePage(returnUi.activePage);
+          setCatalogModalOpen(returnUi.catalogModalOpen);
+          setCartOpen(returnUi.cartOpen);
+          setWishlistOpen(returnUi.wishlistOpen);
+          setAccountOpen(returnUi.accountOpen);
           setRouteLocation(returnPath);
           setActiveProduct(null);
         }}
