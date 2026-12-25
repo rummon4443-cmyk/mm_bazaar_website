@@ -4176,3 +4176,33 @@ html, body { background-color: var(--mmb-page); }
   color: #24364F !important;
   background: #FFFEFA !important;
 }
+
+
+/* Product detail action controls: force readable foregrounds in both themes. */
+.mmb-product-detail-page .mmb-pdp-header-action,
+.mmb-product-detail-page .mmb-pdp-qty-button,
+.mmb-product-detail-page .mmb-pdp-cart-button,
+.mmb-product-detail-page .mmb-pdp-buy-button {
+  color: #FFFFFF !important;
+  background-color: #24364F !important;
+  border-color: #B89B63 !important;
+}
+.mmb-product-detail-page .mmb-pdp-header-action svg,
+.mmb-product-detail-page .mmb-pdp-qty-button svg,
+.mmb-product-detail-page .mmb-pdp-cart-button svg,
+.mmb-product-detail-page .mmb-pdp-buy-button svg,
+.mmb-product-detail-page .mmb-pdp-cart-button span,
+.mmb-product-detail-page .mmb-pdp-buy-button span {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+  fill: none;
+}
+.mmb-product-detail-page .mmb-pdp-header-action:hover,
+.mmb-product-detail-page .mmb-pdp-qty-button:hover,
+.mmb-product-detail-page .mmb-pdp-cart-button:hover,
+.mmb-product-detail-page .mmb-pdp-buy-button:hover {
+  background-color: #344B6B !important;
+}
+.mmb-product-detail-page .mmb-pdp-qty-button:disabled,
+.mmb-product-detail-page .mmb-pdp-cart-button:disabled,
+.mmb-product-detail-page .mmb-pdp-buy-button:disabled { opacity: .58 !important; }
