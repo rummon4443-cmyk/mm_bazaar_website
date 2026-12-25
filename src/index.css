@@ -4108,3 +4108,18 @@ html, body { background-color: var(--mmb-page); }
 @media (prefers-reduced-motion: reduce) {
   .mmb-hero-campaign img { animation: none !important; }
 }
+
+
+/* Final hero carousel stacking and image-fit correction. */
+.mmb-hero-campaign { isolation: isolate; }
+.mmb-hero-campaign > button { z-index: 0; }
+.mmb-hero-campaign > button img,
+.mmb-hero-campaign img { object-fit: contain !important; object-position: center !important; }
+.mmb-hero-campaign-overlay { z-index: 10; }
+.mmb-hero-campaign-content { z-index: 20; }
+@media (max-width: 639px) {
+  .mmb-hero-campaign { height: clamp(260px, 72vw, 340px) !important; }
+  .mmb-hero-campaign-content { padding: 12px !important; gap: 8px !important; }
+  .mmb-hero-campaign-content h2 { font-size: 1rem !important; }
+  .mmb-hero-campaign-content p { font-size: 11px !important; }
+}
