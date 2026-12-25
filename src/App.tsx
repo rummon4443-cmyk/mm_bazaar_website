@@ -444,26 +444,12 @@ export default function App() {
     refreshProfile();
   }, [loadStore, refreshProfile]);
 
-  // Defer the remaining catalogue pages until they are actually needed.
+  // Load the remaining product pages in the background on the home page too,
+  // so every category can display its real available products instead of only
+  // the first 12 products returned during the lightweight initial request.
   useEffect(() => {
-    const directProductRoute = /^\/product\//.test(window.location.pathname);
-    const needsCatalog = !loadingStore && (
-      activePage !== 'home' ||
-      categoryFilter !== 'all' ||
-      searchQuery.trim().length >= 2 ||
-      directProductRoute ||
-      recentProductIds.length > 0
-    );
-    if (needsCatalog) loadFullCatalog(toggles.f_s_hide_out_stock);
-  }, [
-    activePage,
-    categoryFilter,
-    searchQuery,
-    loadingStore,
-    recentProductIds.length,
-    toggles.f_s_hide_out_stock,
-    loadFullCatalog,
-  ]);
+    if (!loadingStore) loadFullCatalog(toggles.f_s_hide_out_stock);
+  }, [loadingStore, toggles.f_s_hide_out_stock, loadFullCatalog]);
 
   // Track each distinct SPA page location once, including product and category navigation.
   useEffect(() => {
@@ -1546,10 +1532,9 @@ export default function App() {
               ) : (
                 <div className="mmb-home-category-showcase space-y-5 sm:space-y-7">
                   {categories.map((category) => {
-                    const categoryProducts = filteredProducts
+                    const categoryProducts = products
                       .filter((product) => product.category_id === category.id)
                       .slice(0, 4);
-                    if (categoryProducts.length === 0) return null;
                     return (
                       <section key={category.id} className="rounded-xl sm:rounded-2xl overflow-hidden border border-[#E8E4D9] bg-[#FBFAF6]">
                         <div className="flex items-center justify-between gap-3 px-3 sm:px-5 py-3 sm:py-4">
@@ -1582,6 +1567,11 @@ export default function App() {
                             />
                           ))}
                         </div>
+                        {categoryProducts.length === 0 && (
+                          <p className="px-3 pb-4 text-xs sm:text-sm text-[#7B8491]">
+                            এই ক্যাটাগরিতে এখনো কোনো পণ্য পাওয়া যাচ্ছে না।
+                          </p>
+                        )}
                       </section>
                     );
                   })}
