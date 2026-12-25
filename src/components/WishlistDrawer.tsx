@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useRef, useMemo, useState } from 'react';
 import { Heart, Search, ShoppingBag, Star, Trash2, X, Zap } from 'lucide-react';
 import type { Product } from '../types/store';
 import { formatMoney, getAvailableStock, getDiscountPercent, getOldPrice } from '../utils/format';
@@ -32,6 +32,28 @@ export function WishlistDrawer({
   const [query, setQuery] = useState('');
   const [onlyInStock, setOnlyInStock] = useState(false);
   const [confirmClear, setConfirmClear] = useState(false);
+  const confirmClearBackRef = useRef(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const handleWishlistConfirmBack = (event: PopStateEvent) => {
+      if (!confirmClearBackRef.current) return;
+      confirmClearBackRef.current = false;
+      toggleClearConfirmation(false);
+      event.stopImmediatePropagation();
+    };
+    window.addEventListener('popstate', handleWishlistConfirmBack, true);
+    return () => window.removeEventListener('popstate', handleWishlistConfirmBack, true);
+  }, [open]);
+
+  const toggleClearConfirmation = (next: boolean) => {
+    if (next) {
+      window.history.pushState({ ...(window.history.state || {}), mmbWishlistClearConfirm: true }, '', window.location.href);
+      confirmClearBackRef.current = true;
+      setConfirmClear(true);
+    } else if (confirmClearBackRef.current) window.history.back();
+    else setConfirmClear(false);
+  };
 
   const filteredProducts = useMemo(() => {
     const clean = query.trim().toLowerCase();
@@ -98,7 +120,7 @@ export function WishlistDrawer({
                   </button>
                   <button
                     type="button"
-                    onClick={() => setConfirmClear(false)}
+                    onClick={() => toggleClearConfirmation(false)}
                     className="px-2 py-1.5 rounded-lg border border-[#E6DCCB] dark:border-[#725746] text-[11px]"
                   >
                     না
@@ -107,7 +129,7 @@ export function WishlistDrawer({
               ) : (
                 <button
                   type="button"
-                  onClick={() => setConfirmClear(true)}
+                  onClick={() => toggleClearConfirmation(true)}
                   className="px-2.5 py-1.5 rounded-lg border border-[#E6DCCB] dark:border-[#725746] text-[11px] font-medium text-[#713D45] hover:bg-[#713D45]/10"
                 >
                   সব মুছুন
