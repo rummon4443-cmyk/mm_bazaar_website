@@ -48,20 +48,21 @@ jobs:
           base="https://mm-bazaar.web.app"
           home="$(curl -fsSL --retry 3 --retry-delay 2 "$base/")"
           category="$(curl -fsSL --retry 3 --retry-delay 2 "$base/category/man-fashion/")"
-          sitemap="$(curl -fsSL --retry 3 --retry-delay 2 "$base/sitemap.xml")"
-          robots="$(curl -fsSL --retry 3 --retry-delay 2 "$base/robots.txt")"
-          ai_info="$(curl -fsSL --retry 3 --retry-delay 2 "$base/ai-info.json")"
+          curl -fsSL --retry 3 --retry-delay 2 "$base/sitemap.xml" -o /tmp/sitemap.xml
+          curl -fsSL --retry 3 --retry-delay 2 "$base/robots.txt" -o /tmp/robots.txt
+          curl -fsSL --retry 3 --retry-delay 2 "$base/ai-info.json" -o /tmp/ai-info.json
 
           grep -Fq "MM BAZAAR | বাংলাদেশের অনলাইন শপ" <<< "$home"
           grep -Fq "Man Fashion" <<< "$category"
-          grep -Fq "sitemap.xml" <<< "$robots"
+          grep -Fq "sitemap.xml" /tmp/robots.txt
 
           for path in about.html faq.html policies.html trust.html business-profile.json llms.txt manifest.webmanifest; do
             curl -fsSL --retry 3 --retry-delay 2 "$base/$path" -o /dev/null
           done
 
-          product_path="$(AI_INFO="$ai_info" node --input-type=module -e '
-            const ai = JSON.parse(process.env.AI_INFO || "{}");
+          product_path="$(node --input-type=module -e '
+            import fs from "node:fs";
+            const ai = JSON.parse(fs.readFileSync("/tmp/ai-info.json", "utf8"));
             const url = ai.productCatalogue?.[0]?.url;
             if (!url) throw new Error("No public product URL in ai-info.json");
             const parsed = new URL(url);
@@ -72,14 +73,14 @@ jobs:
           grep -Fq 'application/ld+json' <<< "$product"
           grep -Fq 'rel="canonical"' <<< "$product"
 
-          SITEMAP_XML="$sitemap" AI_INFO="$ai_info" BASE="$base" node --input-type=module -e '
-            const xml = process.env.SITEMAP_XML || "";
-            const ai = JSON.parse(process.env.AI_INFO || "{}");
-            const base = process.env.BASE || "";
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const xml = fs.readFileSync("/tmp/sitemap.xml", "utf8");
+            const ai = JSON.parse(fs.readFileSync("/tmp/ai-info.json", "utf8"));
             const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1].replace(/&amp;/g, "&").trim());
             const products = urls.filter(url => url.includes("/product/"));
             const catalogue = ai.productCatalogue || [];
-            if (!urls.includes(base + "/")) throw new Error("Sitemap is missing the homepage");
+            if (!urls.includes("https://mm-bazaar.web.app/")) throw new Error("Sitemap is missing the homepage");
             if (new Set(urls).size !== urls.length) throw new Error("Sitemap contains duplicate URLs");
             if (products.length !== Number(ai.catalogueProductCount)) throw new Error("Sitemap product count does not match ai-info.json");
             if (products.length !== catalogue.length) throw new Error("Sitemap and public catalogue lengths differ");
