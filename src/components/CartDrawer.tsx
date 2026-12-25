@@ -122,6 +122,14 @@ export function CartDrawer({
     };
   }, [open, step]);
 
+  const handleClose = () => {
+    if (step === 'checkout' && window.history.state?.mmbCartStep === 'checkout') {
+      window.history.back();
+      return;
+    }
+    onClose();
+  };
+
   useEffect(() => {
     if (userProfile) {
       if (!name && userProfile.name) setName(userProfile.name);
@@ -362,7 +370,7 @@ export function CartDrawer({
 
   return (
     <div className={pageMode ? "w-full flex-1 flex justify-center pb-20" : "fixed inset-0 z-50 flex justify-end"}>
-      {!pageMode && <div className="fixed inset-0 bg-black/50 backdrop-blur-xs" onClick={onClose} />}
+      {!pageMode && <div className="fixed inset-0 bg-black/50 backdrop-blur-xs" onClick={handleClose} />}
 
       <aside
         role="dialog"
