@@ -361,35 +361,48 @@ export default function App() {
     setStoreError(null);
     setLoadingMoreProducts(false);
     try {
-      // Start independent Supabase requests together. Previously the homepage
-      // waited for settings/categories/banners before even requesting products,
-      // adding a full network round-trip to the first meaningful product paint.
-      const couponsRequest = fetchActiveCoupons();
-      const storeRequest = fetchStoreData();
-      const firstProductsRequest = fetchInitialProducts();
-
-      const data = await storeRequest;
-      if (loadSequence !== storeLoadSequenceRef.current) return;
-      setSettings(data.settings);
-      setToggles(data.toggles);
-      setCategories(data.categories);
-      setBanners(data.banners);
-      void couponsRequest.then((coupons) => {
+      // Render the first product shelf as soon as its own request finishes.
+      // Do not make customers wait for the slower settings/categories/banner
+      // requests before showing real products above the fold.
+      let hideOutOfStock = DEFAULT_TOGGLES.f_s_hide_out_stock;
+      const couponsRequest = fetchActiveCoupons().then((coupons) => {
         if (loadSequence === storeLoadSequenceRef.current) setActiveCoupons(coupons);
       });
 
-      const firstProducts = await firstProductsRequest;
+      const storeRequest = fetchStoreData().then((data) => {
+        if (loadSequence !== storeLoadSequenceRef.current) return;
+        hideOutOfStock = data.toggles.f_s_hide_out_stock;
+        setSettings(data.settings);
+        setToggles(data.toggles);
+        setCategories(data.categories);
+        setBanners(data.banners);
+        // If store settings arrive after products, apply the stock visibility
+        // rule immediately without delaying the first product paint.
+        if (hideOutOfStock) {
+          setProducts((current) => current.filter((product) => getAvailableStock(product) > 0));
+        }
+      });
+
+      const firstProductsRequest = fetchInitialProducts().then((firstProducts) => {
+        if (loadSequence !== storeLoadSequenceRef.current) return;
+        const visibleProducts = hideOutOfStock
+          ? firstProducts.filter((product) => getAvailableStock(product) > 0)
+          : firstProducts;
+        setProducts(visibleProducts);
+        catalogOffsetRef.current = firstProducts.length;
+        catalogHasMoreRef.current = firstProducts.length === 12;
+        setInitialProductsLoaded(true);
+      });
+
+      // Each request is allowed to finish independently. A slow or failed
+      // settings query must not hold back the product shelf.
+      const results = await Promise.allSettled([storeRequest, firstProductsRequest, couponsRequest]);
       if (loadSequence !== storeLoadSequenceRef.current) return;
-      const visibleProducts = data.toggles.f_s_hide_out_stock
-        ? firstProducts.filter((product) => getAvailableStock(product) > 0)
-        : firstProducts;
-      setProducts(visibleProducts);
-      catalogOffsetRef.current = firstProducts.length;
-      catalogHasMoreRef.current = firstProducts.length === 12;
-      setInitialProductsLoaded(true);
-    } catch (err) {
-      if (loadSequence === storeLoadSequenceRef.current) {
-        setStoreError(err instanceof Error ? err.message : 'স্টোরের তথ্য লোড করা যায়নি');
+      const failedRequest = results.find((result) => result.status === 'rejected');
+      if (failedRequest?.status === 'rejected') {
+        setStoreError(failedRequest.reason instanceof Error
+          ? failedRequest.reason.message
+          : 'স্টোরের কিছু তথ্য লোড করা যায়নি');
       }
     } finally {
       if (loadSequence === storeLoadSequenceRef.current && !silent) setLoadingStore(false);
