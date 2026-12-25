@@ -180,10 +180,29 @@ export const CATALOG_PAGE_SIZE = 60;
 export async function fetchProductsByIds(productIds: string[]): Promise<Product[]> {
   const uniqueIds = [...new Set(productIds.filter(Boolean))];
   if (!uniqueIds.length) return [];
-  // Use the same proven single-product endpoint for each search match.
-  // This avoids PostgREST IN-filter parsing/type edge cases on UUID IDs.
-  const rows = await Promise.all(uniqueIds.map((id) => fetchProductById(id)));
-  return rows.filter((product): product is Product => Boolean(product));
+
+  // Fetch ranked search results in small batches instead of issuing one HTTP
+  // request per product. Preserve the database relevance order returned by
+  // the search RPC after the batched rows have been received.
+  const chunks: string[][] = [];
+  for (let offset = 0; offset < uniqueIds.length; offset += 100) {
+    chunks.push(uniqueIds.slice(offset, offset + 100));
+  }
+
+  const batches = await Promise.all(chunks.map((chunk) => {
+    const encodedIds = chunk
+      .map((id) => `"${id.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`)
+      .join(',');
+    return request<Product[]>(
+      `/rest/v1/products?select=${PRODUCT_SELECT}&id=in.(${encodedIds})&is_active=eq.true`
+    );
+  }));
+
+  const productsById = new Map<string, Product>();
+  batches.flat().forEach((product) => productsById.set(product.id, product));
+  return uniqueIds
+    .map((id) => productsById.get(id))
+    .filter((product): product is Product => Boolean(product));
 }
 
 export async function fetchProductById(productId: string): Promise<Product | null> {
