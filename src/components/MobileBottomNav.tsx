@@ -54,7 +54,7 @@ export function MobileBottomNav({
                 strokeWidth={active ? 2 : 1.8}
               />
               {item.count > 0 && (
-                <span className="absolute -right-1 -top-1 flex min-w-[18px] h-[18px] items-center justify-center rounded-full border-2 border-[#FFFEFA] bg-[#B68B45] px-1 text-[9px] font-bold leading-none text-white shadow-md dark:border-[#E6DCCB]">
+                <span className="absolute -right-1 -top-1 flex min-w-[18px] h-[18px] items-center justify-center rounded-full border-2 border-[#FFFEFC] bg-[#C5A46D] px-1 text-[9px] font-bold leading-none text-white shadow-md dark:border-[#E6DCCB]">
                   {item.count > 99 ? '99+' : item.count}
                 </span>
               )}
