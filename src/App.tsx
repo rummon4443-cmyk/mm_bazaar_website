@@ -1234,7 +1234,7 @@ export default function App() {
       {sharedProductLoading && (
         <div className="fixed inset-0 z-[120] flex items-center justify-center bg-[#F8F5EF] dark:bg-[#44372F] px-6" role="status" aria-live="polite">
           <div className="w-full max-w-xs rounded-2xl border border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] p-6 text-center shadow-xl">
-            <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-[#D8E1D9] border-t-[#725746] dark:border-[#365348] dark:border-t-[#E6DCCB]" />
+            <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-[#D8E1D9] border-t-[#725746] dark:border-[#725746] dark:border-t-[#E6DCCB]" />
             <p className="text-sm font-semibold text-[#44372F] dark:text-[#F8F5EF]">পণ্যের তথ্য লোড হচ্ছে</p>
             <p className="mt-1 text-xs text-[#817970] dark:text-[#D8C6A7]">আপনার শেয়ার করা পণ্যটি খোলা হচ্ছে…</p>
           </div>
@@ -1250,7 +1250,7 @@ export default function App() {
         </div>
       )}
       {activePage === 'home' && (
-        <a href="#main-content" className="fixed left-3 top-3 z-[100] -translate-y-[160%] rounded-lg bg-[#142B4A] px-4 py-3 text-sm font-semibold text-white shadow-lg transition-transform focus:translate-y-0 focus:outline-2 focus:outline-offset-2 focus:outline-[#C6A66B]">
+        <a href="#main-content" className="fixed left-3 top-3 z-[100] -translate-y-[160%] rounded-lg bg-[#725746] px-4 py-3 text-sm font-semibold text-white shadow-lg transition-transform focus:translate-y-0 focus:outline-2 focus:outline-offset-2 focus:outline-[#C6A66B]">
           মূল কনটেন্টে যান
         </a>
       )}
@@ -1409,7 +1409,7 @@ export default function App() {
                     }}
                     className={`mmb-category-tile group w-[112px] sm:w-[136px] shrink-0 rounded-xl border p-2 text-left transition-all ${
                       categoryFilter === 'all'
-                        ? 'border-[#817970] bg-[#F3EBDD] dark:bg-[#16362B] dark:border-[#E6DCCB]'
+                        ? 'border-[#817970] bg-[#F3EBDD] dark:bg-[#725746] dark:border-[#E6DCCB]'
                         : 'border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] hover:border-[#817970]'
                     }`}
                   >
@@ -1438,7 +1438,7 @@ export default function App() {
                         }}
                         className={`mmb-category-tile group w-[112px] sm:w-[136px] shrink-0 rounded-xl border p-2 text-left transition-all ${
                           active
-                            ? 'border-[#817970] bg-[#F3EBDD] dark:bg-[#16362B] dark:border-[#E6DCCB]'
+                            ? 'border-[#817970] bg-[#F3EBDD] dark:bg-[#725746] dark:border-[#E6DCCB]'
                             : 'border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] hover:border-[#817970]'
                         }`}
                       >
@@ -1522,7 +1522,7 @@ export default function App() {
         {/* Live Active Coupon Banner Strip (if active coupons exist in Supabase) */}
         {categoryFilter === 'all' && activeCoupons.length > 0 && (
           <section className="mmb-coupon-strip max-w-[1440px] mx-auto px-2 sm:px-4 lg:px-6 pt-2 pb-1">
-            <div className="mmb-coupon-strip-inner rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#F3EBDD] dark:bg-[#122820] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+            <div className="mmb-coupon-strip-inner rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#F3EBDD] dark:bg-[#44372F] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
               <div className="flex items-center gap-2 text-xs font-semibold text-[#44372F] dark:text-[#E6DCCB]">
                 <Tag className="w-4 h-4 shrink-0" />
                 <span>সক্রিয় কুপন কোড (ট্যাপ করে কপি করুন):</span>
@@ -1632,12 +1632,12 @@ export default function App() {
                         <div className="flex items-center justify-between gap-3 px-3 sm:px-5 py-3 sm:py-4">
                           <div className="min-w-0">
                             <p className="text-[10px] sm:text-xs uppercase tracking-[0.16em] font-semibold text-[#8A795B]">EXPLORE CATEGORY</p>
-                            <h3 className="mt-0.5 text-base sm:text-lg font-semibold text-[#142B4A] truncate">{localizeCategoryName(category.name)}</h3>
+                            <h3 className="mt-0.5 text-base sm:text-lg font-semibold text-[#725746] truncate">{localizeCategoryName(category.name)}</h3>
                           </div>
                           <button
                             type="button"
                             onClick={() => { setCategoryFilter(category.id); setVisibleLimit(PAGE_SIZE); navigatePage('catalog'); }}
-                            className="shrink-0 inline-flex items-center gap-1 rounded-full border border-[#D8C9A8] bg-white px-3 py-2 text-[11px] sm:text-xs font-semibold text-[#142B4A] hover:bg-[#F3EFE5] transition-colors"
+                            className="shrink-0 inline-flex items-center gap-1 rounded-full border border-[#D8C9A8] bg-white px-3 py-2 text-[11px] sm:text-xs font-semibold text-[#725746] hover:bg-[#F3EFE5] transition-colors"
                           >
                             সব পণ্য <ArrowRight className="w-3.5 h-3.5" />
                           </button>
@@ -1739,7 +1739,7 @@ export default function App() {
                         />
                       </span>
                     </div>
-                    <div className="p-2.5 space-y-0.5 border-t border-[#F8F5EF] dark:border-[#1B352B]">
+                    <div className="p-2.5 space-y-0.5 border-t border-[#F8F5EF] dark:border-[#725746]">
                       <p className="text-xs font-semibold text-[#44372F] dark:text-[#FFFEFC] line-clamp-1">
                         {product.title}
                       </p>
