@@ -178,6 +178,16 @@ const PRODUCT_SELECT = 'id,title,price,old_price,brand,description,category_id,c
 const INITIAL_PRODUCT_PAGE_SIZE = 12;
 const BACKGROUND_PRODUCT_PAGE_SIZE = 60;
 
+export async function fetchProductsByIds(productIds: string[]): Promise<Product[]> {
+  const uniqueIds = [...new Set(productIds.filter(Boolean))];
+  if (!uniqueIds.length) return [];
+  const rows = await request<Product[]>(
+    `/rest/v1/products?select=${PRODUCT_SELECT}&id=in.(${uniqueIds.join(',')})&is_active=eq.true`
+  );
+  const byId = new Map((rows || []).map((product) => [product.id, product]));
+  return uniqueIds.map((id) => byId.get(id)).filter((product): product is Product => Boolean(product));
+}
+
 export async function fetchProductById(productId: string): Promise<Product | null> {
   const rows = await request<Product[]>(
     `/rest/v1/products?select=${PRODUCT_SELECT}&id=eq.${encodeURIComponent(productId)}&is_active=eq.true&limit=1`
