@@ -39,7 +39,7 @@ export function Footer({ settings, onOpenTrack, onOpenAccount }: FooterProps) {
                   className="mmb-footer-logo w-16 h-16 object-contain shrink-0"
                 />
                 <div className="flex flex-col">
-                  <span className="mmb-footer-title font-display text-2xl sm:text-3xl font-extrabold leading-none text-[#172554] dark:text-[#F8FAFC]">
+                  <span className="mmb-footer-title inline-flex w-fit items-center rounded-lg border border-[#D8B96F] bg-gradient-to-r from-[#FFF6DF] to-[#F7E6BB] px-3 py-2 font-display text-2xl sm:text-3xl font-extrabold leading-none tracking-wide text-[#172554] shadow-[0_4px_14px_rgba(180,138,55,0.14)] dark:border-[#80652F] dark:from-[#302817] dark:to-[#493A20] dark:text-[#FFE8B0]">
                     {settings.store_name || 'MM BAZAAR'}
                   </span>
                   <span className="text-xs sm:text-sm font-semibold text-[#64748B] dark:text-[#CBD5E1] mt-1.5">
