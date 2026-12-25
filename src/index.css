@@ -4123,3 +4123,9 @@ html, body { background-color: var(--mmb-page); }
   .mmb-hero-campaign-content h2 { font-size: 1rem !important; }
   .mmb-hero-campaign-content p { font-size: 11px !important; }
 }
+
+
+/* Product images must fill the entire hero frame edge-to-edge. */
+.mmb-hero-campaign > button { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0 !important; }
+.mmb-hero-campaign > button img,
+.mmb-hero-campaign img { display: block; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover !important; object-position: center center !important; padding: 0 !important; margin: 0 !important; }
