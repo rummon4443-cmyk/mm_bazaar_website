@@ -50,17 +50,17 @@ class AppErrorBoundary extends Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', padding: 24, background: '#FAFAF8', color: '#142B22', fontFamily: 'system-ui, sans-serif', textAlign: 'center' }}>
+        <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', padding: 24, background: '#F8F5EF', color: '#44372F', fontFamily: 'system-ui, sans-serif', textAlign: 'center' }}>
           <div style={{ maxWidth: 440 }}>
             <h1 style={{ fontSize: 22, fontWeight: 700, marginBottom: 8 }}>MM BAZAAR চালু হতে সমস্যা হয়েছে</h1>
             <p style={{ fontSize: 14, marginBottom: 12 }}>এটি ইন্টারনেট সংযোগের নিশ্চিত ত্রুটি নয়। অ্যাপের ভেতরে একটি সমস্যা হয়েছে।</p>
-            <p style={{ fontSize: 12, marginBottom: 18, padding: 12, borderRadius: 8, background: '#F0ECE5', color: '#7C2D12', overflowWrap: 'anywhere' }}>
+            <p style={{ fontSize: 12, marginBottom: 18, padding: 12, borderRadius: 8, background: '#F3EBDD', color: '#713D45', overflowWrap: 'anywhere' }}>
               ত্রুটির বিবরণ: {this.state.errorMessage}
             </p>
             <button type="button" onClick={() => {
               try { sessionStorage.removeItem(CHUNK_RECOVERY_KEY); } catch { /* Ignore storage errors */ }
               window.location.reload();
-            }} style={{ border: 0, borderRadius: 10, padding: '12px 20px', background: '#062F25', color: '#fff', fontWeight: 600 }}>আবার লোড করুন</button>
+            }} style={{ border: 0, borderRadius: 10, padding: '12px 20px', background: '#A9874F', color: '#fff', fontWeight: 600 }}>আবার লোড করুন</button>
           </div>
         </div>
       );
