@@ -443,7 +443,7 @@ export default function App() {
 
   // Home shelves fetch more products only as the visitor scrolls near their end.
   useEffect(() => {
-    if (activePage !== 'home' || loadingStore || !initialProductsLoaded ||
+    if (activePage !== 'home' || !initialProductsLoaded ||
         searchQuery.trim() || categoryFilter !== 'all' || !catalogHasMoreRef.current) return;
     const sentinel = homeCategorySentinelRef.current;
     if (!sentinel || typeof IntersectionObserver === 'undefined') return;
@@ -452,7 +452,7 @@ export default function App() {
     }, { rootMargin: '900px 0px' });
     observer.observe(sentinel);
     return () => observer.disconnect();
-  }, [activePage, loadingStore, initialProductsLoaded, searchQuery, categoryFilter,
+  }, [activePage, initialProductsLoaded, searchQuery, categoryFilter,
       products.length, loadingMoreProducts, loadNextCatalogPage]);
 
   // The full catalogue is progressively completed when its dedicated page opens.
@@ -1589,8 +1589,8 @@ export default function App() {
                     <ProductCard
                       key={product.id}
                       product={product}
-                      imageLoading={index < 4 ? 'eager' : 'lazy'}
-                      imageFetchPriority={index === 0 ? 'high' : 'auto'}
+                      imageLoading={index < 2 ? 'eager' : 'lazy'}
+                      imageFetchPriority="auto"
                       categoryName={product.category_id ? categoryMap.get(product.category_id)?.name : undefined}
                       isWishlisted={wishlistIds.includes(product.id)}
                       showWishlist={toggles.f_s_wishlist}
@@ -1698,8 +1698,8 @@ export default function App() {
                     <ProductCard
                       key={product.id}
                       product={product}
-                      imageLoading={index < 4 ? 'eager' : 'lazy'}
-                      imageFetchPriority={index === 0 ? 'high' : 'auto'}
+                      imageLoading={index < 2 ? 'eager' : 'lazy'}
+                      imageFetchPriority="auto"
                       categoryName={product.category_id ? categoryMap.get(product.category_id)?.name : undefined}
                       isWishlisted={wishlistIds.includes(product.id)}
                       showWishlist={toggles.f_s_wishlist}
@@ -1738,8 +1738,8 @@ export default function App() {
                             <ProductCard
                               key={product.id}
                               product={product}
-                              imageLoading={categoryIndex === 0 && index < 4 ? 'eager' : 'lazy'}
-                              imageFetchPriority={categoryIndex === 0 && index === 0 ? 'high' : 'auto'}
+                              imageLoading={categoryIndex === 0 && index < 2 ? 'eager' : 'lazy'}
+                              imageFetchPriority="auto"
                               categoryName={category.name}
                               isWishlisted={wishlistIds.includes(product.id)}
                               showWishlist={toggles.f_s_wishlist}
@@ -1769,8 +1769,8 @@ export default function App() {
                     <ProductCard
                       key={product.id}
                       product={product}
-                      imageLoading={index < 4 ? 'eager' : 'lazy'}
-                      imageFetchPriority={index === 0 ? 'high' : 'auto'}
+                      imageLoading={index < 2 ? 'eager' : 'lazy'}
+                      imageFetchPriority="auto"
                       categoryName={product.category_id ? categoryMap.get(product.category_id)?.name : undefined}
                       isWishlisted={wishlistIds.includes(product.id)}
                       showWishlist={toggles.f_s_wishlist}
