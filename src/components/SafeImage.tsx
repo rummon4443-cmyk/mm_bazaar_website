@@ -53,19 +53,29 @@ export function SafeImage({
     );
   }
 
+  // Catalog images are stored as WebP. Prefer the matching AVIF object in
+  // browsers that support AVIF; the img element remains the universal WebP fallback.
+  const avifSrc = cleanSrc.startsWith('https://xayxwilczioscmldqxxj.supabase.co/storage/v1/object/public/product-images/')
+    && cleanSrc.toLowerCase().endsWith('.webp')
+    ? cleanSrc.slice(0, -5) + '.avif'
+    : '';
+
   return (
-    <img
-      src={cleanSrc}
-      alt={alt}
-      width={imageWidth}
-      loading={loading}
-      fetchPriority={fetchPriority}
-      decoding="async"
-      onError={() => {
-        setFailedSrc(cleanSrc);
-        onError?.();
-      }}
-      className={className}
-    />
+    <picture>
+      {avifSrc && <source srcSet={avifSrc} type="image/avif" />}
+      <img
+        src={cleanSrc}
+        alt={alt}
+        width={imageWidth}
+        loading={loading}
+        fetchPriority={fetchPriority}
+        decoding="async"
+        onError={() => {
+          setFailedSrc(cleanSrc);
+          onError?.();
+        }}
+        className={className}
+      />
+    </picture>
   );
 }
