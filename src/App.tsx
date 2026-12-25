@@ -410,8 +410,11 @@ export default function App() {
     } catch (error) {
       console.warn('MM BAZAAR next product page failed:', error);
     } finally {
-      catalogPageLoadingRef.current = false;
-      if (loadSequence === storeLoadSequenceRef.current) setLoadingMoreProducts(false);
+      // An older request must not unlock or alter a newer refresh's page request.
+      if (loadSequence === storeLoadSequenceRef.current) {
+        catalogPageLoadingRef.current = false;
+        setLoadingMoreProducts(false);
+      }
     }
   }, [initialProductsLoaded, toggles.f_s_hide_out_stock]);
 
