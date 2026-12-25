@@ -4484,230 +4484,279 @@ html, body, #root, .mm-app-shell {
 .mmb-orders-light button[title] { color: #64836A !important; }
 
 
-/* MM BAZAAR: final no-navy enforcement. Keep all storefront surfaces light and earthy. */
+
+/* MM BAZAAR ROYAL CHAMPAGNE DESIGN SYSTEM
+   Warm ivory + pearl + champagne gold + mocha + restrained rose/olive accents.
+   This replaces the accumulated legacy palette overrides while preserving layout rules. */
 :root {
   color-scheme: light !important;
-  --mmb-primary: #557B62;
-  --mmb-primary-strong: #41664E;
-  --mmb-accent: #8AA486;
-  --mmb-green: #557B62;
-  --mmb-green-deep: #41664E;
-  --mmb-page: #F8F7F0;
-  --mmb-paper: #FFFEFA;
-  --mmb-ink: #34443A;
-  --mmb-muted: #68766C;
-  --mmb-line: #E3E9DF;
+  --mmb-page: #F8F5EF;
+  --mmb-paper: #FFFEFC;
+  --mmb-surface: #F3EBDD;
+  --mmb-surface-soft: #F7F1E7;
+  --mmb-ink: #44372F;
+  --mmb-muted: #817970;
+  --mmb-line: #E6DCCB;
+  --mmb-primary: #A9874F;
+  --mmb-primary-strong: #927342;
+  --mmb-accent: #C5A46D;
+  --mmb-green: #A9874F;
+  --mmb-green-deep: #725746;
+  --mmb-lime: #F3EBDD;
+  --mmb-mocha: #725746;
+  --mmb-espresso: #44372F;
+  --mmb-rose: #C99C96;
+  --mmb-wine: #713D45;
+  --mmb-olive: #85866A;
 }
-html, body, #root, .mm-app-shell { color-scheme: light !important; }
-/* Legacy navy/indigo backgrounds, gradients and borders from all routes and dialogs. */
-[class*="bg-[#172554]"],[class*="bg-[#1E3A8A]"],[class*="bg-[#1D4ED8]"],
-[class*="bg-[#312E81]"],[class*="bg-[#3730A3]"],[class*="bg-[#4338CA]"],
-[class*="bg-[#142B4A]"],[class*="bg-[#142B4A]"],[class*="bg-[#24364F]"],
-[class*="bg-[#344B6B]"],[class*="bg-[#172B46]"],[class*="bg-[#263449]"],
-[class*="bg-[#26364B]"],[class*="bg-[#334B68]"],[class*="bg-[#34466E]"],
-[class*="bg-[#101B3D]"],[class*="bg-[#26385F]"],[class*="bg-[#111B2D]"],
-[class*="bg-[#0B1220]"],[class*="bg-[#27364B]"],[class*="bg-[#24324A]"],
-[class*="bg-[#354766]"],[class*="bg-[#334155]"],[class*="bg-[#0D1724]"],
-[class*="bg-[#152235]"],[class*="bg-[#101C2B]"],[class*="bg-[#111E2D]"],
-[class*="bg-[#1A293D]"],[class*="bg-[#17263A]"],[class*="bg-[#35465B]"],
-[class*="bg-[#0F1B2B]"],[class*="bg-[#34435A]"],[class*="bg-[#2D405A]"],
-[class*="bg-[#1B2B42]"],[class*="bg-[#3C4E66]"],
-[class*="from-[#172554]"],[class*="to-[#172554]"],
-[class*="from-[#24364F]"],[class*="to-[#24364F]"],
-[class*="from-[#142B4A]"],[class*="to-[#142B4A]"],
-[class*="from-[#1E3A8A]"],[class*="to-[#1E3A8A]"],
-[class*="from-[#312E81]"],[class*="to-[#312E81]"] {
-  background-color: #E8F0E6 !important;
-  background-image: none !important;
-  color: #34443A !important;
+html, body, #root, .mm-app-shell {
+  color-scheme: light !important;
+  background: var(--mmb-page) !important;
+  color: var(--mmb-ink);
 }
-[class*="border-[#172554]"],[class*="border-[#1E3A8A]"],[class*="border-[#1D4ED8]"],
-[class*="border-[#312E81]"],[class*="border-[#3730A3]"],[class*="border-[#4338CA]"],
-[class*="border-[#142B4A]"],[class*="border-[#24364F]"],[class*="border-[#344B6B]"],
-[class*="border-[#172B46]"],[class*="border-[#263449]"],[class*="border-[#26364B]"],
-[class*="border-[#334B68]"],[class*="border-[#34466E]"],[class*="border-[#101B3D]"],
-[class*="border-[#26385F]"],[class*="border-[#111B2D]"],[class*="border-[#0B1220]"],
-[class*="border-[#27364B]"],[class*="border-[#24324A]"],[class*="border-[#354766]"],
-[class*="border-[#334155]"],[class*="border-[#0D1724]"],[class*="border-[#152235]"],
-[class*="border-[#101C2B]"],[class*="border-[#111E2D]"],[class*="border-[#1A293D]"],
-[class*="border-[#17263A]"],[class*="border-[#35465B]"],[class*="border-[#0F1B2B]"],
-[class*="border-[#34435A]"],[class*="border-[#2D405A]"],[class*="border-[#1B2B42]"],
-[class*="border-[#3C4E66]"] { border-color: #D5E1D2 !important; }
-[class*="text-[#172554]"],[class*="text-[#1E3A8A]"],[class*="text-[#1D4ED8]"],
-[class*="text-[#312E81]"],[class*="text-[#3730A3]"],[class*="text-[#4338CA]"],
-[class*="text-[#142B4A]"],[class*="text-[#24364F]"],[class*="text-[#344B6B]"],
-[class*="text-[#172B46]"],[class*="text-[#263449]"],[class*="text-[#26364B]"],
-[class*="text-[#334B68]"],[class*="text-[#34466E]"],[class*="text-[#101B3D]"],
-[class*="text-[#26385F]"],[class*="text-[#111B2D]"],[class*="text-[#0B1220]"],
-[class*="text-[#27364B]"],[class*="text-[#24324A]"],[class*="text-[#354766]"],
-[class*="text-[#334155]"],[class*="text-[#0D1724]"],[class*="text-[#152235]"],
-[class*="text-[#101C2B]"],[class*="text-[#111E2D]"],[class*="text-[#1A293D]"],
-[class*="text-[#17263A]"],[class*="text-[#35465B]"],[class*="text-[#0F1B2B]"],
-[class*="text-[#34435A]"],[class*="text-[#2D405A]"],[class*="text-[#1B2B42]"],
-[class*="text-[#3C4E66]"] { color: #34443A !important; }
-/* Legacy dark utility surfaces should never reactivate in a browser dark-mode preference. */
-.dark, .dark body, .dark #root, .dark .mm-app-shell { color-scheme: light !important; }
-.dark body, .dark #root, .dark .mm-app-shell { background-color: #F8F7F0 !important; color: #34443A !important; }
+html { color-scheme: light !important; }
+body { background: var(--mmb-page) !important; color: var(--mmb-ink) !important; }
+.dark, .dark body, .dark #root, .dark .mm-app-shell {
+  color-scheme: light !important;
+  background: var(--mmb-page) !important;
+  color: var(--mmb-ink) !important;
+}
+.dark {
+  --mmb-page: #F8F5EF !important;
+  --mmb-paper: #FFFEFC !important;
+  --mmb-ink: #44372F !important;
+  --mmb-muted: #817970 !important;
+  --mmb-line: #E6DCCB !important;
+}
+::selection { background: #E8D8BC; color: #44372F; }
 
-
-/* Professional customer invoice preview and paper/PDF output. */
-.mm-invoice-document { color: #34443A; }
-.mm-invoice-document table { table-layout: auto; }
-.mm-invoice-document th, .mm-invoice-document td { vertical-align: top; }
-@media print {
-  @page { size: A4; margin: 11mm; }
-  body.mm-printing-receipt,
-  body.mm-printing-receipt #root,
-  body.mm-printing-receipt .mm-app-shell {
-    background: #fff !important;
-    color: #34443A !important;
-  }
-  body.mm-printing-receipt .mm-print-root {
-    display: block !important;
-    position: static !important;
-    width: 100% !important;
-    padding: 0 !important;
-    overflow: visible !important;
-    background: #fff !important;
-  }
-  body.mm-printing-receipt .mm-print-sheet {
-    display: block !important;
-    position: static !important;
-    width: 100% !important;
-    max-width: none !important;
-    max-height: none !important;
-    overflow: visible !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    background: #fff !important;
-  }
-  body.mm-printing-receipt .mm-print-sheet > div:last-child {
-    overflow: visible !important;
-    padding: 0 !important;
-  }
-  .mm-invoice-document {
-    width: 100% !important;
-    max-width: none !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    background: #fff !important;
-    color: #34443A !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-  .mm-invoice-document thead { display: table-header-group; }
-  .mm-invoice-document tr,
-  .mm-invoice-document header,
-  .mm-invoice-document footer,
-  .mm-invoice-document section { break-inside: avoid; page-break-inside: avoid; }
-  .mm-invoice-document table { width: 100% !important; }
-  .mm-invoice-document .overflow-x-auto { overflow: visible !important; }
+/* Main storefront surfaces and brand identity. */
+.mm-app-shell { background: var(--mmb-page) !important; }
+.mmb-marketplace-header {
+  background: rgba(255,254,252,.96) !important;
+  border-color: var(--mmb-line) !important;
+  box-shadow: 0 5px 24px rgba(68,55,47,.07) !important;
+}
+.mmb-marketplace-header nav { color: var(--mmb-muted) !important; }
+.mmb-marketplace-header nav button:hover { color: var(--mmb-primary-strong) !important; }
+.mmb-marketplace-header > div > div:last-child > button {
+  background: var(--mmb-primary) !important;
+  color: #FFFFFF !important;
+  border: 1px solid var(--mmb-primary) !important;
+  box-shadow: 0 5px 14px rgba(114,87,70,.18) !important;
+}
+.mmb-marketplace-header > div > div:last-child > button:hover {
+  background: var(--mmb-primary-strong) !important;
+  color: #FFFFFF !important;
+}
+.mmb-hero-copy,
+.mmb-marketplace-hero > .grid > div:first-child {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(197,164,109,.22), transparent 44%),
+    linear-gradient(145deg, #725746 0%, #594638 58%, #44372F 100%) !important;
+  color: #FFFEFC !important;
+  border-color: rgba(197,164,109,.34) !important;
+  box-shadow: 0 20px 48px rgba(68,55,47,.16) !important;
+}
+.mmb-hero-copy :is(h1,h2,h3,p,span,label),
+.mmb-marketplace-hero > .grid > div:first-child :is(h1,h2,h3,p,span,label) {
+  color: #FFFEFC;
+}
+.mmb-hero-copy :is(p,span),
+.mmb-marketplace-hero > .grid > div:first-child :is(p,span) {
+  color: rgba(255,254,252,.82);
+}
+.mmb-marketplace-hero form > div:first-child,
+.mmb-marketplace-hero form input,
+.mmb-hero-search input {
+  background: #FFFEFC !important;
+  color: #44372F !important;
+  border-color: #E6DCCB !important;
+}
+.mmb-marketplace-hero form > button[type="submit"],
+.mmb-hero-search > button {
+  background: var(--mmb-primary) !important;
+  color: #FFFFFF !important;
+  border-color: var(--mmb-primary) !important;
+}
+.mmb-marketplace-hero form > button[type="submit"]:hover,
+.mmb-hero-search > button:hover { background: var(--mmb-primary-strong) !important; }
+.mmb-hero-campaign {
+  background: #F3EBDD !important;
+  border-color: #E6DCCB !important;
+}
+.mmb-hero-campaign-overlay {
+  background: linear-gradient(0deg, rgba(68,55,47,.28), transparent 68%) !important;
+}
+.mm-app-shell main > section:has(#mm-cat-strip),
+#catalog, #flash-sale,
+.mmb-catalog-page, .mmb-product-detail-page {
+  color: var(--mmb-ink);
+}
+#mm-cat-strip > button,
+#catalog .mm-product-card,
+.mm-product-card,
+.mmb-daraz-grid .mm-product-card,
+.mmb-catalog-page .mm-product-card {
+  background: var(--mmb-paper) !important;
+  color: var(--mmb-ink) !important;
+  border-color: var(--mmb-line) !important;
+  box-shadow: 0 4px 15px rgba(68,55,47,.045) !important;
+}
+#mm-cat-strip > button:hover,
+#catalog .mm-product-card:hover,
+.mm-product-card:hover {
+  border-color: #C5A46D !important;
+  box-shadow: 0 12px 26px rgba(114,87,70,.10) !important;
+}
+#catalog .mm-product-card h3,
+.mm-product-card :is(h2,h3,p) { color: var(--mmb-ink); }
+#catalog .mm-product-card > div:last-child > div:nth-of-type(2) > span:first-child,
+.mm-product-card [class*="price"],
+.mmb-product-detail-page [class*="price"] {
+  color: var(--mmb-primary-strong) !important;
+}
+#catalog .mm-product-card > div:first-child,
+#mm-cat-strip > button > div:first-child { background: #F3EBDD !important; }
+#catalog .mm-product-card > div:last-child > div:last-child button:first-child,
+.mmb-daraz-grid .mm-product-card .mmb-product-actions button:first-child,
+.mmb-catalog-page .mm-product-card .mmb-product-actions button:first-child {
+  background: #F3EBDD !important;
+  color: #725746 !important;
+  border-color: #E6DCCB !important;
+}
+#catalog .mm-product-card > div:last-child > div:last-child button:last-child,
+.mmb-daraz-grid .mm-product-card .mmb-product-actions button:last-child,
+.mmb-catalog-page .mm-product-card .mmb-product-actions button:last-child,
+.mmb-product-detail-page .mmb-pdp-cart-button,
+.mmb-product-detail-page .mmb-pdp-buy-button {
+  background: var(--mmb-primary) !important;
+  color: #FFFFFF !important;
+  border-color: var(--mmb-primary) !important;
+}
+#catalog .mm-product-card > div:last-child > div:last-child button:last-child:hover,
+.mmb-daraz-grid .mm-product-card .mmb-product-actions button:last-child:hover,
+.mmb-catalog-page .mm-product-card .mmb-product-actions button:last-child:hover,
+.mmb-product-detail-page .mmb-pdp-cart-button:hover,
+.mmb-product-detail-page .mmb-pdp-buy-button:hover {
+  background: var(--mmb-primary-strong) !important;
+  color: #FFFFFF !important;
+}
+.mmb-product-detail-page .mmb-pdp-header-action,
+.mmb-product-detail-page .mmb-pdp-qty-button {
+  background: #F3EBDD !important;
+  color: #725746 !important;
+  border-color: #E6DCCB !important;
+}
+.mmb-premium-footer, .mm-app-shell footer {
+  background: #F3EBDD !important;
+  color: #725746 !important;
+  border-color: #E6DCCB !important;
+}
+.mmb-premium-footer :is(p,a,span),
+.mm-app-shell footer :is(p,a,span) { color: #725746; }
+.mmb-premium-footer .mmb-footer-title {
+  color: #725746 !important;
+  background: linear-gradient(135deg,#FFFEFC 0%,#F3EBDD 100%) !important;
+  border-color: #E6DCCB !important;
+  box-shadow: 0 3px 12px rgba(114,87,70,.08) !important;
+}
+.mmb-bottom-nav-icon.is-active {
+  color: #725746 !important;
+  background: #F3EBDD !important;
+  box-shadow: inset 0 0 0 1px #E6DCCB !important;
 }
 
-
-/* Permanent light storefront policy: legacy dark variants and dark utility surfaces
-   are neutralized across every route, drawer, dialog and responsive breakpoint. */
-html, body, #root, .mm-app-shell { color-scheme: light !important; background: #F8F7F0 !important; }
-.dark, .dark body, .dark #root, .dark .mm-app-shell { color-scheme: light !important; background: #F8F7F0 !important; color: #34443A !important; }
-:where(button,a,[role="button"],[role="dialog"],aside,section,header,nav,footer)
-[class*="bg-[#0"], :where(button,a,[role="button"],[role="dialog"],aside,section,header,nav,footer)[class*="bg-[#1"],
-:where(button,a,[role="button"],[role="dialog"],aside,section,header,nav,footer)[class*="bg-[#2"],
-:where(button,a,[role="button"],[role="dialog"],aside,section,header,nav,footer)[class*="bg-[#3"],
-:where(button,a,[role="button"],[role="dialog"],aside,section,header,nav,footer)[class*="bg-slate-8"],
-:where(button,a,[role="button"],[role="dialog"],aside,section,header,nav,footer)[class*="bg-slate-9"],
-:where(button,a,[role="button"],[role="dialog"],aside,section,header,nav,footer)[class*="bg-gray-8"],
-:where(button,a,[role="button"],[role="dialog"],aside,section,header,nav,footer)[class*="bg-gray-9"],
-:where(button,a,[role="button"],[role="dialog"],aside,section,header,nav,footer)[class*="bg-blue-"],
-:where(button,a,[role="button"],[role="dialog"],aside,section,header,nav,footer)[class*="bg-indigo-"],
-:where(button,a,[role="button"],[role="dialog"],aside,section,header,nav,footer)[class*="from-blue-"],
-:where(button,a,[role="button"],[role="dialog"],aside,section,header,nav,footer)[class*="via-indigo-"],
-:where(button,a,[role="button"],[role="dialog"],aside,section,header,nav,footer)[class*="to-violet-"] {
-  background-color: #EAF0E6 !important;
-  background-image: none !important;
-  color: #405647 !important;
-  border-color: #D7E2D4 !important;
+/* Account, order history, cart, wishlist, support and all dialog surfaces. */
+.mmb-account-page--full,
+.mmb-account-page--full > div,
+.mmb-orders-light,
+.mmb-product-detail-page,
+.mmb-cart-page, .mmb-wishlist-page,
+.mmb-account-page--full .mmb-account-support-list,
+.mmb-account-page--full .mmb-account-member-card {
+  background-color: var(--mmb-paper) !important;
+  color: var(--mmb-ink) !important;
+  border-color: var(--mmb-line) !important;
 }
-:where(button,a,[role="button"])[class*="text-white"] { color: #405647 !important; }
-:where(button,a,[role="button"])[class*="hover:bg-blue-"],
-:where(button,a,[role="button"])[class*="hover:bg-indigo-"],
-:where(button,a,[role="button"])[class*="hover:bg-slate-8"],
-:where(button,a,[role="button"])[class*="hover:bg-slate-9"] { background-color: #DDE8DA !important; }
-.fixed.inset-0:has(> aside[role="dialog"]) > aside[role="dialog"],
-.fixed.inset-0:has(> div[role="dialog"]) > div[role="dialog"] {
-  width: 100% !important;
-  max-width: none !important;
-  min-height: 100dvh !important;
-  max-height: 100dvh !important;
-  border-radius: 0 !important;
+.mmb-account-page--full > div > .sticky {
+  background: rgba(255,254,252,.97) !important;
+  border-color: var(--mmb-line) !important;
 }
-.fixed.inset-0:has(> aside[role="dialog"]) { justify-content: stretch !important; }
-@media (max-width: 767px) {
-  .fixed.inset-0:has(> aside[role="dialog"]) > aside[role="dialog"],
-  .fixed.inset-0:has(> div[role="dialog"]) > div[role="dialog"] {
-    height: 100dvh !important;
-    overflow-y: auto !important;
-  }
+.mmb-account-page--full .mmb-account-member-card {
+  background: linear-gradient(135deg,#FFFEFC 0%,#F3EBDD 100%) !important;
+  color: #44372F !important;
+  border: 1px solid #E6DCCB !important;
+  box-shadow: 0 8px 22px rgba(114,87,70,.08) !important;
 }
-
-
-/* Full-page treatment for account, orders, product, cart and support screens. */
-.fixed.inset-0 > div[role="dialog"],
+.mmb-account-page--full .mmb-account-member-card :is(p,span,svg),
+.mmb-account-page--full .mmb-account-support-list :is(a,button) {
+  color: #725746 !important;
+}
+.mmb-account-page--full .mmb-account-support-list :is(a,button) {
+  background: #FFFEFC !important;
+  border-color: #E6DCCB !important;
+}
+.mmb-account-page--full .mmb-account-support-list :is(a,button):hover {
+  background: #F3EBDD !important;
+}
+.mmb-orders-light .rounded-2xl.border,
+.mmb-orders-light .rounded-xl.border {
+  background: #FFFEFC !important;
+  color: #44372F !important;
+  border-color: #E6DCCB !important;
+}
+.mmb-orders-light input,
+.mmb-account-page--full input,
+.mmb-account-page--full select,
+.mmb-account-page--full textarea {
+  background: #FFFEFC !important;
+  color: #44372F !important;
+  border-color: #D8C6A7 !important;
+}
+.mmb-orders-light input::placeholder,
+.mmb-account-page--full input::placeholder { color: #817970 !important; }
+.mmb-orders-light button[type="submit"] {
+  background: #A9874F !important;
+  color: #FFFFFF !important;
+}
+.mmb-orders-light button[aria-label],
+.mmb-orders-light button[title] { color: #725746 !important; }
+.fixed.inset-0 > [role="dialog"],
 .fixed.inset-0 > aside[role="dialog"],
-.fixed.inset-0 > div.mmb-print-sheet {
-  width: 100% !important;
-  max-width: none !important;
-  height: 100dvh !important;
-  max-height: 100dvh !important;
-  min-height: 100dvh !important;
-  border-radius: 0 !important;
-}
-.mmb-account-page:not(.mmb-account-page--full) > div:last-child {
-  width: 100% !important;
-  max-width: none !important;
-  height: 100dvh !important;
-  max-height: 100dvh !important;
-  border-radius: 0 !important;
-}
-:where(button,a,[role="button"],[role="dialog"],aside,section,header,nav,footer)[class*="bg-[#0"] {
-  background-color: #EAF0E6 !important;
-  background-image: none !important;
-  color: #405647 !important;
-  border-color: #D7E2D4 !important;
+.fixed.inset-0 > div[role="dialog"],
+.fixed.inset-0 > aside[aria-modal="true"],
+.fixed.inset-0 > div[aria-modal="true"] {
+  background-color: #FFFEFC;
+  color: #44372F;
+  border-color: #E6DCCB;
 }
 .fixed.inset-0 > .fixed[class*="bg-black/"] {
-  background: rgba(248,247,240,.88) !important;
+  background: rgba(68,55,47,.48) !important;
   backdrop-filter: blur(5px) !important;
 }
 
-
-/* Last-resort palette audit guard for legacy utility classes anywhere in the UI. */
-[class*="bg-[#0"],[class*="bg-[#1"],[class*="bg-[#2"],[class*="bg-[#3"],
-[class*="bg-slate-8"],[class*="bg-slate-9"],[class*="bg-gray-8"],[class*="bg-gray-9"],
-[class*="bg-blue-"],[class*="bg-indigo-"],[class*="from-blue-"],[class*="via-indigo-"],[class*="to-violet-"] {
-  background-color: #EAF0E6 !important;
-  background-image: none !important;
-  border-color: #D7E2D4 !important;
+/* Consistent controls, form fields, focus rings and readable typography. */
+.mm-app-shell :is(input,select,textarea),
+.mmb-marketplace-hero :is(input,select,textarea) {
+  color: #44372F;
+  border-color: #D8C6A7;
 }
-[class*="bg-[#"][class*="text-white"],
-[class*="bg-slate-"][class*="text-white"],
-[class*="bg-blue-"][class*="text-white"],
-[class*="bg-indigo-"][class*="text-white"],
-[class*="from-blue-"][class*="text-white"] { color: #405647 !important; }
-
-
-/* Final audited storefront palette: disable every legacy dark theme branch. */
-html, body, #root, .mm-app-shell, .dark, .dark body, .dark #root, .dark .mm-app-shell {
-  color-scheme: light !important;
-  background-color: #F8F7F0 !important;
-  color: #34443A !important;
+.mm-app-shell :is(input,select,textarea)::placeholder { color: #817970; }
+.mm-app-shell :is(input,select,textarea):focus {
+  outline-color: #C5A46D !important;
+  border-color: #A9874F !important;
 }
-.dark { --mmb-page:#F8F7F0 !important; --mmb-paper:#FFFEFA !important; --mmb-ink:#34443A !important; --mmb-muted:#68766C !important; --mmb-line:#E3E9DF !important; }
-[class*="dark\\:"] { color-scheme: light !important; }
-/* Dark utility fills used directly on controls, cards and overlays. */
+.mm-app-shell button:focus-visible,
+.mm-app-shell a:focus-visible {
+  outline: 2px solid #A9874F !important;
+  outline-offset: 3px;
+}
+.mm-app-shell a:not([class*="bg-"]) { color: #725746; }
+.mm-app-shell a:not([class*="bg-"]):hover { color: #927342; }
+
+/* Map legacy dark/blue/indigo utility fills to a deliberate mocha action surface.
+   White foregrounds are retained for strong contrast. */
 [class*="bg-[#000"],[class*="bg-[#010"],[class*="bg-[#0B"],[class*="bg-[#0C"],
 [class*="bg-[#0D"],[class*="bg-[#0E"],[class*="bg-[#0F"],[class*="bg-[#10"],
 [class*="bg-[#11"],[class*="bg-[#12"],[class*="bg-[#13"],[class*="bg-[#14"],
@@ -4720,38 +4769,112 @@ html, body, #root, .mm-app-shell, .dark, .dark body, .dark #root, .dark .mm-app-
 [class*="bg-[#2D"],[class*="bg-[#2E"],[class*="bg-[#2F"],[class*="bg-[#30"],
 [class*="bg-slate-800"],[class*="bg-slate-900"],[class*="bg-gray-800"],[class*="bg-gray-900"],
 [class*="bg-zinc-800"],[class*="bg-zinc-900"],[class*="bg-neutral-800"],[class*="bg-neutral-900"],
-[class*="bg-black"],[class*="from-slate-900"],[class*="to-slate-900"],
-[class*="from-gray-900"],[class*="to-gray-900"] {
-  background-color:#EAF0E6 !important;
-  background-image:none !important;
-  border-color:#D7E2D4 !important;
-  color:#405647 !important;
+[class*="bg-blue-700"],[class*="bg-blue-800"],[class*="bg-blue-900"],
+[class*="bg-indigo-700"],[class*="bg-indigo-800"],[class*="bg-indigo-900"],
+[class*="bg-violet-700"],[class*="bg-violet-800"],[class*="bg-violet-900"] {
+  background-color: #725746 !important;
+  background-image: none !important;
+  border-color: #725746 !important;
+  color: #FFFFFF !important;
 }
-[class*="bg-[#000"][class*="text-white"],[class*="bg-[#0"][class*="text-white"],
-[class*="bg-[#1"][class*="text-white"],[class*="bg-[#2"][class*="text-white"],
-[class*="bg-slate-8"][class*="text-white"],[class*="bg-slate-9"][class*="text-white"],
-[class*="bg-gray-8"][class*="text-white"],[class*="bg-gray-9"][class*="text-white"],
-[class*="bg-black"][class*="text-white"] { color:#405647 !important; }
+[class*="from-[#0"],[class*="to-[#0"],[class*="from-[#1"],[class*="to-[#1"],
+[class*="from-blue-"],[class*="via-blue-"],[class*="to-blue-"],
+[class*="from-indigo-"],[class*="via-indigo-"],[class*="to-indigo-"],
+[class*="from-violet-"],[class*="via-violet-"],[class*="to-violet-"] {
+  --tw-gradient-from: #725746 var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: #44372F var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), #594638, var(--tw-gradient-to) !important;
+}
 [class*="text-[#0B"],[class*="text-[#0C"],[class*="text-[#0D"],[class*="text-[#0E"],
 [class*="text-[#0F"],[class*="text-[#10"],[class*="text-[#11"],[class*="text-[#12"],
 [class*="text-[#13"],[class*="text-[#14"],[class*="text-[#15"],[class*="text-[#16"],
 [class*="text-[#17"],[class*="text-[#18"],[class*="text-[#19"],[class*="text-[#1A"],
 [class*="text-[#1B"],[class*="text-[#1C"],[class*="text-[#1D"],[class*="text-[#1E"],
-[class*="text-[#1F"],[class*="text-slate-900"],[class*="text-gray-900"],[class*="text-zinc-900"] {
-  color:#405647 !important;
+[class*="text-[#1F"],[class*="text-slate-900"],[class*="text-gray-900"],[class*="text-zinc-900"],
+[class*="text-blue-800"],[class*="text-blue-900"],[class*="text-indigo-800"],[class*="text-indigo-900"] {
+  color: #44372F !important;
 }
-/* Modal-like customer screens become real, edge-to-edge pages on every device. */
+[class*="border-[#0"],[class*="border-[#1"],[class*="border-[#2"],[class*="border-[#3"],
+[class*="border-slate-"],[class*="border-gray-"],[class*="border-blue-"],[class*="border-indigo-"] {
+  border-color: #E6DCCB !important;
+}
+[class*="ring-[#0"],[class*="ring-[#1"],[class*="ring-[#2"],[class*="ring-[#3"],
+[class*="ring-blue-"],[class*="ring-indigo-"] { --tw-ring-color: #C5A46D !important; }
+
+/* Translate legacy green action utilities into the new champagne brand action. */
+[class*="bg-[#0B6042]"],[class*="bg-[#073D2C]"],[class*="bg-[#062F25]"],
+[class*="bg-[#064E3B]"],[class*="bg-[#065F46]"],[class*="bg-[#087F5B]"],
+[class*="bg-[#066B4D]"],[class*="bg-[#084436]"],[class*="bg-[#0B5C47]"],
+[class*="bg-[#0A563B]"],[class*="bg-emerald-"],[class*="bg-green-700"],[class*="bg-green-800"] {
+  background-color: #A9874F !important;
+  background-image: none !important;
+  border-color: #A9874F !important;
+  color: #FFFFFF !important;
+}
+[class*="text-[#0B6042]"],[class*="text-[#073D2C]"],[class*="text-[#062F25]"],
+[class*="text-[#064E3B]"],[class*="text-[#065F46]"],[class*="text-[#087F5B]"],
+[class*="text-[#066B4D]"],[class*="text-[#084436]"],[class*="text-[#0B5C47]"],
+[class*="text-[#0A563B]"],[class*="text-emerald-"],[class*="text-green-800"] {
+  color: #725746 !important;
+}
+[class*="border-[#0B6042]"],[class*="border-[#073D2C]"],[class*="border-[#062F25]"],
+[class*="border-emerald-"],[class*="border-green-700"] { border-color: #C5A46D !important; }
+
+/* Soft legacy fills become pearl, ivory or pale champagne instead of blue-green. */
+[class*="bg-[#EAF4"],[class*="bg-[#EAF2"],[class*="bg-[#EEF2FF"],
+[class*="bg-[#E0E7FF"],[class*="bg-[#C7D2FE"],[class*="bg-[#A5B4FC"],
+[class*="bg-[#E8F0E6"],[class*="bg-[#EAF0E6"],[class*="bg-[#E3EDE0"],
+[class*="bg-[#EDF4EE"],[class*="bg-[#EAF4EC"],[class*="bg-[#EAF4EB"] {
+  background-color: #F3EBDD !important;
+  color: #725746 !important;
+  border-color: #E6DCCB !important;
+}
+[class*="text-white"] { text-shadow: none; }
+.mmb-status-success,[data-status="success"],[class*="text-green-"] { color: #85866A; }
+.mmb-status-error,[data-status="error"] { color: #713D45; }
+[class*="bg-rose-"],[class*="bg-red-"] { background-color: #F3E2DF; border-color: #E8D0CC; color: #713D45; }
+[class*="text-rose-"],[class*="text-red-"] { color: #713D45; }
+[class*="bg-amber-"],[class*="bg-yellow-"] { background-color: #F3EBDD; border-color: #E6DCCB; color: #725746; }
+[class*="text-amber-"],[class*="text-yellow-"] { color: #927342; }
+
+/* Keep the customer invoice and printed PDF clean, white and independent of storefront colors. */
+.mm-invoice-document { color: #44372F !important; background: #FFFFFF !important; }
+.mm-invoice-document table { table-layout: auto; }
+.mm-invoice-document th, .mm-invoice-document td { vertical-align: top; }
+@media print {
+  @page { size: A4; margin: 11mm; }
+  body, html, #root, body.mm-printing-receipt, body.mm-printing-receipt #root,
+  body.mm-printing-receipt .mm-app-shell { background: #FFFFFF !important; color: #44372F !important; }
+  body.mm-printing-receipt .mm-print-root {
+    display: block !important; position: static !important; width: 100% !important;
+    padding: 0 !important; overflow: visible !important; background: #FFFFFF !important;
+  }
+  body.mm-printing-receipt .mm-print-sheet, .mm-invoice-document {
+    display: block !important; position: static !important; width: 100% !important;
+    max-width: none !important; max-height: none !important; overflow: visible !important;
+    border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+    padding: 0 !important; margin: 0 !important; background: #FFFFFF !important;
+    color: #44372F !important; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  body.mm-printing-receipt .mm-print-sheet > div:last-child { overflow: visible !important; padding: 0 !important; }
+  .mm-invoice-document thead { display: table-header-group; }
+  .mm-invoice-document tr, .mm-invoice-document header, .mm-invoice-document footer,
+  .mm-invoice-document section { break-inside: avoid; page-break-inside: avoid; }
+  .mm-invoice-document table, .mm-invoice-document .overflow-x-auto { width: 100% !important; overflow: visible !important; }
+  .no-print { display: none !important; }
+}
+/* Preserve established full-screen dialog geometry without carrying old palette rules. */
 .fixed.inset-0 > [role="dialog"], .fixed.inset-0 > aside[aria-modal="true"],
 .fixed.inset-0 > div[aria-modal="true"], .fixed.inset-0 > .mm-print-sheet {
-  width:100vw !important; max-width:none !important; height:100dvh !important;
-  max-height:100dvh !important; min-height:100dvh !important;
-  border-radius:0 !important; margin:0 !important;
+  width: 100vw !important; max-width: none !important; height: 100dvh !important;
+  max-height: 100dvh !important; min-height: 100dvh !important;
+  border-radius: 0 !important; margin: 0 !important;
 }
 .fixed.inset-0:has(> aside[aria-modal="true"]),
-.fixed.inset-0:has(> div[aria-modal="true"]) { justify-content:stretch !important; align-items:stretch !important; padding:0 !important; }
-/* Keep the invoice print sheet independent of app overlays and scroll containers. */
-@media print {
-  body, html, #root { background:#fff !important; }
-  .no-print { display:none !important; }
-  .mm-invoice-document { width:100% !important; max-width:none !important; box-shadow:none !important; border:0 !important; }
+.fixed.inset-0:has(> div[aria-modal="true"]) {
+  justify-content: stretch !important; align-items: stretch !important; padding: 0 !important;
+}
+@media (max-width: 767px) {
+  .fixed.inset-0 > [role="dialog"], .fixed.inset-0 > aside[aria-modal="true"],
+  .fixed.inset-0 > div[aria-modal="true"] { height: 100dvh !important; overflow-y: auto !important; }
 }
