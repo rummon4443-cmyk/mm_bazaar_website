@@ -4548,3 +4548,62 @@ html, body, #root, .mm-app-shell { color-scheme: light !important; }
 /* Legacy dark utility surfaces should never reactivate in a browser dark-mode preference. */
 .dark, .dark body, .dark #root, .dark .mm-app-shell { color-scheme: light !important; }
 .dark body, .dark #root, .dark .mm-app-shell { background-color: #F8F7F0 !important; color: #34443A !important; }
+
+
+/* Professional customer invoice preview and paper/PDF output. */
+.mm-invoice-document { color: #34443A; }
+.mm-invoice-document table { table-layout: auto; }
+.mm-invoice-document th, .mm-invoice-document td { vertical-align: top; }
+@media print {
+  @page { size: A4; margin: 11mm; }
+  body.mm-printing-receipt,
+  body.mm-printing-receipt #root,
+  body.mm-printing-receipt .mm-app-shell {
+    background: #fff !important;
+    color: #34443A !important;
+  }
+  body.mm-printing-receipt .mm-print-root {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+  body.mm-printing-receipt .mm-print-sheet {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #fff !important;
+  }
+  body.mm-printing-receipt .mm-print-sheet > div:last-child {
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+  .mm-invoice-document {
+    width: 100% !important;
+    max-width: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #fff !important;
+    color: #34443A !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .mm-invoice-document thead { display: table-header-group; }
+  .mm-invoice-document tr,
+  .mm-invoice-document header,
+  .mm-invoice-document footer,
+  .mm-invoice-document section { break-inside: avoid; page-break-inside: avoid; }
+  .mm-invoice-document table { width: 100% !important; }
+  .mm-invoice-document .overflow-x-auto { overflow: visible !important; }
+}
