@@ -914,18 +914,24 @@ export default function App() {
     setRankedSearchIds(null);
     if (query.length < 2) return;
 
+    // Search results are IDs from the indexed database RPC, while cards are
+    // rendered from the in-memory catalogue. Ensure the full product records
+    // are being loaded as soon as a customer starts searching, so a match
+    // outside the initial lightweight batch is not mistaken for zero results.
+    loadFullCatalog(toggles.f_s_hide_out_stock);
+
     let cancelled = false;
     const timer = window.setTimeout(() => {
       searchProductIds(query, 'all', minPrice ? Number(minPrice) : 0, maxPrice ? Number(maxPrice) : Number.MAX_SAFE_INTEGER)
         .then((ids) => { if (!cancelled) setRankedSearchIds(ids); })
-        .catch(() => { if (!cancelled) setRankedSearchIds(null); });
+        .catch(() => { if (!cancelled) setRankedSearchIds([]); });
     }, 400);
 
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [searchQuery, categoryFilter, minPrice, maxPrice]);
+  }, [searchQuery, categoryFilter, minPrice, maxPrice, loadFullCatalog, toggles.f_s_hide_out_stock]);
 
   const visibleProducts = useMemo(
     () => filteredProducts.slice(0, visibleLimit),
