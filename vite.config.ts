@@ -69,7 +69,7 @@ export default defineConfig(() => {
               },
             },
             {
-              urlPattern: /\.(?:png|jpg|jpeg|svg|gif|webp)$/i,
+              urlPattern: /\.(?:avif|png|jpe?g|svg|gif|webp)(?:[?#].*)?$/i,
               handler: 'CacheFirst',
               options: {
                 cacheName: 'images-cache',
