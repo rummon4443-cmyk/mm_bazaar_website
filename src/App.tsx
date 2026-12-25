@@ -872,7 +872,7 @@ export default function App() {
         product.brand,
         product.description,
         categoryMap.get(product.category_id)?.name,
-      ]));
+      ].filter((value): value is string => typeof value === 'string')));
     }
 
     if (sortMode === 'price_asc') {
