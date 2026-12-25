@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ChevronDown, ChevronRight, ChevronUp, Grid2X2, Mic, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
 import type { Category, FeatureToggles, Product, SortMode } from '../types/store';
+import { fetchProductsByIds, searchProductIds } from '../services/supabase';
 import {
   expandSmartSearchTokens,
   getAvailableStock,
@@ -49,6 +50,9 @@ export function CategoryExplorerModal({
 }: CategoryExplorerModalProps) {
   const [catId, setCatId] = useState(selectedCategory || 'all');
   const [query, setQuery] = useState('');
+  const [remoteSearchProducts, setRemoteSearchProducts] = useState<Product[]>([]);
+  const [remoteSearchReady, setRemoteSearchReady] = useState(false);
+  const [remoteSearchLoading, setRemoteSearchLoading] = useState(false);
   const [minPrice, setMinPrice] = useState('');
   const [maxPrice, setMaxPrice] = useState('');
   const [onlyInStock, setOnlyInStock] = useState(false);
@@ -91,22 +95,65 @@ export function CategoryExplorerModal({
     return map;
   }, [products]);
 
+  useEffect(() => {
+    const term = query.trim();
+    let cancelled = false;
+    if (term.length < 2) {
+      setRemoteSearchProducts([]);
+      setRemoteSearchReady(false);
+      setRemoteSearchLoading(false);
+      return;
+    }
+
+    setRemoteSearchReady(false);
+    setRemoteSearchLoading(true);
+    const timer = window.setTimeout(async () => {
+      try {
+        // Use the same indexed database search as the homepage. The catalog
+        // must not be limited to whichever product pages happen to be loaded
+        // in the browser at the time the customer types.
+        const ids = await searchProductIds(term, 'all', 0, Number.MAX_SAFE_INTEGER);
+        const matches = await fetchProductsByIds(ids);
+        if (cancelled) return;
+        setRemoteSearchProducts(matches);
+        setRemoteSearchReady(true);
+      } catch {
+        if (cancelled) return;
+        // Fall back to the currently loaded catalogue if the search service
+        // is temporarily unavailable.
+        setRemoteSearchProducts([]);
+        setRemoteSearchReady(true);
+      } finally {
+        if (!cancelled) setRemoteSearchLoading(false);
+      }
+    }, 300);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [query]);
+
   const filtered = useMemo(() => {
     const tokens = expandSmartSearchTokens(query);
     const minVal = minPrice ? Number(minPrice) : 0;
     const maxVal = maxPrice ? Number(maxPrice) : Number.MAX_SAFE_INTEGER;
+    const searching = query.trim().length >= 2;
+    const sourceProducts = searching && remoteSearchReady && remoteSearchProducts.length > 0
+      ? remoteSearchProducts
+      : products;
 
-    const list = products.filter((p) => {
+    const list = sourceProducts.filter((p) => {
       if (catId !== 'all' && p.category_id !== catId) return false;
       const price = Number(p.price ?? 0);
       if (price < minVal || price > maxVal) return false;
       if (onlyInStock && getAvailableStock(p) <= 0) return false;
-      if (tokens.length > 0) {
+      if (tokens.length > 0 && (!searching || remoteSearchProducts.length === 0)) {
         const catName = categories.find((c) => c.id === p.category_id)?.name ?? '';
         const haystack = [p.title, p.brand, p.description, catName, localizeCategoryName(catName)]
           .filter(Boolean)
           .join(' ')
-          .normalize('NFC')
+          .normalize('NFKC')
           .toLowerCase();
         if (!tokens.some((tok) => haystack.includes(tok))) return false;
       }
@@ -117,13 +164,13 @@ export function CategoryExplorerModal({
     if (sortMode === 'price_asc') sorted.sort((a, b) => Number(a.price) - Number(b.price));
     else if (sortMode === 'price_desc') sorted.sort((a, b) => Number(b.price) - Number(a.price));
     else if (sortMode === 'rating') sorted.sort((a, b) => Number(b.avg_rating ?? 0) - Number(a.avg_rating ?? 0));
-    else sorted.sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
+    else if (!searching || remoteSearchProducts.length === 0) sorted.sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
     return sorted;
-  }, [products, categories, catId, query, minPrice, maxPrice, onlyInStock, sortMode]);
+  }, [products, remoteSearchProducts, remoteSearchReady, categories, catId, query, minPrice, maxPrice, onlyInStock, sortMode]);
 
   useEffect(() => {
     setLimit(24);
-  }, [catId, query, minPrice, maxPrice, onlyInStock, sortMode]);
+  }, [catId, query, minPrice, maxPrice, onlyInStock, sortMode, remoteSearchProducts, remoteSearchReady]);
 
   // In the full catalogue, reveal the next batch as customers scroll instead of
   // making them tap a small "load more" button dozens of times.
