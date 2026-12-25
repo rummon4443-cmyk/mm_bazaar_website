@@ -71,7 +71,7 @@ export function WishlistDrawer({
     <div className={pageMode ? "w-full flex-1 flex justify-center pb-20" : "fixed inset-0 z-50 flex justify-end"}>
       {!pageMode && <div className="fixed inset-0 bg-black/50 backdrop-blur-xs" onClick={onClose} />}
 
-      <aside role="dialog" aria-modal="true" aria-label="পছন্দের তালিকা" className={pageMode ? "mmb-wishlist-page relative w-full max-w-5xl bg-[#F8F5EF] dark:bg-[#0B1914] border-x border-[#E2E8E4] dark:border-[#725746] flex flex-col min-h-[calc(100dvh-8rem)]" : "relative w-full max-w-md bg-[#F8F5EF] dark:bg-[#0B1914] border-l border-[#E2E8E4] dark:border-[#725746] shadow-2xl flex flex-col h-full"}>
+      <aside role="dialog" aria-modal="true" aria-label="পছন্দের তালিকা" className={pageMode ? "mmb-wishlist-page relative w-full max-w-5xl bg-[#F8F5EF] dark:bg-[#44372F] border-x border-[#E2E8E4] dark:border-[#725746] flex flex-col min-h-[calc(100dvh-8rem)]" : "relative w-full max-w-md bg-[#F8F5EF] dark:bg-[#44372F] border-l border-[#E2E8E4] dark:border-[#725746] shadow-2xl flex flex-col h-full"}>
         {/* Top Sticky Header */}
         <div className="flex items-center justify-between gap-2 px-5 py-3.5 border-b border-[#E2E8E4] dark:border-[#725746] bg-white dark:bg-[#44372F] shrink-0">
           <div className="min-w-0">
@@ -155,7 +155,7 @@ export function WishlistDrawer({
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="পছন্দের তালিকায় খুঁজুন..."
-                    className="w-full rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#12261F] pl-8 pr-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#A9874F]"
+                    className="w-full rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#44372F] pl-8 pr-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#A9874F]"
                   />
                 </div>
                 <button
@@ -165,7 +165,7 @@ export function WishlistDrawer({
                   className={`px-3 py-1.5 rounded-xl border text-[11px] font-medium whitespace-nowrap ${
                     onlyInStock
                       ? 'border-[#725746] bg-[#725746] text-white dark:border-[#C5A46D] dark:bg-[#A9874F]'
-                      : 'border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#12261F]'
+                      : 'border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#44372F]'
                   }`}
                 >
                   স্টকে আছে
@@ -178,7 +178,7 @@ export function WishlistDrawer({
         <div className={pageMode ? "p-4 space-y-2.5" : "flex-1 overflow-y-auto p-4 space-y-2.5"}>
           {products.length === 0 ? (
             <div className="py-16 text-center space-y-3">
-              <div className="w-16 h-16 rounded-2xl bg-[#FCEAEA] dark:bg-[#2F1616] text-[#713D45] flex items-center justify-center mx-auto">
+              <div className="w-16 h-16 rounded-2xl bg-[#FCEAEA] dark:bg-[#713D45] text-[#713D45] flex items-center justify-center mx-auto">
                 <Heart className="w-8 h-8" />
               </div>
               <p className="text-base font-semibold text-[#44372F] dark:text-[#F8F5EF]">
