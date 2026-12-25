@@ -1,7 +1,10 @@
 name: Live Website and TypeScript Checks
 
 on:
-  push:
+  workflow_run:
+    workflows: ["Deploy to Firebase Hosting"]
+    types:
+      - completed
     branches:
       - main
   workflow_dispatch:
@@ -15,10 +18,13 @@ concurrency:
 
 jobs:
   smoke-test:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout deployed revision
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -32,42 +38,52 @@ jobs:
       - name: TypeScript validation
         run: npm run lint
 
-      - name: Report dependency audit
-        shell: bash
-        run: |
-          npm audit --json > /tmp/npm-audit.json || true
-          node --input-type=module -e '
-            import fs from "node:fs";
-            const audit = JSON.parse(fs.readFileSync("/tmp/npm-audit.json", "utf8"));
-            const meta = audit.metadata?.vulnerabilities || {};
-            console.log("npm audit:", JSON.stringify(meta));
-            for (const [name, item] of Object.entries(audit.vulnerabilities || {})) {
-              console.log(name + ": " + item.severity + " | direct=" + item.isDirect + " | fix=" + JSON.stringify(item.fixAvailable));
-            }
-          '
+      - name: Fail on high or critical dependency vulnerabilities
+        run: npm audit --audit-level=high
 
-      - name: Check homepage and public routes from origin
+      - name: Check deployed homepage and public routes
         shell: bash
         run: |
           set -euo pipefail
           base="https://mm-bazaar.web.app"
           home="$(curl -fsSL --retry 3 --retry-delay 2 "$base/")"
           category="$(curl -fsSL --retry 3 --retry-delay 2 "$base/category/man-fashion/")"
-          product="$(curl -fsSL --retry 3 --retry-delay 2 "$base/product/093ce315-d729-4d25-8856-d7786107109e/dentassure-gano-toothpaste/")"
           sitemap="$(curl -fsSL --retry 3 --retry-delay 2 "$base/sitemap.xml")"
           robots="$(curl -fsSL --retry 3 --retry-delay 2 "$base/robots.txt")"
+          ai_info="$(curl -fsSL --retry 3 --retry-delay 2 "$base/ai-info.json")"
 
           grep -Fq "MM BAZAAR | বাংলাদেশের অনলাইন শপ" <<< "$home"
           grep -Fq "Man Fashion" <<< "$category"
-          grep -Fq "DentAssure Gano Toothpaste" <<< "$product"
           grep -Fq "sitemap.xml" <<< "$robots"
 
-          node --input-type=module -e '
-            import fs from "node:fs";
-            const xml = fs.readFileSync(0, "utf8");
-            const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
-            const products = urls.filter(u => u.includes("/product/"));
-            if (products.length !== 514) throw new Error("Expected 514 product URLs, got " + products.length);
+          for path in about.html faq.html policies.html trust.html business-profile.json llms.txt manifest.webmanifest; do
+            curl -fsSL --retry 3 --retry-delay 2 "$base/$path" -o /dev/null
+          done
+
+          product_path="$(AI_INFO="$ai_info" node --input-type=module -e '
+            const ai = JSON.parse(process.env.AI_INFO || "{}");
+            const url = ai.productCatalogue?.[0]?.url;
+            if (!url) throw new Error("No public product URL in ai-info.json");
+            const parsed = new URL(url);
+            if (parsed.origin !== "https://mm-bazaar.web.app") throw new Error("Product URL points outside the official site");
+            process.stdout.write(parsed.pathname);
+          ')"
+          product="$(curl -fsSL --retry 3 --retry-delay 2 "$base$product_path")"
+          grep -Fq 'application/ld+json' <<< "$product"
+          grep -Fq 'rel="canonical"' <<< "$product"
+
+          SITEMAP_XML="$sitemap" AI_INFO="$ai_info" BASE="$base" node --input-type=module -e '
+            const xml = process.env.SITEMAP_XML || "";
+            const ai = JSON.parse(process.env.AI_INFO || "{}");
+            const base = process.env.BASE || "";
+            const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1].replace(/&amp;/g, "&").trim());
+            const products = urls.filter(url => url.includes("/product/"));
+            const catalogue = ai.productCatalogue || [];
+            if (!urls.includes(base + "/")) throw new Error("Sitemap is missing the homepage");
             if (new Set(urls).size !== urls.length) throw new Error("Sitemap contains duplicate URLs");
+            if (products.length !== Number(ai.catalogueProductCount)) throw new Error("Sitemap product count does not match ai-info.json");
+            if (products.length !== catalogue.length) throw new Error("Sitemap and public catalogue lengths differ");
+            const catalogueUrls = new Set(catalogue.map(item => item.url));
+            if (products.some(url => !catalogueUrls.has(url))) throw new Error("Sitemap contains a product missing from the public catalogue");
             console.log("Live smoke test passed:", urls.length, "URLs;", products.length, "product routes.");
-          ' <<< "$sitemap"
+          '
