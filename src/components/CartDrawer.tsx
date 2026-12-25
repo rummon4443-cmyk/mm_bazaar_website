@@ -117,6 +117,7 @@ export function CartDrawer({
     if (open) {
       setStep(initialStep === 'checkout' && lines.length > 0 ? 'checkout' : 'cart');
       setConfirmClear(false);
+      confirmClearBackRef.current = false;
     }
   }, [open, initialStep, lines.length]);
 
@@ -145,6 +146,11 @@ export function CartDrawer({
   }, [open, step]);
 
   const handleClose = () => {
+    if (confirmClearBackRef.current) {
+      window.history.back();
+      onClose();
+      return;
+    }
     if (step === 'checkout' && window.history.state?.mmbCartStep === 'checkout') {
       window.history.back();
       return;
