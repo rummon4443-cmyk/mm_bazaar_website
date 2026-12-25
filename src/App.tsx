@@ -1589,6 +1589,8 @@ export default function App() {
                     <ProductCard
                       key={product.id}
                       product={product}
+                      imageLoading={index < 4 ? 'eager' : 'lazy'}
+                      imageFetchPriority={index === 0 ? 'high' : 'auto'}
                       categoryName={product.category_id ? categoryMap.get(product.category_id)?.name : undefined}
                       isWishlisted={wishlistIds.includes(product.id)}
                       showWishlist={toggles.f_s_wishlist}
@@ -1692,10 +1694,12 @@ export default function App() {
             <>
               {(searchQuery.trim() || categoryFilter !== 'all' || onlyDeals) ? (
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-1.5 sm:gap-3 lg:gap-4">
-                  {visibleProducts.map((product) => (
+                  {visibleProducts.map((product, index) => (
                     <ProductCard
                       key={product.id}
                       product={product}
+                      imageLoading={index < 4 ? 'eager' : 'lazy'}
+                      imageFetchPriority={index === 0 ? 'high' : 'auto'}
                       categoryName={product.category_id ? categoryMap.get(product.category_id)?.name : undefined}
                       isWishlisted={wishlistIds.includes(product.id)}
                       showWishlist={toggles.f_s_wishlist}
@@ -1710,7 +1714,7 @@ export default function App() {
                 </div>
               ) : categories.length > 0 ? (
                 <div className="mmb-home-category-showcase space-y-5 sm:space-y-7">
-                  {categories.map((category) => {
+                  {categories.map((category, categoryIndex) => {
                     const categoryProducts = products
                       .filter((product) => product.category_id === category.id)
                       .slice(0, 4);
@@ -1730,10 +1734,12 @@ export default function App() {
                           </button>
                         </div>
                         <div className="mmb-category-products grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-1.5 sm:gap-3 px-2 pb-2 sm:px-4 sm:pb-4">
-                          {categoryProducts.map((product) => (
+                          {categoryProducts.map((product, index) => (
                             <ProductCard
                               key={product.id}
                               product={product}
+                              imageLoading={categoryIndex === 0 && index < 4 ? 'eager' : 'lazy'}
+                              imageFetchPriority={categoryIndex === 0 && index === 0 ? 'high' : 'auto'}
                               categoryName={category.name}
                               isWishlisted={wishlistIds.includes(product.id)}
                               showWishlist={toggles.f_s_wishlist}
@@ -1759,10 +1765,12 @@ export default function App() {
                 </div>
               ) : (
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-1.5 sm:gap-3 lg:gap-4">
-                  {visibleProducts.map((product) => (
+                  {visibleProducts.map((product, index) => (
                     <ProductCard
                       key={product.id}
                       product={product}
+                      imageLoading={index < 4 ? 'eager' : 'lazy'}
+                      imageFetchPriority={index === 0 ? 'high' : 'auto'}
                       categoryName={product.category_id ? categoryMap.get(product.category_id)?.name : undefined}
                       isWishlisted={wishlistIds.includes(product.id)}
                       showWishlist={toggles.f_s_wishlist}
