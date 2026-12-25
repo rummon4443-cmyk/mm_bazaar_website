@@ -4878,3 +4878,106 @@ body { background: var(--mmb-page) !important; color: var(--mmb-ink) !important;
   .fixed.inset-0 > [role="dialog"], .fixed.inset-0 > aside[aria-modal="true"],
   .fixed.inset-0 > div[aria-modal="true"] { height: 100dvh !important; overflow-y: auto !important; }
 }
+
+
+/* Final component-level Royal Champagne pass.
+   These rules intentionally come after legacy compatibility mappings so that
+   old dark: utility strings cannot turn light storefront surfaces into mocha. */
+.mm-product-card,
+.mm-product-card .mmb-product-details,
+.mmb-cart-page,
+.mmb-wishlist-page,
+.mmb-product-detail-page,
+.mmb-account-page--full,
+.mmb-orders-light,
+.mmb-catalog-page,
+.mmb-premium-footer {
+  background-color: var(--mmb-paper) !important;
+  color: var(--mmb-ink) !important;
+  border-color: var(--mmb-line) !important;
+}
+.mm-product-card .mmb-product-media,
+.mm-product-card > div:first-child {
+  background-color: var(--mmb-surface-soft) !important;
+}
+.mm-product-card :is(h2,h3,p),
+.mmb-cart-page :is(h1,h2,h3,p,label),
+.mmb-wishlist-page :is(h1,h2,h3,p,label),
+.mmb-product-detail-page :is(h1,h2,h3,p,label),
+.mmb-account-page--full :is(h1,h2,h3,p,label),
+.mmb-orders-light :is(h1,h2,h3,p,label),
+.mmb-catalog-page :is(h1,h2,h3,p,label) {
+  color: var(--mmb-ink);
+}
+.mm-product-card :is(.mmb-product-title,[class*="price"]),
+.mmb-product-detail-page [class*="price"],
+.mmb-cart-page [class*="price"],
+.mmb-wishlist-page [class*="price"] {
+  color: var(--mmb-primary-strong) !important;
+}
+.mm-product-card .mmb-product-actions button:last-child,
+.mmb-product-detail-page :is(.mmb-pdp-cart-button,.mmb-pdp-buy-button),
+.mmb-cart-page button[class*="bg-[#062F25"],
+.mmb-cart-page button[class*="bg-[#0B"],
+.mmb-wishlist-page button[class*="bg-[#062F25"],
+.mmb-wishlist-page button[class*="bg-[#0B"],
+.mmb-account-page--full button[class*="bg-[#062F25"],
+.mmb-account-page--full button[class*="bg-[#0B"],
+.mmb-orders-light button[type="submit"] {
+  background: var(--mmb-primary) !important;
+  background-image: none !important;
+  border-color: var(--mmb-primary) !important;
+  color: #FFFFFF !important;
+}
+.mm-product-card .mmb-product-actions button:last-child:hover,
+.mmb-product-detail-page :is(.mmb-pdp-cart-button,.mmb-pdp-buy-button):hover,
+.mmb-cart-page button[class*="bg-[#062F25"]:hover,
+.mmb-wishlist-page button[class*="bg-[#062F25"]:hover {
+  background: var(--mmb-primary-strong) !important;
+  color: #FFFFFF !important;
+}
+.mmb-product-detail-page .mmb-pdp-header-action,
+.mmb-product-detail-page .mmb-pdp-qty-button,
+.mmb-cart-page button[class*="border-[#D4DFD8"],
+.mmb-wishlist-page button[class*="border-[#D4DFD8"] {
+  background: var(--mmb-surface) !important;
+  border-color: var(--mmb-line) !important;
+  color: var(--mmb-mocha) !important;
+}
+.mmb-cart-page > div:first-child,
+.mmb-wishlist-page > div:first-child,
+.mmb-product-detail-page > div:first-child,
+.mmb-account-page--full > div:first-child,
+.mmb-premium-footer {
+  border-color: var(--mmb-line) !important;
+}
+.mmb-cart-page :is(input,select,textarea),
+.mmb-wishlist-page :is(input,select,textarea),
+.mmb-product-detail-page :is(input,select,textarea),
+.mmb-account-page--full :is(input,select,textarea),
+.mmb-catalog-page :is(input,select,textarea) {
+  background: var(--mmb-paper) !important;
+  color: var(--mmb-ink) !important;
+  border-color: #D8C6A7 !important;
+}
+.mmb-cart-page :is(input,select,textarea)::placeholder,
+.mmb-wishlist-page :is(input,select,textarea)::placeholder,
+.mmb-product-detail-page :is(input,select,textarea)::placeholder,
+.mmb-account-page--full :is(input,select,textarea)::placeholder,
+.mmb-catalog-page :is(input,select,textarea)::placeholder {
+  color: var(--mmb-muted) !important;
+}
+.mmb-premium-footer :is(p,a,span,h2,h3) {
+  color: var(--mmb-mocha) !important;
+}
+.mmb-premium-footer a:hover { color: var(--mmb-primary-strong) !important; }
+.mmb-bottom-nav-icon.is-active {
+  color: var(--mmb-mocha) !important;
+  background: var(--mmb-surface) !important;
+  border-color: var(--mmb-line) !important;
+}
+[aria-label="কাস্টমার সাপোর্ট চ্যাট"] {
+  background: var(--mmb-paper) !important;
+  color: var(--mmb-ink) !important;
+  border-color: var(--mmb-line) !important;
+}
