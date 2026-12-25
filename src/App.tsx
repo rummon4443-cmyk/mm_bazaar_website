@@ -1195,21 +1195,21 @@ export default function App() {
   // Maintenance Blocking View when enabled in Admin
   if (settings.maintenance) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-6 bg-[#FAFAF8] dark:bg-[#111827] text-[#111827] dark:text-[#F9FAFB]">
-        <div className="max-w-md w-full rounded-2xl border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] p-8 text-center space-y-5 shadow-lg">
-          <div className="w-14 h-14 rounded-2xl bg-[#FFF4D9] dark:bg-[#302812] text-[#B45309] dark:text-[#F4BD59] flex items-center justify-center mx-auto">
+      <div className="min-h-screen flex items-center justify-center p-6 bg-[#F8F5EF] dark:bg-[#44372F] text-[#44372F] dark:text-[#FFFEFC]">
+        <div className="max-w-md w-full rounded-2xl border border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] p-8 text-center space-y-5 shadow-lg">
+          <div className="w-14 h-14 rounded-2xl bg-[#F3EBDD] dark:bg-[#44372F] text-[#927342] dark:text-[#C5A46D] flex items-center justify-center mx-auto">
             <Wrench className="w-7 h-7" />
           </div>
-          <h1 className="font-display text-2xl font-semibold text-[#1F2937] dark:text-[#F9FAFB]">
+          <h1 className="font-display text-2xl font-semibold text-[#44372F] dark:text-[#FFFEFC]">
             দোকান সাময়িক বন্ধ
           </h1>
-          <p className="text-sm text-[#64748B] dark:text-[#CBD5E1] leading-relaxed">
+          <p className="text-sm text-[#817970] dark:text-[#E6DCCB] leading-relaxed">
             {settings.store_name || 'MM BAZAAR'} বর্তমানে রক্ষণাবেক্ষণে আছে। কাজ শেষ হওয়ার পরপরই আবার কেনাকাটা চালু হবে।
           </p>
           <div className="grid grid-cols-2 gap-3 pt-2">
             <a
               href={`tel:${phoneNum}`}
-              className="inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-[#E5E7EB] dark:border-[#4B5563] text-xs font-semibold"
+              className="inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-[#E6DCCB] dark:border-[#817970] text-xs font-semibold"
             >
               <Phone className="w-4 h-4" />
               <span>হটলাইন</span>
@@ -1218,7 +1218,7 @@ export default function App() {
               href={waHref}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#1F2937] dark:bg-[#475569] text-white text-xs font-semibold"
+              className="inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#44372F] dark:bg-[#817970] text-white text-xs font-semibold"
             >
               <MessageCircle className="w-4 h-4" />
               <span>WhatsApp</span>
@@ -1230,22 +1230,22 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen mm-app-shell flex flex-col bg-[#FAFAF8] dark:bg-[#111827] text-[#111827] dark:text-[#F9FAFB] pb-28 md:pb-0">
+    <div className="min-h-screen mm-app-shell flex flex-col bg-[#F8F5EF] dark:bg-[#44372F] text-[#44372F] dark:text-[#FFFEFC] pb-28 md:pb-0">
       {sharedProductLoading && (
-        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-[#FAFAF8] dark:bg-[#111827] px-6" role="status" aria-live="polite">
-          <div className="w-full max-w-xs rounded-2xl border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#1F2937] p-6 text-center shadow-xl">
-            <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-[#D8E1D9] border-t-[#24364F] dark:border-[#365348] dark:border-t-[#D6E4D9]" />
-            <p className="text-sm font-semibold text-[#142B22] dark:text-[#F0F8F3]">পণ্যের তথ্য লোড হচ্ছে</p>
-            <p className="mt-1 text-xs text-[#64748B] dark:text-[#B4C9BE]">আপনার শেয়ার করা পণ্যটি খোলা হচ্ছে…</p>
+        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-[#F8F5EF] dark:bg-[#44372F] px-6" role="status" aria-live="polite">
+          <div className="w-full max-w-xs rounded-2xl border border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] p-6 text-center shadow-xl">
+            <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-[#D8E1D9] border-t-[#725746] dark:border-[#365348] dark:border-t-[#E6DCCB]" />
+            <p className="text-sm font-semibold text-[#44372F] dark:text-[#F8F5EF]">পণ্যের তথ্য লোড হচ্ছে</p>
+            <p className="mt-1 text-xs text-[#817970] dark:text-[#D8C6A7]">আপনার শেয়ার করা পণ্যটি খোলা হচ্ছে…</p>
           </div>
         </div>
       )}
       {sharedProductError && !sharedProductLoading && (
-        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-[#FAFAF8] dark:bg-[#111827] px-6" role="alert">
-          <div className="w-full max-w-sm rounded-2xl border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#1F2937] p-6 text-center shadow-xl">
-            <h1 className="text-lg font-semibold text-[#142B22] dark:text-[#F0F8F3]">পণ্যটি খুঁজে পাওয়া যায়নি</h1>
-            <p className="mt-2 text-sm leading-relaxed text-[#64748B] dark:text-[#B4C9BE]">{sharedProductError}</p>
-            <button type="button" onClick={() => { sharedProductLookupRef.current = ''; setRouteLocation('/'); window.history.replaceState(null, '', '/'); setSharedProductError(null); }} className="mt-5 rounded-xl bg-[#24364F] px-5 py-2.5 text-sm font-semibold text-white">হোমপেজে যান</button>
+        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-[#F8F5EF] dark:bg-[#44372F] px-6" role="alert">
+          <div className="w-full max-w-sm rounded-2xl border border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] p-6 text-center shadow-xl">
+            <h1 className="text-lg font-semibold text-[#44372F] dark:text-[#F8F5EF]">পণ্যটি খুঁজে পাওয়া যায়নি</h1>
+            <p className="mt-2 text-sm leading-relaxed text-[#817970] dark:text-[#D8C6A7]">{sharedProductError}</p>
+            <button type="button" onClick={() => { sharedProductLookupRef.current = ''; setRouteLocation('/'); window.history.replaceState(null, '', '/'); setSharedProductError(null); }} className="mt-5 rounded-xl bg-[#725746] px-5 py-2.5 text-sm font-semibold text-white">হোমপেজে যান</button>
           </div>
         </div>
       )}
@@ -1256,7 +1256,7 @@ export default function App() {
       )}
       {/* Offline Indicator Banner */}
       {!isOnline && (
-        <div className="bg-[#FFF4D9] dark:bg-[#302812] text-[#92400E] dark:text-[#F4BD59] text-xs py-2 px-4 flex items-center justify-center gap-2 border-b border-[#F2D58A] dark:border-[#4D3E16]">
+        <div className="bg-[#F3EBDD] dark:bg-[#44372F] text-[#725746] dark:text-[#C5A46D] text-xs py-2 px-4 flex items-center justify-center gap-2 border-b border-[#F2D58A] dark:border-[#4D3E16]">
           <WifiOff className="w-3.5 h-3.5 shrink-0" />
           <span className="font-medium">অফলাইন মোড — সংরক্ষিত পণ্য দেখানো হচ্ছে</span>
         </div>
@@ -1264,7 +1264,7 @@ export default function App() {
 
       {/* Slim Dismissible Announcement Bar (<= 36px) */}
       {!bannerDismissed && noticeText && (
-        <div className="bg-[#1F2937] text-white text-xs py-2 px-4 flex items-center justify-center relative">
+        <div className="bg-[#44372F] text-white text-xs py-2 px-4 flex items-center justify-center relative">
           <p className="truncate max-w-3xl text-center font-medium pr-8">{noticeText}</p>
           <button
             type="button"
@@ -1357,7 +1357,7 @@ export default function App() {
               <div className="mmb-category-block space-y-3">
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <h2 className="mmb-section-title font-display text-lg sm:text-xl font-semibold text-[#1F2937] dark:text-[#F9FAFB]">
+                    <h2 className="mmb-section-title font-display text-lg sm:text-xl font-semibold text-[#44372F] dark:text-[#FFFEFC]">
                       ক্যাটাগরি অনুযায়ী ব্রাউজ করুন
                     </h2>
                   </div>
@@ -1369,7 +1369,7 @@ export default function App() {
                           const el = document.getElementById('mm-cat-strip');
                           el?.scrollBy({ left: -260, behavior: 'smooth' });
                         }}
-                        className="w-8 h-8 rounded-lg border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] flex items-center justify-center text-[#64748B] hover:text-[#1F2937] dark:text-[#9CA3AF] dark:hover:text-white transition-colors"
+                        className="w-8 h-8 rounded-lg border border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] flex items-center justify-center text-[#817970] hover:text-[#44372F] dark:text-[#A99B88] dark:hover:text-white transition-colors"
                         aria-label="বামে স্ক্রোল করুন"
                       >
                         <ChevronLeft className="w-4 h-4" />
@@ -1380,7 +1380,7 @@ export default function App() {
                           const el = document.getElementById('mm-cat-strip');
                           el?.scrollBy({ left: 260, behavior: 'smooth' });
                         }}
-                        className="w-8 h-8 rounded-lg border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] flex items-center justify-center text-[#64748B] hover:text-[#1F2937] dark:text-[#9CA3AF] dark:hover:text-white transition-colors"
+                        className="w-8 h-8 rounded-lg border border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] flex items-center justify-center text-[#817970] hover:text-[#44372F] dark:text-[#A99B88] dark:hover:text-white transition-colors"
                         aria-label="ডানে স্ক্রোল করুন"
                       >
                         <ChevronRight className="w-4 h-4" />
@@ -1389,7 +1389,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setCatalogModalOpen(true)}
-                      className="inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-[#475569] dark:text-[#CBD5E1] hover:underline whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-[#817970] dark:text-[#E6DCCB] hover:underline whitespace-nowrap shrink-0"
                     >
                       <span>সব ক্যাটাগরি ({categories.length})</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -1409,17 +1409,17 @@ export default function App() {
                     }}
                     className={`mmb-category-tile group w-[112px] sm:w-[136px] shrink-0 rounded-xl border p-2 text-left transition-all ${
                       categoryFilter === 'all'
-                        ? 'border-[#475569] bg-[#F3F4F6] dark:bg-[#16362B] dark:border-[#CBD5E1]'
-                        : 'border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] hover:border-[#475569]'
+                        ? 'border-[#817970] bg-[#F3EBDD] dark:bg-[#16362B] dark:border-[#E6DCCB]'
+                        : 'border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] hover:border-[#817970]'
                     }`}
                   >
-                    <div className="relative w-full aspect-square rounded-lg bg-[#1F2937] dark:bg-[#475569] text-white flex items-center justify-center overflow-hidden mb-2">
-                      <Sparkles className="w-7 h-7 text-[#F4BD59] transition-transform duration-300 group-hover:scale-110" />
+                    <div className="relative w-full aspect-square rounded-lg bg-[#44372F] dark:bg-[#817970] text-white flex items-center justify-center overflow-hidden mb-2">
+                      <Sparkles className="w-7 h-7 text-[#C5A46D] transition-transform duration-300 group-hover:scale-110" />
                     </div>
-                    <p className="text-xs font-semibold text-[#111827] dark:text-[#F9FAFB] line-clamp-1">
+                    <p className="text-xs font-semibold text-[#44372F] dark:text-[#FFFEFC] line-clamp-1">
                       সকল পণ্য
                     </p>
-                    <p className="text-[11px] text-[#475569] dark:text-[#CBD5E1] tabular-nums">
+                    <p className="text-[11px] text-[#817970] dark:text-[#E6DCCB] tabular-nums">
                       {products.length} টি পণ্য
                     </p>
                   </button>
@@ -1438,11 +1438,11 @@ export default function App() {
                         }}
                         className={`mmb-category-tile group w-[112px] sm:w-[136px] shrink-0 rounded-xl border p-2 text-left transition-all ${
                           active
-                            ? 'border-[#475569] bg-[#F3F4F6] dark:bg-[#16362B] dark:border-[#CBD5E1]'
-                            : 'border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] hover:border-[#475569]'
+                            ? 'border-[#817970] bg-[#F3EBDD] dark:bg-[#16362B] dark:border-[#E6DCCB]'
+                            : 'border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] hover:border-[#817970]'
                         }`}
                       >
-                        <div className="relative w-full aspect-square rounded-lg bg-[#F8FAF8] dark:bg-[#1F2937] overflow-hidden mb-2">
+                        <div className="relative w-full aspect-square rounded-lg bg-[#FFFEFC] dark:bg-[#44372F] overflow-hidden mb-2">
                           {thumb ? (
                             <span className="absolute inset-1 flex items-center justify-center">
                               <SafeImage
@@ -1453,14 +1453,14 @@ export default function App() {
                             </span>
                           ) : (
                             <span className="absolute inset-0 flex items-center justify-center">
-                              <Tag className="w-5 h-5 text-[#475569] dark:text-[#CBD5E1]" />
+                              <Tag className="w-5 h-5 text-[#817970] dark:text-[#E6DCCB]" />
                             </span>
                           )}
                         </div>
-                        <p className="text-xs font-semibold text-[#111827] dark:text-[#F9FAFB] line-clamp-1">
+                        <p className="text-xs font-semibold text-[#44372F] dark:text-[#FFFEFC] line-clamp-1">
                           {localizeCategoryName(cat.name)}
                         </p>
-                        <p className="text-[11px] text-[#475569] dark:text-[#CBD5E1] tabular-nums">
+                        <p className="text-[11px] text-[#817970] dark:text-[#E6DCCB] tabular-nums">
                           {count} টি পণ্য
                         </p>
                       </button>
@@ -1474,24 +1474,24 @@ export default function App() {
             {flashProducts.length > 0 && (
               <div
                 id="flash-sale"
-                className="mmb-flash-sale rounded-xl sm:rounded-2xl border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] p-2.5 sm:p-5 space-y-3.5"
+                className="mmb-flash-sale rounded-xl sm:rounded-2xl border border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] p-2.5 sm:p-5 space-y-3.5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3 px-1">
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#FFF4D9] dark:bg-[#302812] text-[#B45309] dark:text-[#F4BD59] flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#F3EBDD] dark:bg-[#44372F] text-[#927342] dark:text-[#C5A46D] flex items-center justify-center shrink-0">
                       <Zap className="w-5 h-5" />
                     </div>
                     <div>
-                      <h2 className="font-display text-lg sm:text-2xl font-semibold text-[#1F2937] dark:text-[#F9FAFB]">
+                      <h2 className="font-display text-lg sm:text-2xl font-semibold text-[#44372F] dark:text-[#FFFEFC]">
                         ফ্ল্যাশ সেল অফার
                       </h2>
-                      <p className="text-xs text-[#64748B] dark:text-[#9CA3AF]">
+                      <p className="text-xs text-[#817970] dark:text-[#A99B88]">
                         সীমিত সময়ের বিশেষ মূল্যছাড়
                       </p>
                     </div>
                   </div>
                   {flashCountdownText && (
-                    <div className="font-mono text-xs sm:text-sm font-semibold tabular-nums px-3 py-1.5 rounded-lg bg-[#FFF4D9] dark:bg-[#302812] text-[#B45309] dark:text-[#F4BD59]">
+                    <div className="font-mono text-xs sm:text-sm font-semibold tabular-nums px-3 py-1.5 rounded-lg bg-[#F3EBDD] dark:bg-[#44372F] text-[#927342] dark:text-[#C5A46D]">
                       সময় বাকি: {flashCountdownText}
                     </div>
                   )}
@@ -1522,8 +1522,8 @@ export default function App() {
         {/* Live Active Coupon Banner Strip (if active coupons exist in Supabase) */}
         {categoryFilter === 'all' && activeCoupons.length > 0 && (
           <section className="mmb-coupon-strip max-w-[1440px] mx-auto px-2 sm:px-4 lg:px-6 pt-2 pb-1">
-            <div className="mmb-coupon-strip-inner rounded-xl border border-[#E5E7EB] dark:border-[#374151] bg-[#F3F4F6] dark:bg-[#122820] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#1F2937] dark:text-[#CBD5E1]">
+            <div className="mmb-coupon-strip-inner rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#F3EBDD] dark:bg-[#122820] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#44372F] dark:text-[#E6DCCB]">
                 <Tag className="w-4 h-4 shrink-0" />
                 <span>সক্রিয় কুপন কোড (ট্যাপ করে কপি করুন):</span>
               </div>
@@ -1536,7 +1536,7 @@ export default function App() {
                       navigator.clipboard?.writeText(c.code).catch(() => {});
                       notify(`কুপন "${c.code}" কপি হয়েছে — চেকআউটে ব্যবহার করুন`, 'success');
                     }}
-                    className="px-2.5 py-1 rounded-lg border border-dashed border-[#475569] bg-white dark:bg-[#111827] text-[11px] font-bold text-[#1F2937] dark:text-[#CBD5E1] hover:bg-[#F9FAFB]"
+                    className="px-2.5 py-1 rounded-lg border border-dashed border-[#817970] bg-white dark:bg-[#44372F] text-[11px] font-bold text-[#44372F] dark:text-[#E6DCCB] hover:bg-[#FFFEFC]"
                   >
                     {c.code} · {c.type === 'percent' ? `${c.value}% ছাড়` : `৳${c.value} ছাড়`}
                   </button>
@@ -1554,10 +1554,10 @@ export default function App() {
         >
           <div className="block w-full px-0.5">
             <div className="min-w-0">
-              <p className="text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-[#087F5B] dark:text-[#42C997] mb-1">
+              <p className="text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-[#A9874F] dark:text-[#C5A46D] mb-1">
                 MM BAZAAR PICKS
               </p>
-              <h2 className="font-display text-xl sm:text-2xl font-semibold text-[#1F2937] dark:text-[#F9FAFB]">
+              <h2 className="font-display text-xl sm:text-2xl font-semibold text-[#44372F] dark:text-[#FFFEFC]">
                 {searchQuery.trim()
                   ? `“${searchQuery.trim()}” সার্চের ফলাফল`
                   : categoryFilter !== 'all'
@@ -1566,7 +1566,7 @@ export default function App() {
                       ? 'বিশেষ ছাড়ের পণ্য'
                       : 'আপনার পছন্দের পণ্য'}
               </h2>
-              <p className="text-xs sm:text-sm text-[#64748B] dark:text-[#9CA3AF] mt-1">
+              <p className="text-xs sm:text-sm text-[#817970] dark:text-[#A99B88] mt-1">
                 {searchQuery.trim() || categoryFilter !== 'all'
                   ? `মোট ${filteredProducts.length.toLocaleString('bn-BD')} টি মিল পাওয়া পণ্য`
                   : onlyDeals ? 'দারুণ দামে বেছে নিন আপনার পছন্দের পণ্য' : 'জনপ্রিয় ও নির্বাচিত পণ্য এক জায়গায়'}
@@ -1577,27 +1577,27 @@ export default function App() {
           {loadingStore ? (
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-1.5 sm:gap-3 lg:gap-4">
               {Array.from({ length: 8 }).map((_, idx) => (
-                <div key={idx} className="rounded-2xl border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] overflow-hidden animate-pulse">
-                  <div className="aspect-square bg-[#F1F5F9] dark:bg-[#374151]" />
+                <div key={idx} className="rounded-2xl border border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] overflow-hidden animate-pulse">
+                  <div className="aspect-square bg-[#F8F5EF] dark:bg-[#725746]" />
                   <div className="p-3 sm:p-4 space-y-2">
-                    <div className="h-3 w-20 rounded bg-[#F1F5F9] dark:bg-[#374151]" />
-                    <div className="h-4 w-3/4 rounded bg-[#F1F5F9] dark:bg-[#374151]" />
-                    <div className="h-5 w-24 rounded bg-[#F1F5F9] dark:bg-[#374151]" />
+                    <div className="h-3 w-20 rounded bg-[#F8F5EF] dark:bg-[#725746]" />
+                    <div className="h-4 w-3/4 rounded bg-[#F8F5EF] dark:bg-[#725746]" />
+                    <div className="h-5 w-24 rounded bg-[#F8F5EF] dark:bg-[#725746]" />
                   </div>
                 </div>
               ))}
             </div>
           ) : storeError ? (
-            <div className="rounded-2xl border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] p-8 text-center space-y-3">
-              <p className="text-sm font-semibold text-[#D64545] dark:text-[#FF8585]">{storeError}</p>
-              <button type="button" onClick={() => loadStore()} className="px-4 py-2 rounded-xl bg-[#087F5B] text-white text-sm font-semibold">
+            <div className="rounded-2xl border border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] p-8 text-center space-y-3">
+              <p className="text-sm font-semibold text-[#713D45] dark:text-[#C99C96]">{storeError}</p>
+              <button type="button" onClick={() => loadStore()} className="px-4 py-2 rounded-xl bg-[#A9874F] text-white text-sm font-semibold">
                 পুনরায় চেষ্টা করুন
               </button>
             </div>
           ) : filteredProducts.length === 0 ? (
-            <div className="rounded-2xl border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] p-8 text-center space-y-2">
-              <p className="text-sm font-semibold text-[#1F2937] dark:text-[#F9FAFB]">এই মুহূর্তে দেখানোর মতো পণ্য পাওয়া যায়নি</p>
-              <button type="button" onClick={() => navigatePage('catalog')} className="text-sm font-semibold text-[#087F5B] dark:text-[#42C997] underline underline-offset-4">
+            <div className="rounded-2xl border border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] p-8 text-center space-y-2">
+              <p className="text-sm font-semibold text-[#44372F] dark:text-[#FFFEFC]">এই মুহূর্তে দেখানোর মতো পণ্য পাওয়া যায়নি</p>
+              <button type="button" onClick={() => navigatePage('catalog')} className="text-sm font-semibold text-[#A9874F] dark:text-[#C5A46D] underline underline-offset-4">
                 ক্যাটালগে সব পণ্য দেখুন
               </button>
             </div>
@@ -1711,13 +1711,13 @@ export default function App() {
           {recentProducts.length > 0 && (
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <h2 className="font-display text-lg sm:text-xl font-semibold text-[#1F2937] dark:text-[#F9FAFB]">
+                <h2 className="font-display text-lg sm:text-xl font-semibold text-[#44372F] dark:text-[#FFFEFC]">
                   সম্প্রতি দেখা পণ্য
                 </h2>
                 <button
                   type="button"
                   onClick={() => setRecentProductIds([])}
-                  className="text-xs text-[#64748B] dark:text-[#9CA3AF] hover:text-[#D64545]"
+                  className="text-xs text-[#817970] dark:text-[#A99B88] hover:text-[#713D45]"
                 >
                   ইতিহাস মুছুন
                 </button>
@@ -1728,9 +1728,9 @@ export default function App() {
                     key={product.id}
                     type="button"
                     onClick={() => openProduct(product)}
-                    className="w-36 sm:w-44 shrink-0 rounded-xl border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#111827] overflow-hidden text-left hover:border-[#475569] transition-colors"
+                    className="w-36 sm:w-44 shrink-0 rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] overflow-hidden text-left hover:border-[#817970] transition-colors"
                   >
-                    <div className="relative w-full aspect-[4/5] bg-[#F8FAF8] dark:bg-[#1F2937] overflow-hidden">
+                    <div className="relative w-full aspect-[4/5] bg-[#FFFEFC] dark:bg-[#44372F] overflow-hidden">
                       <span className="absolute inset-1 flex items-center justify-center">
                         <SafeImage
                           src={product.image_url}
@@ -1739,11 +1739,11 @@ export default function App() {
                         />
                       </span>
                     </div>
-                    <div className="p-2.5 space-y-0.5 border-t border-[#F1F5F9] dark:border-[#1B352B]">
-                      <p className="text-xs font-semibold text-[#111827] dark:text-[#F9FAFB] line-clamp-1">
+                    <div className="p-2.5 space-y-0.5 border-t border-[#F8F5EF] dark:border-[#1B352B]">
+                      <p className="text-xs font-semibold text-[#44372F] dark:text-[#FFFEFC] line-clamp-1">
                         {product.title}
                       </p>
-                      <p className="text-xs font-bold text-[#1F2937] dark:text-[#CBD5E1] tabular-nums">
+                      <p className="text-xs font-bold text-[#44372F] dark:text-[#E6DCCB] tabular-nums">
                         ৳ {formatMoney(product.price)}
                       </p>
                     </div>
@@ -1778,7 +1778,7 @@ export default function App() {
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="fixed bottom-20 md:bottom-6 left-5 z-30 w-11 h-11 rounded-full bg-[#1F2937] dark:bg-[#475569] text-white shadow-lg flex items-center justify-center hover:scale-105 transition-transform"
+          className="fixed bottom-20 md:bottom-6 left-5 z-30 w-11 h-11 rounded-full bg-[#44372F] dark:bg-[#817970] text-white shadow-lg flex items-center justify-center hover:scale-105 transition-transform"
           aria-label="উপরে যান"
         >
           <ArrowUp className="w-5 h-5" />
@@ -1957,13 +1957,13 @@ export default function App() {
       </Suspense>
 
       {isVoiceListening && (
-        <div className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[60] w-[92vw] max-w-md rounded-2xl border border-[#475569] bg-[#1F2937] text-white shadow-2xl px-4 py-3 flex items-center justify-between gap-3">
+        <div className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[60] w-[92vw] max-w-md rounded-2xl border border-[#817970] bg-[#44372F] text-white shadow-2xl px-4 py-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-[#D64545] text-white flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-[#713D45] text-white flex items-center justify-center shrink-0">
               <Mic className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-semibold text-[#F4BD59]">শুনছি... পণ্যের নাম বলুন</p>
+              <p className="text-xs font-semibold text-[#C5A46D]">শুনছি... পণ্যের নাম বলুন</p>
               <p className="text-sm font-medium truncate text-white">
                 {voiceInterimText || 'যেমন: ঘড়ি, জুতা, পাঞ্জাবি, ব্যাগ...'}
               </p>
