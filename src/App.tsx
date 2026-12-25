@@ -910,7 +910,7 @@ export default function App() {
         product.title,
         product.brand,
         product.description,
-        categoryMap.get(product.category_id)?.name,
+        product.category_id ? categoryMap.get(product.category_id)?.name : undefined,
       ].filter((value): value is string => typeof value === 'string')));
     }
 
