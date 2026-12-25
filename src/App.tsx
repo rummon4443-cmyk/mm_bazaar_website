@@ -405,6 +405,14 @@ export default function App() {
     });
   }, []);
 
+  // Populate every homepage category shelf progressively after the shell is visible.
+  // The initial 12-product batch is only a fast first paint; it cannot represent
+  // the full category catalogue, so continue paging in the background.
+  useEffect(() => {
+    if (activePage !== 'home' || loadingStore || categories.length === 0) return;
+    loadFullCatalog(toggles.f_s_hide_out_stock);
+  }, [activePage, loadingStore, categories.length, loadFullCatalog, toggles.f_s_hide_out_stock]);
+
   const refreshUnreadChat = useCallback(async (uid: string | null) => {
     if (!uid) {
       setHasUnreadChat(false);
@@ -1631,8 +1639,10 @@ export default function App() {
                           ))}
                         </div>
                         {categoryProducts.length === 0 && (
-                          <p className="px-3 pb-4 text-xs sm:text-sm text-[#7B8491]">
-                            এই ক্যাটাগরিতে এখনো কোনো পণ্য পাওয়া যাচ্ছে না।
+                          <p className="px-3 pb-4 text-xs sm:text-sm text-[#7B8491]" aria-live="polite">
+                            {loadingMoreProducts || loadingStore
+                              ? 'এই ক্যাটাগরির পণ্য লোড হচ্ছে…'
+                              : 'এই ক্যাটাগরিতে এখনো কোনো পণ্য পাওয়া যাচ্ছে না।'}
                           </p>
                         )}
                       </section>
