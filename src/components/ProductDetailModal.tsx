@@ -225,10 +225,10 @@ export function ProductDetailModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-6">
       <div className="fixed inset-0 bg-black/55 backdrop-blur-xs" onClick={onClose} />
 
-      <div role="dialog" aria-modal="true" aria-labelledby="mm-product-detail-title" className="mmb-product-detail-page relative w-full max-w-5xl max-h-[100dvh] sm:max-h-[90vh] bg-white dark:bg-[#0F211B] sm:rounded-2xl border border-[#E2E8E4] dark:border-[#234136] shadow-2xl overflow-y-auto flex flex-col">
+      <div role="dialog" aria-modal="true" aria-labelledby="mm-product-detail-title" className="mmb-product-detail-page relative w-full max-w-5xl max-h-[100dvh] sm:max-h-[90vh] bg-white dark:bg-[#44372F] sm:rounded-2xl border border-[#E2E8E4] dark:border-[#725746] shadow-2xl overflow-y-auto flex flex-col">
         {/* Top Modal Header */}
-        <div className="sticky top-0 z-20 flex items-center justify-between gap-4 px-5 sm:px-8 py-4 border-b border-[#E2E8E4] dark:border-[#234136] bg-white/95 dark:bg-[#0F211B]/95 backdrop-blur-md">
-          <div className="min-w-0 text-xs sm:text-sm text-[#5B7266] dark:text-[#98B2A5] truncate">
+        <div className="sticky top-0 z-20 flex items-center justify-between gap-4 px-5 sm:px-8 py-4 border-b border-[#E2E8E4] dark:border-[#725746] bg-white/95 dark:bg-[#44372F]/95 backdrop-blur-md">
+          <div className="min-w-0 text-xs sm:text-sm text-[#725746] dark:text-[#A99B88] truncate">
             {categoryName ? localizeCategoryName(categoryName) : 'MM BAZAAR'}
             {toggles.f_p_brand && product.brand?.trim() ? ` · ${product.brand.trim()}` : ''}
           </div>
@@ -236,7 +236,7 @@ export function ProductDetailModal({
             <button
               type="button"
               onClick={handleShare}
-              className="mmb-pdp-header-action w-10 h-10 rounded-lg border border-[#D8C9AE] bg-[#24364F] text-white flex items-center justify-center hover:bg-[#344B6B] transition-colors"
+              className="mmb-pdp-header-action w-10 h-10 rounded-lg border border-[#D8C9AE] bg-[#725746] text-white flex items-center justify-center hover:bg-[#344B6B] transition-colors"
               aria-label="পণ্য শেয়ার করুন"
             >
               <Share2 className="w-4 h-4" />
@@ -247,8 +247,8 @@ export function ProductDetailModal({
                 onClick={() => onToggleWishlist(product)}
                 className={`mmb-pdp-header-action w-10 h-10 rounded-lg border flex items-center justify-center transition-colors ${
                   isWishlisted
-                    ? 'border-[#D64545] bg-[#D64545] text-white'
-                    : 'border-[#D8C9AE] bg-[#24364F] text-white hover:bg-[#344B6B]'
+                    ? 'border-[#713D45] bg-[#713D45] text-white'
+                    : 'border-[#D8C9AE] bg-[#725746] text-white hover:bg-[#344B6B]'
                 }`}
                 aria-label="পছন্দের তালিকা"
                 aria-pressed={isWishlisted}
@@ -259,7 +259,7 @@ export function ProductDetailModal({
             <button
               type="button"
               onClick={onClose}
-              className="w-10 h-10 rounded-lg border border-[#E2E8E4] dark:border-[#234136] flex items-center justify-center text-[#142B22] dark:text-[#F0F8F3] hover:bg-[#F3F7F5] dark:hover:bg-[#173229] transition-colors"
+              className="w-10 h-10 rounded-lg border border-[#E2E8E4] dark:border-[#725746] flex items-center justify-center text-[#44372F] dark:text-[#F8F5EF] hover:bg-[#F8F5EF] dark:hover:bg-[#725746] transition-colors"
               aria-label="বন্ধ করুন"
             >
               <X className="w-5 h-5" />
@@ -302,10 +302,10 @@ export function ProductDetailModal({
                     onClick={() => setSelectedImageIdx(idx)}
                     aria-pressed={idx === selectedImageIdx}
                     aria-label={`${product.title} ছবি ${idx + 1}`}
-                    className={`relative w-16 h-16 rounded-xl overflow-hidden border shrink-0 bg-[#F8FAF8] dark:bg-[#10251E] transition-all ${
+                    className={`relative w-16 h-16 rounded-xl overflow-hidden border shrink-0 bg-[#FFFEFC] dark:bg-[#10251E] transition-all ${
                       idx === selectedImageIdx
-                        ? 'border-[#087F5B] dark:border-[#42C997] ring-2 ring-[#087F5B]/25'
-                        : 'border-[#E2E8E4] dark:border-[#234136] opacity-70 hover:opacity-100'
+                        ? 'border-[#A9874F] dark:border-[#C5A46D] ring-2 ring-[#A9874F]/25'
+                        : 'border-[#E2E8E4] dark:border-[#725746] opacity-70 hover:opacity-100'
                     }`}
                   >
                     <span className="absolute inset-1 flex items-center justify-center">
@@ -320,13 +320,13 @@ export function ProductDetailModal({
           {/* Right Contiguous Purchase Module */}
           <div className="lg:col-span-6 space-y-6">
             <div>
-              <h2 id="mm-product-detail-title" className="font-display text-2xl sm:text-3xl font-semibold text-[#062F25] dark:text-[#F0F8F3] leading-snug [text-wrap:balance]">
+              <h2 id="mm-product-detail-title" className="font-display text-2xl sm:text-3xl font-semibold text-[#725746] dark:text-[#F8F5EF] leading-snug [text-wrap:balance]">
                 {product.title}
               </h2>
 
               <div className="mt-3 flex flex-wrap items-center gap-4 text-sm">
                 <div className="flex items-baseline gap-2.5 tabular-nums">
-                  <span className="text-2xl sm:text-3xl font-bold text-[#062F25] dark:text-[#42C997]">
+                  <span className="text-2xl sm:text-3xl font-bold text-[#725746] dark:text-[#C5A46D]">
                     ৳ {formatMoney(product.price)}
                   </span>
                   {discount > 0 && (
@@ -334,7 +334,7 @@ export function ProductDetailModal({
                       <span className="text-base text-[#7B8E84] line-through">
                         ৳ {formatMoney(oldPrice)}
                       </span>
-                      <span className="text-xs font-semibold text-[#B45309] dark:text-[#F4BD59]">
+                      <span className="text-xs font-semibold text-[#927342] dark:text-[#C5A46D]">
                         {discount}% সাশ্রয়
                       </span>
                     </>
@@ -342,9 +342,9 @@ export function ProductDetailModal({
                 </div>
 
                 {rating > 0 && (
-                  <div className="inline-flex items-center gap-1.5 text-xs text-[#425A4F] dark:text-[#B4C9BE] tabular-nums">
-                    <Star className="w-4 h-4 fill-[#F2A93B] text-[#F2A93B]" />
-                    <span className="font-semibold text-[#142B22] dark:text-white">{rating.toFixed(1)}</span>
+                  <div className="inline-flex items-center gap-1.5 text-xs text-[#425A4F] dark:text-[#D8C6A7] tabular-nums">
+                    <Star className="w-4 h-4 fill-[#C5A46D] text-[#C5A46D]" />
+                    <span className="font-semibold text-[#44372F] dark:text-white">{rating.toFixed(1)}</span>
                     <span>({reviewCount} রিভিউ)</span>
                   </div>
                 )}
@@ -354,7 +354,7 @@ export function ProductDetailModal({
             {/* Variants: Size & Color */}
             {sizes.length > 0 && (
               <div>
-                <p className="text-xs font-semibold text-[#425A4F] dark:text-[#B4C9BE] mb-2">
+                <p className="text-xs font-semibold text-[#425A4F] dark:text-[#D8C6A7] mb-2">
                   সাইজ নির্বাচন করুন
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -364,10 +364,10 @@ export function ProductDetailModal({
                       type="button"
                       onClick={() => setSelectedSize(size)}
                       aria-pressed={selectedSize === size}
-                      className={`px-3.5 py-2 min-h-[40px] rounded-lg border text-xs sm:text-sm font-medium transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087F5B] ${
+                      className={`px-3.5 py-2 min-h-[40px] rounded-lg border text-xs sm:text-sm font-medium transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A9874F] ${
                         selectedSize === size
-                          ? 'border-[#062F25] bg-[#062F25] text-white dark:border-[#42C997] dark:bg-[#087F5B]'
-                          : 'border-[#D4DFD8] dark:border-[#2C4F41] text-[#142B22] dark:text-[#F0F8F3] hover:bg-[#F3F7F5] dark:hover:bg-[#173229]'
+                          ? 'border-[#725746] bg-[#725746] text-white dark:border-[#C5A46D] dark:bg-[#A9874F]'
+                          : 'border-[#E6DCCB] dark:border-[#725746] text-[#44372F] dark:text-[#F8F5EF] hover:bg-[#F8F5EF] dark:hover:bg-[#725746]'
                       }`}
                     >
                       {size}
@@ -379,7 +379,7 @@ export function ProductDetailModal({
 
             {colors.length > 0 && (
               <div>
-                <p className="text-xs font-semibold text-[#425A4F] dark:text-[#B4C9BE] mb-2">
+                <p className="text-xs font-semibold text-[#425A4F] dark:text-[#D8C6A7] mb-2">
                   কালার নির্বাচন করুন
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -389,10 +389,10 @@ export function ProductDetailModal({
                       type="button"
                       onClick={() => setSelectedColor(color)}
                       aria-pressed={selectedColor === color}
-                      className={`px-3.5 py-2 min-h-[40px] rounded-lg border text-xs sm:text-sm font-medium transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087F5B] ${
+                      className={`px-3.5 py-2 min-h-[40px] rounded-lg border text-xs sm:text-sm font-medium transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A9874F] ${
                         selectedColor === color
-                          ? 'border-[#062F25] bg-[#062F25] text-white dark:border-[#42C997] dark:bg-[#087F5B]'
-                          : 'border-[#D4DFD8] dark:border-[#2C4F41] text-[#142B22] dark:text-[#F0F8F3] hover:bg-[#F3F7F5] dark:hover:bg-[#173229]'
+                          ? 'border-[#725746] bg-[#725746] text-white dark:border-[#C5A46D] dark:bg-[#A9874F]'
+                          : 'border-[#E6DCCB] dark:border-[#725746] text-[#44372F] dark:text-[#F8F5EF] hover:bg-[#F8F5EF] dark:hover:bg-[#725746]'
                       }`}
                     >
                       {color}
@@ -403,24 +403,24 @@ export function ProductDetailModal({
             )}
 
             {/* Availability & Quantity */}
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[#E8EEEA] dark:border-[#1E3A2F]">
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[#E8EEEA] dark:border-[#725746]">
               <div className="text-sm">
-                <span className="text-[#5B7266] dark:text-[#98B2A5]">স্টক অবস্থা: </span>
+                <span className="text-[#725746] dark:text-[#A99B88]">স্টক অবস্থা: </span>
                 <span
                   className={`font-semibold tabular-nums ${
-                    inStock ? 'text-[#087F5B] dark:text-[#42C997]' : 'text-[#D64545] dark:text-[#FF8585]'
+                    inStock ? 'text-[#A9874F] dark:text-[#C5A46D]' : 'text-[#713D45] dark:text-[#C99C96]'
                   }`}
                 >
                   {inStock ? `${stock} টি উপলব্ধ` : 'স্টক শেষ'}
                 </span>
               </div>
 
-              <div className="inline-flex items-center rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-[#F7FAF8] dark:bg-[#132922]">
+              <div className="inline-flex items-center rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#F7FAF8] dark:bg-[#44372F]">
                 <button
                   type="button"
                   onClick={() => setQty((q) => Math.max(1, q - 1))}
                   disabled={qty <= 1}
-                  className="mmb-pdp-qty-button w-10 h-10 flex items-center justify-center bg-[#24364F] text-white hover:bg-[#344B6B] rounded-l-xl"
+                  className="mmb-pdp-qty-button w-10 h-10 flex items-center justify-center bg-[#725746] text-white hover:bg-[#344B6B] rounded-l-xl"
                   aria-label="পরিমাণ কমান"
                 >
                   <Minus className="w-4 h-4" />
@@ -432,7 +432,7 @@ export function ProductDetailModal({
                   type="button"
                   onClick={() => setQty((q) => Math.min(Math.max(1, stock), q + 1))}
                   disabled={qty >= stock}
-                  className="mmb-pdp-qty-button w-10 h-10 flex items-center justify-center bg-[#24364F] text-white hover:bg-[#344B6B] rounded-r-xl"
+                  className="mmb-pdp-qty-button w-10 h-10 flex items-center justify-center bg-[#725746] text-white hover:bg-[#344B6B] rounded-r-xl"
                   aria-label="পরিমাণ বাড়ান"
                 >
                   <Plus className="w-4 h-4" />
@@ -446,7 +446,7 @@ export function ProductDetailModal({
                 type="button"
                 disabled={!inStock}
                 onClick={() => onAddToCart(product, selectedSize, selectedColor, qty)}
-                className="mmb-pdp-cart-button inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[46px] rounded-xl border border-[#24364F] bg-[#24364F] text-white font-semibold text-sm hover:bg-[#344B6B] disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+                className="mmb-pdp-cart-button inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[46px] rounded-xl border border-[#725746] bg-[#725746] text-white font-semibold text-sm hover:bg-[#344B6B] disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
               >
                 <ShoppingBag className="w-4 h-4" />
                 <span>কার্টে যোগ করুন</span>
@@ -455,7 +455,7 @@ export function ProductDetailModal({
                 type="button"
                 disabled={!inStock}
                 onClick={() => onBuyNow(product, selectedSize, selectedColor, qty)}
-                className="mmb-pdp-buy-button inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[46px] rounded-xl border border-[#B89B63] bg-[#24364F] text-white font-semibold text-sm hover:bg-[#344B6B] disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+                className="mmb-pdp-buy-button inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[46px] rounded-xl border border-[#B89B63] bg-[#725746] text-white font-semibold text-sm hover:bg-[#344B6B] disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
               >
                 <Zap className="w-4 h-4" />
                 <span>এখনই কিনুন</span>
@@ -467,48 +467,48 @@ export function ProductDetailModal({
                 href={stockInquiryHref}
                 target="_blank"
                 rel="noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-[#087F5B] bg-[#EDF5F0] dark:bg-[#132E24] text-[#062F25] dark:text-[#42C997] text-xs sm:text-sm font-semibold hover:bg-[#DFEDE5] dark:hover:bg-[#193B2F] transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-[#A9874F] bg-[#EDF5F0] dark:bg-[#132E24] text-[#725746] dark:text-[#C5A46D] text-xs sm:text-sm font-semibold hover:bg-[#DFEDE5] dark:hover:bg-[#193B2F] transition-colors"
               >
                 <MessageCircle className="w-4 h-4 shrink-0" />
                 <span>স্টক এলে জানাবেন · WhatsApp-এ জিজ্ঞাসা করুন</span>
               </a>
             )}
 
-            <div className="grid grid-cols-3 gap-2 rounded-xl border border-[#E8EEEA] dark:border-[#1E3A2F] bg-[#FAFCFB] dark:bg-[#12261F] p-3 text-center text-[11px] text-[#425A4F] dark:text-[#B4C9BE]">
+            <div className="grid grid-cols-3 gap-2 rounded-xl border border-[#E8EEEA] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#12261F] p-3 text-center text-[11px] text-[#425A4F] dark:text-[#D8C6A7]">
               <div>
-                <p className="font-semibold text-[#062F25] dark:text-[#42C997]">ডেলিভারি চার্জ</p>
+                <p className="font-semibold text-[#725746] dark:text-[#C5A46D]">ডেলিভারি চার্জ</p>
                 <p className="mt-0.5 tabular-nums">ঢাকা ৳{deliveryIn} · বাইরে ৳{deliveryOut}</p>
               </div>
-              <div className="border-x border-[#E2E8E4] dark:border-[#234136] px-1">
-                <p className="font-semibold text-[#062F25] dark:text-[#42C997]">রিটার্ন নীতিমালা</p>
+              <div className="border-x border-[#E2E8E4] dark:border-[#725746] px-1">
+                <p className="font-semibold text-[#725746] dark:text-[#C5A46D]">রিটার্ন নীতিমালা</p>
                 <p className="mt-0.5">শর্ত জানতে যোগাযোগ করুন</p>
               </div>
               <div>
-                <p className="font-semibold text-[#062F25] dark:text-[#42C997]">নিরাপদ পেমেন্ট</p>
+                <p className="font-semibold text-[#725746] dark:text-[#C5A46D]">নিরাপদ পেমেন্ট</p>
                 <p className="mt-0.5">চেকআউটে উপলব্ধ পেমেন্ট পদ্ধতি দেখুন</p>
               </div>
             </div>
 
             {/* Description */}
             {product.description?.trim() && (
-              <div className="pt-5 border-t border-[#E8EEEA] dark:border-[#1E3A2F]">
-                <h3 className="text-sm font-semibold text-[#062F25] dark:text-[#F0F8F3] mb-2.5">
+              <div className="pt-5 border-t border-[#E8EEEA] dark:border-[#725746]">
+                <h3 className="text-sm font-semibold text-[#725746] dark:text-[#F8F5EF] mb-2.5">
                   পণ্যের বিবরণ
                 </h3>
-                <p className="text-sm leading-relaxed text-[#425A4F] dark:text-[#B4C9BE] whitespace-pre-line">
+                <p className="text-sm leading-relaxed text-[#425A4F] dark:text-[#D8C6A7] whitespace-pre-line">
                   {product.description.trim()}
                 </p>
               </div>
             )}
 
             {/* Reviews Section */}
-            <div className="pt-5 border-t border-[#E8EEEA] dark:border-[#1E3A2F] space-y-4">
+            <div className="pt-5 border-t border-[#E8EEEA] dark:border-[#725746] space-y-4">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-sm font-semibold text-[#062F25] dark:text-[#F0F8F3]">
+                <h3 className="text-sm font-semibold text-[#725746] dark:text-[#F8F5EF]">
                   গ্রাহক রিভিউ ({reviews.length})
                 </h3>
                 {reviews.length > 0 && (
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#D98A16] dark:text-[#F4BD59] tabular-nums">
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#D98A16] dark:text-[#C5A46D] tabular-nums">
                     <Star className="w-3.5 h-3.5 fill-current" />
                     {(
                       reviews.reduce((sum, r) => sum + Number(r.rating || 5), 0) / reviews.length
@@ -519,21 +519,21 @@ export function ProductDetailModal({
               </div>
 
               {reviews.length > 0 && (
-                <div className="rounded-xl border border-[#E8EEEA] dark:border-[#1E3A2F] bg-[#FAFCFB] dark:bg-[#12261F] p-3 space-y-1.5">
+                <div className="rounded-xl border border-[#E8EEEA] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#12261F] p-3 space-y-1.5">
                   {[5, 4, 3, 2, 1].map((star) => {
                     const count = reviews.filter((r) => Math.round(r.rating || 5) === star).length;
                     const pct = Math.round((count / reviews.length) * 100);
                     return (
                       <div key={star} className="flex items-center gap-2 text-[11px] tabular-nums">
-                        <span className="w-7 text-[#425A4F] dark:text-[#B4C9BE] font-medium">
+                        <span className="w-7 text-[#425A4F] dark:text-[#D8C6A7] font-medium">
                           {star}★
                         </span>
                         <progress
                           value={pct}
                           max={100}
-                          className="flex-1 h-1.5 rounded-full overflow-hidden accent-[#F2A93B] [&::-webkit-progress-bar]:bg-[#E2E8E4] dark:[&::-webkit-progress-bar]:bg-[#1C3B31] [&::-webkit-progress-value]:bg-[#F2A93B]"
+                          className="flex-1 h-1.5 rounded-full overflow-hidden accent-[#C5A46D] [&::-webkit-progress-bar]:bg-[#E2E8E4] dark:[&::-webkit-progress-bar]:bg-[#1C3B31] [&::-webkit-progress-value]:bg-[#C5A46D]"
                         />
-                        <span className="w-6 text-right text-[#5B7266] dark:text-[#98B2A5]">
+                        <span className="w-6 text-right text-[#725746] dark:text-[#A99B88]">
                           {count}
                         </span>
                       </div>
@@ -543,9 +543,9 @@ export function ProductDetailModal({
               )}
 
               {loadingReviews ? (
-                <p className="text-xs text-[#5B7266] dark:text-[#98B2A5]">রিভিউ লোড হচ্ছে...</p>
+                <p className="text-xs text-[#725746] dark:text-[#A99B88]">রিভিউ লোড হচ্ছে...</p>
               ) : reviews.length === 0 ? (
-                <p className="text-xs text-[#5B7266] dark:text-[#98B2A5]">
+                <p className="text-xs text-[#725746] dark:text-[#A99B88]">
                   এখনো কোনো রিভিউ নেই — প্রথম রিভিউটি আপনিই লিখুন।
                 </p>
               ) : (
@@ -553,19 +553,19 @@ export function ProductDetailModal({
                   {reviews.map((rev) => (
                     <div
                       key={rev.id}
-                      className="rounded-xl border border-[#E8EEEA] dark:border-[#1E3A2F] bg-[#F8FBF9] dark:bg-[#12261F] p-3.5 text-xs space-y-1.5"
+                      className="rounded-xl border border-[#E8EEEA] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#12261F] p-3.5 text-xs space-y-1.5"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-semibold text-[#142B22] dark:text-[#F0F8F3]">
+                        <span className="font-semibold text-[#44372F] dark:text-[#F8F5EF]">
                           {rev.user_name?.trim() || 'গ্রাহক'}
                         </span>
-                        <span className="text-[#D98A16] dark:text-[#F4BD59] tabular-nums">
+                        <span className="text-[#D98A16] dark:text-[#C5A46D] tabular-nums">
                           {'★'.repeat(Math.max(1, Math.min(5, Math.round(rev.rating || 5))))}
                         </span>
                       </div>
-                      <p className="text-[#425A4F] dark:text-[#B4C9BE] leading-relaxed">{rev.text}</p>
+                      <p className="text-[#425A4F] dark:text-[#D8C6A7] leading-relaxed">{rev.text}</p>
                       {rev.reply?.trim() && (
-                        <p className="text-[#087F5B] dark:text-[#42C997] pt-1 border-t border-[#E2E8E4] dark:border-[#234136]">
+                        <p className="text-[#A9874F] dark:text-[#C5A46D] pt-1 border-t border-[#E2E8E4] dark:border-[#725746]">
                           দোকানের উত্তর: {rev.reply}
                         </p>
                       )}
@@ -579,7 +579,7 @@ export function ProductDetailModal({
 
               <form onSubmit={handleSubmitReview} className="space-y-2.5 pt-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium text-[#425A4F] dark:text-[#B4C9BE]">
+                  <span className="text-xs font-medium text-[#425A4F] dark:text-[#D8C6A7]">
                     আপনার রেটিং দিন
                   </span>
                   <div className="flex items-center gap-1">
@@ -588,14 +588,14 @@ export function ProductDetailModal({
                         key={star}
                         type="button"
                         onClick={() => setReviewRating(star)}
-                        className="p-1 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087F5B]"
+                        className="p-1 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A9874F]"
                         aria-label={`${star} স্টার`}
                         aria-pressed={reviewRating === star}
                       >
                         <Star
                           className={`w-4 h-4 ${
                             star <= reviewRating
-                              ? 'fill-[#F2A93B] text-[#F2A93B]'
+                              ? 'fill-[#C5A46D] text-[#C5A46D]'
                               : 'text-[#CBD5CE] dark:text-[#355648]'
                           }`}
                         />
@@ -610,12 +610,12 @@ export function ProductDetailModal({
                   required
                   aria-label="আপনার পণ্যের রিভিউ"
                   placeholder="পণ্যটি সম্পর্কে আপনার অভিজ্ঞতা লিখুন..."
-                  className="w-full rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-[#F8FBF9] dark:bg-[#12261F] px-3.5 py-2.5 text-sm text-[#142B22] dark:text-[#F0F8F3] placeholder:text-[#7B8E84] focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
+                  className="w-full rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#12261F] px-3.5 py-2.5 text-sm text-[#44372F] dark:text-[#F8F5EF] placeholder:text-[#7B8E84] focus:outline-none focus:ring-2 focus:ring-[#A9874F]"
                 />
                 <button
                   type="submit"
                   disabled={submittingReview || !reviewText.trim()}
-                  className="px-4 py-2 min-h-[40px] rounded-xl bg-[#142B22] dark:bg-[#1B3B30] text-white text-xs font-medium hover:bg-[#062F25] dark:hover:bg-[#234C3E] disabled:opacity-50 transition-colors"
+                  className="px-4 py-2 min-h-[40px] rounded-xl bg-[#44372F] dark:bg-[#1B3B30] text-white text-xs font-medium hover:bg-[#725746] dark:hover:bg-[#234C3E] disabled:opacity-50 transition-colors"
                 >
                   {submittingReview ? 'জমা হচ্ছে...' : 'রিভিউ জমা দিন'}
                 </button>
@@ -625,8 +625,8 @@ export function ProductDetailModal({
         </div>
 
         {relatedProducts.length > 0 && (
-          <div className="px-5 sm:px-8 pb-6 sm:pb-8 pt-2 border-t border-[#E8EEEA] dark:border-[#1E3A2F] space-y-3">
-            <h3 className="font-display text-base sm:text-lg font-semibold text-[#062F25] dark:text-[#F0F8F3]">
+          <div className="px-5 sm:px-8 pb-6 sm:pb-8 pt-2 border-t border-[#E8EEEA] dark:border-[#725746] space-y-3">
+            <h3 className="font-display text-base sm:text-lg font-semibold text-[#725746] dark:text-[#F8F5EF]">
               একই ধরনের আরও পণ্য
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
@@ -635,9 +635,9 @@ export function ProductDetailModal({
                   key={item.id}
                   type="button"
                   onClick={() => onSelectProduct?.(item)}
-                  className="rounded-xl border border-[#E2E8E4] dark:border-[#234136] bg-[#FAFCFB] dark:bg-[#12261F] overflow-hidden text-left hover:border-[#087F5B] transition-colors"
+                  className="rounded-xl border border-[#E2E8E4] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#12261F] overflow-hidden text-left hover:border-[#A9874F] transition-colors"
                 >
-                  <div className="relative w-full aspect-[4/5] bg-white dark:bg-[#0F211B] overflow-hidden">
+                  <div className="relative w-full aspect-[4/5] bg-white dark:bg-[#44372F] overflow-hidden">
                     <span className="absolute inset-1 flex items-center justify-center">
                       <SafeImage
                         src={item.image_url}
@@ -647,10 +647,10 @@ export function ProductDetailModal({
                     </span>
                   </div>
                   <div className="p-2.5 space-y-0.5 border-t border-[#EFF3F0] dark:border-[#1B352B]">
-                    <p className="text-xs font-semibold text-[#142B22] dark:text-[#F0F8F3] line-clamp-1">
+                    <p className="text-xs font-semibold text-[#44372F] dark:text-[#F8F5EF] line-clamp-1">
                       {item.title}
                     </p>
-                    <p className="text-xs font-bold text-[#062F25] dark:text-[#42C997] tabular-nums">
+                    <p className="text-xs font-bold text-[#725746] dark:text-[#C5A46D] tabular-nums">
                       ৳ {formatMoney(item.price)}
                     </p>
                   </div>
