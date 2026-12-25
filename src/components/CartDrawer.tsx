@@ -344,7 +344,7 @@ export function CartDrawer({
         role="dialog"
         aria-modal="true"
         aria-label={step === 'receipt' ? 'অর্ডার নিশ্চিতকরণ' : step === 'checkout' ? 'অর্ডার চেকআউট' : 'শপিং কার্ট'}
-        className={pageMode ? "mmb-cart-page relative w-full max-w-5xl bg-[#F8F5EF] dark:bg-[#0B1914] border-x border-[#E2E8E4] dark:border-[#725746] flex flex-col min-h-[calc(100dvh-8rem)]" : "relative w-full max-w-lg bg-[#F8F5EF] dark:bg-[#0B1914] border-l border-[#E2E8E4] dark:border-[#725746] shadow-2xl flex flex-col h-full"}>
+        className={pageMode ? "mmb-cart-page relative w-full max-w-5xl bg-[#F8F5EF] dark:bg-[#44372F] border-x border-[#E2E8E4] dark:border-[#725746] flex flex-col min-h-[calc(100dvh-8rem)]" : "relative w-full max-w-lg bg-[#F8F5EF] dark:bg-[#44372F] border-l border-[#E2E8E4] dark:border-[#725746] shadow-2xl flex flex-col h-full"}>
         {/* Drawer Header */}
         <div className="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-[#E2E8E4] dark:border-[#725746] bg-white dark:bg-[#44372F] shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -492,7 +492,7 @@ export function CartDrawer({
                   <button
                     type="button"
                     onClick={() => onPrintReceipt(lastReceipt)}
-                    className="w-full py-2.5 px-4 rounded-xl border border-[#A9874F] bg-[#EDF5F0] dark:bg-[#132E24] text-[#725746] dark:text-[#C5A46D] text-sm font-semibold inline-flex items-center justify-center gap-2 hover:bg-[#DFEDE5] dark:hover:bg-[#193B2F] transition-colors"
+                    className="w-full py-2.5 px-4 rounded-xl border border-[#A9874F] bg-[#EDF5F0] dark:bg-[#725746] text-[#725746] dark:text-[#C5A46D] text-sm font-semibold inline-flex items-center justify-center gap-2 hover:bg-[#DFEDE5] dark:hover:bg-[#725746] transition-colors"
                   >
                     <Printer className="w-4 h-4" />
                     <span>রিসিট প্রিন্ট / PDF সেভ করুন</span>
@@ -544,7 +544,7 @@ export function CartDrawer({
           ) : step === 'cart' ? (
             <>
               {freeThreshold > 0 && (
-                <div className="rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#EDF5F0] dark:bg-[#12261F] p-3 space-y-2">
+                <div className="rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#EDF5F0] dark:bg-[#44372F] p-3 space-y-2">
                   <div className="flex items-center justify-between gap-2 text-xs font-medium text-[#44372F] dark:text-[#F3EBDD]">
                     <span className="inline-flex items-center gap-1.5">
                       <Truck className="w-3.5 h-3.5 text-[#A9874F] dark:text-[#C5A46D] shrink-0" />
@@ -559,7 +559,7 @@ export function CartDrawer({
                   <progress
                     value={Math.min(freeThreshold, afterDiscount)}
                     max={freeThreshold}
-                    className="block w-full h-1.5 rounded-full overflow-hidden accent-[#A9874F] [&::-webkit-progress-bar]:bg-[#DCE6E0] dark:[&::-webkit-progress-bar]:bg-[#1D3B30] [&::-webkit-progress-value]:bg-[#A9874F] dark:[&::-webkit-progress-value]:bg-[#C5A46D]"
+                    className="block w-full h-1.5 rounded-full overflow-hidden accent-[#A9874F] [&::-webkit-progress-bar]:bg-[#DCE6E0] dark:[&::-webkit-progress-bar]:bg-[#725746] [&::-webkit-progress-value]:bg-[#A9874F] dark:[&::-webkit-progress-value]:bg-[#C5A46D]"
                   />
                 </div>
               )}
@@ -625,7 +625,7 @@ export function CartDrawer({
                             <button
                               type="button"
                               onClick={() => onUpdateQty(key, -1)}
-                              className="w-8 h-8 flex items-center justify-center hover:bg-[#EBF2EE] dark:hover:bg-[#1B3A2F] rounded-l-lg"
+                              className="w-8 h-8 flex items-center justify-center hover:bg-[#EBF2EE] dark:hover:bg-[#725746] rounded-l-lg"
                               aria-label="কমান"
                             >
                               <Minus className="w-3.5 h-3.5" />
@@ -637,7 +637,7 @@ export function CartDrawer({
                               type="button"
                               disabled={line.qty >= maxStock}
                               onClick={() => onUpdateQty(key, 1)}
-                              className="w-8 h-8 flex items-center justify-center hover:bg-[#EBF2EE] dark:hover:bg-[#1B3A2F] rounded-r-lg disabled:opacity-40"
+                              className="w-8 h-8 flex items-center justify-center hover:bg-[#EBF2EE] dark:hover:bg-[#725746] rounded-r-lg disabled:opacity-40"
                               aria-label="বাড়ান"
                             >
                               <Plus className="w-3.5 h-3.5" />
@@ -662,7 +662,7 @@ export function CartDrawer({
                     value={couponInput}
                     onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
                     placeholder="যেমন: SAVE10"
-                    className="flex-1 rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#12261F] px-3.5 py-2 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-[#A9874F]"
+                    className="flex-1 rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#44372F] px-3.5 py-2 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-[#A9874F]"
                   />
                   {appliedCoupon ? (
                     <button
@@ -681,7 +681,7 @@ export function CartDrawer({
                       type="button"
                       disabled={applyingCoupon}
                       onClick={handleApplyCoupon}
-                      className="px-4 py-2 rounded-xl bg-[#44372F] dark:bg-[#1B3B30] text-white text-xs font-semibold whitespace-nowrap disabled:opacity-50"
+                      className="px-4 py-2 rounded-xl bg-[#44372F] dark:bg-[#725746] text-white text-xs font-semibold whitespace-nowrap disabled:opacity-50"
                     >
                       {applyingCoupon ? 'যাচাই...' : 'প্রয়োগ'}
                     </button>
@@ -695,7 +695,7 @@ export function CartDrawer({
                         key={c.code}
                         type="button"
                         onClick={() => applyCouponCode(c.code)}
-                        className="px-2.5 py-1 rounded-lg border border-dashed border-[#A9874F] bg-[#EDF5F0] dark:bg-[#132E24] text-[11px] font-semibold text-[#725746] dark:text-[#C5A46D] hover:bg-[#DFEDE5] dark:hover:bg-[#193B2F]"
+                        className="px-2.5 py-1 rounded-lg border border-dashed border-[#A9874F] bg-[#EDF5F0] dark:bg-[#725746] text-[11px] font-semibold text-[#725746] dark:text-[#C5A46D] hover:bg-[#DFEDE5] dark:hover:bg-[#725746]"
                       >
                         {c.code}{' '}
                         <span className="opacity-80">
@@ -756,7 +756,7 @@ export function CartDrawer({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="সম্পূর্ণ নাম লিখুন"
-                  className="w-full rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#12261F] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#A9874F]"
+                  className="w-full rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#44372F] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#A9874F]"
                 />
               </div>
 
@@ -774,7 +774,7 @@ export function CartDrawer({
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="01XXXXXXXXX"
-                  className="w-full rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#12261F] px-3.5 py-2.5 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-[#A9874F]"
+                  className="w-full rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#44372F] px-3.5 py-2.5 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-[#A9874F]"
                 />
               </div>
 
@@ -790,7 +790,7 @@ export function CartDrawer({
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder="বাসা/রোড নং, এলাকা, থানা ও জেলা"
-                  className="w-full rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#12261F] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#A9874F]"
+                  className="w-full rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#44372F] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#A9874F]"
                 />
               </div>
 
@@ -804,7 +804,7 @@ export function CartDrawer({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="ডেলিভারি সংক্রান্ত বিশেষ নির্দেশনা"
-                  className="w-full rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#12261F] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#A9874F]"
+                  className="w-full rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#44372F] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#A9874F]"
                 />
               </div>
 
@@ -864,7 +864,7 @@ export function CartDrawer({
               </div>
 
               {activePayObj?.number && (
-                <div className="rounded-xl border border-[#E2E8E4] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#12261F] p-3.5 space-y-2.5 text-xs">
+                <div className="rounded-xl border border-[#E2E8E4] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#44372F] p-3.5 space-y-2.5 text-xs">
                   <p className="text-[11px] text-[#725746] dark:text-[#A99B88]">
                     নিচের নম্বরে <span className="font-semibold text-[#725746] dark:text-[#F8F5EF]">Send Money</span> করে ট্রানজেকশন আইডি (TrxID) লিখুন:
                   </p>
@@ -951,7 +951,7 @@ export function CartDrawer({
                 <button
                   type="button"
                   onClick={handleProceedCheckout}
-                  className="w-full py-3.5 px-5 min-h-[46px] rounded-xl bg-[#725746] dark:bg-[#A9874F] text-white font-semibold text-sm hover:bg-[#725746] dark:hover:bg-[#099268] transition-colors flex items-center justify-center gap-2"
+                  className="w-full py-3.5 px-5 min-h-[46px] rounded-xl bg-[#725746] dark:bg-[#A9874F] text-white font-semibold text-sm hover:bg-[#725746] dark:hover:bg-[#A9874F] transition-colors flex items-center justify-center gap-2"
                 >
                   <span>চেকআউট করুন</span>
                   <Check className="w-4 h-4" />
@@ -967,7 +967,7 @@ export function CartDrawer({
                   type="submit"
                   form="mm-checkout-form"
                   disabled={submittingOrder || paymentMethods.length === 0}
-                  className="w-full py-3.5 px-5 min-h-[46px] rounded-xl bg-[#725746] dark:bg-[#A9874F] text-white font-semibold text-sm hover:bg-[#725746] dark:hover:bg-[#099268] disabled:opacity-50 transition-colors"
+                  className="w-full py-3.5 px-5 min-h-[46px] rounded-xl bg-[#725746] dark:bg-[#A9874F] text-white font-semibold text-sm hover:bg-[#725746] dark:hover:bg-[#A9874F] disabled:opacity-50 transition-colors"
                 >
                   {submittingOrder ? 'অর্ডার সম্পন্ন হচ্ছে...' : paymentMethods.length === 0 ? 'পেমেন্ট পদ্ধতি বন্ধ আছে' : 'অর্ডার কনফার্ম করুন'}
                 </button>
