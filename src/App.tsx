@@ -915,6 +915,10 @@ export default function App() {
     setRankedSearchIds(null);
     if (query.length < 2) return;
 
+    // A text search is global. Do not let a previously selected category
+    // silently hide valid matches from the full catalogue.
+    if (categoryFilter !== 'all') setCategoryFilter('all');
+
     // Search results are IDs from the indexed database RPC, while cards are
     // rendered from the in-memory catalogue. Ensure the full product records
     // are being loaded as soon as a customer starts searching, so a match
