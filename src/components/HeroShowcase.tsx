@@ -274,7 +274,7 @@ export function HeroShowcase({
         </div>
 
         {/* Right Full-Visibility Campaign Carousel (Fixed Bounded Frame) */}
-        <div className="mmb-hero-campaign !order-2 relative rounded-xl overflow-hidden border border-[#CBD5E1] dark:border-[#234136] bg-[#0B1E17] h-[190px] sm:h-[260px] lg:h-[320px] group">
+        <div className="mmb-hero-campaign !order-2 relative rounded-2xl overflow-hidden border border-[#DCE6DD] dark:border-[#234136] bg-gradient-to-br from-[#F5F4EE] via-[#ECEFE8] to-[#E3EAE2] dark:from-[#15251E] dark:via-[#102019] dark:to-[#0B1712] h-[220px] sm:h-[300px] lg:h-[380px] group">
           <button
             type="button"
             onClick={() => currentProduct && onSelectProduct?.(currentProduct)}
@@ -292,11 +292,11 @@ export function HeroShowcase({
               onError={() => {
                 // SafeImage displays its standard fallback if an image is unavailable.
               }}
-              className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.01]"
+              className="relative z-[1] w-full h-full object-contain object-center p-3 sm:p-5 lg:p-6 transition-transform duration-500 group-hover:scale-[1.015]"
             />
           </button>
 
-          <div className="mmb-hero-campaign-overlay absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
+          <div className="mmb-hero-campaign-overlay absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent pointer-events-none" />
 
           <div className="mmb-hero-campaign-content absolute inset-x-0 bottom-0 p-3 sm:p-5 flex items-end justify-between gap-4">
             <div className="text-white max-w-md min-w-0">
