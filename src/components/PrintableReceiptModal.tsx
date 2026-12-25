@@ -25,16 +25,6 @@ interface PrintableReceiptModalProps {
 }
 
 export function PrintableReceiptModal({ receipt, settings, onClose }: PrintableReceiptModalProps) {
-  useEffect(() => {
-    if (!receipt) return;
-    const cleanup = () => document.body.classList.remove('mm-printing-receipt');
-    window.addEventListener('afterprint', cleanup);
-    return () => {
-      window.removeEventListener('afterprint', cleanup);
-      cleanup();
-    };
-  }, [receipt]);
-
   if (!receipt) return null;
 
   const invoiceId = receipt.orderId ? receipt.orderId.slice(0, 8).toUpperCase() : 'INVOICE';
@@ -45,10 +35,33 @@ export function PrintableReceiptModal({ receipt, settings, onClose }: PrintableR
     : receipt.paymentMethod === 'cod' || !receipt.paymentMethod ? 'Cash on Delivery'
     : receipt.paymentMethod;
   const storeName = settings.store_name || 'MM BAZAAR';
-  const handlePrint = () => {
-    document.body.classList.add('mm-printing-receipt');
-    window.print();
-    window.setTimeout(() => document.body.classList.remove('mm-printing-receipt'), 1200);
+  const handlePrint = async () => {
+    const invoice = document.querySelector<HTMLElement>('.mm-invoice-document');
+    if (!invoice) return;
+    const frame = document.createElement('iframe');
+    frame.setAttribute('title', 'MM BAZAAR invoice print');
+    frame.setAttribute('aria-hidden', 'true');
+    Object.assign(frame.style, { position: 'fixed', right: '0', bottom: '0', width: '0', height: '0', border: '0', visibility: 'hidden' });
+    document.body.appendChild(frame);
+    const printDocument = frame.contentDocument;
+    if (!printDocument) { frame.remove(); return; }
+    const styles = Array.from(document.head.querySelectorAll('link[rel="stylesheet"], style')).map((node) => node.outerHTML).join('');
+    printDocument.open();
+    printDocument.write('<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' + styles + '<style>@page{size:A4;margin:11mm}html,body{margin:0!important;padding:0!important;background:#fff!important;color:#34443A!important}body{font-family:Arial,"Noto Sans Bengali",sans-serif}.mm-invoice-document{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important}.mm-invoice-document table{width:100%!important}.mm-invoice-document tr,.mm-invoice-document section,.mm-invoice-document footer{break-inside:avoid;page-break-inside:avoid}img,*{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body>' + invoice.outerHTML + '</body></html>');
+    printDocument.close();
+    let started = false;
+    const cleanup = () => window.setTimeout(() => frame.remove(), 500);
+    const print = async () => {
+      if (started || !frame.isConnected) return;
+      started = true;
+      try { await printDocument.fonts?.ready; await Promise.all(Array.from(printDocument.images).map((img) => img.decode?.().catch(() => undefined))); } catch { /* Use available resources. */ }
+      frame.contentWindow?.focus();
+      frame.contentWindow?.print();
+      frame.contentWindow?.addEventListener('afterprint', cleanup, { once: true });
+      window.setTimeout(cleanup, 60000);
+    };
+    frame.onload = () => { void print(); };
+    window.setTimeout(() => { if (!started) void print(); }, 500);
   };
 
   return (
@@ -171,7 +184,6 @@ export function PrintableReceiptModal({ receipt, settings, onClose }: PrintableR
                 <p className="pt-2 text-center text-[10px] font-semibold text-[#748174]">গ্রাহকের স্বাক্ষর</p>
               </div>
             </footer>
-            <p className="mt-7 border-t border-[#F0F2ED] pt-3 text-center text-[9px] text-[#9AA497]">এটি {storeName} কর্তৃক তৈরি একটি কম্পিউটার জেনারেটেড ইনভয়েস।</p>
           </article>
         </div>
       </div>
