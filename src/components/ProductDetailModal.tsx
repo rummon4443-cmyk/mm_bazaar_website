@@ -271,14 +271,14 @@ export function ProductDetailModal({
         <div className="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Sticky Left Gallery */}
           <div className="lg:col-span-6 lg:sticky lg:top-24 self-start space-y-3">
-            <div className="relative w-full h-[300px] sm:h-[420px] rounded-2xl overflow-hidden bg-[#F8FAF8] dark:bg-[#10251E] border border-[#E2E8E4] dark:border-[#234136] group">
-              <div className="absolute inset-3 flex items-center justify-center">
+            <div className="relative w-full h-[min(78vw,420px)] min-h-[280px] sm:h-[420px] rounded-2xl overflow-hidden bg-white border border-[#E2E8E4] dark:border-[#D8C9AE] group">
+              <div className="absolute inset-0 flex items-center justify-center bg-white dark:bg-white">
                 <SafeImage
                   src={gallery[selectedImageIdx] ?? product.image_url}
                   alt={product.title}
                   loading="eager"
                   fetchPriority="high"
-                  className="w-full h-full object-contain object-center rounded-xl"
+                  className="w-full h-full object-contain object-center rounded-none"
                 />
               </div>
               {gallery.length > 0 && (
