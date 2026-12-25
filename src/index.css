@@ -5149,6 +5149,21 @@ body, .mm-app-shell { background: var(--mmb-page) !important; color: var(--mmb-i
   color: var(--mmb-muted) !important;
 }
 
+/* Remove legacy green/gradient accents from branded controls and footer wordmark. */
+.mmb-marketplace-header button[class*="bg-gradient"],
+.mmb-marketplace-header a[class*="bg-gradient"] {
+  background: var(--mmb-primary) !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+}
+.mmb-footer-title {
+  background: var(--mmb-surface) !important;
+  background-image: none !important;
+  color: var(--mmb-mocha) !important;
+  border-color: var(--mmb-accent) !important;
+}
+.mmb-marketplace-hero > .grid > div:nth-child(2),
+.mmb-hero-campaign { background-color: var(--mmb-surface-soft); }
 /* Footer and support. */
 .mm-app-shell footer, .mmb-premium-footer {
   background: var(--mmb-surface) !important; color: var(--mmb-mocha) !important;
