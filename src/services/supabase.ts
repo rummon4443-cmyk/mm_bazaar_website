@@ -173,10 +173,9 @@ async function fetchAllRows<T>(path: string): Promise<T[]> {
 }
 
 const PRODUCT_SELECT = 'id,title,price,old_price,brand,description,category_id,category_review_status,stock,image_url,sizes,colors,variant_stock,is_flash_sale,flash_ends_at,avg_rating,review_count,is_active,created_at';
-// Fetch only the first visible shelf on initial page load. The rest of the
-// catalogue is requested after the visitor opens the catalogue or filters/searches.
-const INITIAL_PRODUCT_PAGE_SIZE = 12;
-const BACKGROUND_PRODUCT_PAGE_SIZE = 60;
+// Keep the first paint small; fetch later catalogue pages only as needed.
+export const INITIAL_PRODUCT_PAGE_SIZE = 12;
+export const CATALOG_PAGE_SIZE = 60;
 
 export async function fetchProductsByIds(productIds: string[]): Promise<Product[]> {
   const uniqueIds = [...new Set(productIds.filter(Boolean))];
@@ -194,27 +193,18 @@ export async function fetchProductById(productId: string): Promise<Product | nul
   return rows?.[0] ?? null;
 }
 
-async function fetchProductPage(offset: number, limit: number): Promise<Product[]> {
+export async function fetchProductsPage(offset: number, limit = CATALOG_PAGE_SIZE): Promise<Product[]> {
+  const safeOffset = Math.max(0, Math.floor(offset));
+  const safeLimit = Math.min(CATALOG_PAGE_SIZE, Math.max(1, Math.floor(limit)));
+  // Filter inactive rows at the database so they never consume a page slot.
   return request<Product[]>(
-    `/rest/v1/products?select=${PRODUCT_SELECT}&order=created_at.desc`,
-    { range: `${offset}-${offset + limit - 1}` }
+    `/rest/v1/products?select=${PRODUCT_SELECT}&is_active=eq.true&order=created_at.desc`,
+    { range: `${safeOffset}-${safeOffset + safeLimit - 1}` }
   );
 }
 
-export async function fetchRemainingProducts(onPage: (products: Product[]) => void): Promise<void> {
-  for (let offset = INITIAL_PRODUCT_PAGE_SIZE; ; offset += BACKGROUND_PRODUCT_PAGE_SIZE) {
-    // Yield between pages so rendering and input remain responsive on low-end phones.
-    await new Promise<void>((resolve) => window.setTimeout(resolve, 80));
-    const page = await fetchProductPage(offset, BACKGROUND_PRODUCT_PAGE_SIZE);
-    if (!page.length) break;
-    onPage(page);
-    if (page.length < BACKGROUND_PRODUCT_PAGE_SIZE) break;
-  }
-}
-
 export async function fetchInitialProducts(): Promise<Product[]> {
-  const products = await fetchProductPage(0, INITIAL_PRODUCT_PAGE_SIZE);
-  return (products || []).filter((product) => product.is_active !== false);
+  return fetchProductsPage(0, INITIAL_PRODUCT_PAGE_SIZE);
 }
 
 export async function fetchStoreData(): Promise<{
