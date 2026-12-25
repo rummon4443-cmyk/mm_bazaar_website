@@ -532,8 +532,9 @@ export default function App() {
   // Resolve shared product URLs immediately by ID, without waiting for the
   // homepage catalogue or its background pagination to finish loading.
   useEffect(() => {
-    const match = routeLocation.match(/^\/product\/([^/]+)(?:\/[^/]+)?\/?$/);
-    const params = new URLSearchParams(routeLocation.includes('?') ? routeLocation.slice(routeLocation.indexOf('?')) : '');
+    const [routePath, routeSearch = ''] = routeLocation.split('?');
+    const match = routePath.match(/^\/product\/([^/]+)(?:\/[^/]+)?\/?$/);
+    const params = new URLSearchParams(routeSearch);
     let productId: string | null = null;
     if (match) {
       try { productId = decodeURIComponent(match[1]); } catch { productId = match[1]; }
@@ -546,15 +547,6 @@ export default function App() {
       setSharedProductLoading(false);
       setSharedProductError(null);
       setActiveProduct(null);
-      return;
-    }
-
-    const existingProduct = products.find((product) => product.id === productId);
-    if (existingProduct) {
-      sharedProductLookupRef.current = productId;
-      setSharedProductLoading(false);
-      setSharedProductError(null);
-      setActiveProduct(existingProduct);
       return;
     }
 
@@ -585,7 +577,7 @@ export default function App() {
       });
 
     return () => { cancelled = true; };
-  }, [products, routeLocation]);
+  }, [routeLocation]);
 
   const categoryMap = useMemo(() => {
     const map = new Map<string, Category>();
