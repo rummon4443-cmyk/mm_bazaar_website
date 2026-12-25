@@ -243,17 +243,17 @@ export function AccountModal({
                   <div className="mmb-account-member-card rounded-2xl text-[#44372F] p-5 shadow-lg space-y-4">
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3.5 min-w-0">
-                        <div className="w-14 h-14 rounded-2xl bg-[#E6EEE2] border border-[#CFDDC9] flex items-center justify-center text-xl font-display font-bold shrink-0">
+                        <div className="w-14 h-14 rounded-2xl bg-[#F3EBDD] border border-[#E6DCCB] flex items-center justify-center text-xl font-display font-bold shrink-0">
                           {avatarInitial}
                         </div>
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5">
                             <p className="font-display text-lg font-semibold truncate">{displayName}</p>
-                            <UserCheck className="w-4 h-4 text-[#719878] shrink-0" />
+                            <UserCheck className="w-4 h-4 text-[#85866A] shrink-0" />
                           </div>
-                          <p className="text-xs text-[#657568] truncate">{email}</p>
+                          <p className="text-xs text-[#817970] truncate">{email}</p>
                           {profile?.phone && (
-                            <p className="text-[11px] text-[#8C754B] tabular-nums mt-0.5">
+                            <p className="text-[11px] text-[#927342] tabular-nums mt-0.5">
                               {profile.phone}
                             </p>
                           )}
@@ -262,7 +262,7 @@ export function AccountModal({
                       <button
                         type="button"
                         onClick={() => setProfileTab(profileTab === 'overview' ? 'edit' : 'overview')}
-                        className="px-3 py-1.5 rounded-lg bg-[#E6EEE2] hover:bg-[#E6DCCB] text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
+                        className="px-3 py-1.5 rounded-lg bg-[#F3EBDD] hover:bg-[#E6DCCB] text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
                       >
                         {profileTab === 'edit' ? 'ড্যাশবোর্ড' : 'তথ্য এডিট'}
                       </button>
@@ -570,7 +570,7 @@ export function AccountModal({
               <PWAInstallButton variant="card" className="mmb-account-install-card" />
 
               {/* Organized Support & Policies Card */}
-              <div className="mmb-account-support-list rounded-2xl border border-[#DCE5D9]  bg-white  overflow-hidden divide-y divide-[#E2E8F0] ">
+              <div className="mmb-account-support-list rounded-2xl border border-[#E6DCCB]  bg-white  overflow-hidden divide-y divide-[#E2E8F0] ">
                 <a
                   href={`tel:${phoneNum}`}
                   className="flex items-center justify-between gap-3 px-4 py-3.5 min-h-[58px] text-xs sm:text-sm font-medium text-[#44372F]  hover:bg-[#F8FAFC]  transition-colors"
@@ -653,7 +653,7 @@ export function AccountModal({
                   href="https://www.facebook.com/profile.php?id=61596001466743"
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-between gap-2 px-3.5 py-3 min-h-[48px] rounded-xl border border-[#DCE5D9]  bg-white  text-[#44372F]  text-xs font-semibold hover:bg-[#F8FAFC]  transition-colors"
+                  className="flex items-center justify-between gap-2 px-3.5 py-3 min-h-[48px] rounded-xl border border-[#E6DCCB]  bg-white  text-[#44372F]  text-xs font-semibold hover:bg-[#F8FAFC]  transition-colors"
                 >
                   <span>ফেসবুক পেজ</span>
                   <ExternalLink className="w-3.5 h-3.5 opacity-60" />
