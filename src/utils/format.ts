@@ -177,6 +177,22 @@ export function normalizeSearchText(value: string): string {
     .trim();
 }
 
+export function matchesProductSearch(rawQuery: string, searchableFields: Array<string | null | undefined>): boolean {
+  const canonicalize = (value: string) => normalizeSearchText(value)
+    .replace(/বোরকা/g, 'বোরখা')
+    .replace(/বোরখা/g, 'বোরখা')
+    .replace(/পাঞ্জাবী/g, 'পাঞ্জাবি')
+    .replace(/পাঞ্জাবি/g, 'পাঞ্জাবি')
+    .replace(/ঘড়ি/g, 'ঘড়ি')
+    .replace(/ঘড়ি/g, 'ঘড়ি');
+  const query = canonicalize(rawQuery);
+  if (!query) return false;
+  const haystack = canonicalize(searchableFields.filter(Boolean).join(' '));
+  if (!haystack) return false;
+  const terms = query.split(' ').filter((term) => term.length > 1);
+  return terms.length > 0 && terms.every((term) => haystack.includes(term));
+}
+
 export function expandSmartSearchTokens(rawQuery: string): string[] {
   const normalized = normalizeSearchText(rawQuery);
   if (!normalized) return [];
