@@ -46,6 +46,11 @@ export function WishlistDrawer({
     return () => window.removeEventListener('popstate', handleWishlistConfirmBack, true);
   }, [open]);
 
+  const handleWishlistClose = () => {
+    if (confirmClearBackRef.current) window.history.back();
+    onClose();
+  };
+
   const toggleClearConfirmation = (next: boolean) => {
     if (next) {
       window.history.pushState({ ...(window.history.state || {}), mmbWishlistClearConfirm: true }, '', window.location.href);
@@ -91,7 +96,7 @@ export function WishlistDrawer({
 
   return (
     <div className={pageMode ? "w-full flex-1 flex justify-center pb-20" : "fixed inset-0 z-50 flex justify-end"}>
-      {!pageMode && <div className="fixed inset-0 bg-black/50 backdrop-blur-xs" onClick={onClose} />}
+      {!pageMode && <div className="fixed inset-0 bg-black/50 backdrop-blur-xs" onClick={handleWishlistClose} />}
 
       <aside role="dialog" aria-modal="true" aria-label="পছন্দের তালিকা" className={pageMode ? "mmb-wishlist-page relative w-full max-w-5xl bg-[#F8F5EF] dark:bg-[#44372F] border-x border-[#E6DCCB] dark:border-[#725746] flex flex-col min-h-[calc(100dvh-8rem)]" : "relative w-full max-w-md bg-[#F8F5EF] dark:bg-[#44372F] border-l border-[#E6DCCB] dark:border-[#725746] shadow-2xl flex flex-col h-full"}>
         {/* Top Sticky Header */}
