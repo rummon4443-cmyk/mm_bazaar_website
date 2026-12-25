@@ -518,6 +518,14 @@ export default function App() {
   const openAccount = useCallback(() => navigatePage('profile'), [navigatePage]);
   const closeAccount = useCallback(() => navigatePage('home', true), [navigatePage]);
 
+  const dismissBackLayer = useCallback((fallback: () => void) => {
+    if (window.history.state?.mmbOverlay) {
+      window.history.back();
+      return;
+    }
+    fallback();
+  }, []);
+
   // Give each transient overlay its own browser-history layer. Back closes
   // the topmost overlay first; only the next Back changes the underlying page.
   const activeBackLayer =
@@ -1951,7 +1959,7 @@ export default function App() {
         userId={authUser.userId}
         guestOrderIds={guestOrderIds}
         guestOrderTokens={guestOrderTokens}
-        onClose={() => setOrdersOpen(false)}
+        onClose={() => dismissBackLayer(() => setOrdersOpen(false))}
         onPrintReceipt={(receipt) => setActiveReceipt(receipt)}
         onNotify={notify}
       />}
@@ -1968,7 +1976,7 @@ export default function App() {
         showWishlist={toggles.f_s_wishlist}
         darkMode={darkMode}
         onToggleDarkMode={() => {}}
-        onClose={closeAccount}
+        onClose={() => dismissBackLayer(closeAccount)}
         onAuthChanged={refreshProfile}
         onOpenOrders={() => {
           setOrdersTab('orders');
@@ -1987,7 +1995,7 @@ export default function App() {
         open={wishlistOpen}
         pageMode={activePage === 'wishlist'}
         products={wishlistProducts}
-        onClose={() => activePage === 'wishlist' ? navigatePage('home', true) : setWishlistOpen(false)}
+        onClose={() => activePage === 'wishlist' ? navigatePage('home', true) : dismissBackLayer(() => setWishlistOpen(false))}
         onOpenProduct={openProduct}
         onAddToCart={(p) => addToCart(p)}
         onBuyNow={(p) => handleBuyNow(p)}
@@ -2006,10 +2014,10 @@ export default function App() {
         profile={userProfile}
         settings={settings}
         refreshSignal={chatRefreshSignal}
-        onClose={() => {
+        onClose={() => dismissBackLayer(() => {
           setSupportOpen(false);
           refreshUnreadChat(authUser.userId);
-        }}
+        })}
         onRequireAuth={openAccount}
         onNotify={notify}
       />}
@@ -2051,7 +2059,7 @@ export default function App() {
       {activeReceipt && <PrintableReceiptModal
         receipt={activeReceipt}
         settings={settings}
-        onClose={() => setActiveReceipt(null)}
+        onClose={() => dismissBackLayer(() => setActiveReceipt(null))}
       />}
       </Suspense>
     </div>
