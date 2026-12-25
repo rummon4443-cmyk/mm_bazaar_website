@@ -178,6 +178,13 @@ const PRODUCT_SELECT = 'id,title,price,old_price,brand,description,category_id,c
 const INITIAL_PRODUCT_PAGE_SIZE = 12;
 const BACKGROUND_PRODUCT_PAGE_SIZE = 60;
 
+export async function fetchProductById(productId: string): Promise<Product | null> {
+  const rows = await request<Product[]>(
+    `/rest/v1/products?select=${PRODUCT_SELECT}&id=eq.${encodeURIComponent(productId)}&is_active=eq.true&limit=1`
+  );
+  return rows?.[0] ?? null;
+}
+
 async function fetchProductPage(offset: number, limit: number): Promise<Product[]> {
   return request<Product[]>(
     `/rest/v1/products?select=${PRODUCT_SELECT}&order=created_at.desc`,
