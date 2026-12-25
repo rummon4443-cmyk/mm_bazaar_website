@@ -342,7 +342,7 @@ export function ProductDetailModal({
                 </div>
 
                 {rating > 0 && (
-                  <div className="inline-flex items-center gap-1.5 text-xs text-[#425A4F] dark:text-[#D8C6A7] tabular-nums">
+                  <div className="inline-flex items-center gap-1.5 text-xs text-[#725746] dark:text-[#D8C6A7] tabular-nums">
                     <Star className="w-4 h-4 fill-[#C5A46D] text-[#C5A46D]" />
                     <span className="font-semibold text-[#44372F] dark:text-white">{rating.toFixed(1)}</span>
                     <span>({reviewCount} রিভিউ)</span>
@@ -354,7 +354,7 @@ export function ProductDetailModal({
             {/* Variants: Size & Color */}
             {sizes.length > 0 && (
               <div>
-                <p className="text-xs font-semibold text-[#425A4F] dark:text-[#D8C6A7] mb-2">
+                <p className="text-xs font-semibold text-[#725746] dark:text-[#D8C6A7] mb-2">
                   সাইজ নির্বাচন করুন
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -379,7 +379,7 @@ export function ProductDetailModal({
 
             {colors.length > 0 && (
               <div>
-                <p className="text-xs font-semibold text-[#425A4F] dark:text-[#D8C6A7] mb-2">
+                <p className="text-xs font-semibold text-[#725746] dark:text-[#D8C6A7] mb-2">
                   কালার নির্বাচন করুন
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -474,7 +474,7 @@ export function ProductDetailModal({
               </a>
             )}
 
-            <div className="grid grid-cols-3 gap-2 rounded-xl border border-[#E8EEEA] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#44372F] p-3 text-center text-[11px] text-[#425A4F] dark:text-[#D8C6A7]">
+            <div className="grid grid-cols-3 gap-2 rounded-xl border border-[#E8EEEA] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#44372F] p-3 text-center text-[11px] text-[#725746] dark:text-[#D8C6A7]">
               <div>
                 <p className="font-semibold text-[#725746] dark:text-[#C5A46D]">ডেলিভারি চার্জ</p>
                 <p className="mt-0.5 tabular-nums">ঢাকা ৳{deliveryIn} · বাইরে ৳{deliveryOut}</p>
@@ -495,7 +495,7 @@ export function ProductDetailModal({
                 <h3 className="text-sm font-semibold text-[#725746] dark:text-[#F8F5EF] mb-2.5">
                   পণ্যের বিবরণ
                 </h3>
-                <p className="text-sm leading-relaxed text-[#425A4F] dark:text-[#D8C6A7] whitespace-pre-line">
+                <p className="text-sm leading-relaxed text-[#725746] dark:text-[#D8C6A7] whitespace-pre-line">
                   {product.description.trim()}
                 </p>
               </div>
@@ -525,7 +525,7 @@ export function ProductDetailModal({
                     const pct = Math.round((count / reviews.length) * 100);
                     return (
                       <div key={star} className="flex items-center gap-2 text-[11px] tabular-nums">
-                        <span className="w-7 text-[#425A4F] dark:text-[#D8C6A7] font-medium">
+                        <span className="w-7 text-[#725746] dark:text-[#D8C6A7] font-medium">
                           {star}★
                         </span>
                         <progress
@@ -563,7 +563,7 @@ export function ProductDetailModal({
                           {'★'.repeat(Math.max(1, Math.min(5, Math.round(rev.rating || 5))))}
                         </span>
                       </div>
-                      <p className="text-[#425A4F] dark:text-[#D8C6A7] leading-relaxed">{rev.text}</p>
+                      <p className="text-[#725746] dark:text-[#D8C6A7] leading-relaxed">{rev.text}</p>
                       {rev.reply?.trim() && (
                         <p className="text-[#A9874F] dark:text-[#C5A46D] pt-1 border-t border-[#E2E8E4] dark:border-[#725746]">
                           দোকানের উত্তর: {rev.reply}
@@ -579,7 +579,7 @@ export function ProductDetailModal({
 
               <form onSubmit={handleSubmitReview} className="space-y-2.5 pt-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium text-[#425A4F] dark:text-[#D8C6A7]">
+                  <span className="text-xs font-medium text-[#725746] dark:text-[#D8C6A7]">
                     আপনার রেটিং দিন
                   </span>
                   <div className="flex items-center gap-1">
