@@ -1869,7 +1869,9 @@ export default function App() {
         deliveryIn={settings.del_in}
         deliveryOut={settings.del_out}
         onClose={() => {
-          window.history.replaceState(null, '', productReturnPathRef.current || '/');
+          const returnPath = productReturnPathRef.current || '/';
+          window.history.replaceState(null, '', returnPath);
+          setRouteLocation(returnPath);
           setActiveProduct(null);
         }}
         onSelectProduct={openProduct}
