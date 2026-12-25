@@ -212,6 +212,11 @@ export async function fetchRemainingProducts(onPage: (products: Product[]) => vo
   }
 }
 
+export async function fetchInitialProducts(): Promise<Product[]> {
+  const products = await fetchProductPage(0, INITIAL_PRODUCT_PAGE_SIZE);
+  return (products || []).filter((product) => product.is_active !== false);
+}
+
 export async function fetchStoreData(): Promise<{
   settings: StoreSettings;
   toggles: FeatureToggles;
@@ -219,11 +224,11 @@ export async function fetchStoreData(): Promise<{
   banners: Banner[];
   products: Product[];
 }> {
-  const [settingsRows, categories, banners, products] = await Promise.all([
+  // Keep the initial store shell independent from the first product shelf.
+  const [settingsRows, categories, banners] = await Promise.all([
     request<Array<{ id: string; data: Record<string, unknown> }>>('/rest/v1/settings?select=*'),
     request<Category[]>('/rest/v1/categories?select=*&order=sort_order.asc'),
     request<Banner[]>('/rest/v1/banners?select=*&order=sort_order.asc&limit=100'),
-    fetchProductPage(0, INITIAL_PRODUCT_PAGE_SIZE),
   ]);
 
   let settings: StoreSettings = { ...DEFAULT_SETTINGS };
@@ -242,7 +247,7 @@ export async function fetchStoreData(): Promise<{
     toggles,
     categories: (categories || []).filter((c) => c.is_active !== false),
     banners: (banners || []).filter((b) => b.is_active !== false),
-    products: (products || []).filter((p) => p.is_active !== false),
+    products: [],
   };
 }
 
