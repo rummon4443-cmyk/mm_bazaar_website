@@ -1452,7 +1452,7 @@ export default function App() {
           id="catalog"
           className="mmb-daraz-grid max-w-[1440px] mx-auto px-1.5 sm:px-4 lg:px-6 py-4 sm:py-7 space-y-4"
         >
-          <div className="flex items-end justify-between gap-3 px-0.5">
+          <div className="block w-full px-0.5">
             <div className="min-w-0">
               <p className="text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-[#087F5B] dark:text-[#42C997] mb-1">
                 MM BAZAAR PICKS
@@ -1472,16 +1472,6 @@ export default function App() {
                   : onlyDeals ? 'দারুণ দামে বেছে নিন আপনার পছন্দের পণ্য' : 'জনপ্রিয় ও নির্বাচিত পণ্য এক জায়গায়'}
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => navigatePage('catalog')}
-              className="group inline-flex items-center justify-center gap-2 shrink-0 rounded-xl border border-[#D6B56D] bg-gradient-to-r from-[#FFF4D8] via-[#FCE8B2] to-[#F7D98B] hover:from-[#FCE8B2] hover:to-[#EFC96F] text-[#172554] px-3.5 py-2.5 text-xs sm:text-sm font-extrabold shadow-[0_5px_16px_rgba(180,138,55,0.18)] hover:shadow-[0_7px_20px_rgba(180,138,55,0.25)] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B88935] focus-visible:ring-offset-2 dark:border-[#80652F] dark:from-[#3A301D] dark:via-[#493A20] dark:to-[#594522] dark:text-[#FFE8B0] dark:hover:from-[#493A20] dark:hover:to-[#6A5228]"
-            >
-              {filteredProducts.length > visibleProducts.length
-                ? `আরও ${(filteredProducts.length - visibleProducts.length).toLocaleString('bn-BD')} টি সহ সব পণ্য দেখুন`
-                : 'সব পণ্য দেখুন'}
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-            </button>
           </div>
 
           {loadingStore ? (
