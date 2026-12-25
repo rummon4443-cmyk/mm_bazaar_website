@@ -584,6 +584,7 @@ export default function App() {
         }
       } else {
         const page = pageFromPath(window.location.pathname);
+        if (!window.location.pathname.startsWith('/product/')) setActiveProduct(null);
         setActivePage(page);
         setCatalogModalOpen(page === 'catalog');
         setCartOpen(page === 'cart');
@@ -594,7 +595,7 @@ export default function App() {
     };
     window.addEventListener('popstate', handlePagePopState);
     return () => window.removeEventListener('popstate', handlePagePopState);
-  }, [activeBackLayer, authUser.userId, refreshUnreadChat]);
+  }, [activeBackLayer, activeProduct, authUser.userId, refreshUnreadChat]);
 
   // Open product with a shareable, crawlable product URL.
   const openProduct = useCallback((product: Product) => {
