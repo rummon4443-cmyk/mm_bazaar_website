@@ -94,8 +94,8 @@ export function HeroShowcase({
         if (document.visibilityState === 'visible') {
           setActiveBannerIdx((prev) => (prev + 1) % carouselProducts.length);
         }
-      }, 9000);
-    }, 12000);
+      }, 5000);
+    }, 3000);
     return () => {
       window.clearTimeout(startTimer);
       if (interval !== undefined) window.clearInterval(interval);
@@ -304,7 +304,7 @@ export function HeroShowcase({
           <button
             type="button"
             onClick={() => currentProduct && onSelectProduct?.(currentProduct)}
-            className="absolute inset-0 w-full h-full flex items-center justify-center focus-visible:outline-none"
+            className="absolute inset-0 z-0 w-full h-full flex items-center justify-center focus-visible:outline-none"
             aria-label={currentProduct?.title || 'পণ্য দেখুন'}
             disabled={!currentProduct}
           >
@@ -321,7 +321,7 @@ export function HeroShowcase({
                   setFailedCarouselImageIds((current) => new Set(current).add(currentProduct.id));
                 }
               }}
-              className="relative z-[1] w-full h-full object-contain object-center p-3 sm:p-5 lg:p-6 animate-[mmbHeroFade_.45s_ease-out] transition-transform duration-500 group-hover:scale-[1.015]"
+              className="w-full h-full object-contain object-center p-2 sm:p-4 lg:p-5 animate-[mmbHeroFade_.35s_ease-out] transition-transform duration-500 group-hover:scale-[1.01]"
             />
           </button>
 
@@ -332,9 +332,9 @@ export function HeroShowcase({
             </div>
           )}
 
-          <div className="mmb-hero-campaign-overlay absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent pointer-events-none" />
+          <div className="mmb-hero-campaign-overlay absolute inset-0 z-10 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none" />
 
-          <div className="mmb-hero-campaign-content absolute inset-x-0 bottom-0 p-3 sm:p-5 flex items-end justify-between gap-4">
+          <div className="mmb-hero-campaign-content absolute inset-x-0 bottom-0 z-20 p-3 sm:p-5 flex items-end justify-between gap-3">
             <div className="text-white max-w-md min-w-0">
               <p className="text-[11px] sm:text-xs font-medium tracking-wider uppercase text-[#F4BD59] mb-1">
                 {hasCarouselProducts ? `পণ্য ${safeIdx + 1} / ${carouselProducts.length}` : 'MM BAZAAR'}
@@ -361,13 +361,13 @@ export function HeroShowcase({
             </div>
 
             {carouselProducts.length > 1 && (
-              <div className="flex items-center gap-1.5 shrink-0">
+              <div className="flex items-center gap-2 shrink-0 rounded-full bg-black/25 p-1.5 backdrop-blur-sm">
                 <button
                   type="button"
                   onClick={() =>
                     setActiveBannerIdx((prev) => (prev - 1 + carouselProducts.length) % carouselProducts.length)
                   }
-                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-black/45 hover:bg-black/75 text-white flex items-center justify-center backdrop-blur-sm transition-colors"
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-white/50 bg-[#172554]/90 hover:bg-[#243B70] text-white shadow-lg flex items-center justify-center backdrop-blur-sm transition-colors"
                   aria-label="আগের পণ্য"
                 >
                   <ChevronLeft className="w-4 h-4" />
