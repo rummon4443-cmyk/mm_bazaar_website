@@ -455,7 +455,7 @@ export function CartDrawer({
               <h3 className="font-display text-2xl font-semibold text-[#725746] dark:text-[#F8F5EF]">
                 ধন্যবাদ! অর্ডার গৃহীত হয়েছে
               </h3>
-              <p className="text-sm text-[#425A4F] dark:text-[#D8C6A7]">
+              <p className="text-sm text-[#725746] dark:text-[#D8C6A7]">
                 আমরা আপনার অর্ডারটি যাচাই করে দ্রুত ডেলিভারির ব্যবস্থা করছি।
               </p>
               <div className="rounded-2xl border border-[#E2E8E4] dark:border-[#725746] bg-white dark:bg-[#44372F] p-4 text-sm space-y-2.5 tabular-nums">
@@ -652,7 +652,7 @@ export function CartDrawer({
 
               {/* Coupon Box */}
               <div className="rounded-2xl border border-[#E2E8E4] dark:border-[#725746] bg-white dark:bg-[#44372F] p-3.5 space-y-2">
-                <label className="text-xs font-semibold text-[#425A4F] dark:text-[#D8C6A7] flex items-center gap-1.5">
+                <label className="text-xs font-semibold text-[#725746] dark:text-[#D8C6A7] flex items-center gap-1.5">
                   <Tag className="w-3.5 h-3.5 text-[#A9874F] dark:text-[#C5A46D]" />
                   <span>কুপন কোড (যদি থাকে)</span>
                 </label>
@@ -745,7 +745,7 @@ export function CartDrawer({
               className="rounded-2xl border border-[#E2E8E4] dark:border-[#725746] bg-white dark:bg-[#44372F] p-4 space-y-3.5"
             >
               <div>
-                <label htmlFor="mm-checkout-name" className="block text-xs font-semibold text-[#425A4F] dark:text-[#D8C6A7] mb-1">
+                <label htmlFor="mm-checkout-name" className="block text-xs font-semibold text-[#725746] dark:text-[#D8C6A7] mb-1">
                   আপনার নাম *
                 </label>
                 <input
@@ -761,7 +761,7 @@ export function CartDrawer({
               </div>
 
               <div>
-                <label htmlFor="mm-checkout-phone" className="block text-xs font-semibold text-[#425A4F] dark:text-[#D8C6A7] mb-1">
+                <label htmlFor="mm-checkout-phone" className="block text-xs font-semibold text-[#725746] dark:text-[#D8C6A7] mb-1">
                   মোবাইল নম্বর *
                 </label>
                 <input
@@ -779,7 +779,7 @@ export function CartDrawer({
               </div>
 
               <div>
-                <label htmlFor="mm-checkout-address" className="block text-xs font-semibold text-[#425A4F] dark:text-[#D8C6A7] mb-1">
+                <label htmlFor="mm-checkout-address" className="block text-xs font-semibold text-[#725746] dark:text-[#D8C6A7] mb-1">
                   ডেলিভারি ঠিকানা *
                 </label>
                 <textarea
@@ -795,7 +795,7 @@ export function CartDrawer({
               </div>
 
               <div>
-                <label htmlFor="mm-checkout-notes" className="block text-xs font-semibold text-[#425A4F] dark:text-[#D8C6A7] mb-1">
+                <label htmlFor="mm-checkout-notes" className="block text-xs font-semibold text-[#725746] dark:text-[#D8C6A7] mb-1">
                   অর্ডার নোট (ঐচ্ছিক)
                 </label>
                 <input
@@ -809,7 +809,7 @@ export function CartDrawer({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#425A4F] dark:text-[#D8C6A7] mb-1.5">
+                <label className="block text-xs font-semibold text-[#725746] dark:text-[#D8C6A7] mb-1.5">
                   ডেলিভারি এলাকা
                 </label>
                 <div className="grid grid-cols-2 gap-2.5">
@@ -841,7 +841,7 @@ export function CartDrawer({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#425A4F] dark:text-[#D8C6A7] mb-1.5">
+                <label className="block text-xs font-semibold text-[#725746] dark:text-[#D8C6A7] mb-1.5">
                   পেমেন্ট পদ্ধতি
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -889,7 +889,7 @@ export function CartDrawer({
                       কপি
                     </button>
                   </div>
-                  <label htmlFor="mm-checkout-trxid" className="block text-[11px] font-semibold text-[#425A4F] dark:text-[#D8C6A7]">
+                  <label htmlFor="mm-checkout-trxid" className="block text-[11px] font-semibold text-[#725746] dark:text-[#D8C6A7]">
                     পেমেন্ট TrxID *
                   </label>
                   <input
