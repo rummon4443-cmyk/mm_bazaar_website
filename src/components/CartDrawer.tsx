@@ -90,6 +90,28 @@ export function CartDrawer({
   const [confirmedOrderId, setConfirmedOrderId] = useState('');
   const [confirmedTotal, setConfirmedTotal] = useState(0);
   const [lastReceipt, setLastReceipt] = useState<ReceiptData | null>(null);
+  const confirmClearBackRef = useRef(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const handleConfirmClearBack = (event: PopStateEvent) => {
+      if (!confirmClearBackRef.current) return;
+      confirmClearBackRef.current = false;
+      setConfirmClear(false);
+      event.stopImmediatePropagation();
+    };
+    window.addEventListener('popstate', handleConfirmClearBack, true);
+    return () => window.removeEventListener('popstate', handleConfirmClearBack, true);
+  }, [open]);
+
+  const toggleClearConfirmation = (next: boolean) => {
+    if (next) {
+      window.history.pushState({ ...(window.history.state || {}), mmbCartClearConfirm: true }, '', window.location.href);
+      confirmClearBackRef.current = true;
+      setConfirmClear(true);
+    } else if (confirmClearBackRef.current) window.history.back();
+    else setConfirmClear(false);
+  };
 
   useEffect(() => {
     if (open) {
@@ -414,7 +436,7 @@ export function CartDrawer({
                     type="button"
                     onClick={() => {
                       onClearCart();
-                      setConfirmClear(false);
+                      toggleClearConfirmation(false);
                     }}
                     className="px-2.5 py-1.5 rounded-lg bg-[#713D45] text-white text-[11px] font-semibold"
                   >
@@ -422,7 +444,7 @@ export function CartDrawer({
                   </button>
                   <button
                     type="button"
-                    onClick={() => setConfirmClear(false)}
+                    onClick={() => toggleClearConfirmation(false)}
                     className="px-2 py-1.5 rounded-lg border border-[#E6DCCB] dark:border-[#725746] text-[11px]"
                   >
                     না
@@ -431,7 +453,7 @@ export function CartDrawer({
               ) : (
                 <button
                   type="button"
-                  onClick={() => setConfirmClear(true)}
+                  onClick={() => toggleClearConfirmation(true)}
                   className="px-2.5 py-1.5 rounded-lg border border-[#E6DCCB] dark:border-[#725746] text-[11px] font-medium text-[#713D45] hover:bg-[#713D45]/10"
                 >
                   সব মুছুন
@@ -440,7 +462,7 @@ export function CartDrawer({
             )}
             <button
               type="button"
-              onClick={onClose}
+              onClick={handleClose}
               className="w-9 h-9 rounded-lg border border-[#E6DCCB] dark:border-[#725746] flex items-center justify-center text-[#725746] hover:text-[#44372F] dark:text-[#A99B88] dark:hover:text-white"
               aria-label="বন্ধ করুন"
             >
