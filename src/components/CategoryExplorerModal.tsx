@@ -532,7 +532,7 @@ export function CategoryExplorerModal({
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 tabular-nums transition-colors ${
                   catId === 'all'
                     ? 'bg-[#725746] text-white dark:bg-[#A9874F]'
-                    : 'bg-[#F8F5EF] dark:bg-[#44372F] text-[#425A4F] dark:text-[#D8C6A7]'
+                    : 'bg-[#F8F5EF] dark:bg-[#44372F] text-[#725746] dark:text-[#D8C6A7]'
                 }`}
               >
                 সব ({products.length})
@@ -546,7 +546,7 @@ export function CategoryExplorerModal({
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 tabular-nums transition-colors ${
                     catId === c.id
                       ? 'bg-[#725746] text-white dark:bg-[#A9874F]'
-                      : 'bg-[#F8F5EF] dark:bg-[#44372F] text-[#425A4F] dark:text-[#D8C6A7]'
+                      : 'bg-[#F8F5EF] dark:bg-[#44372F] text-[#725746] dark:text-[#D8C6A7]'
                   }`}
                 >
                   {c.icon_url?.trim() && (
@@ -566,7 +566,7 @@ export function CategoryExplorerModal({
               onClick={() => setShowAllCats((v) => !v)}
               aria-expanded={showAllCats}
               aria-controls="mm-category-grid"
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E6DCCB] dark:border-[#725746] text-[11px] font-medium shrink-0 text-[#425A4F] dark:text-[#D8C6A7]"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E6DCCB] dark:border-[#725746] text-[11px] font-medium shrink-0 text-[#725746] dark:text-[#D8C6A7]"
             >
               <span>গ্রিড</span>
               {showAllCats ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
