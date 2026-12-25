@@ -653,7 +653,7 @@ export function AccountModal({
                 <button
                   type="button"
                   onClick={() =>
-                    setActivePolicy({
+                    openAccountPolicy({
                       title: 'প্রাইভেসি পলিসি',
                       body: settings.policy_privacy || 'গ্রাহকদের তথ্যের গোপনীয়তা আমাদের কাছে সর্বোচ্চ অগ্রাধিকার।',
                     })
@@ -670,7 +670,7 @@ export function AccountModal({
                 <button
                   type="button"
                   onClick={() =>
-                    setActivePolicy({
+                    openAccountPolicy({
                       title: 'আমাদের সম্পর্কে',
                       body: settings.policy_about || 'MM BAZAAR আপনার বিশ্বস্ত অনলাইন শপ।',
                     })
