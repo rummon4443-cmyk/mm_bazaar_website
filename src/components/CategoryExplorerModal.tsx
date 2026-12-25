@@ -345,13 +345,15 @@ export function CategoryExplorerModal({
 
               <div className="flex items-center justify-between gap-2 mb-3 px-0.5">
                 <div>
-                  <h2 className="text-sm sm:text-base font-bold text-[#173A2B] dark:text-[#F0F8F3]">{activeCategory ? localizeCategoryName(activeCategory.name) : 'সকল পণ্য'}</h2>
-                  <p className="text-[10px] sm:text-xs text-[#829188] mt-0.5">মোট {filtered.length.toLocaleString('bn-BD')} টি পণ্য</p>
+                  <h2 className="text-sm sm:text-base font-bold text-[#173A2B] dark:text-[#F0F8F3]">{query.trim() ? `“${query.trim()}” সার্চের ফলাফল` : (activeCategory ? localizeCategoryName(activeCategory.name) : 'সকল পণ্য')}</h2>
+                  <p className="text-[10px] sm:text-xs text-[#829188] mt-0.5">{remoteSearchLoading ? 'পণ্য খোঁজা হচ্ছে…' : `মোট ${filtered.length.toLocaleString('bn-BD')} টি পণ্য`}</p>
                 </div>
                 {(query || minPrice || maxPrice || onlyInStock) && <button type="button" onClick={() => { setQuery(''); setMinPrice(''); setMaxPrice(''); setOnlyInStock(false); }} className="text-[10px] sm:text-xs font-semibold text-[#087F5B] dark:text-[#42C997] whitespace-nowrap">ফিল্টার মুছুন</button>}
               </div>
 
-              {filtered.length === 0 ? (
+              {remoteSearchLoading ? (
+                <div className="rounded-2xl border border-[#E1E9E3] dark:border-[#244437] bg-white dark:bg-[#10231A] p-12 text-center text-sm text-[#60766A]" role="status">পণ্য খোঁজা হচ্ছে…</div>
+              ) : filtered.length === 0 ? (
                 <div className="rounded-2xl border border-[#E1E9E3] dark:border-[#244437] bg-white dark:bg-[#10231A] p-12 text-center">
                   <Search className="w-8 h-8 mx-auto mb-3 text-[#A0B0A5]" />
                   <p className="text-sm font-semibold text-[#173A2B] dark:text-[#F0F8F3]">কোনো পণ্য পাওয়া যায়নি</p>
