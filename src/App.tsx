@@ -38,6 +38,7 @@ import {
   fetchActiveCoupons,
   fetchChatUnread,
   fetchStoreData,
+  fetchInitialProducts,
   fetchProductById,
   fetchRemainingProducts,
   fetchUserProfile,
@@ -361,13 +362,17 @@ export default function App() {
       setCategories(data.categories);
       setBanners(data.banners);
       void couponsRequest.then(setActiveCoupons);
-      const hideOutOfStock = data.toggles.f_s_hide_out_stock;
-      const firstProducts = hideOutOfStock
-        ? data.products.filter((p) => getAvailableStock(p) > 0)
-        : data.products;
-      // Keep the home page lightweight. The full catalogue is fetched only
-      // after a visitor opens the catalogue, searches, filters, or opens a product URL.
-      setProducts(firstProducts);
+      setProducts([]);
+      // Render the homepage shell before waiting for the product table.
+      void fetchInitialProducts().then((firstProducts) => {
+        if (loadSequence !== storeLoadSequenceRef.current) return;
+        const visibleProducts = data.toggles.f_s_hide_out_stock
+          ? firstProducts.filter((product) => getAvailableStock(product) > 0)
+          : firstProducts;
+        setProducts(visibleProducts);
+      }).catch((error) => {
+        console.warn('MM BAZAAR initial product shelf failed:', error);
+      });
     } catch (err) {
       if (loadSequence === storeLoadSequenceRef.current) {
         setStoreError(err instanceof Error ? err.message : 'স্টোরের তথ্য লোড করা যায়নি');
