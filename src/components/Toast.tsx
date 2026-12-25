@@ -23,15 +23,15 @@ export function ToastContainer({ toasts, onDismiss }: ToastContainerProps) {
               : Info;
         const accentClass =
           toast.tone === 'success'
-            ? 'text-[#087F5B] dark:text-[#42C997]'
+            ? 'text-[#A9874F] dark:text-[#42C997]'
             : toast.tone === 'error'
-              ? 'text-[#D64545] dark:text-[#FF8585]'
-              : 'text-[#B87B14] dark:text-[#F4BD59]';
+              ? 'text-[#713D45] dark:text-[#C99C96]'
+              : 'text-[#B87B14] dark:text-[#C5A46D]';
 
         return (
           <div
             key={toast.id}
-            className="pointer-events-auto flex items-center justify-between gap-3 rounded-xl border border-[#E2E8E4] dark:border-[#234136] bg-white/95 dark:bg-[#0F211B]/95 backdrop-blur-md px-4 py-3 shadow-lg text-sm text-[#142B22] dark:text-[#F0F8F3]"
+            className="pointer-events-auto flex items-center justify-between gap-3 rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-white/95 dark:bg-[#44372F]/95 backdrop-blur-md px-4 py-3 shadow-lg text-sm text-[#44372F] dark:text-[#F8F5EF]"
           >
             <div className="flex items-center gap-2.5 min-w-0">
               <Icon className={`w-4 h-4 shrink-0 ${accentClass}`} />
@@ -40,7 +40,7 @@ export function ToastContainer({ toasts, onDismiss }: ToastContainerProps) {
             <button
               type="button"
               onClick={() => onDismiss(toast.id)}
-              className="p-1 rounded-md text-[#6D8076] hover:text-[#142B22] dark:text-[#98B2A5] dark:hover:text-white transition-colors shrink-0"
+              className="p-1 rounded-md text-[#6D8076] hover:text-[#44372F] dark:text-[#A99B88] dark:hover:text-white transition-colors shrink-0"
               aria-label="বার্তা বন্ধ করুন"
             >
               <X className="w-4 h-4" />
