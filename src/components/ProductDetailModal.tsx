@@ -225,9 +225,9 @@ export function ProductDetailModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-6">
       <div className="fixed inset-0 bg-black/55 backdrop-blur-xs" onClick={onClose} />
 
-      <div role="dialog" aria-modal="true" aria-labelledby="mm-product-detail-title" className="mmb-product-detail-page relative w-full max-w-5xl max-h-[100dvh] sm:max-h-[90vh] bg-white dark:bg-[#44372F] sm:rounded-2xl border border-[#E2E8E4] dark:border-[#725746] shadow-2xl overflow-y-auto flex flex-col">
+      <div role="dialog" aria-modal="true" aria-labelledby="mm-product-detail-title" className="mmb-product-detail-page relative w-full max-w-5xl max-h-[100dvh] sm:max-h-[90vh] bg-white dark:bg-[#44372F] sm:rounded-2xl border border-[#E6DCCB] dark:border-[#725746] shadow-2xl overflow-y-auto flex flex-col">
         {/* Top Modal Header */}
-        <div className="sticky top-0 z-20 flex items-center justify-between gap-4 px-5 sm:px-8 py-4 border-b border-[#E2E8E4] dark:border-[#725746] bg-white/95 dark:bg-[#44372F]/95 backdrop-blur-md">
+        <div className="sticky top-0 z-20 flex items-center justify-between gap-4 px-5 sm:px-8 py-4 border-b border-[#E6DCCB] dark:border-[#725746] bg-white/95 dark:bg-[#44372F]/95 backdrop-blur-md">
           <div className="min-w-0 text-xs sm:text-sm text-[#725746] dark:text-[#A99B88] truncate">
             {categoryName ? localizeCategoryName(categoryName) : 'MM BAZAAR'}
             {toggles.f_p_brand && product.brand?.trim() ? ` · ${product.brand.trim()}` : ''}
@@ -259,7 +259,7 @@ export function ProductDetailModal({
             <button
               type="button"
               onClick={onClose}
-              className="w-10 h-10 rounded-lg border border-[#E2E8E4] dark:border-[#725746] flex items-center justify-center text-[#44372F] dark:text-[#F8F5EF] hover:bg-[#F8F5EF] dark:hover:bg-[#725746] transition-colors"
+              className="w-10 h-10 rounded-lg border border-[#E6DCCB] dark:border-[#725746] flex items-center justify-center text-[#44372F] dark:text-[#F8F5EF] hover:bg-[#F8F5EF] dark:hover:bg-[#725746] transition-colors"
               aria-label="বন্ধ করুন"
             >
               <X className="w-5 h-5" />
@@ -271,7 +271,7 @@ export function ProductDetailModal({
         <div className="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Sticky Left Gallery */}
           <div className="lg:col-span-6 lg:sticky lg:top-24 self-start space-y-3">
-            <div className="relative w-full h-[min(78vw,420px)] min-h-[280px] sm:h-[420px] rounded-2xl overflow-hidden bg-white border border-[#E2E8E4] dark:border-[#D8C9AE] group">
+            <div className="relative w-full h-[min(78vw,420px)] min-h-[280px] sm:h-[420px] rounded-2xl overflow-hidden bg-white border border-[#E6DCCB] dark:border-[#D8C9AE] group">
               <div className="absolute inset-0 flex items-center justify-center bg-white dark:bg-white">
                 <SafeImage
                   src={gallery[selectedImageIdx] ?? product.image_url}
@@ -305,7 +305,7 @@ export function ProductDetailModal({
                     className={`relative w-16 h-16 rounded-xl overflow-hidden border shrink-0 bg-[#FFFEFC] dark:bg-[#44372F] transition-all ${
                       idx === selectedImageIdx
                         ? 'border-[#A9874F] dark:border-[#C5A46D] ring-2 ring-[#A9874F]/25'
-                        : 'border-[#E2E8E4] dark:border-[#725746] opacity-70 hover:opacity-100'
+                        : 'border-[#E6DCCB] dark:border-[#725746] opacity-70 hover:opacity-100'
                     }`}
                   >
                     <span className="absolute inset-1 flex items-center justify-center">
@@ -403,7 +403,7 @@ export function ProductDetailModal({
             )}
 
             {/* Availability & Quantity */}
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[#E8EEEA] dark:border-[#725746]">
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[#E6DCCB] dark:border-[#725746]">
               <div className="text-sm">
                 <span className="text-[#725746] dark:text-[#A99B88]">স্টক অবস্থা: </span>
                 <span
@@ -474,12 +474,12 @@ export function ProductDetailModal({
               </a>
             )}
 
-            <div className="grid grid-cols-3 gap-2 rounded-xl border border-[#E8EEEA] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#44372F] p-3 text-center text-[11px] text-[#725746] dark:text-[#D8C6A7]">
+            <div className="grid grid-cols-3 gap-2 rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#44372F] p-3 text-center text-[11px] text-[#725746] dark:text-[#D8C6A7]">
               <div>
                 <p className="font-semibold text-[#725746] dark:text-[#C5A46D]">ডেলিভারি চার্জ</p>
                 <p className="mt-0.5 tabular-nums">ঢাকা ৳{deliveryIn} · বাইরে ৳{deliveryOut}</p>
               </div>
-              <div className="border-x border-[#E2E8E4] dark:border-[#725746] px-1">
+              <div className="border-x border-[#E6DCCB] dark:border-[#725746] px-1">
                 <p className="font-semibold text-[#725746] dark:text-[#C5A46D]">রিটার্ন নীতিমালা</p>
                 <p className="mt-0.5">শর্ত জানতে যোগাযোগ করুন</p>
               </div>
@@ -491,7 +491,7 @@ export function ProductDetailModal({
 
             {/* Description */}
             {product.description?.trim() && (
-              <div className="pt-5 border-t border-[#E8EEEA] dark:border-[#725746]">
+              <div className="pt-5 border-t border-[#E6DCCB] dark:border-[#725746]">
                 <h3 className="text-sm font-semibold text-[#725746] dark:text-[#F8F5EF] mb-2.5">
                   পণ্যের বিবরণ
                 </h3>
@@ -502,7 +502,7 @@ export function ProductDetailModal({
             )}
 
             {/* Reviews Section */}
-            <div className="pt-5 border-t border-[#E8EEEA] dark:border-[#725746] space-y-4">
+            <div className="pt-5 border-t border-[#E6DCCB] dark:border-[#725746] space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-sm font-semibold text-[#725746] dark:text-[#F8F5EF]">
                   গ্রাহক রিভিউ ({reviews.length})
@@ -519,7 +519,7 @@ export function ProductDetailModal({
               </div>
 
               {reviews.length > 0 && (
-                <div className="rounded-xl border border-[#E8EEEA] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#44372F] p-3 space-y-1.5">
+                <div className="rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#44372F] p-3 space-y-1.5">
                   {[5, 4, 3, 2, 1].map((star) => {
                     const count = reviews.filter((r) => Math.round(r.rating || 5) === star).length;
                     const pct = Math.round((count / reviews.length) * 100);
@@ -531,7 +531,7 @@ export function ProductDetailModal({
                         <progress
                           value={pct}
                           max={100}
-                          className="flex-1 h-1.5 rounded-full overflow-hidden accent-[#C5A46D] [&::-webkit-progress-bar]:bg-[#E2E8E4] dark:[&::-webkit-progress-bar]:bg-[#725746] [&::-webkit-progress-value]:bg-[#C5A46D]"
+                          className="flex-1 h-1.5 rounded-full overflow-hidden accent-[#C5A46D] [&::-webkit-progress-bar]:bg-[#E6DCCB] dark:[&::-webkit-progress-bar]:bg-[#725746] [&::-webkit-progress-value]:bg-[#C5A46D]"
                         />
                         <span className="w-6 text-right text-[#725746] dark:text-[#A99B88]">
                           {count}
@@ -553,7 +553,7 @@ export function ProductDetailModal({
                   {reviews.map((rev) => (
                     <div
                       key={rev.id}
-                      className="rounded-xl border border-[#E8EEEA] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#44372F] p-3.5 text-xs space-y-1.5"
+                      className="rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#44372F] p-3.5 text-xs space-y-1.5"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-semibold text-[#44372F] dark:text-[#F8F5EF]">
@@ -565,7 +565,7 @@ export function ProductDetailModal({
                       </div>
                       <p className="text-[#725746] dark:text-[#D8C6A7] leading-relaxed">{rev.text}</p>
                       {rev.reply?.trim() && (
-                        <p className="text-[#A9874F] dark:text-[#C5A46D] pt-1 border-t border-[#E2E8E4] dark:border-[#725746]">
+                        <p className="text-[#A9874F] dark:text-[#C5A46D] pt-1 border-t border-[#E6DCCB] dark:border-[#725746]">
                           দোকানের উত্তর: {rev.reply}
                         </p>
                       )}
@@ -625,7 +625,7 @@ export function ProductDetailModal({
         </div>
 
         {relatedProducts.length > 0 && (
-          <div className="px-5 sm:px-8 pb-6 sm:pb-8 pt-2 border-t border-[#E8EEEA] dark:border-[#725746] space-y-3">
+          <div className="px-5 sm:px-8 pb-6 sm:pb-8 pt-2 border-t border-[#E6DCCB] dark:border-[#725746] space-y-3">
             <h3 className="font-display text-base sm:text-lg font-semibold text-[#725746] dark:text-[#F8F5EF]">
               একই ধরনের আরও পণ্য
             </h3>
@@ -635,7 +635,7 @@ export function ProductDetailModal({
                   key={item.id}
                   type="button"
                   onClick={() => onSelectProduct?.(item)}
-                  className="rounded-xl border border-[#E2E8E4] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#44372F] overflow-hidden text-left hover:border-[#A9874F] transition-colors"
+                  className="rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#44372F] overflow-hidden text-left hover:border-[#A9874F] transition-colors"
                 >
                   <div className="relative w-full aspect-[4/5] bg-white dark:bg-[#44372F] overflow-hidden">
                     <span className="absolute inset-1 flex items-center justify-center">
