@@ -43,6 +43,7 @@ import {
   fetchUserProfile,
   getStoredAuthUser,
   searchProductIds,
+  fetchProductsByIds,
   signOutSession,
   subscribeStoreRealtime,
 } from './services/supabase';
@@ -923,7 +924,20 @@ export default function App() {
     let cancelled = false;
     const timer = window.setTimeout(() => {
       searchProductIds(query, 'all', minPrice ? Number(minPrice) : 0, maxPrice ? Number(maxPrice) : Number.MAX_SAFE_INTEGER)
-        .then((ids) => { if (!cancelled) setRankedSearchIds(ids); })
+        .then(async (ids) => {
+          if (cancelled) return;
+          // The indexed RPC returns ranked IDs. Fetch those exact product rows
+          // directly so search never depends on the background catalogue pager
+          // having reached the matching records yet.
+          const matchingProducts = await fetchProductsByIds(ids);
+          if (cancelled) return;
+          setProducts((current) => {
+            const byId = new Map(current.map((product) => [product.id, product]));
+            matchingProducts.forEach((product) => byId.set(product.id, product));
+            return [...byId.values()];
+          });
+          setRankedSearchIds(ids);
+        })
         .catch(() => { if (!cancelled) setRankedSearchIds([]); });
     }, 400);
 
