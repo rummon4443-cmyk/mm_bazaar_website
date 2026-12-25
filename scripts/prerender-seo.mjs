@@ -107,7 +107,12 @@ function makePage(base, data) {
   html = replaceMeta(html, 'property="og:title"', '<meta property="og:title" content="' + esc(data.title) + '" />');
   html = replaceMeta(html, 'property="og:description"', '<meta property="og:description" content="' + esc(data.description) + '" />');
   html = replaceMeta(html, 'property="og:url"', '<meta property="og:url" content="' + esc(data.canonical) + '" />');
-  if (data.image) html = replaceMeta(html, 'property="og:image"', '<meta property="og:image" content="' + esc(data.image) + '" />');
+  if (data.image) {
+    html = replaceMeta(html, 'property="og:image"', '<meta property="og:image" content="' + esc(data.image) + '" />');
+    html = replaceMeta(html, 'property="og:image:secure_url"', '<meta property="og:image:secure_url" content="' + esc(data.image) + '" />');
+    html = replaceMeta(html, 'property="og:image:alt"', '<meta property="og:image:alt" content="' + esc(data.title) + '" />');
+    html = replaceMeta(html, 'name="twitter:image"', '<meta name="twitter:image" content="' + esc(data.image) + '" />');
+  }
   if (data.noindex) html = html.replace('</head>', '  <meta name="robots" content="noindex,follow" />\n</head>');
   if (data.schema) {
     html = html.replace('</head>', '  <script type="application/ld+json">' + JSON.stringify(data.schema).replace(/</g, '\\u003c') + '</script>\n</head>');
