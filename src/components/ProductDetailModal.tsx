@@ -102,13 +102,15 @@ export function ProductDetailModal({
   };
 
   useEffect(() => {
-    const handleImageZoomBack = () => {
+    const handleImageZoomBack = (event: PopStateEvent) => {
       if (!zoomHistoryOpenRef.current) return;
       zoomHistoryOpenRef.current = false;
       setZoomOpen(false);
+      // Consume the zoom Back before the app-level route handler sees it.
+      event.stopImmediatePropagation();
     };
-    window.addEventListener('popstate', handleImageZoomBack);
-    return () => window.removeEventListener('popstate', handleImageZoomBack);
+    window.addEventListener('popstate', handleImageZoomBack, true);
+    return () => window.removeEventListener('popstate', handleImageZoomBack, true);
   }, []);
   const [selectedSize, setSelectedSize] = useState('');
   const [selectedColor, setSelectedColor] = useState('');
