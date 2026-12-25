@@ -4402,3 +4402,83 @@ html, body, #root, .mm-app-shell {
 @media (prefers-color-scheme: dark) {
   html, body, #root, .mm-app-shell { color-scheme: light; background-color: #F8F7F0 !important; }
 }
+
+
+/* Account + order tracking: explicit light-only surfaces, including authenticated pages. */
+.mmb-account-page--full,
+.dark .mmb-account-page--full,
+.mmb-account-page--full > div,
+.dark .mmb-account-page--full > div {
+  background: #F7F7EF !important;
+  color: #3D4B3F !important;
+}
+.mmb-account-page--full :is(h1,h2,h3,h4,p,label,span,a,button),
+.dark .mmb-account-page--full :is(h1,h2,h3,h4,p,label,span,a,button) {
+  --tw-text-opacity: 1;
+}
+.mmb-account-page--full > div > .sticky,
+.dark .mmb-account-page--full > div > .sticky {
+  background: rgba(255,254,250,.96) !important;
+  border-color: #DCE5D9 !important;
+}
+.mmb-account-page--full > div > .sticky h2,
+.dark .mmb-account-page--full > div > .sticky h2 { color: #3D4B3F !important; }
+.mmb-account-page--full .mmb-account-member-card,
+.dark .mmb-account-page--full .mmb-account-member-card {
+  background: linear-gradient(135deg,#FFFEFA 0%,#EEF3E8 100%) !important;
+  color: #3D4B3F !important;
+  border: 1px solid #D6E1CF !important;
+  box-shadow: 0 8px 22px rgba(83,105,79,.08) !important;
+}
+.mmb-account-page--full .mmb-account-member-card :is(p,span,svg),
+.dark .mmb-account-page--full .mmb-account-member-card :is(p,span,svg) {
+  color: #536556 !important;
+}
+.mmb-account-page--full .mmb-account-support-list,
+.dark .mmb-account-page--full .mmb-account-support-list {
+  background: #FFFEFA !important;
+  color: #3D4B3F !important;
+  border-color: #DCE5D9 !important;
+  box-shadow: 0 8px 22px rgba(83,105,79,.06) !important;
+}
+.mmb-account-page--full .mmb-account-support-list :is(a,button),
+.dark .mmb-account-page--full .mmb-account-support-list :is(a,button) {
+  background-color: #FFFEFA !important;
+  color: #3D4B3F !important;
+  border-color: #DCE5D9 !important;
+}
+.mmb-account-page--full .mmb-account-support-list :is(a,button):hover,
+.dark .mmb-account-page--full .mmb-account-support-list :is(a,button):hover {
+  background-color: #F0F4EA !important;
+}
+.mmb-account-page--full .mmb-account-support-list svg,
+.dark .mmb-account-page--full .mmb-account-support-list svg { color: #789477 !important; }
+
+.mmb-orders-light {
+  background: #FFFEFA !important;
+  color: #3D4B3F !important;
+  border-color: #DCE5D9 !important;
+}
+.mmb-orders-light > div:first-child:not([role="dialog"]) { background: rgba(93,106,95,.35) !important; }
+.mmb-orders-light [role="dialog"],
+.mmb-orders-light .rounded-2xl,
+.mmb-orders-light .rounded-xl {
+  border-color: #DCE5D9;
+}
+.mmb-orders-light .rounded-2xl.border,
+.mmb-orders-light .rounded-xl.border {
+  background-color: #FFFEFA !important;
+  color: #3D4B3F !important;
+}
+.mmb-orders-light input {
+  background: #FAFBF7 !important;
+  color: #3D4B3F !important;
+  border-color: #D5E0D0 !important;
+}
+.mmb-orders-light input::placeholder { color: #89958A !important; }
+.mmb-orders-light button[type="submit"] {
+  background: #789B7C !important;
+  color: #FFFFFF !important;
+}
+.mmb-orders-light button[aria-label],
+.mmb-orders-light button[title] { color: #64836A !important; }
