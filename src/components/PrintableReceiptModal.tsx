@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Printer, X, FileText, Phone, MapPin, CalendarDays } from 'lucide-react';
+import { Printer, X, FileText, Phone, MapPin, CalendarDays, ReceiptText } from 'lucide-react';
 import type { OrderItem, StoreSettings } from '../types/store';
 import { formatMoney, formatOrderDate, statusLabelBn } from '../utils/format';
 import { SafeImage } from './SafeImage';
@@ -27,120 +27,119 @@ interface PrintableReceiptModalProps {
 export function PrintableReceiptModal({ receipt, settings, onClose }: PrintableReceiptModalProps) {
   useEffect(() => {
     if (!receipt) return;
-    const handleAfterPrint = () => document.body.classList.remove('mm-printing-receipt');
-    window.addEventListener('afterprint', handleAfterPrint);
+    const cleanup = () => document.body.classList.remove('mm-printing-receipt');
+    window.addEventListener('afterprint', cleanup);
     return () => {
-      window.removeEventListener('afterprint', handleAfterPrint);
-      document.body.classList.remove('mm-printing-receipt');
+      window.removeEventListener('afterprint', cleanup);
+      cleanup();
     };
   }, [receipt]);
 
   if (!receipt) return null;
 
-  const shortId = receipt.orderId ? receipt.orderId.slice(0, 8).toUpperCase() : 'INVOICE';
-  const itemsSubtotal = receipt.items.reduce(
-    (sum, item) => sum + Number(item.price ?? 0) * Number(item.qty ?? 1), 0
-  );
-  const paymentLabel = receipt.paymentMethod === 'bkash'
-    ? 'bKash'
-    : receipt.paymentMethod === 'nagad'
-      ? 'Nagad'
-      : receipt.paymentMethod === 'cod' || !receipt.paymentMethod
-        ? 'Cash on Delivery'
-        : receipt.paymentMethod;
-
+  const invoiceId = receipt.orderId ? receipt.orderId.slice(0, 8).toUpperCase() : 'INVOICE';
+  const subtotal = receipt.items.reduce((sum, item) =>
+    sum + Number(item.price ?? 0) * Number(item.qty ?? 1), 0);
+  const paymentLabel = receipt.paymentMethod === 'bkash' ? 'bKash'
+    : receipt.paymentMethod === 'nagad' ? 'Nagad'
+    : receipt.paymentMethod === 'cod' || !receipt.paymentMethod ? 'Cash on Delivery'
+    : receipt.paymentMethod;
+  const storeName = settings.store_name || 'MM BAZAAR';
   const handlePrint = () => {
     document.body.classList.add('mm-printing-receipt');
     window.print();
-    window.setTimeout(() => document.body.classList.remove('mm-printing-receipt'), 700);
+    window.setTimeout(() => document.body.classList.remove('mm-printing-receipt'), 1200);
   };
 
   return (
     <div className="mm-print-root fixed inset-0 z-[75] flex items-center justify-center p-0 sm:p-4">
       <div className="no-print fixed inset-0 bg-[#34443A]/35 backdrop-blur-[2px]" onClick={onClose} />
       <div role="dialog" aria-modal="true" aria-labelledby="mm-receipt-dialog-title"
-        className="mm-print-sheet relative w-full max-w-3xl max-h-[100dvh] sm:max-h-[94vh] bg-[#F7F7F1] text-[#34443A] sm:rounded-2xl border border-[#E0E6DC] shadow-xl flex flex-col overflow-hidden">
-        <div className="no-print relative z-10 flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-[#E1E7DE] bg-[#FFFEFA]">
-          <div className="flex items-center gap-2 min-w-0">
-            <FileText className="w-4 h-4 text-[#66866A] shrink-0" />
-            <span id="mm-receipt-dialog-title" className="text-sm font-semibold truncate">ইনভয়েস · #{shortId}</span>
+        className="mm-print-sheet relative z-10 flex max-h-[100dvh] w-full max-w-4xl flex-col overflow-hidden border border-[#E1E7DC] bg-[#F5F6F0] text-[#34443A] shadow-2xl sm:max-h-[95vh] sm:rounded-2xl">
+        <div className="no-print flex items-center justify-between gap-3 border-b border-[#E1E7DC] bg-[#FFFEFA] px-4 py-3.5 sm:px-6">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EAF1E6] text-[#557B62]"><ReceiptText className="h-4 w-4" /></span>
+            <div className="min-w-0">
+              <p id="mm-receipt-dialog-title" className="truncate text-sm font-bold">অর্ডার ইনভয়েস</p>
+              <p className="text-[11px] text-[#788579]">ইনভয়েস #{invoiceId}</p>
+            </div>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex shrink-0 items-center gap-2">
             <button type="button" onClick={handlePrint}
-              className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg bg-[#557B62] text-white text-xs font-semibold hover:bg-[#41664E] transition-colors">
-              <Printer className="w-4 h-4" /><span>প্রিন্ট / PDF</span>
+              className="inline-flex items-center gap-2 rounded-xl bg-[#557B62] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#41664E]">
+              <Printer className="h-4 w-4" /><span>প্রিন্ট / PDF</span>
             </button>
-            <button type="button" onClick={onClose}
-              className="w-9 h-9 rounded-lg border border-[#E0E6DC] bg-white flex items-center justify-center text-[#607064] hover:bg-[#F0F4EC]"
-              aria-label="বন্ধ করুন"><X className="w-4 h-4" /></button>
+            <button type="button" onClick={onClose} aria-label="বন্ধ করুন"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E0E6DC] bg-white text-[#607064] hover:bg-[#F0F4EC]"><X className="h-4 w-4" /></button>
           </div>
         </div>
 
-        <div className="relative z-10 overflow-y-auto p-3 sm:p-7">
-          <article className="mm-invoice-document mx-auto max-w-[780px] bg-white border border-[#E6EAE3] rounded-xl shadow-sm px-4 py-5 sm:px-9 sm:py-8 text-[#34443A]">
-            <header className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-5 pb-6 border-b-2 border-[#E6ECE3]">
-              <div className="flex items-center gap-3 min-w-0">
-                <img src="/assets/aistudio/ic_mm_logo_b78c54ca.webp"
-                  alt={settings.store_name || 'MM BAZAAR'} className="w-16 h-16 sm:w-[76px] sm:h-[76px] object-contain shrink-0" />
+        <div className="min-h-0 overflow-y-auto p-3 sm:p-7">
+          <article className="mm-invoice-document mx-auto max-w-[820px] border border-[#E5E9E1] bg-white px-5 py-6 text-[#34443A] shadow-sm sm:px-10 sm:py-9">
+            <div className="mb-7 flex flex-col justify-between gap-5 border-b-2 border-[#557B62] pb-6 sm:flex-row sm:items-start">
+              <div className="flex min-w-0 items-center gap-4">
+                <div className="flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-2xl bg-[#F5F7F0] p-2">
+                  <img src="/assets/aistudio/ic_mm_logo_b78c54ca.webp" alt={storeName} className="h-full w-full object-contain" />
+                </div>
                 <div className="min-w-0">
-                  <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#34443A] break-words">{settings.store_name || 'MM BAZAAR'}</h2>
-                  <p className="text-xs sm:text-sm text-[#718071] mt-1">{settings.tagline || settings.store_tagline || 'আপনার বিশ্বস্ত অনলাইন শপ'}</p>
-                  <p className="flex items-center gap-1.5 text-xs text-[#607064] mt-2"><Phone className="w-3.5 h-3.5" />{settings.phone || '01617659717'}</p>
+                  <h1 className="break-words text-xl font-extrabold tracking-tight text-[#34443A] sm:text-2xl">{storeName}</h1>
+                  <p className="mt-1 text-xs text-[#748174]">{settings.tagline || settings.store_tagline || 'আপনার বিশ্বস্ত অনলাইন শপ'}</p>
+                  {settings.phone && <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-[#5F705F]"><Phone className="h-3.5 w-3.5" />{settings.phone}</p>}
                 </div>
               </div>
-              <div className="sm:text-right sm:min-w-[180px]">
-                <p className="text-[11px] font-bold tracking-[.18em] text-[#81917F] uppercase">বিক্রয় রসিদ</p>
-                <h3 className="text-2xl font-bold tracking-tight text-[#557B62] mt-1">INVOICE</h3>
-                <p className="font-mono text-sm font-semibold text-[#34443A] mt-1 break-all">#{shortId}</p>
-                {receipt.createdAt && <p className="flex sm:justify-end items-center gap-1.5 text-xs text-[#718071] mt-2"><CalendarDays className="w-3.5 h-3.5" />{formatOrderDate(receipt.createdAt)}</p>}
-                {receipt.status && <span className="inline-flex mt-2 px-2.5 py-1 rounded-full bg-[#EEF4EA] text-[#557B62] text-[11px] font-semibold">অবস্থা: {statusLabelBn(receipt.status)}</span>}
+              <div className="sm:min-w-[190px] sm:text-right">
+                <p className="text-[10px] font-bold uppercase tracking-[.22em] text-[#819080]">পেমেন্ট ও বিক্রয় রেকর্ড</p>
+                <h2 className="mt-1 text-3xl font-black tracking-tight text-[#557B62]">INVOICE</h2>
+                <p className="mt-1 break-all font-mono text-sm font-bold text-[#34443A]">#{invoiceId}</p>
+                {receipt.createdAt && <p className="mt-2 flex items-center gap-1.5 text-xs text-[#748174] sm:justify-end"><CalendarDays className="h-3.5 w-3.5" />{formatOrderDate(receipt.createdAt)}</p>}
+                {receipt.status && <span className="mt-2 inline-flex rounded-full border border-[#DCE8D7] bg-[#F0F5EC] px-3 py-1 text-[10px] font-bold text-[#557B62]">অর্ডার: {statusLabelBn(receipt.status)}</span>}
               </div>
-            </header>
+            </div>
 
-            <section className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-5 py-6">
-              <div className="rounded-lg bg-[#F8F9F5] border border-[#E8EDE5] p-4 min-w-0">
-                <p className="text-[11px] font-bold tracking-wider text-[#829080] mb-2">বিল গ্রহণকারী</p>
-                <p className="font-semibold text-sm text-[#34443A] break-words">{receipt.customerName || 'সম্মানিত গ্রাহক'}</p>
-                {receipt.phone && <p className="flex items-start gap-2 text-xs text-[#647365] mt-2"><Phone className="w-3.5 h-3.5 shrink-0 mt-0.5" /><span className="break-all">{receipt.phone}</span></p>}
-                {receipt.address && <p className="flex items-start gap-2 text-xs text-[#647365] mt-2"><MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5" /><span className="break-words leading-relaxed">{receipt.address}</span></p>}
-              </div>
-              <div className="rounded-lg bg-[#F8F9F5] border border-[#E8EDE5] p-4 min-w-0">
-                <p className="text-[11px] font-bold tracking-wider text-[#829080] mb-2">পেমেন্টের বিবরণ</p>
-                <p className="text-xs text-[#829080]">পেমেন্ট পদ্ধতি</p>
-                <p className="font-semibold text-sm text-[#34443A] mt-1 break-words leading-relaxed">{paymentLabel}</p>
-                <p className="text-xs text-[#647365] mt-3 leading-relaxed break-words">রিটার্ন পলিসি: {settings.policy_return || (settings.phone ? `শর্ত জানতে কাস্টমার সাপোর্টে যোগাযোগ করুন: ${settings.phone}` : 'শর্ত জানতে কাস্টমার সাপোর্টে যোগাযোগ করুন।')}</p>
-              </div>
-            </section>
+            <div className="mb-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <section className="min-w-0 border border-[#E7ECE4] bg-[#FAFBF8] p-4">
+                <p className="mb-3 text-[10px] font-extrabold tracking-[.12em] text-[#819080]">BILL TO · বিল গ্রহণকারী</p>
+                <p className="break-words text-sm font-bold text-[#34443A]">{receipt.customerName || 'সম্মানিত গ্রাহক'}</p>
+                {receipt.phone && <p className="mt-2 flex items-start gap-2 text-xs text-[#627263]"><Phone className="mt-0.5 h-3.5 w-3.5 shrink-0" /><span className="break-all">{receipt.phone}</span></p>}
+                {receipt.address && <p className="mt-2 flex items-start gap-2 text-xs leading-relaxed text-[#627263]"><MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" /><span className="break-words">{receipt.address}</span></p>}
+              </section>
+              <section className="min-w-0 border border-[#E7ECE4] bg-[#FAFBF8] p-4">
+                <p className="mb-3 text-[10px] font-extrabold tracking-[.12em] text-[#819080]">PAYMENT DETAILS · পেমেন্ট</p>
+                <p className="text-[11px] text-[#819080]">পেমেন্ট পদ্ধতি</p>
+                <p className="mt-1 break-words text-sm font-bold text-[#34443A]">{paymentLabel}</p>
+                <p className="mt-3 text-[11px] leading-relaxed text-[#748174]">পণ্য গ্রহণ ও পেমেন্ট সংক্রান্ত প্রয়োজনে আমাদের কাস্টমার সাপোর্টে যোগাযোগ করুন।</p>
+              </section>
+            </div>
 
             <section>
-              <div className="flex items-center justify-between mb-3">
-                <h4 className="text-sm font-bold text-[#34443A]">অর্ডারের পণ্য</h4>
-                <span className="text-[11px] text-[#829080]">{receipt.items.length}টি আইটেম</span>
+              <div className="mb-3 flex items-end justify-between gap-3">
+                <div><p className="text-[10px] font-extrabold tracking-[.12em] text-[#819080]">ORDER SUMMARY</p><h3 className="mt-1 text-base font-extrabold text-[#34443A]">অর্ডারের বিবরণ</h3></div>
+                <span className="text-[11px] font-semibold text-[#788579]">{receipt.items.length}টি পণ্য</span>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full text-xs border-collapse min-w-[460px]">
-                  <thead><tr className="bg-[#F0F4EC] text-[#627363] text-left">
-                    <th className="py-3 px-3 font-semibold rounded-l-md">পণ্য</th>
-                    <th className="py-3 px-2 font-semibold text-center">পরিমাণ</th>
-                    <th className="py-3 px-2 font-semibold text-right">একক মূল্য</th>
-                    <th className="py-3 px-3 font-semibold text-right rounded-r-md">মোট</th>
+                <table className="w-full min-w-[480px] border-collapse text-xs">
+                  <thead><tr className="border-y border-[#DDE6D9] bg-[#F1F5EE] text-left text-[#526653]">
+                    <th className="px-3 py-3 font-bold">পণ্যের বিবরণ</th>
+                    <th className="px-2 py-3 text-center font-bold">পরিমাণ</th>
+                    <th className="px-2 py-3 text-right font-bold">একক মূল্য</th>
+                    <th className="px-3 py-3 text-right font-bold">মোট</th>
                   </tr></thead>
-                  <tbody className="divide-y divide-[#EDF0EA] tabular-nums">
-                    {receipt.items.map((item, idx) => {
+                  <tbody>
+                    {receipt.items.map((item, index) => {
                       const unit = Number(item.price ?? 0);
                       const qty = Number(item.qty ?? 1);
-                      return <tr key={`${item.id || item.title || idx}-${idx}"}>
-                        <td className="py-3 px-3">
-                          <div className="flex items-center gap-2.5 min-w-0">
-                            {item.image_url && <div className="w-11 h-11 rounded-md bg-[#F7F8F4] border border-[#E8EDE5] overflow-hidden shrink-0 flex items-center justify-center"><SafeImage src={item.image_url} alt={item.title || 'পণ্য'} className="w-full h-full object-contain" /></div>}
-                            <div className="min-w-0"><p className="font-semibold text-[#3D4B3F] whitespace-normal break-words leading-relaxed">{item.title || 'পণ্য'}</p>
-                              {(item.selectedSize || item.selectedColor) && <p className="text-[10px] text-[#829080] mt-1 break-words">{[item.selectedSize && `সাইজ: ${item.selectedSize}`, item.selectedColor && `কালার: ${item.selectedColor}`].filter(Boolean).join(' · ')}</p>}
+                      return <tr key={`${item.id || item.title || 'item'}-${index}`} className="border-b border-[#EDF0EA]">
+                        <td className="px-3 py-3">
+                          <div className="flex min-w-0 items-center gap-3">
+                            {item.image_url && <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-[#E8EDE5] bg-[#FAFBF8] p-1"><SafeImage src={item.image_url} alt={item.title || 'পণ্য'} className="h-full w-full object-contain" /></div>}
+                            <div className="min-w-0"><p className="break-words font-bold leading-relaxed text-[#3D4B3F]">{item.title || 'পণ্য'}</p>
+                              {(item.selectedSize || item.selectedColor) && <p className="mt-1 break-words text-[10px] text-[#829080]">{[item.selectedSize && `সাইজ: ${item.selectedSize}`, item.selectedColor && `কালার: ${item.selectedColor}`].filter(Boolean).join(' · ')}</p>}
                             </div>
                           </div>
                         </td>
-                        <td className="py-3 px-2 text-center">{qty}</td>
-                        <td className="py-3 px-2 text-right whitespace-nowrap">{unit > 0 ? `৳ ${formatMoney(unit)}` : '—'}</td>
-                        <td className="py-3 px-3 text-right font-semibold whitespace-nowrap">{unit > 0 ? `৳ ${formatMoney(unit * qty)}` : '—'}</td>
+                        <td className="px-2 py-3 text-center tabular-nums">{qty}</td>
+                        <td className="whitespace-nowrap px-2 py-3 text-right tabular-nums">{unit > 0 ? `৳ ${formatMoney(unit)}` : '—'}</td>
+                        <td className="whitespace-nowrap px-3 py-3 text-right font-bold tabular-nums">{unit > 0 ? `৳ ${formatMoney(unit * qty)}` : '—'}</td>
                       </tr>;
                     })}
                   </tbody>
@@ -148,29 +147,31 @@ export function PrintableReceiptModal({ receipt, settings, onClose }: PrintableR
               </div>
             </section>
 
-            <section className="flex justify-end mt-5">
-              <div className="w-full sm:w-[310px] space-y-2 text-xs tabular-nums">
-                {itemsSubtotal > 0 && <div className="flex justify-between gap-4 text-[#718071]"><span>পণ্যের মূল্য</span><span className="whitespace-nowrap">৳ {formatMoney(itemsSubtotal)}</span></div>}
-                {typeof receipt.discountAmount === 'number' && receipt.discountAmount > 0 && <div className="flex justify-between gap-4 text-[#557B62]"><span>ছাড়</span><span className="whitespace-nowrap">− ৳ {formatMoney(receipt.discountAmount)}</span></div>}
-                {typeof receipt.deliveryCharge === 'number' && <div className="flex justify-between gap-4 text-[#718071]"><span>ডেলিভারি চার্জ</span><span className="whitespace-nowrap">{receipt.deliveryCharge === 0 ? 'ফ্রি' : `৳ ${formatMoney(receipt.deliveryCharge)}`}</span></div>}
-                <div className="flex justify-between items-center gap-4 border-t-2 border-[#DDE6D9] pt-3 mt-2">
-                  <span className="font-bold text-sm text-[#34443A]">সর্বমোট</span>
-                  <span className="font-bold text-xl text-[#557B62] whitespace-nowrap">৳ {formatMoney(receipt.totalAmount)}</span>
+            <section className="mt-6 flex justify-end">
+              <div className="w-full border border-[#E7ECE4] bg-[#FAFBF8] p-4 sm:w-[330px]">
+                <div className="space-y-2.5 text-xs tabular-nums">
+                  {subtotal > 0 && <div className="flex justify-between gap-4 text-[#68766C]"><span>পণ্যের মোট মূল্য</span><span className="whitespace-nowrap">৳ {formatMoney(subtotal)}</span></div>}
+                  {typeof receipt.discountAmount === 'number' && receipt.discountAmount > 0 && <div className="flex justify-between gap-4 text-[#557B62]"><span>ডিসকাউন্ট</span><span className="whitespace-nowrap">− ৳ {formatMoney(receipt.discountAmount)}</span></div>}
+                  {typeof receipt.deliveryCharge === 'number' && <div className="flex justify-between gap-4 text-[#68766C]"><span>ডেলিভারি চার্জ</span><span className="whitespace-nowrap">{receipt.deliveryCharge === 0 ? 'ফ্রি' : `৳ ${formatMoney(receipt.deliveryCharge)}`}</span></div>}
+                  <div className="mt-3 flex items-center justify-between gap-4 border-t-2 border-[#D8E3D4] pt-3">
+                    <span className="text-sm font-extrabold text-[#34443A]">সর্বমোট</span>
+                    <span className="whitespace-nowrap text-xl font-black text-[#557B62]">৳ {formatMoney(receipt.totalAmount)}</span>
+                  </div>
                 </div>
               </div>
             </section>
 
-            <footer className="mt-8 pt-5 border-t border-[#E8EDE5] flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
+            <footer className="mt-8 flex flex-col justify-between gap-6 border-t border-[#E7ECE4] pt-5 sm:flex-row sm:items-end">
               <div className="min-w-0">
-                <p className="font-semibold text-sm text-[#557B62]">MM BAZAAR থেকে কেনাকাটা করার জন্য ধন্যবাদ।</p>
-                <p className="text-[10px] text-[#98A294] mt-1">আপনার আস্থার জন্য আমরা কৃতজ্ঞ।</p>
+                <p className="text-sm font-extrabold text-[#557B62]">MM BAZAAR থেকে কেনাকাটা করার জন্য ধন্যবাদ।</p>
+                <p className="mt-1 text-[10px] text-[#8A9688]">আপনার আস্থা ও সহযোগিতাই আমাদের অনুপ্রেরণা।</p>
               </div>
-              <div className="w-full sm:w-48 shrink-0 pt-7">
-                <div className="h-8 bg-white border-b border-dashed border-[#AEB9AA]" aria-label="গ্রাহকের স্বাক্ষরের জন্য খালি জায়গা" />
-                <p className="pt-2 text-center text-[10px] text-[#718071]">গ্রাহকের স্বাক্ষর</p>
+              <div className="w-full shrink-0 pt-5 sm:w-48">
+                <div className="h-8 border-b border-dashed border-[#AEB9AA] bg-white" aria-label="গ্রাহকের স্বাক্ষরের জন্য খালি জায়গা" />
+                <p className="pt-2 text-center text-[10px] font-semibold text-[#748174]">গ্রাহকের স্বাক্ষর</p>
               </div>
             </footer>
-            <p className="text-center text-[9px] text-[#A0AA9C] mt-7">এটি MM BAZAAR কর্তৃক তৈরি একটি কম্পিউটার জেনারেটেড ইনভয়েস।</p>
+            <p className="mt-7 border-t border-[#F0F2ED] pt-3 text-center text-[9px] text-[#9AA497]">এটি {storeName} কর্তৃক তৈরি একটি কম্পিউটার জেনারেটেড ইনভয়েস।</p>
           </article>
         </div>
       </div>
