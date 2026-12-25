@@ -267,13 +267,13 @@ export function SupportChatDrawer({
     <div className="fixed inset-0 z-50 flex justify-end">
       <div className="fixed inset-0 bg-black/50 backdrop-blur-xs" onClick={onClose} />
 
-      <aside role="dialog" aria-modal="true" aria-label="কাস্টমার সাপোর্ট চ্যাট" className="relative w-full max-w-md bg-white dark:bg-[#0F211B] border-l border-[#E2E8E4] dark:border-[#234136] shadow-2xl flex flex-col h-full">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-[#E2E8E4] dark:border-[#234136]">
+      <aside role="dialog" aria-modal="true" aria-label="কাস্টমার সাপোর্ট চ্যাট" className="relative w-full max-w-md bg-white dark:bg-[#44372F] border-l border-[#E6DCCB] dark:border-[#725746] shadow-2xl flex flex-col h-full">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[#E6DCCB] dark:border-[#725746]">
           <div>
-            <h2 className="font-display text-lg font-semibold text-[#062F25] dark:text-[#F0F8F3]">
+            <h2 className="font-display text-lg font-semibold text-[#725746] dark:text-[#F8F5EF]">
               কাস্টমার সাপোর্ট
             </h2>
-            <p className="text-xs text-[#5B7266] dark:text-[#98B2A5]">
+            <p className="text-xs text-[#725746] dark:text-[#A99B88]">
               {presence.some((p) => p.role === 'staff' && p.is_online && p.typing_until && Date.parse(p.typing_until) > Date.now()) ? 'সাপোর্ট টিম লিখছে...' : presence.some((p) => p.role === 'staff' && p.is_online) ? 'সাপোর্ট টিম অনলাইনে আছে' : 'শুধু MM BAZAAR এডমিনের সঙ্গে ব্যক্তিগত চ্যাট'}
             </p>
           </div>
@@ -282,7 +282,7 @@ export function SupportChatDrawer({
               <button
                 type="button"
                 onClick={loadMessages}
-                className="w-9 h-9 rounded-lg border border-[#E2E8E4] dark:border-[#234136] flex items-center justify-center text-[#5B7266] dark:text-[#98B2A5]"
+                className="w-9 h-9 rounded-lg border border-[#E6DCCB] dark:border-[#725746] flex items-center justify-center text-[#725746] dark:text-[#A99B88]"
                 aria-label="মেসেজ রিফ্রেশ করুন"
               >
                 <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
@@ -291,7 +291,7 @@ export function SupportChatDrawer({
             <button
               type="button"
               onClick={onClose}
-              className="w-9 h-9 rounded-lg border border-[#E2E8E4] dark:border-[#234136] flex items-center justify-center text-[#5B7266] hover:text-[#142B22] dark:text-[#98B2A5] dark:hover:text-white"
+              className="w-9 h-9 rounded-lg border border-[#E6DCCB] dark:border-[#725746] flex items-center justify-center text-[#725746] hover:text-[#44372F] dark:text-[#A99B88] dark:hover:text-white"
               aria-label="বন্ধ করুন"
             >
               <X className="w-5 h-5" />
@@ -302,10 +302,10 @@ export function SupportChatDrawer({
         <div className="flex-1 overflow-y-auto p-5 space-y-3">
           {!userId ? (
             <div className="py-12 text-center space-y-3">
-              <p className="text-sm font-medium text-[#142B22] dark:text-[#F0F8F3]">
+              <p className="text-sm font-medium text-[#44372F] dark:text-[#F8F5EF]">
                 লাইভ ইন-অ্যাপ চ্যাট শুরু করতে লগইন করুন
               </p>
-              <p className="text-xs text-[#5B7266] dark:text-[#98B2A5]">
+              <p className="text-xs text-[#725746] dark:text-[#A99B88]">
                 আপনার অ্যাকাউন্টে লগইন করলে সরাসরি এডমিন ইনবক্সে মেসেজ পাঠাতে পারবেন।
               </p>
               <button
@@ -314,18 +314,18 @@ export function SupportChatDrawer({
                   onClose();
                   onRequireAuth();
                 }}
-                className="px-5 py-2.5 rounded-xl bg-[#062F25] dark:bg-[#087F5B] text-white text-xs font-semibold"
+                className="px-5 py-2.5 rounded-xl bg-[#725746] dark:bg-[#A9874F] text-white text-xs font-semibold"
               >
                 লগইন করুন
               </button>
             </div>
           ) : loading && messages.length === 0 ? (
-            <p className="text-xs text-center py-8 text-[#5B7266] dark:text-[#98B2A5]">
+            <p className="text-xs text-center py-8 text-[#725746] dark:text-[#A99B88]">
               চ্যাট লোড হচ্ছে...
             </p>
           ) : messages.length === 0 ? (
             <div className="py-8 text-center space-y-4">
-              <p className="text-xs text-[#5B7266] dark:text-[#98B2A5]">
+              <p className="text-xs text-[#725746] dark:text-[#A99B88]">
                 আসসালামু আলাইকুম! আপনার কোনো প্রশ্ন থাকলে নিচে মেসেজ লিখুন বা দ্রুত প্রশ্ন বেছে নিন:
               </p>
               <div className="flex flex-wrap justify-center gap-2">
@@ -335,7 +335,7 @@ export function SupportChatDrawer({
                     type="button"
                     disabled={sending}
                     onClick={() => submitMessage(q)}
-                    className="px-3 py-1.5 rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-[#FAFCFB] dark:bg-[#12261F] text-xs font-medium text-[#062F25] dark:text-[#E2EFE8] hover:border-[#087F5B]"
+                    className="px-3 py-1.5 rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#44372F] text-xs font-medium text-[#725746] dark:text-[#F3EBDD] hover:border-[#A9874F]"
                   >
                     {q}
                   </button>
@@ -352,12 +352,12 @@ export function SupportChatDrawer({
                   className={`flex flex-col ${isMine ? 'items-end' : 'items-start'}`}
                 >
                   {msg.reply_to_id && (
-                    <div className="max-w-[82%] mb-1 px-3 py-1.5 rounded-lg border-l-2 border-[#087F5B] bg-[#EDF5F0] dark:bg-[#17352B] text-[11px] text-[#425A4F] dark:text-[#B4C9BE]">
+                    <div className="max-w-[82%] mb-1 px-3 py-1.5 rounded-lg border-l-2 border-[#A9874F] bg-[#F8F5EF] dark:bg-[#725746] text-[11px] text-[#725746] dark:text-[#D8C6A7]">
                       উত্তর দেওয়া হয়েছে: {messages.find((item) => item.id === msg.reply_to_id)?.text || 'সংযুক্ত মেসেজ'}
                     </div>
                   )}
                   {msg.attachment_path && !msg.deleted_at ? (
-                    <div className={`max-w-[82%] overflow-hidden rounded-2xl ${isMine ? 'bg-[#062F25] dark:bg-[#087F5B]' : 'bg-[#F3F7F5] dark:bg-[#173229] border border-[#E2E8E4] dark:border-[#234136]'}`}>
+                    <div className={`max-w-[82%] overflow-hidden rounded-2xl ${isMine ? 'bg-[#725746] dark:bg-[#A9874F]' : 'bg-[#F8F5EF] dark:bg-[#173229] border border-[#E6DCCB] dark:border-[#725746]'}`}>
                       {msg.message_type === 'image' && attachmentUrl ? (
                         <a href={attachmentUrl} target="_blank" rel="noreferrer"><img src={attachmentUrl} alt={msg.attachment_name || 'চ্যাট ছবি'} className="max-h-64 max-w-full object-contain" loading="lazy" /></a>
                       ) : msg.message_type === 'video' && attachmentUrl ? (
@@ -390,8 +390,8 @@ export function SupportChatDrawer({
                     <div
                       className={`max-w-[82%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
                         isMine
-                          ? 'bg-[#062F25] dark:bg-[#087F5B] text-white'
-                          : 'bg-[#F3F7F5] dark:bg-[#173229] text-[#142B22] dark:text-[#F0F8F3] border border-[#E2E8E4] dark:border-[#234136]'
+                          ? 'bg-[#725746] dark:bg-[#A9874F] text-white'
+                          : 'bg-[#F8F5EF] dark:bg-[#173229] text-[#44372F] dark:text-[#F8F5EF] border border-[#E6DCCB] dark:border-[#725746]'
                       }`}
                     >
                       <p>{msg.deleted_at ? 'এই মেসেজটি মুছে ফেলা হয়েছে' : msg.text}</p>
@@ -399,12 +399,12 @@ export function SupportChatDrawer({
                   )}
                   <div className="max-w-[82%] flex items-center gap-2 mt-1 px-1">
                     {msg.timestamp && <span className="text-[10px] text-[#7B8E84] tabular-nums">{formatOrderDate(msg.timestamp)}{isMine && (msg.read_at ? '  ✓✓' : '  ✓')}</span>}
-                    {msg.id && <button type="button" onClick={() => setReplyTo(msg)} className="text-[10px] text-[#087F5B] hover:underline">উত্তর</button>}
-                    {msg.id && <button type="button" onClick={async () => { try { const starred = await toggleChatMessageStar({ chatId: userId || '', userId: userId || '', messageId: msg.id! }); setStarredMessageIds((current) => starred ? [...current, msg.id!] : current.filter((id) => id !== msg.id)); onNotify(starred ? 'মেসেজটি Starred-এ রাখা হয়েছে' : 'Starred থেকে সরানো হয়েছে', 'success'); } catch { onNotify('মেসেজ Starred করা যায়নি', 'error'); } }} className={`text-[10px] hover:underline ${starredMessageIds.includes(msg.id) ? 'text-amber-600' : 'text-[#087F5B]'}`}>{starredMessageIds.includes(msg.id) ? '★ Starred' : '☆ Star'}</button>}
-                    {msg.id && <button type="button" onClick={() => { setText((current) => current ? current + '\n↪ ' + (msg.text || msg.attachment_name || 'সংযুক্ত মেসেজ') : '↪ ' + (msg.text || msg.attachment_name || 'সংযুক্ত মেসেজ')); }} className="text-[10px] text-[#087F5B] hover:underline">ফরওয়ার্ড</button>}
-                    {isMine && msg.id && !msg.deleted_at && <button type="button" onClick={() => handleEditMessage(msg)} className="text-[10px] text-[#087F5B] hover:underline">সম্পাদনা</button>}
-                    {isMine && msg.id && !msg.deleted_at && <button type="button" onClick={() => handleDeleteMessage(msg)} className="text-[10px] text-[#B45309] hover:underline">মুছুন</button>}
-                    {msg.id && <button type="button" onClick={async () => { try { await toggleChatReaction({ userId: userId || '', messageId: msg.id!, reaction: '❤️' }); await loadMessages(); } catch { onNotify('রিঅ্যাকশন দেওয়া যায়নি', 'error'); } }} className="text-[10px] text-[#087F5B] hover:underline">❤️ {reactions.filter((r) => r.message_id === msg.id && r.reaction === '❤️').length || ''}</button>}
+                    {msg.id && <button type="button" onClick={() => setReplyTo(msg)} className="text-[10px] text-[#A9874F] hover:underline">উত্তর</button>}
+                    {msg.id && <button type="button" onClick={async () => { try { const starred = await toggleChatMessageStar({ chatId: userId || '', userId: userId || '', messageId: msg.id! }); setStarredMessageIds((current) => starred ? [...current, msg.id!] : current.filter((id) => id !== msg.id)); onNotify(starred ? 'মেসেজটি Starred-এ রাখা হয়েছে' : 'Starred থেকে সরানো হয়েছে', 'success'); } catch { onNotify('মেসেজ Starred করা যায়নি', 'error'); } }} className={`text-[10px] hover:underline ${starredMessageIds.includes(msg.id) ? 'text-amber-600' : 'text-[#A9874F]'}`}>{starredMessageIds.includes(msg.id) ? '★ Starred' : '☆ Star'}</button>}
+                    {msg.id && <button type="button" onClick={() => { setText((current) => current ? current + '\n↪ ' + (msg.text || msg.attachment_name || 'সংযুক্ত মেসেজ') : '↪ ' + (msg.text || msg.attachment_name || 'সংযুক্ত মেসেজ')); }} className="text-[10px] text-[#A9874F] hover:underline">ফরওয়ার্ড</button>}
+                    {isMine && msg.id && !msg.deleted_at && <button type="button" onClick={() => handleEditMessage(msg)} className="text-[10px] text-[#A9874F] hover:underline">সম্পাদনা</button>}
+                    {isMine && msg.id && !msg.deleted_at && <button type="button" onClick={() => handleDeleteMessage(msg)} className="text-[10px] text-[#927342] hover:underline">মুছুন</button>}
+                    {msg.id && <button type="button" onClick={async () => { try { await toggleChatReaction({ userId: userId || '', messageId: msg.id!, reaction: '❤️' }); await loadMessages(); } catch { onNotify('রিঅ্যাকশন দেওয়া যায়নি', 'error'); } }} className="text-[10px] text-[#A9874F] hover:underline">❤️ {reactions.filter((r) => r.message_id === msg.id && r.reaction === '❤️').length || ''}</button>}
                   </div>
                 </div>
               );
@@ -414,7 +414,7 @@ export function SupportChatDrawer({
         </div>
 
         {userId && (
-          <div className="border-t border-[#E2E8E4] dark:border-[#234136] bg-[#FAFCFB] dark:bg-[#0C1B15]">
+          <div className="border-t border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#0C1B15]">
             {messages.length > 0 && (
               <div className="px-4 pt-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
                 {QUICK_PROMPTS.map((q) => (
@@ -423,7 +423,7 @@ export function SupportChatDrawer({
                     type="button"
                     disabled={sending}
                     onClick={() => submitMessage(q)}
-                    className="px-2.5 py-1 rounded-lg border border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#12261F] text-[11px] whitespace-nowrap shrink-0 text-[#425A4F] dark:text-[#B4C9BE] hover:border-[#087F5B]"
+                    className="px-2.5 py-1 rounded-lg border border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] text-[11px] whitespace-nowrap shrink-0 text-[#725746] dark:text-[#D8C6A7] hover:border-[#A9874F]"
                   >
                     {q}
                   </button>
@@ -432,10 +432,10 @@ export function SupportChatDrawer({
             )}
             {replyTo && (
               <div className="px-4 pt-3 flex items-center gap-2">
-                <div className="flex-1 min-w-0 border-l-2 border-[#087F5B] pl-2 text-xs text-[#5B7266] dark:text-[#B4C9BE] truncate">
-                  <strong className="block text-[#087F5B]">রিপ্লাই দিচ্ছেন</strong>{replyTo.text || replyTo.attachment_name || 'সংযুক্ত মেসেজ'}
+                <div className="flex-1 min-w-0 border-l-2 border-[#A9874F] pl-2 text-xs text-[#725746] dark:text-[#D8C6A7] truncate">
+                  <strong className="block text-[#A9874F]">রিপ্লাই দিচ্ছেন</strong>{replyTo.text || replyTo.attachment_name || 'সংযুক্ত মেসেজ'}
                 </div>
-                <button type="button" onClick={() => setReplyTo(null)} aria-label="রিপ্লাই বাতিল" className="text-[#5B7266]">×</button>
+                <button type="button" onClick={() => setReplyTo(null)} aria-label="রিপ্লাই বাতিল" className="text-[#725746]">×</button>
               </div>
             )}
             <form onSubmit={handleSend} className="p-3.5 flex gap-2 items-center">
@@ -450,7 +450,7 @@ export function SupportChatDrawer({
                 type="button"
                 disabled={uploading || sending || recording}
                 onClick={() => fileInputRef.current?.click()}
-                className="w-10 h-10 rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#12261F] text-[#087F5B] flex items-center justify-center disabled:opacity-50"
+                className="w-10 h-10 rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] text-[#A9874F] flex items-center justify-center disabled:opacity-50"
                 aria-label="ফাইল যুক্ত করুন"
               >
                 <Paperclip className="w-4 h-4" />
@@ -468,13 +468,13 @@ export function SupportChatDrawer({
                   }
                 }}
                 placeholder="আপনার মেসেজ লিখুন..."
-                className="flex-1 rounded-xl border border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#12261F] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
+                className="flex-1 rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#A9874F]"
               />
               <button
                 type="button"
                 disabled={uploading || sending}
                 onClick={toggleVoiceRecording}
-                className={`w-10 h-10 rounded-xl border flex items-center justify-center ${recording ? 'border-red-400 bg-red-50 text-red-600 animate-pulse' : 'border-[#D4DFD8] dark:border-[#2C4F41] bg-white dark:bg-[#12261F] text-[#087F5B]'}`}
+                className={`w-10 h-10 rounded-xl border flex items-center justify-center ${recording ? 'border-red-400 bg-red-50 text-red-600 animate-pulse' : 'border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] text-[#A9874F]'}`}
                 aria-label={recording ? 'রেকর্ডিং বন্ধ করে পাঠান' : 'ভয়েস মেসেজ রেকর্ড করুন'}
               >
                 {recording ? <Square className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
@@ -482,7 +482,7 @@ export function SupportChatDrawer({
               <button
                 type="submit"
                 disabled={sending || uploading || !text.trim()}
-                className="px-4 py-2.5 min-h-[42px] rounded-xl bg-[#062F25] dark:bg-[#087F5B] text-white flex items-center justify-center disabled:opacity-45"
+                className="px-4 py-2.5 min-h-[42px] rounded-xl bg-[#725746] dark:bg-[#A9874F] text-white flex items-center justify-center disabled:opacity-45"
                 aria-label="পাঠান"
               >
                 {uploading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
