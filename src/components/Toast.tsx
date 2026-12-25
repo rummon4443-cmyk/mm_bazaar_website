@@ -23,7 +23,7 @@ export function ToastContainer({ toasts, onDismiss }: ToastContainerProps) {
               : Info;
         const accentClass =
           toast.tone === 'success'
-            ? 'text-[#A9874F] dark:text-[#42C997]'
+            ? 'text-[#A9874F] dark:text-[#C5A46D]'
             : toast.tone === 'error'
               ? 'text-[#713D45] dark:text-[#C99C96]'
               : 'text-[#B87B14] dark:text-[#C5A46D]';
