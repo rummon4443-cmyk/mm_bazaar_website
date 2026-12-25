@@ -98,6 +98,30 @@ export function CartDrawer({
     }
   }, [open, initialStep, lines.length]);
 
+  // Android/browser Back returns from checkout to the cart step before
+  // the parent drawer/page is dismissed. Capture phase prevents double handling.
+  useEffect(() => {
+    if (!open || step !== 'checkout') return;
+    window.history.pushState(
+      { ...(window.history.state || {}), mmbCartStep: 'checkout' },
+      '',
+      window.location.href
+    );
+    const handleCheckoutBack = (event: PopStateEvent) => {
+      setStep('cart');
+      event.stopImmediatePropagation();
+    };
+    window.addEventListener('popstate', handleCheckoutBack, true);
+    return () => {
+      window.removeEventListener('popstate', handleCheckoutBack, true);
+      if (window.history.state?.mmbCartStep === 'checkout') {
+        const nextState = { ...(window.history.state || {}) };
+        delete nextState.mmbCartStep;
+        window.history.replaceState(nextState, '', window.location.href);
+      }
+    };
+  }, [open, step]);
+
   useEffect(() => {
     if (userProfile) {
       if (!name && userProfile.name) setName(userProfile.name);
