@@ -4482,3 +4482,69 @@ html, body, #root, .mm-app-shell {
 }
 .mmb-orders-light button[aria-label],
 .mmb-orders-light button[title] { color: #64836A !important; }
+
+
+/* MM BAZAAR: final no-navy enforcement. Keep all storefront surfaces light and earthy. */
+:root {
+  color-scheme: light !important;
+  --mmb-primary: #557B62;
+  --mmb-primary-strong: #41664E;
+  --mmb-accent: #8AA486;
+  --mmb-green: #557B62;
+  --mmb-green-deep: #41664E;
+  --mmb-page: #F8F7F0;
+  --mmb-paper: #FFFEFA;
+  --mmb-ink: #34443A;
+  --mmb-muted: #68766C;
+  --mmb-line: #E3E9DF;
+}
+html, body, #root, .mm-app-shell { color-scheme: light !important; }
+/* Legacy navy/indigo backgrounds, gradients and borders from all routes and dialogs. */
+[class*="bg-[#172554]"],[class*="bg-[#1E3A8A]"],[class*="bg-[#1D4ED8]"],
+[class*="bg-[#312E81]"],[class*="bg-[#3730A3]"],[class*="bg-[#4338CA]"],
+[class*="bg-[#142B4A]"],[class*="bg-[#142B4A]"],[class*="bg-[#24364F]"],
+[class*="bg-[#344B6B]"],[class*="bg-[#172B46]"],[class*="bg-[#263449]"],
+[class*="bg-[#26364B]"],[class*="bg-[#334B68]"],[class*="bg-[#34466E]"],
+[class*="bg-[#101B3D]"],[class*="bg-[#26385F]"],[class*="bg-[#111B2D]"],
+[class*="bg-[#0B1220]"],[class*="bg-[#27364B]"],[class*="bg-[#24324A]"],
+[class*="bg-[#354766]"],[class*="bg-[#334155]"],[class*="bg-[#0D1724]"],
+[class*="bg-[#152235]"],[class*="bg-[#101C2B]"],[class*="bg-[#111E2D]"],
+[class*="bg-[#1A293D]"],[class*="bg-[#17263A]"],[class*="bg-[#35465B]"],
+[class*="bg-[#0F1B2B]"],[class*="bg-[#34435A]"],[class*="bg-[#2D405A]"],
+[class*="bg-[#1B2B42]"],[class*="bg-[#3C4E66]"],
+[class*="from-[#172554]"],[class*="to-[#172554]"],
+[class*="from-[#24364F]"],[class*="to-[#24364F]"],
+[class*="from-[#142B4A]"],[class*="to-[#142B4A]"],
+[class*="from-[#1E3A8A]"],[class*="to-[#1E3A8A]"],
+[class*="from-[#312E81]"],[class*="to-[#312E81]"] {
+  background-color: #E8F0E6 !important;
+  background-image: none !important;
+  color: #34443A !important;
+}
+[class*="border-[#172554]"],[class*="border-[#1E3A8A]"],[class*="border-[#1D4ED8]"],
+[class*="border-[#312E81]"],[class*="border-[#3730A3]"],[class*="border-[#4338CA]"],
+[class*="border-[#142B4A]"],[class*="border-[#24364F]"],[class*="border-[#344B6B]"],
+[class*="border-[#172B46]"],[class*="border-[#263449]"],[class*="border-[#26364B]"],
+[class*="border-[#334B68]"],[class*="border-[#34466E]"],[class*="border-[#101B3D]"],
+[class*="border-[#26385F]"],[class*="border-[#111B2D]"],[class*="border-[#0B1220]"],
+[class*="border-[#27364B]"],[class*="border-[#24324A]"],[class*="border-[#354766]"],
+[class*="border-[#334155]"],[class*="border-[#0D1724]"],[class*="border-[#152235]"],
+[class*="border-[#101C2B]"],[class*="border-[#111E2D]"],[class*="border-[#1A293D]"],
+[class*="border-[#17263A]"],[class*="border-[#35465B]"],[class*="border-[#0F1B2B]"],
+[class*="border-[#34435A]"],[class*="border-[#2D405A]"],[class*="border-[#1B2B42]"],
+[class*="border-[#3C4E66]"] { border-color: #D5E1D2 !important; }
+[class*="text-[#172554]"],[class*="text-[#1E3A8A]"],[class*="text-[#1D4ED8]"],
+[class*="text-[#312E81]"],[class*="text-[#3730A3]"],[class*="text-[#4338CA]"],
+[class*="text-[#142B4A]"],[class*="text-[#24364F]"],[class*="text-[#344B6B]"],
+[class*="text-[#172B46]"],[class*="text-[#263449]"],[class*="text-[#26364B]"],
+[class*="text-[#334B68]"],[class*="text-[#34466E]"],[class*="text-[#101B3D]"],
+[class*="text-[#26385F]"],[class*="text-[#111B2D]"],[class*="text-[#0B1220]"],
+[class*="text-[#27364B]"],[class*="text-[#24324A]"],[class*="text-[#354766]"],
+[class*="text-[#334155]"],[class*="text-[#0D1724]"],[class*="text-[#152235]"],
+[class*="text-[#101C2B]"],[class*="text-[#111E2D]"],[class*="text-[#1A293D]"],
+[class*="text-[#17263A]"],[class*="text-[#35465B]"],[class*="text-[#0F1B2B]"],
+[class*="text-[#34435A]"],[class*="text-[#2D405A]"],[class*="text-[#1B2B42]"],
+[class*="text-[#3C4E66]"] { color: #34443A !important; }
+/* Legacy dark utility surfaces should never reactivate in a browser dark-mode preference. */
+.dark, .dark body, .dark #root, .dark .mm-app-shell { color-scheme: light !important; }
+.dark body, .dark #root, .dark .mm-app-shell { background-color: #F8F7F0 !important; color: #34443A !important; }
