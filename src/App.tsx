@@ -1475,10 +1475,12 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigatePage('catalog')}
-              className="inline-flex items-center justify-center gap-1.5 shrink-0 rounded-xl bg-[#087F5B] hover:bg-[#066B4D] text-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold transition-colors"
+              className="group inline-flex items-center justify-center gap-2 shrink-0 rounded-xl border border-[#D6B56D] bg-gradient-to-r from-[#FFF4D8] via-[#FCE8B2] to-[#F7D98B] hover:from-[#FCE8B2] hover:to-[#EFC96F] text-[#172554] px-3.5 py-2.5 text-xs sm:text-sm font-extrabold shadow-[0_5px_16px_rgba(180,138,55,0.18)] hover:shadow-[0_7px_20px_rgba(180,138,55,0.25)] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B88935] focus-visible:ring-offset-2 dark:border-[#80652F] dark:from-[#3A301D] dark:via-[#493A20] dark:to-[#594522] dark:text-[#FFE8B0] dark:hover:from-[#493A20] dark:hover:to-[#6A5228]"
             >
-              সব পণ্য দেখুন
-              <ArrowRight className="w-4 h-4" />
+              {filteredProducts.length > visibleProducts.length
+                ? `আরও ${(filteredProducts.length - visibleProducts.length).toLocaleString('bn-BD')} টি সহ সব পণ্য দেখুন`
+                : 'সব পণ্য দেখুন'}
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
             </button>
           </div>
 
