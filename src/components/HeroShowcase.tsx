@@ -63,6 +63,7 @@ export function HeroShowcase({
 }: HeroShowcaseProps) {
   const [activeBannerIdx, setActiveBannerIdx] = useState(0);
   const [isCarouselPaused, setIsCarouselPaused] = useState(false);
+  const [isCarouselInteractionPaused, setIsCarouselInteractionPaused] = useState(false);
   const [failedCarouselImageIds, setFailedCarouselImageIds] = useState<Set<string>>(() => new Set());
   const deferredSearchQuery = useDeferredValue(searchQuery);
 
@@ -86,7 +87,7 @@ export function HeroShowcase({
   }, [carouselProducts.length]);
 
   useEffect(() => {
-    if (carouselProducts.length <= 1 || isCarouselPaused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (carouselProducts.length <= 1 || isCarouselPaused || isCarouselInteractionPaused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let interval: number | undefined;
     const startTimer = window.setTimeout(() => {
       interval = window.setInterval(() => {
@@ -99,7 +100,7 @@ export function HeroShowcase({
       window.clearTimeout(startTimer);
       if (interval !== undefined) window.clearInterval(interval);
     };
-  }, [carouselProducts.length, isCarouselPaused]);
+  }, [carouselProducts.length, isCarouselPaused, isCarouselInteractionPaused]);
 
   // Fetch the next slide before it becomes active, without preloading the whole catalogue.
   useEffect(() => {
@@ -291,14 +292,14 @@ export function HeroShowcase({
         {/* Right Full-Visibility Campaign Carousel (Fixed Bounded Frame) */}
         <div
           className="mmb-hero-campaign !order-2 relative rounded-2xl overflow-hidden border border-[#DCE6DD] dark:border-[#234136] bg-gradient-to-br from-[#F5F4EE] via-[#ECEFE8] to-[#E3EAE2] dark:from-[#15251E] dark:via-[#102019] dark:to-[#0B1712] h-[220px] sm:h-[300px] lg:h-[380px] group"
-          onMouseEnter={() => setIsCarouselPaused(true)}
-          onMouseLeave={() => setIsCarouselPaused(false)}
-          onFocusCapture={() => setIsCarouselPaused(true)}
+          onMouseEnter={() => setIsCarouselInteractionPaused(true)}
+          onMouseLeave={() => setIsCarouselInteractionPaused(false)}
+          onFocusCapture={() => setIsCarouselInteractionPaused(true)}
           onBlurCapture={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsCarouselPaused(false);
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsCarouselInteractionPaused(false);
           }}
-          onTouchStart={() => setIsCarouselPaused(true)}
-          onTouchEnd={() => setIsCarouselPaused(false)}
+          onTouchStart={() => setIsCarouselInteractionPaused(true)}
+          onTouchEnd={() => setIsCarouselInteractionPaused(false)}
         >
           <button
             type="button"
