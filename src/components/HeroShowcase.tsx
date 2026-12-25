@@ -277,13 +277,14 @@ export function HeroShowcase({
         <div className="mmb-hero-campaign !order-2 relative rounded-xl overflow-hidden border border-[#CBD5E1] dark:border-[#234136] bg-[#0B1E17] h-[190px] sm:h-[260px] lg:h-[320px] group">
           <button
             type="button"
-            onClick={onBrowseCatalog}
+            onClick={() => currentProduct && onSelectProduct?.(currentProduct)}
             className="absolute inset-0 w-full h-full flex items-center justify-center focus-visible:outline-none"
-            aria-label={currentBanner?.title || 'সংগ্রহ দেখুন'}
+            aria-label={currentProduct?.title || 'পণ্য দেখুন'}
+            disabled={!currentProduct}
           >
             <SafeImage
-              src={displayImage}
-              alt={currentBanner?.title || 'MM BAZAAR ক্যাম্পেইন ব্যানার'}
+              src={currentProduct?.image_url || ''}
+              alt={currentProduct?.title || 'MM BAZAAR পণ্য'}
               showFallbackLabel={false}
               loading="eager"
               fetchPriority="high"
