@@ -42,7 +42,7 @@ export function SafeImage({
   if (!cleanSrc || failed) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#EEF3EF] to-[#E1EBE4] dark:from-[#122921] dark:to-[#0C1D17] text-[#5B7266] dark:text-[#8FB2A1] px-4 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-[#F3EBDD] text-[#725746] border border-[#E6DCCB] px-4 text-center ${className}`}
         role="img"
         aria-label={alt}
       >
