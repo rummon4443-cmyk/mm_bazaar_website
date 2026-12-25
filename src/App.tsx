@@ -38,6 +38,7 @@ import {
   fetchActiveCoupons,
   fetchChatUnread,
   fetchStoreData,
+  fetchProductById,
   fetchRemainingProducts,
   fetchUserProfile,
   getStoredAuthUser,
@@ -228,6 +229,10 @@ export default function App() {
 
   // Overlays & Modals
   const [activeProduct, setActiveProduct] = useState<Product | null>(null);
+  const [sharedProductLoading, setSharedProductLoading] = useState(false);
+  const [sharedProductError, setSharedProductError] = useState<string | null>(null);
+  const [routeLocation, setRouteLocation] = useState(() => window.location.pathname + window.location.search);
+  const sharedProductLookupRef = useRef('');
   const [cartOpen, setCartOpen] = useState(() => pageFromPath(window.location.pathname) === 'cart');
   const [cartInitialStep, setCartInitialStep] = useState<'cart' | 'checkout'>('cart');
   const [ordersOpen, setOrdersOpen] = useState(false);
@@ -491,6 +496,7 @@ export default function App() {
       setCartOpen(page === 'cart');
       setWishlistOpen(page === 'wishlist');
       setAccountOpen(page === 'profile');
+      setRouteLocation(window.location.pathname + window.location.search);
     };
     window.addEventListener('popstate', handlePagePopState);
     return () => window.removeEventListener('popstate', handlePagePopState);
@@ -523,39 +529,63 @@ export default function App() {
     );
   }, []);
 
-  // Resolve direct product URLs and retain legacy ?p= links.
+  // Resolve shared product URLs immediately by ID, without waiting for the
+  // homepage catalogue or its background pagination to finish loading.
   useEffect(() => {
-    if (products.length === 0) return;
-    const match = window.location.pathname.match(/^\/product\/([^/]+)(?:\/[^/]+)?\/?$/);
-    const params = new URLSearchParams(window.location.search);
-    let pid: string | null = null;
+    const match = routeLocation.match(/^\/product\/([^/]+)(?:\/[^/]+)?\/?$/);
+    const params = new URLSearchParams(routeLocation.includes('?') ? routeLocation.slice(routeLocation.indexOf('?')) : '');
+    let productId: string | null = null;
     if (match) {
-      try { pid = decodeURIComponent(match[1]); } catch { pid = match[1]; }
+      try { productId = decodeURIComponent(match[1]); } catch { productId = match[1]; }
     } else {
-      pid = params.get('p');
+      productId = params.get('p');
     }
-    if (pid) {
-      const found = products.find((p) => p.id === pid);
-      if (found) openProduct(found);
-    }
-  }, [products, openProduct]);
 
-  // Keep the product modal in sync with browser Back/Forward navigation.
-  useEffect(() => {
-    const onPopState = () => {
-      const match = window.location.pathname.match(/^\/product\/([^/]+)(?:\/[^/]+)?\/?$/);
-      if (!match) {
-        setActiveProduct(null);
-        return;
-      }
-      let pid = match[1];
-      try { pid = decodeURIComponent(pid); } catch { /* keep raw id */ }
-      const found = products.find((p) => p.id === pid);
-      setActiveProduct(found ?? null);
-    };
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
-  }, [products]);
+    if (!productId) {
+      sharedProductLookupRef.current = '';
+      setSharedProductLoading(false);
+      setSharedProductError(null);
+      setActiveProduct(null);
+      return;
+    }
+
+    const existingProduct = products.find((product) => product.id === productId);
+    if (existingProduct) {
+      sharedProductLookupRef.current = productId;
+      setSharedProductLoading(false);
+      setSharedProductError(null);
+      setActiveProduct(existingProduct);
+      return;
+    }
+
+    if (sharedProductLookupRef.current === productId) return;
+    sharedProductLookupRef.current = productId;
+    let cancelled = false;
+    setActiveProduct(null);
+    setSharedProductLoading(true);
+    setSharedProductError(null);
+
+    void fetchProductById(productId)
+      .then((product) => {
+        if (cancelled) return;
+        if (product) {
+          setActiveProduct(product);
+          setRecentProductIds((prev) =>
+            [product.id, ...prev.filter((id) => id !== product.id)].slice(0, 6)
+          );
+        } else {
+          setSharedProductError('এই পণ্যটি পাওয়া যায়নি অথবা বর্তমানে বিক্রির জন্য উপলভ্য নয়।');
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setSharedProductError('পণ্যের তথ্য লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।');
+      })
+      .finally(() => {
+        if (!cancelled) setSharedProductLoading(false);
+      });
+
+    return () => { cancelled = true; };
+  }, [products, routeLocation]);
 
   const categoryMap = useMemo(() => {
     const map = new Map<string, Category>();
@@ -1149,6 +1179,24 @@ export default function App() {
 
   return (
     <div className="min-h-screen mm-app-shell flex flex-col bg-[#FAFAF8] dark:bg-[#111827] text-[#111827] dark:text-[#F9FAFB] pb-28 md:pb-0">
+      {sharedProductLoading && (
+        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-[#FAFAF8] dark:bg-[#111827] px-6" role="status" aria-live="polite">
+          <div className="w-full max-w-xs rounded-2xl border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#1F2937] p-6 text-center shadow-xl">
+            <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-[#D8E1D9] border-t-[#24364F] dark:border-[#365348] dark:border-t-[#D6E4D9]" />
+            <p className="text-sm font-semibold text-[#142B22] dark:text-[#F0F8F3]">পণ্যের তথ্য লোড হচ্ছে</p>
+            <p className="mt-1 text-xs text-[#64748B] dark:text-[#B4C9BE]">আপনার শেয়ার করা পণ্যটি খোলা হচ্ছে…</p>
+          </div>
+        </div>
+      )}
+      {sharedProductError && !sharedProductLoading && (
+        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-[#FAFAF8] dark:bg-[#111827] px-6" role="alert">
+          <div className="w-full max-w-sm rounded-2xl border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#1F2937] p-6 text-center shadow-xl">
+            <h1 className="text-lg font-semibold text-[#142B22] dark:text-[#F0F8F3]">পণ্যটি খুঁজে পাওয়া যায়নি</h1>
+            <p className="mt-2 text-sm leading-relaxed text-[#64748B] dark:text-[#B4C9BE]">{sharedProductError}</p>
+            <button type="button" onClick={() => { sharedProductLookupRef.current = ''; setRouteLocation('/'); window.history.replaceState(null, '', '/'); setSharedProductError(null); }} className="mt-5 rounded-xl bg-[#24364F] px-5 py-2.5 text-sm font-semibold text-white">হোমপেজে যান</button>
+          </div>
+        </div>
+      )}
       {activePage === 'home' && (
         <a href="#main-content" className="fixed left-3 top-3 z-[100] -translate-y-[160%] rounded-lg bg-[#142B4A] px-4 py-3 text-sm font-semibold text-white shadow-lg transition-transform focus:translate-y-0 focus:outline-2 focus:outline-offset-2 focus:outline-[#C6A66B]">
           মূল কনটেন্টে যান
