@@ -231,10 +231,10 @@ export function CategoryExplorerModal({
     );
 
     return (
-      <main className="mmb-catalog-page w-full flex-1 bg-[#F6F8F6] dark:bg-[#44372F] px-3 sm:px-5 lg:px-7 py-4 sm:py-6 pb-24">
+      <main className="mmb-catalog-page w-full flex-1 bg-[#F8F5EF] dark:bg-[#44372F] px-3 sm:px-5 lg:px-7 py-4 sm:py-6 pb-24">
         <div className="max-w-[1440px] mx-auto">
           <div className="mb-4 sm:mb-6">
-            <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-[#718278] dark:text-[#9CB2A5] mb-2">
+            <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-[#817970] dark:text-[#817970] mb-2">
               <span>হোম</span>
               <ChevronRight className="w-3 h-3" />
               <span className="text-[#A9874F] dark:text-[#C5A46D] font-semibold">ক্যাটালগ</span>
@@ -250,7 +250,7 @@ export function CategoryExplorerModal({
                 <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#725746] dark:text-[#F8F5EF]">
                   {query.trim() ? `“${query.trim()}” সার্চের ফলাফল` : (activeCategory ? localizeCategoryName(activeCategory.name) : 'সব পণ্য')}
                 </h1>
-                <p className="text-xs sm:text-sm text-[#718278] dark:text-[#A8BCAF] mt-1">
+                <p className="text-xs sm:text-sm text-[#817970] dark:text-[#817970] mt-1">
                   {remoteSearchLoading ? 'পণ্য খোঁজা হচ্ছে…' : `${filtered.length.toLocaleString('bn-BD')} টি পণ্য পাওয়া গেছে`}
                 </p>
               </div>
@@ -263,10 +263,10 @@ export function CategoryExplorerModal({
           </div>
 
           <div className="flex flex-col lg:flex-row gap-4 lg:gap-6 items-start">
-            <aside className="hidden lg:block w-[245px] shrink-0 rounded-2xl border border-[#E1E9E3] dark:border-[#725746] bg-white dark:bg-[#44372F] p-4 sticky top-24">
+            <aside className="hidden lg:block w-[245px] shrink-0 rounded-2xl border border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] p-4 sticky top-24">
               <div className="flex items-center justify-between mb-3">
                 <h2 className="font-bold text-sm text-[#725746] dark:text-[#F8F5EF]">ক্যাটাগরি</h2>
-                <span className="text-[10px] text-[#829188]">{categories.length} টি</span>
+                <span className="text-[10px] text-[#817970]">{categories.length} টি</span>
               </div>
               <div className="space-y-1 max-h-[420px] overflow-y-auto pr-1">
                 <button type="button" onClick={() => chooseCategory('all')} className={`w-full flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left text-xs transition-colors ${catId === 'all' ? 'bg-[#EAF4ED] text-[#A9874F] dark:bg-[#725746] dark:text-[#8CE0B7] font-bold' : 'text-[#53675B] dark:text-[#D8C6A7] hover:bg-[#F4F8F5] dark:hover:bg-[#725746]'}`}>
@@ -299,13 +299,13 @@ export function CategoryExplorerModal({
             </aside>
 
             <section className="min-w-0 flex-1 w-full">
-              <div className="rounded-2xl border border-[#E1E9E3] dark:border-[#725746] bg-white dark:bg-[#44372F] p-3 sm:p-4 mb-3">
+              <div className="rounded-2xl border border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] p-3 sm:p-4 mb-3">
                 <div className="flex flex-col sm:flex-row gap-2.5">
                   <div className="relative flex-1 min-w-0">
                     <Search className="w-4 h-4 text-[#819087] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input type="text" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={isListening ? 'শুনছি... পণ্যের নাম বলুন' : 'পণ্য, ব্র্যান্ড বা ক্যাটাগরি খুঁজুন'} className="w-full h-11 rounded-xl border border-[#D8E3DA] dark:border-[#725746] bg-[#FAFCFA] dark:bg-[#44372F] pl-9 pr-16 text-sm outline-none focus:ring-2 focus:ring-[#A9874F]" />
                     <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
-                      {query && <button type="button" onClick={() => setQuery('')} className="p-1.5 rounded-lg text-[#718278]" aria-label="সার্চ মুছুন"><X className="w-3.5 h-3.5" /></button>}
+                      {query && <button type="button" onClick={() => setQuery('')} className="p-1.5 rounded-lg text-[#817970]" aria-label="সার্চ মুছুন"><X className="w-3.5 h-3.5" /></button>}
                       <button type="button" onClick={() => startVoiceSearch({ onTranscript: (text) => setQuery(text) })} className={`p-2 rounded-lg ${isListening ? 'bg-red-600 text-white' : 'text-[#A9874F] hover:bg-[#EAF4ED] dark:hover:bg-[#725746]'}`} aria-label="ভয়েস সার্চ"><Mic className="w-4 h-4" /></button>
                     </div>
                   </div>
@@ -343,18 +343,18 @@ export function CategoryExplorerModal({
               <div className="flex items-center justify-between gap-2 mb-3 px-0.5">
                 <div>
                   <h2 className="text-sm sm:text-base font-bold text-[#725746] dark:text-[#F8F5EF]">{query.trim() ? `“${query.trim()}” সার্চের ফলাফল` : (activeCategory ? localizeCategoryName(activeCategory.name) : 'সকল পণ্য')}</h2>
-                  <p className="text-[10px] sm:text-xs text-[#829188] mt-0.5">{remoteSearchLoading ? 'পণ্য খোঁজা হচ্ছে…' : `মোট ${filtered.length.toLocaleString('bn-BD')} টি পণ্য`}</p>
+                  <p className="text-[10px] sm:text-xs text-[#817970] mt-0.5">{remoteSearchLoading ? 'পণ্য খোঁজা হচ্ছে…' : `মোট ${filtered.length.toLocaleString('bn-BD')} টি পণ্য`}</p>
                 </div>
                 {(query || minPrice || maxPrice || onlyInStock) && <button type="button" onClick={() => { setQuery(''); setMinPrice(''); setMaxPrice(''); setOnlyInStock(false); }} className="text-[10px] sm:text-xs font-semibold text-[#A9874F] dark:text-[#C5A46D] whitespace-nowrap">ফিল্টার মুছুন</button>}
               </div>
 
               {remoteSearchLoading ? (
-                <div className="rounded-2xl border border-[#E1E9E3] dark:border-[#725746] bg-white dark:bg-[#44372F] p-12 text-center text-sm text-[#60766A]" role="status">পণ্য খোঁজা হচ্ছে…</div>
+                <div className="rounded-2xl border border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] p-12 text-center text-sm text-[#60766A]" role="status">পণ্য খোঁজা হচ্ছে…</div>
               ) : filtered.length === 0 ? (
-                <div className="rounded-2xl border border-[#E1E9E3] dark:border-[#725746] bg-white dark:bg-[#44372F] p-12 text-center">
+                <div className="rounded-2xl border border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] p-12 text-center">
                   <Search className="w-8 h-8 mx-auto mb-3 text-[#A0B0A5]" />
                   <p className="text-sm font-semibold text-[#725746] dark:text-[#F8F5EF]">কোনো পণ্য পাওয়া যায়নি</p>
-                  <p className="text-xs text-[#829188] mt-1">সার্চ বা ফিল্টার পরিবর্তন করে দেখুন</p>
+                  <p className="text-xs text-[#817970] mt-1">সার্চ বা ফিল্টার পরিবর্তন করে দেখুন</p>
                   <button type="button" onClick={handleReset} className="mt-4 px-4 py-2 rounded-lg bg-[#A9874F] text-white text-xs font-semibold">সব ফিল্টার রিসেট</button>
                 </div>
               ) : (
@@ -382,9 +382,9 @@ export function CategoryExplorerModal({
     <div className={pageMode ? "w-full flex-1 flex justify-center pb-20" : "fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4"}>
       {!pageMode && <div className="fixed inset-0 bg-black/55 backdrop-blur-xs" onClick={onClose} />}
 
-      <div role="dialog" aria-modal="true" aria-labelledby="mm-category-dialog-title" className={pageMode ? "relative w-full max-w-5xl min-h-[calc(100dvh-8rem)] bg-[#F8F5EF] dark:bg-[#44372F] border-x border-[#E2E8E4] dark:border-[#725746] flex flex-col" : "relative w-full max-w-6xl h-[100dvh] sm:h-[92vh] bg-[#F8F5EF] dark:bg-[#44372F] sm:rounded-2xl border border-[#E2E8E4] dark:border-[#725746] shadow-2xl flex flex-col overflow-hidden"}>
+      <div role="dialog" aria-modal="true" aria-labelledby="mm-category-dialog-title" className={pageMode ? "relative w-full max-w-5xl min-h-[calc(100dvh-8rem)] bg-[#F8F5EF] dark:bg-[#44372F] border-x border-[#E6DCCB] dark:border-[#725746] flex flex-col" : "relative w-full max-w-6xl h-[100dvh] sm:h-[92vh] bg-[#F8F5EF] dark:bg-[#44372F] sm:rounded-2xl border border-[#E6DCCB] dark:border-[#725746] shadow-2xl flex flex-col overflow-hidden"}>
         {/* Top Sticky Header */}
-        <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-[#E2E8E4] dark:border-[#725746] bg-white dark:bg-[#44372F] shrink-0">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
             <Grid2X2 className="w-5 h-5 text-[#A9874F] dark:text-[#C5A46D] shrink-0" />
             <div className="min-w-0">
@@ -399,7 +399,7 @@ export function CategoryExplorerModal({
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-lg border border-[#E2E8E4] dark:border-[#725746] flex items-center justify-center text-[#44372F] dark:text-[#F8F5EF] shrink-0"
+            className="w-9 h-9 rounded-lg border border-[#E6DCCB] dark:border-[#725746] flex items-center justify-center text-[#44372F] dark:text-[#F8F5EF] shrink-0"
             aria-label="বন্ধ করুন"
           >
             <X className="w-4 h-4" />
@@ -407,7 +407,7 @@ export function CategoryExplorerModal({
         </div>
 
         {/* Compact Search, Sort & Category Controls */}
-        <div className="px-3 sm:px-6 py-3 border-b border-[#E8EEEA] dark:border-[#725746] bg-white dark:bg-[#44372F] space-y-2.5 shrink-0">
+        <div className="px-3 sm:px-6 py-3 border-b border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] space-y-2.5 shrink-0">
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative flex-1 min-w-[180px]">
               <Search className="w-4 h-4 text-[#6D8076] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -587,7 +587,7 @@ export function CategoryExplorerModal({
                   className={`p-2 rounded-xl border text-left transition-colors flex items-center gap-2 ${
                     catId === c.id
                       ? 'border-[#725746] bg-[#725746] text-white dark:border-[#C5A46D] dark:bg-[#A9874F]'
-                      : 'border-[#E2E8E4] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#44372F]'
+                      : 'border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#44372F]'
                   }`}
                 >
                   {c.icon_url?.trim() && (
@@ -610,9 +610,9 @@ export function CategoryExplorerModal({
         {/* Full 2-Column (Mobile) / 3-Column (Desktop) Uncropped Product Grid */}
         <div className={pageMode ? "px-2 sm:px-5 py-3 sm:py-5 space-y-4" : "flex-1 overflow-y-auto px-2 sm:px-5 py-3 sm:py-5 space-y-4"}>
           {remoteSearchLoading ? (
-            <div className="rounded-2xl border border-[#E2E8E4] dark:border-[#725746] bg-white dark:bg-[#44372F] p-10 text-center text-sm text-[#60766A]" role="status">পণ্য খোঁজা হচ্ছে…</div>
+            <div className="rounded-2xl border border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] p-10 text-center text-sm text-[#60766A]" role="status">পণ্য খোঁজা হচ্ছে…</div>
           ) : filtered.length === 0 ? (
-            <div className="rounded-2xl border border-[#E2E8E4] dark:border-[#725746] bg-white dark:bg-[#44372F] p-10 text-center space-y-3">
+            <div className="rounded-2xl border border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] p-10 text-center space-y-3">
               <p className="text-sm font-semibold text-[#44372F] dark:text-[#F8F5EF]">
                 কোনো পণ্য পাওয়া যায়নি
               </p>
@@ -664,7 +664,7 @@ export function CategoryExplorerModal({
         </div>
 
         {/* Bottom Sticky Apply Bar */}
-        <div className="px-4 sm:px-6 py-3 border-t border-[#E2E8E4] dark:border-[#725746] bg-white dark:bg-[#44372F] flex items-center justify-between gap-3 shrink-0">
+        <div className="px-4 sm:px-6 py-3 border-t border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] flex items-center justify-between gap-3 shrink-0">
           <button
             type="button"
             onClick={onClose}
