@@ -209,14 +209,7 @@ export function AccountModal({
             {activePolicy ? activePolicy.title : userId ? 'আমার প্রোফাইল' : 'অ্যাকাউন্ট ও সেবা'}
           </h2>
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={onToggleDarkMode}
-              className="w-9 h-9 rounded-lg border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#132922] flex items-center justify-center text-[#5B7266] hover:text-[#142B22] dark:text-[#98B2A5]"
-              aria-label={darkMode ? 'লাইট থিম' : 'ডার্ক থিম'}
-            >
-              {darkMode ? <Sun className="w-4 h-4 text-[#F2A93B]" /> : <Moon className="w-4 h-4" />}
-            </button>
+
             <button
               type="button"
               onClick={() => (activePolicy ? setActivePolicy(null) : onClose())}
