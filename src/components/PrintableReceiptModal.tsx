@@ -38,30 +38,57 @@ export function PrintableReceiptModal({ receipt, settings, onClose }: PrintableR
   const handlePrint = async () => {
     const invoice = document.querySelector<HTMLElement>('.mm-invoice-document');
     if (!invoice) return;
+
+    // Keep the print surface in the layout tree. A zero-sized/visibility:hidden
+    // iframe is treated as an empty page by several Android and mobile browsers.
     const frame = document.createElement('iframe');
-    frame.setAttribute('title', 'MM BAZAAR invoice print');
-    frame.setAttribute('aria-hidden', 'true');
-    Object.assign(frame.style, { position: 'fixed', right: '0', bottom: '0', width: '0', height: '0', border: '0', visibility: 'hidden' });
+    frame.title = 'MM BAZAAR invoice print';
+    Object.assign(frame.style, {
+      position: 'fixed', left: '-12000px', top: '0', width: '210mm',
+      height: '297mm', border: '0', opacity: '0', pointerEvents: 'none',
+    });
     document.body.appendChild(frame);
+
     const printDocument = frame.contentDocument;
-    if (!printDocument) { frame.remove(); return; }
-    const styles = Array.from(document.head.querySelectorAll('link[rel="stylesheet"], style')).map((node) => node.outerHTML).join('');
+    const printWindow = frame.contentWindow;
+    if (!printDocument || !printWindow) { frame.remove(); return; }
+
+    const clonedInvoice = invoice.cloneNode(true) as HTMLElement;
+    clonedInvoice.querySelectorAll<HTMLImageElement>('img').forEach((img) => {
+      img.src = new URL(img.getAttribute('src') || img.src, document.baseURI).href;
+    });
+    const stylesheetLinks = Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]'))
+      .map((link) => '<link rel="stylesheet" href="' + link.href + '">').join('');
+    const inlineStyles = Array.from(document.querySelectorAll('style'))
+      .map((style) => style.outerHTML).join('');
+
     printDocument.open();
-    printDocument.write('<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' + styles + '<style>@page{size:A4;margin:11mm}html,body{margin:0!important;padding:0!important;background:#fff!important;color:#34443A!important}body{font-family:Arial,"Noto Sans Bengali",sans-serif}.mm-invoice-document{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important}.mm-invoice-document table{width:100%!important}.mm-invoice-document tr,.mm-invoice-document section,.mm-invoice-document footer{break-inside:avoid;page-break-inside:avoid}img,*{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body>' + invoice.outerHTML + '</body></html>');
+    printDocument.write('<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+      stylesheetLinks + inlineStyles +
+      '<style>@page{size:A4;margin:11mm}html,body{margin:0!important;padding:0!important;background:#fff!important;color:#34443A!important}body{font-family:Arial,"Noto Sans Bengali",sans-serif}.mm-invoice-document{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important}.mm-invoice-document table{width:100%!important;min-width:0!important}.mm-invoice-document tr,.mm-invoice-document section,.mm-invoice-document footer{break-inside:avoid;page-break-inside:avoid}.mm-invoice-document .overflow-x-auto{overflow:visible!important}img,*{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body>' +
+      clonedInvoice.outerHTML + '</body></html>');
     printDocument.close();
-    let started = false;
-    const cleanup = () => window.setTimeout(() => frame.remove(), 500);
+
+    let disposed = false;
+    const cleanup = () => {
+      if (disposed) return;
+      disposed = true;
+      window.setTimeout(() => frame.remove(), 250);
+    };
     const print = async () => {
-      if (started || !frame.isConnected) return;
-      started = true;
-      try { await printDocument.fonts?.ready; await Promise.all(Array.from(printDocument.images).map((img) => img.decode?.().catch(() => undefined))); } catch { /* Use available resources. */ }
-      frame.contentWindow?.focus();
-      frame.contentWindow?.print();
-      frame.contentWindow?.addEventListener('afterprint', cleanup, { once: true });
+      try {
+        await printDocument.fonts?.ready;
+        await Promise.all(Array.from(printDocument.images).map((img) =>
+          img.decode().catch(() => undefined)));
+      } catch { /* Print with available fonts/images if a browser lacks decode support. */ }
+      printWindow.focus();
+      printWindow.print();
+      printWindow.addEventListener('afterprint', cleanup, { once: true });
       window.setTimeout(cleanup, 60000);
     };
-    frame.onload = () => { void print(); };
-    window.setTimeout(() => { if (!started) void print(); }, 500);
+    // Wait for stylesheets and images to finish loading before opening the
+    // native print dialog, particularly on slower Android devices.
+    window.setTimeout(() => { void print(); }, 700);
   };
 
   return (
