@@ -344,15 +344,15 @@ export function CartDrawer({
         role="dialog"
         aria-modal="true"
         aria-label={step === 'receipt' ? 'অর্ডার নিশ্চিতকরণ' : step === 'checkout' ? 'অর্ডার চেকআউট' : 'শপিং কার্ট'}
-        className={pageMode ? "mmb-cart-page relative w-full max-w-5xl bg-[#F8F5EF] dark:bg-[#44372F] border-x border-[#E2E8E4] dark:border-[#725746] flex flex-col min-h-[calc(100dvh-8rem)]" : "relative w-full max-w-lg bg-[#F8F5EF] dark:bg-[#44372F] border-l border-[#E2E8E4] dark:border-[#725746] shadow-2xl flex flex-col h-full"}>
+        className={pageMode ? "mmb-cart-page relative w-full max-w-5xl bg-[#F8F5EF] dark:bg-[#44372F] border-x border-[#E6DCCB] dark:border-[#725746] flex flex-col min-h-[calc(100dvh-8rem)]" : "relative w-full max-w-lg bg-[#F8F5EF] dark:bg-[#44372F] border-l border-[#E6DCCB] dark:border-[#725746] shadow-2xl flex flex-col h-full"}>
         {/* Drawer Header */}
-        <div className="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-[#E2E8E4] dark:border-[#725746] bg-white dark:bg-[#44372F] shrink-0">
+        <div className="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
             {step === 'checkout' && (
               <button
                 type="button"
                 onClick={() => setStep('cart')}
-                className="w-9 h-9 rounded-lg border border-[#E2E8E4] dark:border-[#725746] flex items-center justify-center hover:bg-[#F8F5EF] dark:hover:bg-[#725746] shrink-0"
+                className="w-9 h-9 rounded-lg border border-[#E6DCCB] dark:border-[#725746] flex items-center justify-center hover:bg-[#F8F5EF] dark:hover:bg-[#725746] shrink-0"
                 aria-label="কার্টে ফিরে যান"
               >
                 <ArrowLeft className="w-4 h-4" />
@@ -409,7 +409,7 @@ export function CartDrawer({
             <button
               type="button"
               onClick={onClose}
-              className="w-9 h-9 rounded-lg border border-[#E2E8E4] dark:border-[#725746] flex items-center justify-center text-[#725746] hover:text-[#44372F] dark:text-[#A99B88] dark:hover:text-white"
+              className="w-9 h-9 rounded-lg border border-[#E6DCCB] dark:border-[#725746] flex items-center justify-center text-[#725746] hover:text-[#44372F] dark:text-[#A99B88] dark:hover:text-white"
               aria-label="বন্ধ করুন"
             >
               <X className="w-5 h-5" />
@@ -419,7 +419,7 @@ export function CartDrawer({
 
         {/* 2-Step Visual Stepper */}
         {lines.length > 0 && step !== 'receipt' && (
-          <div className="px-5 py-2.5 bg-white dark:bg-[#44372F] border-b border-[#E8EEEA] dark:border-[#725746] grid grid-cols-2 gap-2 shrink-0">
+          <div className="px-5 py-2.5 bg-white dark:bg-[#44372F] border-b border-[#E6DCCB] dark:border-[#725746] grid grid-cols-2 gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setStep('cart')}
@@ -458,7 +458,7 @@ export function CartDrawer({
               <p className="text-sm text-[#725746] dark:text-[#D8C6A7]">
                 আমরা আপনার অর্ডারটি যাচাই করে দ্রুত ডেলিভারির ব্যবস্থা করছি।
               </p>
-              <div className="rounded-2xl border border-[#E2E8E4] dark:border-[#725746] bg-white dark:bg-[#44372F] p-4 text-sm space-y-2.5 tabular-nums">
+              <div className="rounded-2xl border border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] p-4 text-sm space-y-2.5 tabular-nums">
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
                   <span className="text-[#725746] dark:text-[#A99B88] shrink-0">অর্ডার আইডি</span>
                   <div className="flex min-w-0 items-start justify-end gap-2">
@@ -483,7 +483,7 @@ export function CartDrawer({
                     ৳ {formatMoney(confirmedTotal)}
                   </span>
                 </div>
-                <p className="text-[11px] text-[#725746] dark:text-[#A99B88] pt-2 border-t border-[#E8EEEA] dark:border-[#725746] text-left">
+                <p className="text-[11px] text-[#725746] dark:text-[#A99B88] pt-2 border-t border-[#E6DCCB] dark:border-[#725746] text-left">
                   অর্ডার ট্র্যাক করার জন্য সম্পূর্ণ অর্ডার আইডিটি সংরক্ষণ করুন।
                 </p>
               </div>
@@ -572,7 +572,7 @@ export function CartDrawer({
                   return (
                     <div
                       key={key}
-                      className="flex gap-3 rounded-2xl border border-[#E2E8E4] dark:border-[#725746] p-3 bg-white dark:bg-[#44372F]"
+                      className="flex gap-3 rounded-2xl border border-[#E6DCCB] dark:border-[#725746] p-3 bg-white dark:bg-[#44372F]"
                     >
                       <div className="relative w-20 aspect-[4/5] rounded-xl overflow-hidden bg-[#FFFEFC] dark:bg-[#44372F] shrink-0">
                         <div className="absolute inset-1 flex items-center justify-center">
@@ -651,7 +651,7 @@ export function CartDrawer({
               </div>
 
               {/* Coupon Box */}
-              <div className="rounded-2xl border border-[#E2E8E4] dark:border-[#725746] bg-white dark:bg-[#44372F] p-3.5 space-y-2">
+              <div className="rounded-2xl border border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] p-3.5 space-y-2">
                 <label className="text-xs font-semibold text-[#725746] dark:text-[#D8C6A7] flex items-center gap-1.5">
                   <Tag className="w-3.5 h-3.5 text-[#A9874F] dark:text-[#C5A46D]" />
                   <span>কুপন কোড (যদি থাকে)</span>
@@ -742,7 +742,7 @@ export function CartDrawer({
             <form
               id="mm-checkout-form"
               onSubmit={handleSubmitOrder}
-              className="rounded-2xl border border-[#E2E8E4] dark:border-[#725746] bg-white dark:bg-[#44372F] p-4 space-y-3.5"
+              className="rounded-2xl border border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] p-4 space-y-3.5"
             >
               <div>
                 <label htmlFor="mm-checkout-name" className="block text-xs font-semibold text-[#725746] dark:text-[#D8C6A7] mb-1">
@@ -864,7 +864,7 @@ export function CartDrawer({
               </div>
 
               {activePayObj?.number && (
-                <div className="rounded-xl border border-[#E2E8E4] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#44372F] p-3.5 space-y-2.5 text-xs">
+                <div className="rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-[#FFFEFC] dark:bg-[#44372F] p-3.5 space-y-2.5 text-xs">
                   <p className="text-[11px] text-[#725746] dark:text-[#A99B88]">
                     নিচের নম্বরে <span className="font-semibold text-[#725746] dark:text-[#F8F5EF]">Send Money</span> করে ট্রানজেকশন আইডি (TrxID) লিখুন:
                   </p>
@@ -911,7 +911,7 @@ export function CartDrawer({
 
         {/* Sticky Drawer Footer Summary */}
         {lines.length > 0 && step !== 'receipt' && (
-          <div className="border-t border-[#E2E8E4] dark:border-[#725746] bg-white dark:bg-[#44372F] p-4 sm:p-5 space-y-3 shrink-0">
+          <div className="border-t border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] p-4 sm:p-5 space-y-3 shrink-0">
             <div className="space-y-1 text-xs sm:text-sm tabular-nums">
               <div className="flex justify-between text-[#725746] dark:text-[#A99B88]">
                 <span>সাবটোটাল</span>
@@ -933,7 +933,7 @@ export function CartDrawer({
                   <span>৳ {formatMoney(tax)}</span>
                 </div>
               )}
-              <div className="flex justify-between items-baseline text-base font-bold text-[#725746] dark:text-[#F8F5EF] pt-2 border-t border-[#E8EEEA] dark:border-[#725746]">
+              <div className="flex justify-between items-baseline text-base font-bold text-[#725746] dark:text-[#F8F5EF] pt-2 border-t border-[#E6DCCB] dark:border-[#725746]">
                 <span>সর্বমোট পরিশোধযোগ্য</span>
                 <div className="text-right">
                   <span>৳ {formatMoney(total)}</span>
