@@ -181,11 +181,10 @@ const BACKGROUND_PRODUCT_PAGE_SIZE = 60;
 export async function fetchProductsByIds(productIds: string[]): Promise<Product[]> {
   const uniqueIds = [...new Set(productIds.filter(Boolean))];
   if (!uniqueIds.length) return [];
-  const rows = await request<Product[]>(
-    `/rest/v1/products?select=${PRODUCT_SELECT}&id=in.(${uniqueIds.join(',')})&is_active=eq.true`
-  );
-  const byId = new Map((rows || []).map((product) => [product.id, product]));
-  return uniqueIds.map((id) => byId.get(id)).filter((product): product is Product => Boolean(product));
+  // Use the same proven single-product endpoint for each search match.
+  // This avoids PostgREST IN-filter parsing/type edge cases on UUID IDs.
+  const rows = await Promise.all(uniqueIds.map((id) => fetchProductById(id)));
+  return rows.filter((product): product is Product => Boolean(product));
 }
 
 export async function fetchProductById(productId: string): Promise<Product | null> {
