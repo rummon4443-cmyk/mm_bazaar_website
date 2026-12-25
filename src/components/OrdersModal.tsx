@@ -59,8 +59,6 @@ export function OrdersModal({
   const [confirmCancelId, setConfirmCancelId] = useState<string | null>(null);
   const [cancellingId, setCancellingId] = useState<string | null>(null);
   const ordersBackRef = useRef({ tab: false, confirm: false });
-  const confirmCancelRef = useRef<string | null>(null);
-  confirmCancelRef.current = confirmCancelId;
 
   useEffect(() => {
     if (!open) return;
