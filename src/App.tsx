@@ -1234,7 +1234,7 @@ export default function App() {
       {sharedProductLoading && (
         <div className="fixed inset-0 z-[120] flex items-center justify-center bg-[#F8F5EF] dark:bg-[#44372F] px-6" role="status" aria-live="polite">
           <div className="w-full max-w-xs rounded-2xl border border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] p-6 text-center shadow-xl">
-            <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-[#D8E1D9] border-t-[#725746] dark:border-[#725746] dark:border-t-[#E6DCCB]" />
+            <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-[#E6DCCB] border-t-[#725746] dark:border-[#725746] dark:border-t-[#E6DCCB]" />
             <p className="text-sm font-semibold text-[#44372F] dark:text-[#F8F5EF]">পণ্যের তথ্য লোড হচ্ছে</p>
             <p className="mt-1 text-xs text-[#817970] dark:text-[#D8C6A7]">আপনার শেয়ার করা পণ্যটি খোলা হচ্ছে…</p>
           </div>
