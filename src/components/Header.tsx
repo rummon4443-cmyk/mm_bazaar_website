@@ -320,23 +320,7 @@ export function Header({
 
               {/* Appearance & Direct Contact */}
               <div className="pt-2 border-t border-[#F1F5F9] dark:border-[#374151] space-y-2.5">
-                <button
-                  type="button"
-                  onClick={onToggleDarkMode}
-                  className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl border border-[#E5E7EB] dark:border-[#374151] text-xs font-semibold text-[#111827] dark:text-[#F9FAFB] hover:bg-[#F3F7F5] dark:hover:bg-[#374151]"
-                >
-                  <span className="inline-flex items-center gap-2.5">
-                    {darkMode ? (
-                      <Sun className="w-4 h-4 text-[#F2A93B]" />
-                    ) : (
-                      <Moon className="w-4 h-4 text-[#475569]" />
-                    )}
-                    <span>{darkMode ? 'লাইট থিম চালু করুন' : 'ডার্ক থিম চালু করুন'}</span>
-                  </span>
-                  <span className="text-[11px] text-[#64748B] dark:text-[#9CA3AF]">
-                    {darkMode ? 'ডার্ক' : 'লাইট'}
-                  </span>
-                </button>
+
 
                 <div className="grid grid-cols-2 gap-2">
                   <a
