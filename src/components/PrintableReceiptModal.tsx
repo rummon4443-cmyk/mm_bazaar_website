@@ -65,7 +65,7 @@ export function PrintableReceiptModal({ receipt, settings, onClose }: PrintableR
     printDocument.open();
     printDocument.write('<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
       stylesheetLinks + inlineStyles +
-      '<style>@page{size:A4;margin:11mm}html,body{margin:0!important;padding:0!important;background:#fff!important;color:#34443A!important}body{font-family:Arial,"Noto Sans Bengali",sans-serif}.mm-invoice-document{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important}.mm-invoice-document table{width:100%!important;min-width:0!important}.mm-invoice-document tr,.mm-invoice-document section,.mm-invoice-document footer{break-inside:avoid;page-break-inside:avoid}.mm-invoice-document .overflow-x-auto{overflow:visible!important}img,*{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body>' +
+      '<style>@page{size:A4;margin:11mm}html,body{margin:0!important;padding:0!important;background:#fff!important;color:#44372F!important}body{font-family:Arial,"Noto Sans Bengali",sans-serif}.mm-invoice-document{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important}.mm-invoice-document table{width:100%!important;min-width:0!important}.mm-invoice-document tr,.mm-invoice-document section,.mm-invoice-document footer{break-inside:avoid;page-break-inside:avoid}.mm-invoice-document .overflow-x-auto{overflow:visible!important}img,*{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body>' +
       clonedInvoice.outerHTML + '</body></html>');
     printDocument.close();
 
@@ -93,9 +93,9 @@ export function PrintableReceiptModal({ receipt, settings, onClose }: PrintableR
 
   return (
     <div className="mm-print-root fixed inset-0 z-[75] flex items-center justify-center p-0 sm:p-4">
-      <div className="no-print fixed inset-0 bg-[#34443A]/35 backdrop-blur-[2px]" onClick={onClose} />
+      <div className="no-print fixed inset-0 bg-[#44372F]/35 backdrop-blur-[2px]" onClick={onClose} />
       <div role="dialog" aria-modal="true" aria-labelledby="mm-receipt-dialog-title"
-        className="mm-print-sheet relative z-10 flex max-h-[100dvh] w-full max-w-4xl flex-col overflow-hidden border border-[#E6DCCB] bg-[#F8F5EF] text-[#34443A] shadow-2xl sm:max-h-[95vh] sm:rounded-2xl">
+        className="mm-print-sheet relative z-10 flex max-h-[100dvh] w-full max-w-4xl flex-col overflow-hidden border border-[#E6DCCB] bg-[#F8F5EF] text-[#44372F] shadow-2xl sm:max-h-[95vh] sm:rounded-2xl">
         <div className="no-print flex items-center justify-between gap-3 border-b border-[#E6DCCB] bg-[#FFFEFC] px-4 py-3.5 sm:px-6">
           <div className="flex min-w-0 items-center gap-2.5">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F3EBDD] text-[#A9874F]"><ReceiptText className="h-4 w-4" /></span>
@@ -115,14 +115,14 @@ export function PrintableReceiptModal({ receipt, settings, onClose }: PrintableR
         </div>
 
         <div className="min-h-0 overflow-y-auto p-3 sm:p-7">
-          <article className="mm-invoice-document mx-auto max-w-[820px] border border-[#E6DCCB] bg-white px-5 py-6 text-[#34443A] shadow-sm sm:px-10 sm:py-9">
+          <article className="mm-invoice-document mx-auto max-w-[820px] border border-[#E6DCCB] bg-white px-5 py-6 text-[#44372F] shadow-sm sm:px-10 sm:py-9">
             <div className="mb-7 flex flex-col justify-between gap-5 border-b-2 border-[#A9874F] pb-6 sm:flex-row sm:items-start">
               <div className="flex min-w-0 items-center gap-4">
                 <div className="flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-2xl bg-[#F8F5EF] p-2">
                   <img src="/assets/aistudio/ic_mm_logo_b78c54ca.webp" alt={storeName} className="h-full w-full object-contain" />
                 </div>
                 <div className="min-w-0">
-                  <h1 className="break-words text-xl font-extrabold tracking-tight text-[#34443A] sm:text-2xl">{storeName}</h1>
+                  <h1 className="break-words text-xl font-extrabold tracking-tight text-[#44372F] sm:text-2xl">{storeName}</h1>
                   <p className="mt-1 text-xs text-[#817970]">{settings.tagline || settings.store_tagline || 'আপনার বিশ্বস্ত অনলাইন শপ'}</p>
                   {settings.phone && <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-[#725746]"><Phone className="h-3.5 w-3.5" />{settings.phone}</p>}
                 </div>
@@ -130,7 +130,7 @@ export function PrintableReceiptModal({ receipt, settings, onClose }: PrintableR
               <div className="sm:min-w-[190px] sm:text-right">
                 <p className="text-[10px] font-bold uppercase tracking-[.22em] text-[#817970]">পেমেন্ট ও বিক্রয় রেকর্ড</p>
                 <h2 className="mt-1 text-3xl font-black tracking-tight text-[#A9874F]">INVOICE</h2>
-                <p className="mt-1 break-all font-mono text-sm font-bold text-[#34443A]">#{invoiceId}</p>
+                <p className="mt-1 break-all font-mono text-sm font-bold text-[#44372F]">#{invoiceId}</p>
                 {receipt.createdAt && <p className="mt-2 flex items-center gap-1.5 text-xs text-[#817970] sm:justify-end"><CalendarDays className="h-3.5 w-3.5" />{formatOrderDate(receipt.createdAt)}</p>}
                 {receipt.status && <span className="mt-2 inline-flex rounded-full border border-[#E6DCCB] bg-[#F3EBDD] px-3 py-1 text-[10px] font-bold text-[#A9874F]">অর্ডার: {statusLabelBn(receipt.status)}</span>}
               </div>
@@ -139,21 +139,21 @@ export function PrintableReceiptModal({ receipt, settings, onClose }: PrintableR
             <div className="mb-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <section className="min-w-0 border border-[#E6DCCB] bg-[#FFFEFC] p-4">
                 <p className="mb-3 text-[10px] font-extrabold tracking-[.12em] text-[#817970]">BILL TO · বিল গ্রহণকারী</p>
-                <p className="break-words text-sm font-bold text-[#34443A]">{receipt.customerName || 'সম্মানিত গ্রাহক'}</p>
+                <p className="break-words text-sm font-bold text-[#44372F]">{receipt.customerName || 'সম্মানিত গ্রাহক'}</p>
                 {receipt.phone && <p className="mt-2 flex items-start gap-2 text-xs text-[#725746]"><Phone className="mt-0.5 h-3.5 w-3.5 shrink-0" /><span className="break-all">{receipt.phone}</span></p>}
                 {receipt.address && <p className="mt-2 flex items-start gap-2 text-xs leading-relaxed text-[#725746]"><MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" /><span className="break-words">{receipt.address}</span></p>}
               </section>
               <section className="min-w-0 border border-[#E6DCCB] bg-[#FFFEFC] p-4">
                 <p className="mb-3 text-[10px] font-extrabold tracking-[.12em] text-[#817970]">PAYMENT DETAILS · পেমেন্ট</p>
                 <p className="text-[11px] text-[#817970]">পেমেন্ট পদ্ধতি</p>
-                <p className="mt-1 break-words text-sm font-bold text-[#34443A]">{paymentLabel}</p>
+                <p className="mt-1 break-words text-sm font-bold text-[#44372F]">{paymentLabel}</p>
                 <p className="mt-3 text-[11px] leading-relaxed text-[#817970]">পণ্য গ্রহণ ও পেমেন্ট সংক্রান্ত প্রয়োজনে আমাদের কাস্টমার সাপোর্টে যোগাযোগ করুন।</p>
               </section>
             </div>
 
             <section>
               <div className="mb-3 flex items-end justify-between gap-3">
-                <div><p className="text-[10px] font-extrabold tracking-[.12em] text-[#817970]">ORDER SUMMARY</p><h3 className="mt-1 text-base font-extrabold text-[#34443A]">অর্ডারের বিবরণ</h3></div>
+                <div><p className="text-[10px] font-extrabold tracking-[.12em] text-[#817970]">ORDER SUMMARY</p><h3 className="mt-1 text-base font-extrabold text-[#44372F]">অর্ডারের বিবরণ</h3></div>
                 <span className="text-[11px] font-semibold text-[#817970]">{receipt.items.length}টি পণ্য</span>
               </div>
               <div className="overflow-x-auto">
@@ -194,7 +194,7 @@ export function PrintableReceiptModal({ receipt, settings, onClose }: PrintableR
                   {typeof receipt.discountAmount === 'number' && receipt.discountAmount > 0 && <div className="flex justify-between gap-4 text-[#A9874F]"><span>ডিসকাউন্ট</span><span className="whitespace-nowrap">− ৳ {formatMoney(receipt.discountAmount)}</span></div>}
                   {typeof receipt.deliveryCharge === 'number' && <div className="flex justify-between gap-4 text-[#725746]"><span>ডেলিভারি চার্জ</span><span className="whitespace-nowrap">{receipt.deliveryCharge === 0 ? 'ফ্রি' : `৳ ${formatMoney(receipt.deliveryCharge)}`}</span></div>}
                   <div className="mt-3 flex items-center justify-between gap-4 border-t-2 border-[#E6DCCB] pt-3">
-                    <span className="text-sm font-extrabold text-[#34443A]">সর্বমোট</span>
+                    <span className="text-sm font-extrabold text-[#44372F]">সর্বমোট</span>
                     <span className="whitespace-nowrap text-xl font-black text-[#A9874F]">৳ {formatMoney(receipt.totalAmount)}</span>
                   </div>
                 </div>
