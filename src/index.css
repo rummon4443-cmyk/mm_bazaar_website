@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:where(.never-enable-dark, .never-enable-dark *));
 
 @theme {
   --font-display: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, sans-serif;
@@ -4606,4 +4606,49 @@ html, body, #root, .mm-app-shell { color-scheme: light !important; }
   .mm-invoice-document section { break-inside: avoid; page-break-inside: avoid; }
   .mm-invoice-document table { width: 100% !important; }
   .mm-invoice-document .overflow-x-auto { overflow: visible !important; }
+}
+
+
+/* Permanent light storefront policy: legacy dark variants and dark utility surfaces
+   are neutralized across every route, drawer, dialog and responsive breakpoint. */
+html, body, #root, .mm-app-shell { color-scheme: light !important; background: #F8F7F0 !important; }
+.dark, .dark body, .dark #root, .dark .mm-app-shell { color-scheme: light !important; background: #F8F7F0 !important; color: #34443A !important; }
+:where(button,a,[role="button"],[role="dialog"],aside,section,header,nav,footer)
+[class*="bg-[#0"], :where(button,a,[role="button"],[role="dialog"],aside,section,header,nav,footer)[class*="bg-[#1"],
+:where(button,a,[role="button"],[role="dialog"],aside,section,header,nav,footer)[class*="bg-[#2"],
+:where(button,a,[role="button"],[role="dialog"],aside,section,header,nav,footer)[class*="bg-[#3"],
+:where(button,a,[role="button"],[role="dialog"],aside,section,header,nav,footer)[class*="bg-slate-8"],
+:where(button,a,[role="button"],[role="dialog"],aside,section,header,nav,footer)[class*="bg-slate-9"],
+:where(button,a,[role="button"],[role="dialog"],aside,section,header,nav,footer)[class*="bg-gray-8"],
+:where(button,a,[role="button"],[role="dialog"],aside,section,header,nav,footer)[class*="bg-gray-9"],
+:where(button,a,[role="button"],[role="dialog"],aside,section,header,nav,footer)[class*="bg-blue-"],
+:where(button,a,[role="button"],[role="dialog"],aside,section,header,nav,footer)[class*="bg-indigo-"],
+:where(button,a,[role="button"],[role="dialog"],aside,section,header,nav,footer)[class*="from-blue-"],
+:where(button,a,[role="button"],[role="dialog"],aside,section,header,nav,footer)[class*="via-indigo-"],
+:where(button,a,[role="button"],[role="dialog"],aside,section,header,nav,footer)[class*="to-violet-"] {
+  background-color: #EAF0E6 !important;
+  background-image: none !important;
+  color: #405647 !important;
+  border-color: #D7E2D4 !important;
+}
+:where(button,a,[role="button"])[class*="text-white"] { color: #405647 !important; }
+:where(button,a,[role="button"])[class*="hover:bg-blue-"],
+:where(button,a,[role="button"])[class*="hover:bg-indigo-"],
+:where(button,a,[role="button"])[class*="hover:bg-slate-8"],
+:where(button,a,[role="button"])[class*="hover:bg-slate-9"] { background-color: #DDE8DA !important; }
+.fixed.inset-0:has(> aside[role="dialog"]) > aside[role="dialog"],
+.fixed.inset-0:has(> div[role="dialog"]) > div[role="dialog"] {
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 100dvh !important;
+  max-height: 100dvh !important;
+  border-radius: 0 !important;
+}
+.fixed.inset-0:has(> aside[role="dialog"]) { justify-content: stretch !important; }
+@media (max-width: 767px) {
+  .fixed.inset-0:has(> aside[role="dialog"]) > aside[role="dialog"],
+  .fixed.inset-0:has(> div[role="dialog"]) > div[role="dialog"] {
+    height: 100dvh !important;
+    overflow-y: auto !important;
+  }
 }
