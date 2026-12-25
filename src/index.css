@@ -4697,3 +4697,61 @@ html, body, #root, .mm-app-shell { color-scheme: light !important; background: #
 [class*="bg-blue-"][class*="text-white"],
 [class*="bg-indigo-"][class*="text-white"],
 [class*="from-blue-"][class*="text-white"] { color: #405647 !important; }
+
+
+/* Final audited storefront palette: disable every legacy dark theme branch. */
+html, body, #root, .mm-app-shell, .dark, .dark body, .dark #root, .dark .mm-app-shell {
+  color-scheme: light !important;
+  background-color: #F8F7F0 !important;
+  color: #34443A !important;
+}
+.dark { --mmb-page:#F8F7F0 !important; --mmb-paper:#FFFEFA !important; --mmb-ink:#34443A !important; --mmb-muted:#68766C !important; --mmb-line:#E3E9DF !important; }
+[class*="dark\\:"] { color-scheme: light !important; }
+/* Dark utility fills used directly on controls, cards and overlays. */
+[class*="bg-[#000"],[class*="bg-[#010"],[class*="bg-[#0B"],[class*="bg-[#0C"],
+[class*="bg-[#0D"],[class*="bg-[#0E"],[class*="bg-[#0F"],[class*="bg-[#10"],
+[class*="bg-[#11"],[class*="bg-[#12"],[class*="bg-[#13"],[class*="bg-[#14"],
+[class*="bg-[#15"],[class*="bg-[#16"],[class*="bg-[#17"],[class*="bg-[#18"],
+[class*="bg-[#19"],[class*="bg-[#1A"],[class*="bg-[#1B"],[class*="bg-[#1C"],
+[class*="bg-[#1D"],[class*="bg-[#1E"],[class*="bg-[#1F"],[class*="bg-[#20"],
+[class*="bg-[#21"],[class*="bg-[#22"],[class*="bg-[#23"],[class*="bg-[#24"],
+[class*="bg-[#25"],[class*="bg-[#26"],[class*="bg-[#27"],[class*="bg-[#28"],
+[class*="bg-[#29"],[class*="bg-[#2A"],[class*="bg-[#2B"],[class*="bg-[#2C"],
+[class*="bg-[#2D"],[class*="bg-[#2E"],[class*="bg-[#2F"],[class*="bg-[#30"],
+[class*="bg-slate-800"],[class*="bg-slate-900"],[class*="bg-gray-800"],[class*="bg-gray-900"],
+[class*="bg-zinc-800"],[class*="bg-zinc-900"],[class*="bg-neutral-800"],[class*="bg-neutral-900"],
+[class*="bg-black"],[class*="from-slate-900"],[class*="to-slate-900"],
+[class*="from-gray-900"],[class*="to-gray-900"] {
+  background-color:#EAF0E6 !important;
+  background-image:none !important;
+  border-color:#D7E2D4 !important;
+  color:#405647 !important;
+}
+[class*="bg-[#000"][class*="text-white"],[class*="bg-[#0"][class*="text-white"],
+[class*="bg-[#1"][class*="text-white"],[class*="bg-[#2"][class*="text-white"],
+[class*="bg-slate-8"][class*="text-white"],[class*="bg-slate-9"][class*="text-white"],
+[class*="bg-gray-8"][class*="text-white"],[class*="bg-gray-9"][class*="text-white"],
+[class*="bg-black"][class*="text-white"] { color:#405647 !important; }
+[class*="text-[#0B"],[class*="text-[#0C"],[class*="text-[#0D"],[class*="text-[#0E"],
+[class*="text-[#0F"],[class*="text-[#10"],[class*="text-[#11"],[class*="text-[#12"],
+[class*="text-[#13"],[class*="text-[#14"],[class*="text-[#15"],[class*="text-[#16"],
+[class*="text-[#17"],[class*="text-[#18"],[class*="text-[#19"],[class*="text-[#1A"],
+[class*="text-[#1B"],[class*="text-[#1C"],[class*="text-[#1D"],[class*="text-[#1E"],
+[class*="text-[#1F"],[class*="text-slate-900"],[class*="text-gray-900"],[class*="text-zinc-900"] {
+  color:#405647 !important;
+}
+/* Modal-like customer screens become real, edge-to-edge pages on every device. */
+.fixed.inset-0 > [role="dialog"], .fixed.inset-0 > aside[aria-modal="true"],
+.fixed.inset-0 > div[aria-modal="true"], .fixed.inset-0 > .mm-print-sheet {
+  width:100vw !important; max-width:none !important; height:100dvh !important;
+  max-height:100dvh !important; min-height:100dvh !important;
+  border-radius:0 !important; margin:0 !important;
+}
+.fixed.inset-0:has(> aside[aria-modal="true"]),
+.fixed.inset-0:has(> div[aria-modal="true"]) { justify-content:stretch !important; align-items:stretch !important; padding:0 !important; }
+/* Keep the invoice print sheet independent of app overlays and scroll containers. */
+@media print {
+  body, html, #root { background:#fff !important; }
+  .no-print { display:none !important; }
+  .mm-invoice-document { width:100% !important; max-width:none !important; box-shadow:none !important; border:0 !important; }
+}
