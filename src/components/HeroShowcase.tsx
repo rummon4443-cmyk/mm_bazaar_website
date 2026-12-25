@@ -153,7 +153,7 @@ export function HeroShowcase({
         {/* Left Editorial Focal Column */}
         <div className="mmb-hero-copy !order-1 flex flex-col rounded-xl border border-[#E6DCCB] dark:border-[#817970] bg-white dark:bg-[#44372F] p-3 sm:p-4 lg:p-5">
           <div className="space-y-2 sm:space-y-2.5">
-            <h1 className="mmb-hero-title font-display text-[clamp(1.15rem,2vw,1.65rem)] leading-tight font-semibold tracking-tight text-[#44372F] dark:text-[#EEF2FF] [text-wrap:balance]">
+            <h1 className="mmb-hero-title font-display text-[clamp(1.15rem,2vw,1.65rem)] leading-tight font-semibold tracking-tight text-[#44372F] dark:text-[#F3EBDD] [text-wrap:balance]">
               আপনার প্রতিদিনের বিশ্বস্ত ও রুচিশীল অনলাইন বাজার
             </h1>
 
@@ -176,7 +176,7 @@ export function HeroShowcase({
                   value={searchQuery}
                   onChange={onSearchChange}
                   placeholder={isListening ? 'শুনছি... পণ্যের নাম বলুন' : 'কী খুঁজছেন? যেমন: শীতের জামা, মেয়েদের ব্যাগ, ঘড়ি...'}
-                  className="w-full min-h-[40px] rounded-lg border border-[#E6DCCB] dark:border-[#817970] bg-[#FFFEFC] dark:bg-[#44372F] pl-10 pr-18 py-2 text-sm text-[#44372F] dark:text-[#EEF2FF] placeholder:text-[#A99B88] focus:outline-none focus:ring-2 focus:ring-[#817970]"
+                  className="w-full min-h-[40px] rounded-lg border border-[#E6DCCB] dark:border-[#817970] bg-[#FFFEFC] dark:bg-[#44372F] pl-10 pr-18 py-2 text-sm text-[#44372F] dark:text-[#F3EBDD] placeholder:text-[#A99B88] focus:outline-none focus:ring-2 focus:ring-[#817970]"
                 />
 
                 {matchedSuggestions.length > 0 && (
@@ -198,7 +198,7 @@ export function HeroShowcase({
                           <SafeImage src={item.image_url} alt={item.title} className="w-full h-full object-contain" />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="text-xs font-semibold text-[#44372F] dark:text-[#EEF2FF] truncate">
+                          <p className="text-xs font-semibold text-[#44372F] dark:text-[#F3EBDD] truncate">
                             {item.title}
                           </p>
                           <p className="text-xs font-bold text-[#725746] dark:text-[#E6DCCB] tabular-nums">
@@ -253,7 +253,7 @@ export function HeroShowcase({
                     onSearchChange(tag);
                     onSearchSubmit();
                   }}
-                  className="px-2 py-0.5 rounded-md border border-[#E6DCCB] dark:border-[#817970] bg-[#EEF2FF] dark:bg-[#44372F] text-[#44372F] dark:text-[#E0E7FF] hover:border-[#A9874F] transition-colors whitespace-nowrap shrink-0"
+                  className="px-2 py-0.5 rounded-md border border-[#E6DCCB] dark:border-[#817970] bg-[#F3EBDD] dark:bg-[#44372F] text-[#44372F] dark:text-[#E0E7FF] hover:border-[#A9874F] transition-colors whitespace-nowrap shrink-0"
                 >
                   #{tag}
                 </button>
@@ -272,7 +272,7 @@ export function HeroShowcase({
               <button
                 type="button"
                 onClick={onTrackOrder}
-                className="inline-flex items-center justify-center px-3.5 py-2 min-h-[36px] rounded-lg border border-[#E6DCCB] dark:border-[#817970] bg-transparent text-[#44372F] dark:text-[#EEF2FF] text-sm font-medium hover:bg-[#F8F5EF] dark:hover:bg-[#725746] transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center px-3.5 py-2 min-h-[36px] rounded-lg border border-[#E6DCCB] dark:border-[#817970] bg-transparent text-[#44372F] dark:text-[#F3EBDD] text-sm font-medium hover:bg-[#F8F5EF] dark:hover:bg-[#725746] transition-colors whitespace-nowrap shrink-0"
               >
                 অর্ডার ট্র্যাক করুন
               </button>
@@ -410,7 +410,7 @@ export function HeroShowcase({
                 <Icon className="w-4 h-4" />
               </div>
               <div className="min-w-0">
-                <p className="text-xs sm:text-sm font-semibold text-[#44372F] dark:text-[#EEF2FF] truncate">
+                <p className="text-xs sm:text-sm font-semibold text-[#44372F] dark:text-[#F3EBDD] truncate">
                   {item.title}
                 </p>
                 <p className="text-[11px] sm:text-xs text-[#817970] dark:text-[#A5B4FC] mt-0.5 tabular-nums truncate">
