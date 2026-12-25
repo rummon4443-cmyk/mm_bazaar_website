@@ -255,6 +255,8 @@ export default function App() {
   const catalogPageLoadingRef = useRef(false);
   const categoryRouteSyncReady = useRef(false);
   const productReturnPathRef = useRef('/');
+  const previousBackLayerRef = useRef<string | null>(null);
+  const suppressBackLayerSyncRef = useRef(false);
 
   const notify = useCallback((text: string, tone: 'info' | 'success' | 'error' = 'info') => {
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -516,20 +518,75 @@ export default function App() {
   const openAccount = useCallback(() => navigatePage('profile'), [navigatePage]);
   const closeAccount = useCallback(() => navigatePage('home', true), [navigatePage]);
 
-  // Keep all five section routes in sync with browser Back/Forward.
+  // Give each transient overlay its own browser-history layer. Back closes
+  // the topmost overlay first; only the next Back changes the underlying page.
+  const activeBackLayer =
+    activeReceipt ? 'receipt' :
+    supportOpen ? 'support' :
+    ordersOpen ? 'orders' :
+    catalogModalOpen && activePage !== 'catalog' ? 'category' :
+    cartOpen && activePage !== 'cart' ? 'cart' :
+    wishlistOpen && activePage !== 'wishlist' ? 'wishlist' :
+    accountOpen && activePage !== 'profile' ? 'account' : null;
+
+  useEffect(() => {
+    const previous = previousBackLayerRef.current;
+    if (suppressBackLayerSyncRef.current) {
+      suppressBackLayerSyncRef.current = false;
+      previousBackLayerRef.current = activeBackLayer;
+      return;
+    }
+    if (activeBackLayer && activeBackLayer !== previous) {
+      window.history.pushState(
+        { ...(window.history.state || {}), mmbOverlay: activeBackLayer },
+        '',
+        window.location.href
+      );
+    } else if (!activeBackLayer && previous && window.history.state?.mmbOverlay) {
+      const nextState = { ...(window.history.state || {}) };
+      delete nextState.mmbOverlay;
+      window.history.replaceState(nextState, '', window.location.href);
+    } else if (activeBackLayer && previous && activeBackLayer !== previous && window.history.state?.mmbOverlay) {
+      window.history.replaceState(
+        { ...(window.history.state || {}), mmbOverlay: activeBackLayer },
+        '',
+        window.location.href
+      );
+    }
+    previousBackLayerRef.current = activeBackLayer;
+  }, [activeBackLayer]);
+
+  // Synchronize routes and dismiss only the highest-priority transient layer.
   useEffect(() => {
     const handlePagePopState = () => {
-      const page = pageFromPath(window.location.pathname);
-      setActivePage(page);
-      setCatalogModalOpen(page === 'catalog');
-      setCartOpen(page === 'cart');
-      setWishlistOpen(page === 'wishlist');
-      setAccountOpen(page === 'profile');
+      const layer = activeBackLayer;
+      if (layer) {
+        suppressBackLayerSyncRef.current = true;
+        switch (layer) {
+          case 'receipt': setActiveReceipt(null); break;
+          case 'support':
+            setSupportOpen(false);
+            refreshUnreadChat(authUser.userId);
+            break;
+          case 'orders': setOrdersOpen(false); break;
+          case 'category': setCatalogModalOpen(false); break;
+          case 'cart': setCartOpen(false); break;
+          case 'wishlist': setWishlistOpen(false); break;
+          case 'account': setAccountOpen(false); break;
+        }
+      } else {
+        const page = pageFromPath(window.location.pathname);
+        setActivePage(page);
+        setCatalogModalOpen(page === 'catalog');
+        setCartOpen(page === 'cart');
+        setWishlistOpen(page === 'wishlist');
+        setAccountOpen(page === 'profile');
+      }
       setRouteLocation(window.location.pathname + window.location.search);
     };
     window.addEventListener('popstate', handlePagePopState);
     return () => window.removeEventListener('popstate', handlePagePopState);
-  }, []);
+  }, [activeBackLayer, authUser.userId, refreshUnreadChat]);
 
   // Open product with a shareable, crawlable product URL.
   const openProduct = useCallback((product: Product) => {
