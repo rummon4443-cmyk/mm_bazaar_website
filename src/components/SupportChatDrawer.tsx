@@ -357,7 +357,7 @@ export function SupportChatDrawer({
                     </div>
                   )}
                   {msg.attachment_path && !msg.deleted_at ? (
-                    <div className={`max-w-[82%] overflow-hidden rounded-2xl ${isMine ? 'bg-[#725746] dark:bg-[#A9874F]' : 'bg-[#F8F5EF] dark:bg-[#173229] border border-[#E6DCCB] dark:border-[#725746]'}`}>
+                    <div className={`max-w-[82%] overflow-hidden rounded-2xl ${isMine ? 'bg-[#725746] dark:bg-[#A9874F]' : 'bg-[#F8F5EF] dark:bg-[#725746] border border-[#E6DCCB] dark:border-[#725746]'}`}>
                       {msg.message_type === 'image' && attachmentUrl ? (
                         <a href={attachmentUrl} target="_blank" rel="noreferrer"><img src={attachmentUrl} alt={msg.attachment_name || 'চ্যাট ছবি'} className="max-h-64 max-w-full object-contain" loading="lazy" /></a>
                       ) : msg.message_type === 'video' && attachmentUrl ? (
@@ -391,7 +391,7 @@ export function SupportChatDrawer({
                       className={`max-w-[82%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
                         isMine
                           ? 'bg-[#725746] dark:bg-[#A9874F] text-white'
-                          : 'bg-[#F8F5EF] dark:bg-[#173229] text-[#44372F] dark:text-[#F8F5EF] border border-[#E6DCCB] dark:border-[#725746]'
+                          : 'bg-[#F8F5EF] dark:bg-[#725746] text-[#44372F] dark:text-[#F8F5EF] border border-[#E6DCCB] dark:border-[#725746]'
                       }`}
                     >
                       <p>{msg.deleted_at ? 'এই মেসেজটি মুছে ফেলা হয়েছে' : msg.text}</p>
