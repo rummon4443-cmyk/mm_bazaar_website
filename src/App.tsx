@@ -138,13 +138,7 @@ function trackStoreEvent(eventName: string, params: Record<string, unknown>) {
 
 export default function App() {
   const [activePage, setActivePage] = useState<MainPage>(() => pageFromPath(window.location.pathname));
-  const [darkMode, setDarkMode] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem(STORAGE_THEME) === 'dark';
-    } catch {
-      return false;
-    }
-  });
+  const darkMode = false;
 
   const [settings, setSettings] = useState<StoreSettings>(DEFAULT_SETTINGS);
   const lastTrackedPageRef = useRef('');
@@ -265,17 +259,15 @@ export default function App() {
     }, 3600);
   }, []);
 
-  // Theme sync
+  // MM BAZAAR uses a consistent light theme across every page and overlay.
   useEffect(() => {
-    const root = document.documentElement;
-    if (darkMode) root.classList.add('dark');
-    else root.classList.remove('dark');
+    document.documentElement.classList.remove('dark');
     try {
-      localStorage.setItem(STORAGE_THEME, darkMode ? 'dark' : 'light');
+      localStorage.setItem(STORAGE_THEME, 'light');
     } catch {
       // Ignore storage error
     }
-  }, [darkMode]);
+  }, []);
 
   // Persist local collections
   useEffect(() => {
@@ -1269,7 +1261,7 @@ export default function App() {
         phone={settings.phone || '01617659717'}
         whatsapp={settings.whatsapp || settings.phone || '01617659717'}
         categories={categories}
-        onToggleDarkMode={() => setDarkMode((d) => !d)}
+        onToggleDarkMode={() => {}}
         onSelectCategory={(catId) => {
           setCategoryFilter(catId);
           scrollToCatalog();
@@ -1881,7 +1873,7 @@ export default function App() {
         wishlistCount={wishlistIds.length}
         showWishlist={toggles.f_s_wishlist}
         darkMode={darkMode}
-        onToggleDarkMode={() => setDarkMode((d) => !d)}
+        onToggleDarkMode={() => {}}
         onClose={closeAccount}
         onAuthChanged={refreshProfile}
         onOpenOrders={() => {
