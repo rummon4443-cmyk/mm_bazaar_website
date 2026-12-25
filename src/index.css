@@ -4129,3 +4129,33 @@ html, body { background-color: var(--mmb-page); }
 .mmb-hero-campaign > button { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0 !important; }
 .mmb-hero-campaign > button img,
 .mmb-hero-campaign img { display: block; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover !important; object-position: center center !important; padding: 0 !important; margin: 0 !important; }
+
+
+/* Product detail readability repair: keep text dark on the ivory product page,
+   even when the visitor device/browser is using dark mode. */
+.mmb-product-detail-page,
+.dark .mmb-product-detail-page { background: #FFFEFA !important; color: #24364F !important; }
+.mmb-product-detail-page :is(h1,h2,h3,h4,p,label,span,small,strong,li),
+.dark .mmb-product-detail-page :is(h1,h2,h3,h4,p,label,span,small,strong,li) { color: #344054 !important; }
+.mmb-product-detail-page #mm-product-detail-title,
+.dark .mmb-product-detail-page #mm-product-detail-title { color: #172B46 !important; }
+.mmb-product-detail-page .text-\\[\\#062F25\\],
+.mmb-product-detail-page .text-\\[\\#142B22\\],
+.mmb-product-detail-page .text-\\[\\#425A4F\\],
+.mmb-product-detail-page .text-\\[\\#5B7266\\],
+.dark .mmb-product-detail-page .dark\\:text-\\[\\#42C997\\],
+.dark .mmb-product-detail-page .dark\\:text-\\[\\#F0F8F3\\],
+.dark .mmb-product-detail-page .dark\\:text-\\[\\#B4C9BE\\],
+.dark .mmb-product-detail-page .dark\\:text-\\[\\#98B2A5\\] { color: #344054 !important; }
+.mmb-product-detail-page .text-\\[\\#42C997\\],
+.dark .mmb-product-detail-page .dark\\:text-\\[\\#42C997\\] { color: #176B4B !important; }
+.mmb-product-detail-page :is(button,a)[class*=bg-\\\\] { text-shadow: none; }
+.mmb-product-detail-page .bg-\\[\\#062F25\\],
+.dark .mmb-product-detail-page .dark\\:bg-\\[\\#087F5B\\] { background: #24364F !important; color: #FFFEFA !important; }
+.mmb-product-detail-page .bg-\\[\\#F7FAF8\\],
+.mmb-product-detail-page .bg-\\[\\#FAFCFB\\],
+.dark .mmb-product-detail-page .dark\\:bg-\\[\\#132922\\],
+.dark .mmb-product-detail-page .dark\\:bg-\\[\\#12261F\\] { background: #F5F1E8 !important; color: #344054 !important; }
+.mmb-product-detail-page input,
+.mmb-product-detail-page textarea { color: #24364F !important; background: #FFFEFA !important; }
+.mmb-product-detail-page .mmb-product-detail-gallery img { object-fit: contain !important; }
