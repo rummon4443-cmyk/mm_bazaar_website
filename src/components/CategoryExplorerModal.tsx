@@ -251,10 +251,10 @@ export function CategoryExplorerModal({
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#123629] dark:text-[#F0F8F3]">
-                  {activeCategory ? localizeCategoryName(activeCategory.name) : 'সব পণ্য'}
+                  {query.trim() ? `“${query.trim()}” সার্চের ফলাফল` : (activeCategory ? localizeCategoryName(activeCategory.name) : 'সব পণ্য')}
                 </h1>
                 <p className="text-xs sm:text-sm text-[#718278] dark:text-[#A8BCAF] mt-1">
-                  {filtered.length.toLocaleString('bn-BD')} টি পণ্য থেকে আপনার পছন্দ বেছে নিন
+                  {remoteSearchLoading ? 'পণ্য খোঁজা হচ্ছে…' : `${filtered.length.toLocaleString('bn-BD')} টি পণ্য পাওয়া গেছে`}
                 </p>
               </div>
               {catId !== 'all' && (
@@ -612,7 +612,9 @@ export function CategoryExplorerModal({
 
         {/* Full 2-Column (Mobile) / 3-Column (Desktop) Uncropped Product Grid */}
         <div className={pageMode ? "px-2 sm:px-5 py-3 sm:py-5 space-y-4" : "flex-1 overflow-y-auto px-2 sm:px-5 py-3 sm:py-5 space-y-4"}>
-          {filtered.length === 0 ? (
+          {remoteSearchLoading ? (
+            <div className="rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] p-10 text-center text-sm text-[#60766A]" role="status">পণ্য খোঁজা হচ্ছে…</div>
+          ) : filtered.length === 0 ? (
             <div className="rounded-2xl border border-[#E2E8E4] dark:border-[#234136] bg-white dark:bg-[#0F211B] p-10 text-center space-y-3">
               <p className="text-sm font-semibold text-[#142B22] dark:text-[#F0F8F3]">
                 কোনো পণ্য পাওয়া যায়নি
