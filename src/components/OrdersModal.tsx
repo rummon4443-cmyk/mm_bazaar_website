@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CheckCircle2, Copy, Package, Printer, RefreshCw, Search, ShieldCheck, Truck, X } from 'lucide-react';
 import type { OrderRecord } from '../types/store';
 import type { ReceiptData } from './PrintableReceiptModal';
@@ -58,6 +58,50 @@ export function OrdersModal({
 
   const [confirmCancelId, setConfirmCancelId] = useState<string | null>(null);
   const [cancellingId, setCancellingId] = useState<string | null>(null);
+  const ordersBackRef = useRef({ tab: false, confirm: false });
+  const confirmCancelRef = useRef<string | null>(null);
+  confirmCancelRef.current = confirmCancelId;
+
+  useEffect(() => {
+    if (!open) return;
+    const handleOrdersBack = (event: PopStateEvent) => {
+      if (window.history.state?.mmbOrderCancel || ordersBackRef.current.confirm) {
+        ordersBackRef.current.confirm = false;
+        setConfirmCancelId(null);
+        event.stopImmediatePropagation();
+        return;
+      }
+      if (window.history.state?.mmbOrdersTrack || ordersBackRef.current.tab) {
+        ordersBackRef.current.tab = false;
+        setTab('orders');
+        event.stopImmediatePropagation();
+      }
+    };
+    window.addEventListener('popstate', handleOrdersBack, true);
+    return () => window.removeEventListener('popstate', handleOrdersBack, true);
+  }, [open]);
+
+  const changeOrdersTab = (next: 'orders' | 'track') => {
+    if (next === tab) return;
+    if (next === 'track') {
+      window.history.pushState({ ...(window.history.state || {}), mmbOrdersTrack: true }, '', window.location.href);
+      ordersBackRef.current.tab = true;
+    } else if (ordersBackRef.current.tab) {
+      window.history.back();
+      return;
+    }
+    setTab(next);
+  };
+  const requestCancelOrder = (id: string | null) => {
+    if (id) {
+      window.history.pushState({ ...(window.history.state || {}), mmbOrderCancel: true }, '', window.location.href);
+      ordersBackRef.current.confirm = true;
+    } else if (ordersBackRef.current.confirm) {
+      window.history.back();
+      return;
+    }
+    setConfirmCancelId(id);
+  };
 
   useEffect(() => {
     if (open) {
@@ -297,7 +341,7 @@ export function OrdersModal({
                   </button>
                   <button
                     type="button"
-                    onClick={() => setConfirmCancelId(null)}
+                    onClick={() => requestCancelOrder(null)}
                     className="px-3 py-1.5 rounded-lg border border-[#E6DCCB]  text-xs"
                   >
                     না
@@ -306,7 +350,7 @@ export function OrdersModal({
               ) : (
                 <button
                   type="button"
-                  onClick={() => setConfirmCancelId(order.id)}
+                  onClick={() => requestCancelOrder(order.id)}
                   className="text-xs font-medium text-[#713D45]  hover:underline"
                 >
                   অর্ডার বাতিল করুন
@@ -355,7 +399,7 @@ export function OrdersModal({
           <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#F8F5EF] ">
             <button
               type="button"
-              onClick={() => setTab('orders')}
+              onClick={() => changeOrdersTab('orders')}
               className={`py-2 px-3 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
                 tab === 'orders'
                   ? 'bg-[#FFFEFC]  text-[#44372F]  shadow-xs'
@@ -366,7 +410,7 @@ export function OrdersModal({
             </button>
             <button
               type="button"
-              onClick={() => setTab('track')}
+              onClick={() => changeOrdersTab('track')}
               className={`py-2 px-3 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
                 tab === 'track'
                   ? 'bg-[#FFFEFC]  text-[#44372F]  shadow-xs'
