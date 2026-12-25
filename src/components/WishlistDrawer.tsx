@@ -71,9 +71,9 @@ export function WishlistDrawer({
     <div className={pageMode ? "w-full flex-1 flex justify-center pb-20" : "fixed inset-0 z-50 flex justify-end"}>
       {!pageMode && <div className="fixed inset-0 bg-black/50 backdrop-blur-xs" onClick={onClose} />}
 
-      <aside role="dialog" aria-modal="true" aria-label="পছন্দের তালিকা" className={pageMode ? "mmb-wishlist-page relative w-full max-w-5xl bg-[#F8F5EF] dark:bg-[#44372F] border-x border-[#E2E8E4] dark:border-[#725746] flex flex-col min-h-[calc(100dvh-8rem)]" : "relative w-full max-w-md bg-[#F8F5EF] dark:bg-[#44372F] border-l border-[#E2E8E4] dark:border-[#725746] shadow-2xl flex flex-col h-full"}>
+      <aside role="dialog" aria-modal="true" aria-label="পছন্দের তালিকা" className={pageMode ? "mmb-wishlist-page relative w-full max-w-5xl bg-[#F8F5EF] dark:bg-[#44372F] border-x border-[#E6DCCB] dark:border-[#725746] flex flex-col min-h-[calc(100dvh-8rem)]" : "relative w-full max-w-md bg-[#F8F5EF] dark:bg-[#44372F] border-l border-[#E6DCCB] dark:border-[#725746] shadow-2xl flex flex-col h-full"}>
         {/* Top Sticky Header */}
-        <div className="flex items-center justify-between gap-2 px-5 py-3.5 border-b border-[#E2E8E4] dark:border-[#725746] bg-white dark:bg-[#44372F] shrink-0">
+        <div className="flex items-center justify-between gap-2 px-5 py-3.5 border-b border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] shrink-0">
           <div className="min-w-0">
             <h2 className="font-display text-lg font-semibold text-[#725746] dark:text-[#F8F5EF]">
               পছন্দের তালিকা ({products.length})
@@ -117,7 +117,7 @@ export function WishlistDrawer({
             <button
               type="button"
               onClick={onClose}
-              className="w-9 h-9 rounded-lg border border-[#E2E8E4] dark:border-[#725746] flex items-center justify-center text-[#725746] hover:text-[#44372F] dark:text-[#A99B88] dark:hover:text-white"
+              className="w-9 h-9 rounded-lg border border-[#E6DCCB] dark:border-[#725746] flex items-center justify-center text-[#725746] hover:text-[#44372F] dark:text-[#A99B88] dark:hover:text-white"
               aria-label="বন্ধ করুন"
             >
               <X className="w-5 h-5" />
@@ -127,7 +127,7 @@ export function WishlistDrawer({
 
         {/* Summary & Filter Controls */}
         {products.length > 0 && (
-          <div className="px-4 py-3 border-b border-[#E8EEEA] dark:border-[#725746] bg-white dark:bg-[#44372F] space-y-2.5 shrink-0">
+          <div className="px-4 py-3 border-b border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] space-y-2.5 shrink-0">
             <div className="grid grid-cols-2 gap-2 tabular-nums">
               <div className="rounded-xl bg-[#FFFEFC] dark:bg-[#44372F] px-3 py-2">
                 <p className="text-[10px] text-[#725746] dark:text-[#A99B88]">তালিকার মোট মূল্য</p>
@@ -224,7 +224,7 @@ export function WishlistDrawer({
               return (
                 <div
                   key={product.id}
-                  className="flex gap-3 rounded-2xl border border-[#E2E8E4] dark:border-[#725746] p-3 bg-white dark:bg-[#44372F]"
+                  className="flex gap-3 rounded-2xl border border-[#E6DCCB] dark:border-[#725746] p-3 bg-white dark:bg-[#44372F]"
                 >
                   <button
                     type="button"
@@ -331,7 +331,7 @@ export function WishlistDrawer({
         </div>
 
         {inStockProducts.length > 0 && (
-          <div className="p-4 border-t border-[#E2E8E4] dark:border-[#725746] bg-white dark:bg-[#44372F] shrink-0">
+          <div className="p-4 border-t border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] shrink-0">
             <button
               type="button"
               onClick={() => inStockProducts.forEach((p) => onAddToCart(p))}
