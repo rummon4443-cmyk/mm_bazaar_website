@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ChevronRight,
   ExternalLink,
@@ -91,6 +91,44 @@ export function AccountModal({
   const [editAddress, setEditAddress] = useState('');
   const [savingProfile, setSavingProfile] = useState(false);
   const [activePolicy, setActivePolicy] = useState<{ title: string; body: string } | null>(null);
+  const accountBackStateRef = useRef({ policy: false, edit: false });
+
+  useEffect(() => {
+    if (!open) return;
+    const handleAccountBack = (event: PopStateEvent) => {
+      if (window.history.state?.mmbAccountPolicy || accountBackStateRef.current.policy) {
+        accountBackStateRef.current.policy = false;
+        setActivePolicy(null);
+        event.stopImmediatePropagation();
+        return;
+      }
+      if (window.history.state?.mmbAccountEdit || accountBackStateRef.current.edit) {
+        accountBackStateRef.current.edit = false;
+        setProfileTab('overview');
+        event.stopImmediatePropagation();
+      }
+    };
+    window.addEventListener('popstate', handleAccountBack, true);
+    return () => window.removeEventListener('popstate', handleAccountBack, true);
+  }, [open]);
+
+  const openAccountPolicy = (policy: { title: string; body: string }) => {
+    window.history.pushState({ ...(window.history.state || {}), mmbAccountPolicy: true }, '', window.location.href);
+    accountBackStateRef.current.policy = true;
+    setActivePolicy(policy);
+  };
+  const closeAccountPolicy = () => {
+    if (accountBackStateRef.current.policy) window.history.back();
+    else setActivePolicy(null);
+  };
+  const toggleProfileEdit = () => {
+    if (profileTab === 'overview') {
+      window.history.pushState({ ...(window.history.state || {}), mmbAccountEdit: true }, '', window.location.href);
+      accountBackStateRef.current.edit = true;
+      setProfileTab('edit');
+    } else if (accountBackStateRef.current.edit) window.history.back();
+    else setProfileTab('overview');
+  };
 
   useEffect(() => {
     if (profile) {
@@ -212,7 +250,7 @@ export function AccountModal({
 
             <button
               type="button"
-              onClick={() => (activePolicy ? setActivePolicy(null) : onClose())}
+              onClick={() => (activePolicy ? closeAccountPolicy() : onClose())}
               className="w-9 h-9 rounded-lg border border-[#E6DCCB]  bg-white  flex items-center justify-center text-[#725746] hover:text-[#44372F]  "
               aria-label="বন্ধ করুন"
             >
@@ -229,7 +267,7 @@ export function AccountModal({
               </p>
               <button
                 type="button"
-                onClick={() => setActivePolicy(null)}
+                onClick={closeAccountPolicy}
                 className="px-4 py-2 rounded-xl bg-[#725746]  text-[#44372F] text-xs font-semibold"
               >
                 ফিরে যান
@@ -261,7 +299,7 @@ export function AccountModal({
                       </div>
                       <button
                         type="button"
-                        onClick={() => setProfileTab(profileTab === 'overview' ? 'edit' : 'overview')}
+                        onClick={toggleProfileEdit}
                         className="px-3 py-1.5 rounded-lg bg-[#F3EBDD] hover:bg-[#E6DCCB] text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
                       >
                         {profileTab === 'edit' ? 'ড্যাশবোর্ড' : 'তথ্য এডিট'}
@@ -598,7 +636,7 @@ export function AccountModal({
                 <button
                   type="button"
                   onClick={() =>
-                    setActivePolicy({
+                    openAccountPolicy({
                       title: 'রিটার্ন পলিসি',
                       body: settings.policy_return || (settings.phone ? `রিটার্ন ও রিফান্ডের শর্ত জানতে কাস্টমার সাপোর্টে যোগাযোগ করুন: ${settings.phone}` : 'রিটার্ন ও রিফান্ডের শর্ত জানতে কাস্টমার সাপোর্টে যোগাযোগ করুন।'),
                     })
