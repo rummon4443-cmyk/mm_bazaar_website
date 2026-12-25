@@ -4983,7 +4983,8 @@ body { background: var(--mmb-page) !important; color: var(--mmb-ink) !important;
 }
 
 
-/* Royal Champagne final audit: one consistent light palette across every storefront surface. */
+/* Royal Champagne: final, authoritative light-theme layer.
+   This replaces the earlier partial audit block and keeps receipt printing white. */
 :root {
   color-scheme: light !important;
   --mmb-page: #F8F5EF;
@@ -4996,124 +4997,180 @@ body { background: var(--mmb-page) !important; color: var(--mmb-ink) !important;
   --mmb-primary: #A9874F;
   --mmb-primary-strong: #927342;
   --mmb-accent: #C5A46D;
-  --mmb-green: #A9874F;
-  --mmb-green-deep: #725746;
-  --mmb-lime: #F3EBDD;
   --mmb-mocha: #725746;
   --mmb-espresso: #44372F;
   --mmb-rose: #C99C96;
   --mmb-wine: #713D45;
   --mmb-olive: #85866A;
+  --mmb-danger: #873F3F;
 }
-html, body, #root { background: #F8F5EF !important; color: #44372F; }
-body, .mm-app-shell { background: #F8F5EF !important; color: #44372F; }
+html, body, #root { background: var(--mmb-page) !important; color: var(--mmb-ink); }
+body, .mm-app-shell { background: var(--mmb-page) !important; color: var(--mmb-ink); }
 .mm-app-shell { background-image: none !important; }
-.dark { color-scheme: light !important; }
-.dark body, .dark #root, .dark .mm-app-shell { background: #F8F5EF !important; color: #44372F !important; }
-.dark .mm-app-shell { background-image: none !important; }
-
-/* Header and mobile navigation */
-.mmb-marketplace-header, .mmb-mobile-drawer {
-  background: #FFFEFC !important; color: #44372F !important;
-  border-color: #E6DCCB !important; box-shadow: 0 4px 18px rgba(68,55,47,.07) !important;
+.dark, .dark body, .dark #root, .dark .mm-app-shell {
+  color-scheme: light !important;
+  background: var(--mmb-page) !important;
+  color: var(--mmb-ink) !important;
 }
-.mmb-marketplace-header :is(a,button,span,p), .mmb-mobile-drawer :is(a,button,span,p) { color: #725746; }
-.mmb-marketplace-header :is(button,[role="button"])[class*="bg-"],
-.mmb-mobile-drawer :is(button,[role="button"])[class*="bg-"] {
-  background: #A9874F !important; color: #FFFFFF !important; border-color: #A9874F !important;
-}
-.mmb-header-nav button:hover, .mmb-mobile-drawer button:hover { color: #927342 !important; background-color: #F3EBDD !important; }
-.mmb-bottom-nav { background: #FFFEFC !important; border-color: #E6DCCB !important; }
-.mmb-bottom-nav :is(button,span,svg) { color: #725746; }
-.mmb-bottom-nav-icon.is-active { background: #F3EBDD !important; color: #725746 !important; }
+::selection { background: #EDE4D5; color: #44372F; }
 
-/* Hero campaign: champagne editorial panels, no navy/green gradient blocks. */
-.mmb-marketplace-hero, .mmb-hero-shell { color: #44372F; }
+/* Shared surfaces: dialogs, drawers, popovers, cards and form controls. */
+:where([role="dialog"], [aria-modal="true"], [data-radix-popper-content-wrapper] > *,
+  .mmb-mobile-drawer, .mmb-support-chat, .mmb-cart-page, .mmb-wishlist-page,
+  .mmb-product-detail-page, .mmb-account-page, .mmb-account-page--full,
+  .mmb-orders-light, .mmb-catalog-page, .mm-product-card, .mm-product-card,
+  .mmb-product-card, .mmb-premium-footer) {
+  border-color: var(--mmb-line);
+}
+:where(.mmb-cart-page, .mmb-wishlist-page, .mmb-product-detail-page,
+  .mmb-account-page, .mmb-account-page--full, .mmb-orders-light,
+  .mmb-catalog-page, .mmb-mobile-drawer, .mmb-support-chat,
+  [role="dialog"]:not(.mm-print-sheet), [aria-modal="true"]:not(.mm-print-sheet)) {
+  background-color: var(--mmb-paper);
+  color: var(--mmb-ink);
+}
+:where(.mmb-cart-page, .mmb-wishlist-page, .mmb-product-detail-page,
+  .mmb-account-page, .mmb-account-page--full, .mmb-orders-light,
+  .mmb-catalog-page, .mmb-mobile-drawer, .mmb-support-chat,
+  [role="dialog"]:not(.mm-print-sheet), [aria-modal="true"]:not(.mm-print-sheet))
+  :is(h1,h2,h3,h4,p,label,small,span) { color: inherit; }
+:where(input, select, textarea, [contenteditable="true"]) {
+  color: var(--mmb-ink);
+  accent-color: var(--mmb-primary);
+}
+:where(input, select, textarea, [contenteditable="true"]):not([type="checkbox"]):not([type="radio"]) {
+  background-color: var(--mmb-paper);
+  border-color: #D8C6A7;
+}
+:where(input, textarea)::placeholder { color: var(--mmb-muted); opacity: 1; }
+
+/* Brand surfaces and navigation. */
+.mmb-marketplace-header, .mmb-mobile-drawer, .mmb-bottom-nav {
+  background: var(--mmb-paper) !important;
+  color: var(--mmb-ink) !important;
+  border-color: var(--mmb-line) !important;
+  box-shadow: 0 4px 18px rgba(68,55,47,.06) !important;
+}
+.mmb-marketplace-header :is(a,button,span,p), .mmb-mobile-drawer :is(a,button,span,p),
+.mmb-bottom-nav :is(button,span,svg) { color: var(--mmb-mocha); }
+.mmb-marketplace-header button[class*="bg-"], .mmb-mobile-drawer button[class*="bg-"],
+.mmb-bottom-nav button[aria-current="page"] {
+  background: var(--mmb-primary) !important; color: #fff !important;
+  border-color: var(--mmb-primary) !important;
+}
+.mmb-bottom-nav-icon.is-active {
+  background: var(--mmb-surface) !important; color: var(--mmb-mocha) !important;
+  border-color: var(--mmb-line) !important;
+}
+
+/* Hero, catalog, product cards and product imagery. */
+.mmb-marketplace-hero, .mmb-hero-shell { color: var(--mmb-ink); }
 .mmb-hero-copy, .mmb-marketplace-hero > .grid > div:first-child {
-  background: #F3EBDD !important; background-image: none !important;
-  color: #44372F !important; border: 1px solid #E6DCCB !important;
-  box-shadow: 0 10px 28px rgba(68,55,47,.06) !important;
+  background: var(--mmb-surface) !important; background-image: none !important;
+  color: var(--mmb-ink) !important; border: 1px solid var(--mmb-line) !important;
+  box-shadow: 0 8px 24px rgba(68,55,47,.05) !important;
 }
-.mmb-hero-copy :is(h1,h2,h3,p,span), .mmb-marketplace-hero > .grid > div:first-child :is(h1,h2,h3,p,span) { color: #44372F !important; }
-.mmb-hero-search, .mmb-hero-search :is(input,button), .mmb-marketplace-hero form > div:first-child {
-  background: #FFFEFC !important; color: #44372F !important; border-color: #D8C6A7 !important;
+.mmb-hero-copy :is(h1,h2,h3,p,span),
+.mmb-marketplace-hero > .grid > div:first-child :is(h1,h2,h3,p,span) {
+  color: var(--mmb-ink) !important;
+}
+.mmb-hero-search, .mmb-hero-search input, .mmb-marketplace-hero form > div:first-child {
+  background: var(--mmb-paper) !important; color: var(--mmb-ink) !important;
+  border-color: #D8C6A7 !important;
 }
 .mmb-hero-search button[type="submit"], .mmb-marketplace-hero form > button[type="submit"] {
-  background: #A9874F !important; color: #FFFFFF !important; border-color: #A9874F !important;
+  background: var(--mmb-primary) !important; color: #fff !important;
+  border-color: var(--mmb-primary) !important;
 }
 .mmb-hero-tags button, .mmb-hero-actions button, .mmb-hero-benefit {
-  background: #FFFEFC !important; color: #725746 !important; border-color: #E6DCCB !important;
+  background: var(--mmb-paper) !important; color: var(--mmb-mocha) !important;
+  border-color: var(--mmb-line) !important;
 }
-.mmb-hero-benefits, .mmb-hero-benefits > * { color: #725746; }
-.mmb-hero-campaign { border-color: #E6DCCB !important; }
-
-/* Catalog, product details, cart, wishlist, account and order surfaces. */
 .mmb-catalog-page, .mmb-product-detail-page, .mmb-cart-page, .mmb-wishlist-page,
 .mmb-account-page, .mmb-account-page--full, .mmb-orders-light,
 .mmb-product-card, .mm-product-card {
-  background-color: #FFFEFC !important; color: #44372F !important; border-color: #E6DCCB !important;
+  background-color: var(--mmb-paper) !important;
+  color: var(--mmb-ink) !important;
+  border-color: var(--mmb-line) !important;
 }
-.mmb-catalog-page :is(h1,h2,h3,p,label), .mmb-product-detail-page :is(h1,h2,h3,p,label),
-.mmb-cart-page :is(h1,h2,h3,p,label), .mmb-wishlist-page :is(h1,h2,h3,p,label),
-.mmb-account-page :is(h1,h2,h3,p,label), .mmb-account-page--full :is(h1,h2,h3,p,label),
-.mmb-orders-light :is(h1,h2,h3,p,label), .mm-product-card :is(h2,h3,p) { color: #44372F; }
-.mmb-catalog-page :is(input,select,textarea), .mmb-product-detail-page :is(input,select,textarea),
-.mmb-cart-page :is(input,select,textarea), .mmb-wishlist-page :is(input,select,textarea),
-.mmb-account-page :is(input,select,textarea), .mmb-account-page--full :is(input,select,textarea),
-.mmb-orders-light :is(input,select,textarea) {
-  background: #FFFEFC !important; color: #44372F !important; border-color: #D8C6A7 !important;
+.mm-product-card .mmb-product-media, .mm-product-card > div:first-child,
+.mm-product-card [data-image-placeholder], .mm-image-placeholder {
+  background: var(--mmb-surface-soft) !important;
 }
-.mmb-catalog-page :is(input,select,textarea)::placeholder,
-.mmb-product-detail-page :is(input,select,textarea)::placeholder,
-.mmb-cart-page :is(input,select,textarea)::placeholder,
-.mmb-wishlist-page :is(input,select,textarea)::placeholder,
-.mmb-account-page :is(input,select,textarea)::placeholder,
-.mmb-account-page--full :is(input,select,textarea)::placeholder { color: #817970 !important; }
+.mmb-catalog-page :is(h1,h2,h3,p,label),
+.mmb-product-detail-page :is(h1,h2,h3,p,label),
+.mmb-cart-page :is(h1,h2,h3,p,label),
+.mmb-wishlist-page :is(h1,h2,h3,p,label),
+.mmb-account-page :is(h1,h2,h3,p,label),
+.mmb-account-page--full :is(h1,h2,h3,p,label),
+.mmb-orders-light :is(h1,h2,h3,p,label),
+.mm-product-card :is(h2,h3,p) { color: var(--mmb-ink); }
+.mm-product-card :is([class*="price"], .mmb-product-title),
+.mmb-product-detail-page [class*="price"],
+.mmb-cart-page [class*="price"],
+.mmb-wishlist-page [class*="price"] { color: var(--mmb-primary-strong) !important; }
+
+/* Buttons: consistent champagne primary, mocha secondary and soft outline states. */
+:where(.mmb-cart-page, .mmb-wishlist-page, .mmb-product-detail-page,
+  .mmb-account-page, .mmb-account-page--full, .mmb-orders-light,
+  .mmb-catalog-page, .mmb-support-chat) button[type="submit"],
 .mmb-product-detail-page :is(.mmb-pdp-cart-button,.mmb-pdp-buy-button),
-.mmb-cart-page button[type="submit"], .mmb-wishlist-page button[type="submit"],
-.mmb-account-page button[type="submit"], .mmb-account-page--full button[type="submit"],
-.mmb-orders-light button[type="submit"] {
-  background: #A9874F !important; background-image: none !important;
-  color: #FFFFFF !important; border-color: #A9874F !important;
+.mm-product-card .mmb-product-actions button:last-child {
+  background: var(--mmb-primary) !important;
+  background-image: none !important;
+  color: #fff !important;
+  border-color: var(--mmb-primary) !important;
 }
-.mmb-product-detail-page .mmb-pdp-header-action, .mmb-product-detail-page .mmb-pdp-qty-button,
-.mmb-cart-page button, .mmb-wishlist-page button, .mmb-account-page button,
-.mmb-account-page--full button, .mmb-orders-light button {
-  border-color: #E6DCCB;
+:where(.mmb-cart-page, .mmb-wishlist-page, .mmb-product-detail-page,
+  .mmb-account-page, .mmb-account-page--full, .mmb-orders-light,
+  .mmb-catalog-page, .mmb-support-chat) button:not([type="submit"]) {
+  border-color: var(--mmb-line);
 }
-.mmb-product-card :is([class*="price"],.mmb-product-title),
-.mmb-product-detail-page [class*="price"], .mmb-cart-page [class*="price"],
-.mmb-wishlist-page [class*="price"] { color: #927342 !important; }
-.mmb-orders-light [data-status="success"], [data-status="success"], .mmb-status-success { color: #85866A !important; }
-.mmb-orders-light [data-status="error"], [data-status="error"], .mmb-status-error { color: #713D45 !important; }
-
-/* Category explorer, support chat, notifications and footer. */
-.mmb-catalog-page, [role="dialog"]:not(.mm-print-sheet) { border-color: #E6DCCB; }
-.mmb-catalog-page :is(button[aria-pressed="true"],button[aria-expanded="true"]) {
-  background: #A9874F !important; color: #FFFFFF !important; border-color: #A9874F !important;
+.mmb-product-detail-page .mmb-pdp-header-action,
+.mmb-product-detail-page .mmb-pdp-qty-button {
+  background: var(--mmb-surface) !important; color: var(--mmb-mocha) !important;
+  border-color: var(--mmb-line) !important;
 }
-[aria-label="কাস্টমার সাপোর্ট চ্যাট"], .mmb-support-chat, .mmb-support-chat :is(header,section,form) {
-  background: #FFFEFC !important; color: #44372F !important; border-color: #E6DCCB !important;
-}
-.mm-app-shell footer, .mmb-premium-footer { background: #F3EBDD !important; color: #725746 !important; border-color: #E6DCCB !important; }
-.mm-app-shell footer :is(a,p,span,h2,h3), .mmb-premium-footer :is(a,p,span,h2,h3) { color: #725746 !important; }
-
-/* Neutralize legacy dark-mode utility variants without changing receipt printing. */
-.dark [class*="dark:bg-"], .dark [class*="dark:hover:bg-"] {
-  background-color: #FFFEFC !important; background-image: none !important;
-}
-.dark [class*="dark:text-"] { color: #44372F !important; }
-.dark [class*="dark:border-"] { border-color: #E6DCCB !important; }
-.dark [class*="dark:ring-"] { --tw-ring-color: #C5A46D !important; }
-.dark [class*="dark:bg-[#0"], .dark [class*="dark:bg-[#1"], .dark [class*="dark:bg-[#2"] {
-  background-color: #FFFEFC !important;
-}
-.dark [class*="dark:bg-[#0"] :is(button), .dark [class*="dark:bg-[#1"] :is(button) {
-  color: #44372F !important;
+:where(button, a, input, select, textarea):focus-visible {
+  outline-color: var(--mmb-accent);
 }
 
-/* The invoice remains a true white document on screen and in print. */
-.mm-invoice-document, .mm-print-sheet { background: #FFFFFF !important; color: #44372F !important; }
+/* Status colors retain their meaning while fitting the warm palette. */
+:where([data-status="success"], .mmb-status-success, .status-success) {
+  color: var(--mmb-olive) !important;
+}
+:where([data-status="error"], .mmb-status-error, .status-error) {
+  color: var(--mmb-wine) !important;
+}
+:where([data-status="warning"], .mmb-status-warning, .status-warning) {
+  color: #927342 !important;
+}
+:where([data-status="pending"], .mmb-status-pending, .status-pending) {
+  color: var(--mmb-muted) !important;
+}
+
+/* Footer and support. */
+.mm-app-shell footer, .mmb-premium-footer {
+  background: var(--mmb-surface) !important; color: var(--mmb-mocha) !important;
+  border-color: var(--mmb-line) !important;
+}
+.mm-app-shell footer :is(a,p,span,h2,h3),
+.mmb-premium-footer :is(a,p,span,h2,h3) { color: var(--mmb-mocha) !important; }
+[aria-label="কাস্টমার সাপোর্ট চ্যাট"], .mmb-support-chat {
+  background: var(--mmb-paper) !important; color: var(--mmb-ink) !important;
+  border-color: var(--mmb-line) !important;
+}
+
+/* No dark palette is shipped; neutralize any residual dark utility state. */
+.dark [class*="dark:bg-"] { background-color: var(--mmb-paper) !important; background-image: none !important; }
+.dark [class*="dark:text-"] { color: var(--mmb-ink) !important; }
+.dark [class*="dark:border-"] { border-color: var(--mmb-line) !important; }
+.dark [class*="dark:ring-"] { --tw-ring-color: var(--mmb-accent) !important; }
+
+/* Invoice and receipt are deliberately white in preview and on paper. */
+.mm-invoice-document, .mm-print-sheet {
+  background: #FFFFFF !important; color: #44372F !important;
+}
 @media print {
   html, body, #root, .mm-app-shell, .mm-print-root, .mm-print-sheet, .mm-invoice-document {
     background: #FFFFFF !important; color: #000000 !important;
