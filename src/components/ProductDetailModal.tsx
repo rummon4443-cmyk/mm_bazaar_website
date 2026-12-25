@@ -102,16 +102,23 @@ export function ProductDetailModal({
   };
 
   useEffect(() => {
-    const handleImageZoomBack = (event: PopStateEvent) => {
-      if (!zoomHistoryOpenRef.current) return;
-      zoomHistoryOpenRef.current = false;
-      setZoomOpen(false);
-      // Consume the zoom Back before the app-level route handler sees it.
+    const handleProductBack = (event: PopStateEvent) => {
+      if (zoomHistoryOpenRef.current) {
+        zoomHistoryOpenRef.current = false;
+        setZoomOpen(false);
+        // Consume the image-zoom Back before closing the product beneath it.
+        event.stopImmediatePropagation();
+        return;
+      }
+
+      // Capture browser/device Back while the product modal is open. The
+      // route has already moved to its previous history entry at this point.
+      onClose();
       event.stopImmediatePropagation();
     };
-    window.addEventListener('popstate', handleImageZoomBack, true);
-    return () => window.removeEventListener('popstate', handleImageZoomBack, true);
-  }, []);
+    window.addEventListener('popstate', handleProductBack, true);
+    return () => window.removeEventListener('popstate', handleProductBack, true);
+  }, [onClose]);
   const [selectedSize, setSelectedSize] = useState('');
   const [selectedColor, setSelectedColor] = useState('');
   const [qty, setQty] = useState(1);
