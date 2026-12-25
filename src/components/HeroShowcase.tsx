@@ -214,7 +214,7 @@ export function HeroShowcase({
                     <button
                       type="button"
                       onClick={() => onSearchChange('')}
-                      className="p-1.5 rounded-lg text-[#817970] hover:text-[#1E293B] dark:hover:text-white"
+                      className="p-1.5 rounded-lg text-[#817970] hover:text-[#44372F] dark:hover:text-white"
                       aria-label="সার্চ মুছুন"
                     >
                       <X className="w-3.5 h-3.5" />
@@ -236,7 +236,7 @@ export function HeroShowcase({
               </div>
               <button
                 type="submit"
-                className="min-h-[40px] px-3.5 sm:px-4 rounded-lg bg-[#725746] dark:bg-[#817970] text-white text-xs sm:text-sm font-semibold hover:bg-[#1E293B] dark:hover:bg-[#817970] transition-colors whitespace-nowrap shrink-0"
+                className="min-h-[40px] px-3.5 sm:px-4 rounded-lg bg-[#725746] dark:bg-[#817970] text-white text-xs sm:text-sm font-semibold hover:bg-[#44372F] dark:hover:bg-[#817970] transition-colors whitespace-nowrap shrink-0"
               >
                 খুঁজুন
               </button>
@@ -253,7 +253,7 @@ export function HeroShowcase({
                     onSearchChange(tag);
                     onSearchSubmit();
                   }}
-                  className="px-2 py-0.5 rounded-md border border-[#E6DCCB] dark:border-[#817970] bg-[#EEF2FF] dark:bg-[#44372F] text-[#44372F] dark:text-[#E0E7FF] hover:border-[#4F46E5] transition-colors whitespace-nowrap shrink-0"
+                  className="px-2 py-0.5 rounded-md border border-[#E6DCCB] dark:border-[#817970] bg-[#EEF2FF] dark:bg-[#44372F] text-[#44372F] dark:text-[#E0E7FF] hover:border-[#A9874F] transition-colors whitespace-nowrap shrink-0"
                 >
                   #{tag}
                 </button>
@@ -264,7 +264,7 @@ export function HeroShowcase({
               <button
                 type="button"
                 onClick={onBrowseCatalog}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[36px] rounded-lg bg-[#44372F] dark:bg-[#4F46E5] text-white text-sm font-medium hover:bg-[#4F46E5] dark:hover:bg-[#817970] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F46E5]"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[36px] rounded-lg bg-[#44372F] dark:bg-[#A9874F] text-white text-sm font-medium hover:bg-[#A9874F] dark:hover:bg-[#817970] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A9874F]"
               >
                 <span>সংগ্রহ দেখুন</span>
                 <ArrowRight className="w-4 h-4" />
@@ -281,7 +281,7 @@ export function HeroShowcase({
 
           <div className="mmb-hero-stats mt-2 pt-2 border-t border-[#F8F5EF] dark:border-[#725746] flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#817970] dark:text-[#A5B4FC] tabular-nums">
             <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-[#4F46E5] dark:text-[#D8C6A7] shrink-0" />
+              <ShieldCheck className="w-4 h-4 text-[#A9874F] dark:text-[#D8C6A7] shrink-0" />
               {totalProducts > 0 ? `${totalProducts}+ নির্বাচিত পণ্য` : 'প্রিমিয়াম কালেকশন'}
             </span>
             <span aria-hidden="true">·</span>
@@ -291,7 +291,7 @@ export function HeroShowcase({
 
         {/* Right Full-Visibility Campaign Carousel (Fixed Bounded Frame) */}
         <div
-          className="mmb-hero-campaign !order-2 relative rounded-2xl overflow-hidden border border-[#DCE6DD] dark:border-[#725746] bg-gradient-to-br from-[#F5F4EE] via-[#ECEFE8] to-[#E3EAE2] dark:from-[#15251E] dark:via-[#102019] dark:to-[#0B1712] h-[220px] sm:h-[300px] lg:h-[380px] group"
+          className="mmb-hero-campaign !order-2 relative rounded-2xl overflow-hidden border border-[#DCE6DD] dark:border-[#725746] bg-gradient-to-br from-[#F5F4EE] via-[#ECEFE8] to-[#E3EAE2] dark:from-[#44372F] dark:via-[#44372F] dark:to-[#44372F] h-[220px] sm:h-[300px] lg:h-[380px] group"
           onMouseEnter={() => setIsCarouselInteractionPaused(true)}
           onMouseLeave={() => setIsCarouselInteractionPaused(false)}
           onFocusCapture={() => setIsCarouselInteractionPaused(true)}
@@ -367,7 +367,7 @@ export function HeroShowcase({
                   onClick={() =>
                     setActiveBannerIdx((prev) => (prev - 1 + carouselProducts.length) % carouselProducts.length)
                   }
-                  className="!w-6 !h-6 min-w-6 min-h-6 rounded-full border border-white/40 bg-[#44372F]/90 hover:bg-[#243B70] text-white shadow-sm flex items-center justify-center backdrop-blur-sm transition-colors"
+                  className="!w-6 !h-6 min-w-6 min-h-6 rounded-full border border-white/40 bg-[#44372F]/90 hover:bg-[#725746] text-white shadow-sm flex items-center justify-center backdrop-blur-sm transition-colors"
                   aria-label="আগের পণ্য"
                 >
                   <ChevronLeft className="w-3 h-3" />
@@ -404,9 +404,9 @@ export function HeroShowcase({
               key={item.title}
               type="button"
               onClick={item.action}
-              className="mmb-hero-benefit flex items-start gap-2.5 sm:gap-3 rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] px-3 py-2.5 sm:px-4 sm:py-3.5 text-left hover:border-[#4F46E5] dark:hover:border-[#D8C6A7] transition-colors"
+              className="mmb-hero-benefit flex items-start gap-2.5 sm:gap-3 rounded-xl border border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] px-3 py-2.5 sm:px-4 sm:py-3.5 text-left hover:border-[#A9874F] dark:hover:border-[#D8C6A7] transition-colors"
             >
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#EDF5EF] dark:bg-[#725746] text-[#4F46E5] dark:text-[#D8C6A7] flex items-center justify-center shrink-0 mt-0.5">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#EDF5EF] dark:bg-[#725746] text-[#A9874F] dark:text-[#D8C6A7] flex items-center justify-center shrink-0 mt-0.5">
                 <Icon className="w-4 h-4" />
               </div>
               <div className="min-w-0">
