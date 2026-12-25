@@ -4,6 +4,11 @@ import { registerSW } from 'virtual:pwa-register';
 import App from './App.tsx';
 import './index.css';
 
+// Force the storefront into light mode before React paints, preventing a dark-theme flash.
+document.documentElement.classList.remove('dark');
+document.documentElement.style.colorScheme = 'light';
+try { localStorage.setItem('mmb_theme', 'light'); } catch { /* Ignore storage errors. */ }
+
 const CHUNK_RECOVERY_KEY = 'mmb_chunk_recovery_at';
 
 function recoverFromStaleChunk(): boolean {
