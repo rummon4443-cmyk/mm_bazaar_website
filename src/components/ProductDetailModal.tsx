@@ -176,7 +176,8 @@ export function ProductDetailModal({
   )}`;
 
   const handleShare = async () => {
-    const shareUrl = `${window.location.origin}/?p=${encodeURIComponent(product.id)}`;
+    const shareSlug = product.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'item';
+    const shareUrl = `${window.location.origin}/product/${encodeURIComponent(product.id)}/${shareSlug}/`;
     const shareText = `${product.title} — ৳${formatMoney(product.price)}`;
     if (navigator.share) {
       try {
