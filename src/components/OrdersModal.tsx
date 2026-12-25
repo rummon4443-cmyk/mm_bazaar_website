@@ -161,7 +161,7 @@ export function OrdersModal({
     return (
       <div
         key={order.id}
-        className="rounded-2xl border border-[#DCE5D9]  bg-[#FFFEFC]  p-4 space-y-3"
+        className="rounded-2xl border border-[#E6DCCB]  bg-[#FFFEFC]  p-4 space-y-3"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
@@ -171,14 +171,14 @@ export function OrdersModal({
             <button
               type="button"
               onClick={() => copyTrackingId(order.id)}
-              className="inline-flex items-center justify-center w-7 h-7 rounded-md border border-[#D5E0D0]  text-[#648B6A]  hover:bg-[#EDF3E9] "
+              className="inline-flex items-center justify-center w-7 h-7 rounded-md border border-[#E6DCCB]  text-[#85866A]  hover:bg-[#F3EBDD] "
               aria-label="সম্পূর্ণ অর্ডার আইডি কপি করুন"
               title="সম্পূর্ণ অর্ডার আইডি কপি করুন"
             >
               <Copy className="w-3.5 h-3.5" />
             </button>
             {order.payment_method && (
-              <span className="px-2 py-0.5 rounded-md bg-[#FFFEFC]  border border-[#DCE5D9]  text-[10px] font-medium uppercase text-[#68776A] ">
+              <span className="px-2 py-0.5 rounded-md bg-[#FFFEFC]  border border-[#E6DCCB]  text-[10px] font-medium uppercase text-[#817970] ">
                 {order.payment_method}
               </span>
             )}
@@ -187,7 +187,7 @@ export function OrdersModal({
             className={`px-2.5 py-0.5 rounded-md text-xs font-semibold ${
               stepIdx === -1
                 ? 'bg-[#FCEAEA]  text-[#713D45] '
-                : 'bg-[#EDF3E9]  text-[#648B6A] '
+                : 'bg-[#F3EBDD]  text-[#85866A] '
             }`}
           >
             {statusLabelBn(order.status)}
@@ -210,7 +210,7 @@ export function OrdersModal({
                     className={`text-[10px] font-medium flex items-center gap-0.5 ${
                       reached
                         ? 'text-[#44372F] '
-                        : 'text-[#839184] '
+                        : 'text-[#817970] '
                     }`}
                   >
                     {reached && <CheckCircle2 className="w-2.5 h-2.5 shrink-0" />}
@@ -222,7 +222,7 @@ export function OrdersModal({
           </div>
         )}
 
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#68776A]  tabular-nums">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#817970]  tabular-nums">
           <span>{formatOrderDate(order.created_at)}</span>
           <span className="text-sm font-bold text-[#44372F] ">
             মোট: ৳ {formatMoney(order.total_amount)}
@@ -230,13 +230,13 @@ export function OrdersModal({
         </div>
 
         {summary && (
-          <p className="text-xs text-[#58695B]  leading-relaxed bg-[#FFFEFC]  rounded-lg px-3 py-2 border border-[#F3EBDD] ">
+          <p className="text-xs text-[#817970]  leading-relaxed bg-[#FFFEFC]  rounded-lg px-3 py-2 border border-[#F3EBDD] ">
             {summary}
           </p>
         )}
 
         {order.courier_info?.trackingId && (
-          <div className="flex items-center justify-between gap-2 rounded-lg bg-[#EDF3E9]  px-3 py-2 text-xs font-medium text-[#648B6A] ">
+          <div className="flex items-center justify-between gap-2 rounded-lg bg-[#F3EBDD]  px-3 py-2 text-xs font-medium text-[#85866A] ">
             <div className="flex items-center gap-2 min-w-0">
               <Truck className="w-4 h-4 shrink-0" />
               <span className="truncate">
@@ -273,7 +273,7 @@ export function OrdersModal({
                   totalAmount: order.total_amount,
                 })
               }
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#D5E0D0]  bg-[#FFFEFC]  text-xs font-semibold text-[#44372F]  hover:bg-[#EDF3E9]  transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E6DCCB]  bg-[#FFFEFC]  text-xs font-semibold text-[#44372F]  hover:bg-[#F3EBDD]  transition-colors"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>রিসিট / PDF</span>
@@ -298,7 +298,7 @@ export function OrdersModal({
                   <button
                     type="button"
                     onClick={() => setConfirmCancelId(null)}
-                    className="px-3 py-1.5 rounded-lg border border-[#D5E0D0]  text-xs"
+                    className="px-3 py-1.5 rounded-lg border border-[#E6DCCB]  text-xs"
                   >
                     না
                   </button>
@@ -323,8 +323,8 @@ export function OrdersModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4">
       <div className="fixed inset-0 bg-[#5D6A5F]/35 backdrop-blur-xs" onClick={onClose} />
 
-      <div role="dialog" aria-modal="true" aria-labelledby="mm-orders-modal-title" className="mmb-orders-light relative w-full max-w-2xl h-[100dvh] sm:h-auto sm:max-h-[88vh] bg-[#FFFEFC]  sm:rounded-2xl border border-[#DCE5D9]  shadow-2xl flex flex-col overflow-hidden">
-        <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-[#DCE5D9] ">
+      <div role="dialog" aria-modal="true" aria-labelledby="mm-orders-modal-title" className="mmb-orders-light relative w-full max-w-2xl h-[100dvh] sm:h-auto sm:max-h-[88vh] bg-[#FFFEFC]  sm:rounded-2xl border border-[#E6DCCB]  shadow-2xl flex flex-col overflow-hidden">
+        <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-[#E6DCCB] ">
           <h2 className="font-display text-lg font-semibold text-[#44372F] ">
             অর্ডার ও লাইভ ট্র্যাকিং
           </h2>
@@ -333,7 +333,7 @@ export function OrdersModal({
               <button
                 type="button"
                 onClick={loadMyOrders}
-                className="w-9 h-9 rounded-lg border border-[#DCE5D9]  flex items-center justify-center text-[#68776A] hover:text-[#44372F] "
+                className="w-9 h-9 rounded-lg border border-[#E6DCCB]  flex items-center justify-center text-[#817970] hover:text-[#44372F] "
                 aria-label="রিফ্রেশ করুন"
               >
                 <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
@@ -342,7 +342,7 @@ export function OrdersModal({
             <button
               type="button"
               onClick={onClose}
-              className="w-9 h-9 rounded-lg border border-[#DCE5D9]  flex items-center justify-center text-[#68776A] hover:text-[#44372F]  "
+              className="w-9 h-9 rounded-lg border border-[#E6DCCB]  flex items-center justify-center text-[#817970] hover:text-[#44372F]  "
               aria-label="বন্ধ করুন"
             >
               <X className="w-5 h-5" />
@@ -359,7 +359,7 @@ export function OrdersModal({
               className={`py-2 px-3 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
                 tab === 'orders'
                   ? 'bg-[#FFFEFC]  text-[#44372F]  shadow-xs'
-                  : 'text-[#68776A] '
+                  : 'text-[#817970] '
               }`}
             >
               আমার অর্ডারসমূহ
@@ -370,7 +370,7 @@ export function OrdersModal({
               className={`py-2 px-3 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
                 tab === 'track'
                   ? 'bg-[#FFFEFC]  text-[#44372F]  shadow-xs'
-                  : 'text-[#68776A] '
+                  : 'text-[#817970] '
               }`}
             >
               অর্ডার ট্র্যাক করুন
@@ -381,7 +381,7 @@ export function OrdersModal({
         <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4">
           {tab === 'orders' ? (
             loading ? (
-              <p className="text-sm text-center py-10 text-[#68776A] ">
+              <p className="text-sm text-center py-10 text-[#817970] ">
                 অর্ডার লোড হচ্ছে...
               </p>
             ) : orders.length === 0 ? (
@@ -390,7 +390,7 @@ export function OrdersModal({
                 <p className="text-sm font-medium text-[#44372F] ">
                   এখনো কোনো অর্ডার পাওয়া যায়নি
                 </p>
-                <p className="text-xs text-[#68776A] ">
+                <p className="text-xs text-[#817970] ">
                   লগইন করে অথবা মোবাইল নম্বর ও অর্ডার আইডি দিয়ে আপনার অর্ডার ট্র্যাক করতে পারেন।
                 </p>
               </div>
@@ -399,8 +399,8 @@ export function OrdersModal({
             )
           ) : (
             <div className="space-y-4">
-              <div className="rounded-xl border border-[#D5E0D0]  bg-[#F3F6EE]  p-3 flex items-start gap-2.5 text-xs text-[#58695B] ">
-                <ShieldCheck className="w-4 h-4 text-[#648B6A]  shrink-0 mt-0.5" />
+              <div className="rounded-xl border border-[#E6DCCB]  bg-[#F3F6EE]  p-3 flex items-start gap-2.5 text-xs text-[#817970] ">
+                <ShieldCheck className="w-4 h-4 text-[#85866A]  shrink-0 mt-0.5" />
                 <p className="leading-relaxed">
                   গ্রাহকের গোপনীয়তা রক্ষার্থে শুধু মোবাইল নম্বর দিয়ে অন্য কারো অর্ডার দেখা যাবে না। ট্র্যাক করতে অর্ডারে ব্যবহৃত <span className="font-semibold text-[#44372F] ">মোবাইল নম্বর</span> ও <span className="font-semibold text-[#44372F] ">অর্ডার আইডি</span> (যেমন: A1B2C3D4E5F6) দুটোই দিন।
                 </p>
@@ -417,7 +417,7 @@ export function OrdersModal({
                     value={phoneInput}
                     onChange={(e) => setPhoneInput(e.target.value)}
                     placeholder="মোবাইল নম্বর (01XXXXXXXXX)"
-                    className="w-full rounded-xl border border-[#D5E0D0]  bg-[#FAFBF7]  px-3.5 py-2.5 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-[#A9874F]"
+                    className="w-full rounded-xl border border-[#E6DCCB]  bg-[#FAFBF7]  px-3.5 py-2.5 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-[#A9874F]"
                   />
                   <input
                     type="text"
@@ -428,7 +428,7 @@ export function OrdersModal({
                     value={orderIdInput}
                     onChange={(e) => setOrderIdInput(e.target.value.toUpperCase())}
                     placeholder="অর্ডার আইডি (যেমন: A1B2C3D4E5F6)"
-                    className="w-full rounded-xl border border-[#D5E0D0]  bg-[#FAFBF7]  px-3.5 py-2.5 text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-[#A9874F]"
+                    className="w-full rounded-xl border border-[#E6DCCB]  bg-[#FAFBF7]  px-3.5 py-2.5 text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-[#A9874F]"
                   />
                 </div>
                 <button
@@ -443,7 +443,7 @@ export function OrdersModal({
 
               {trackedOrders !== null && (
                 trackedOrders.length === 0 ? (
-                  <p className="text-sm text-center py-8 text-[#68776A] ">
+                  <p className="text-sm text-center py-8 text-[#817970] ">
                     প্রদত্ত মোবাইল নম্বর ও অর্ডার আইডির সাথে কোনো অর্ডার মেলেনি।
                   </p>
                 ) : (
