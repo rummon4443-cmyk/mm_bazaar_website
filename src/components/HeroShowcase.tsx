@@ -60,94 +60,44 @@ export function HeroShowcase({
   onSelectProduct,
 }: HeroShowcaseProps) {
   const [activeBannerIdx, setActiveBannerIdx] = useState(0);
-  const [bannerImageFailed, setBannerImageFailed] = useState(false);
   const deferredSearchQuery = useDeferredValue(searchQuery);
 
-  const activeBanners = bannersEnabled && banners.length > 0 ? banners : [];
-  const hasLiveBanners = activeBanners.length > 0;
+  // The homepage carousel is driven by the live product catalogue, not the
+  // manually maintained campaign-banner table. Only active products with a
+  // usable image are included; the catalogue arrives in small background pages.
+  const carouselProducts = useMemo(
+    () => products.filter((product) =>
+      product.is_active !== false && Boolean(product.image_url?.trim().startsWith('http'))
+    ),
+    [products]
+  );
+  const hasCarouselProducts = carouselProducts.length > 0;
+  const safeIdx = hasCarouselProducts ? activeBannerIdx % carouselProducts.length : 0;
+  const currentProduct = hasCarouselProducts ? carouselProducts[safeIdx] : null;
 
   useEffect(() => {
-    if (activeBanners.length <= 1) return;
-    // Avoid downloading a new campaign image while the storefront tab is hidden.
-    // Also respect the visitor's reduced-motion preference.
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    // Keep the initial hero image stable during Lighthouse's LCP window.
-    // Start campaign rotation only after the first 12 seconds, then rotate
-    // less aggressively so multiple large images are not fetched immediately.
+    setActiveBannerIdx((index) => carouselProducts.length ? index % carouselProducts.length : 0);
+  }, [carouselProducts.length]);
+
+  useEffect(() => {
+    if (carouselProducts.length <= 1 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let interval: number | undefined;
     const startTimer = window.setTimeout(() => {
       interval = window.setInterval(() => {
-        if (document.visibilityState !== 'visible') return;
-        setActiveBannerIdx((prev) => (prev + 1) % activeBanners.length);
+        if (document.visibilityState === 'visible') {
+          setActiveBannerIdx((prev) => (prev + 1) % carouselProducts.length);
+        }
       }, 9000);
     }, 12000);
     return () => {
       window.clearTimeout(startTimer);
       if (interval !== undefined) window.clearInterval(interval);
     };
-  }, [activeBanners.length]);
+  }, [carouselProducts.length]);
 
-  const safeIdx = hasLiveBanners ? activeBannerIdx % activeBanners.length : 0;
-  const currentBanner = hasLiveBanners ? activeBanners[safeIdx] : null;
-
-  // Match the Android app's banner image resolver: admin-uploaded URLs win;
-  // seeded mmbazaar-banner:// entries use category-matched catalogue photos.
-  const resolveBannerImage = (banner: Banner | null): string => {
-    if (!banner) return '';
-    const rawImage = banner.image_url?.trim() || '';
-    if (!rawImage.startsWith('mmbazaar-banner://')) return rawImage;
-
-    const order = Number(banner.sort_order || safeIdx + 1);
-    const preferredCategories: Record<number, string[]> = {
-      1: ['man fashion', 'women fashion', 'mobile'],
-      2: ['bags', 'women fashion', 'shoes'],
-      3: ['mobile', 'electronics', 'watches'],
-      4: ['women fashion', 'man fashion'],
-      5: ['man fashion', 'shoes'],
-      6: ['personal care', 'beauty', 'jewelry'],
-      7: ['man fashion', 'shoes', 'watches'],
-      8: ['home', 'kitchen', 'women fashion'],
-      9: ['mobile', 'electronics'],
-      10: ['kitchen', 'home appliances', 'home & living'],
-      11: ['sports', 'bags', 'mobile'],
-      12: ['jewelry', 'watches', 'beauty'],
-      13: ['man fashion', 'shoes'],
-      14: ['women fashion', 'bags'],
-      15: ['kitchen', 'home appliances', 'electronics'],
-      16: ['baby fashion', 'books', 'home'],
-      17: ['baby fashion', 'bags', 'women fashion'],
-      18: ['watches', 'jewelry', 'man fashion'],
-      19: ['mobile', 'women fashion', 'man fashion'],
-    };
-    const safeProducts = products.filter((product) => {
-      const title = product.title?.toLocaleLowerCase() || '';
-      return Boolean(product.image_url?.trim().startsWith('http')) &&
-        !title.includes('penis') && !title.includes('adult') && !title.includes('sex');
-    });
-    const preferred = safeProducts.filter((product) => {
-      const categoryName = categories.find((category) => category.id === product.category_id)?.name?.toLocaleLowerCase() || '';
-      return (preferredCategories[order] || ['bags', 'mobile', 'electronics'])
-        .some((category) => categoryName.includes(category));
-    });
-    const choices = preferred.length ? preferred : safeProducts;
-    if (!choices.length) return '';
-    return choices[Math.max(0, order - 1) % choices.length].image_url?.trim() || '';
-  };
-
-  const displayImage = bannerImageFailed ? '' : resolveBannerImage(currentBanner);
-  const bannerKind = currentBanner?.image_url?.trim().split('mmbazaar-banner://')[1] || 'signature';
-  const bannerOrder = Number(currentBanner?.sort_order || safeIdx + 1);
-  const bannerSubtitle = bannerKind === 'collection'
-    ? 'নতুন ট্রেন্ড, নতুন পছন্দ। সব এক জায়গায়।'
-    : bannerKind === 'deals'
-      ? 'পছন্দের পণ্যে দারুণ সাশ্রয়, প্রতিদিন।'
-      : bannerOrder === 20
-        ? 'নির্ভরযোগ্য পণ্য, সহজ অনলাইন কেনাকাটা।'
-        : 'আপনার প্রতিদিনের পছন্দ, আরও সুন্দর দামে।';
-
-  useEffect(() => {
-    setBannerImageFailed(false);
-  }, [currentBanner?.id, currentBanner?.image_url, products.length]);
+  const bannerSubtitle = currentProduct
+    ? `৳ ${formatMoney(currentProduct.price)} · পণ্যটি দেখতে ট্যাপ করুন`
+    : 'পণ্যের ছবি লোড হচ্ছে…';
 
   const adminOffers = [
     {
@@ -339,7 +289,7 @@ export function HeroShowcase({
               fetchPriority="high"
               imageWidth={960}
               onError={() => {
-                if (currentBanner?.image_url?.trim()) setBannerImageFailed(true);
+                // SafeImage displays its standard fallback if an image is unavailable.
               }}
               className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.01]"
             />
@@ -350,57 +300,46 @@ export function HeroShowcase({
           <div className="mmb-hero-campaign-content absolute inset-x-0 bottom-0 p-3 sm:p-5 flex items-end justify-between gap-4">
             <div className="text-white max-w-md min-w-0">
               <p className="text-[11px] sm:text-xs font-medium tracking-wider uppercase text-[#F4BD59] mb-1">
-                {hasLiveBanners ? 'বিশেষ ক্যাম্পেইন' : 'সিগনেচার কালেকশন'}
+                {hasCarouselProducts ? `পণ্য ${safeIdx + 1} / ${carouselProducts.length}` : 'MM BAZAAR'}
               </p>
               <h2 className="font-display text-lg sm:text-2xl font-semibold leading-snug text-white line-clamp-2">
-                {currentBanner?.title?.trim() || settings.store_name || 'MM BAZAAR'}
+                {currentProduct?.title || settings.store_name || 'MM BAZAAR'}
               </h2>
               <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-white/90 line-clamp-2">
                 {bannerSubtitle}
               </p>
 
               <div className="mt-2.5 flex flex-wrap items-center gap-3">
-                {currentBanner?.link_url?.startsWith('http') ? (
-                  <a
-                    href={currentBanner.link_url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-white/95 hover:text-[#F4BD59] underline underline-offset-4"
-                  >
-                    <span>বিস্তারিত দেখুন</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </a>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={onBrowseCatalog}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-white/95 hover:text-[#F4BD59] underline underline-offset-4"
-                  >
-                    <span>এখনই দেখুন</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                )}
+                <button
+                  type="button"
+                  onClick={() => currentProduct && onSelectProduct?.(currentProduct)}
+                  disabled={!currentProduct}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-white/95 hover:text-[#F4BD59] underline underline-offset-4 disabled:opacity-60"
+                >
+                  <span>পণ্যটি দেখুন</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
 
               </div>
             </div>
 
-            {activeBanners.length > 1 && (
+            {carouselProducts.length > 1 && (
               <div className="flex items-center gap-1.5 shrink-0">
                 <button
                   type="button"
                   onClick={() =>
-                    setActiveBannerIdx((prev) => (prev - 1 + activeBanners.length) % activeBanners.length)
+                    setActiveBannerIdx((prev) => (prev - 1 + carouselProducts.length) % carouselProducts.length)
                   }
                   className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-black/45 hover:bg-black/75 text-white flex items-center justify-center backdrop-blur-sm transition-colors"
-                  aria-label="আগের ব্যানার"
+                  aria-label="আগের পণ্য"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
                   type="button"
-                  onClick={() => setActiveBannerIdx((prev) => (prev + 1) % activeBanners.length)}
+                  onClick={() => setActiveBannerIdx((prev) => (prev + 1) % carouselProducts.length)}
                   className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-black/45 hover:bg-black/75 text-white flex items-center justify-center backdrop-blur-sm transition-colors"
-                  aria-label="পরের ব্যানার"
+                  aria-label="পরের পণ্য"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
