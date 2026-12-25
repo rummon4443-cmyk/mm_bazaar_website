@@ -1256,7 +1256,7 @@ export default function App() {
       )}
       {/* Offline Indicator Banner */}
       {!isOnline && (
-        <div className="bg-[#F3EBDD] dark:bg-[#44372F] text-[#725746] dark:text-[#C5A46D] text-xs py-2 px-4 flex items-center justify-center gap-2 border-b border-[#F2D58A] dark:border-[#4D3E16]">
+        <div className="bg-[#F3EBDD] dark:bg-[#44372F] text-[#725746] dark:text-[#C5A46D] text-xs py-2 px-4 flex items-center justify-center gap-2 border-b border-[#F2D58A] dark:border-[#725746]">
           <WifiOff className="w-3.5 h-3.5 shrink-0" />
           <span className="font-medium">অফলাইন মোড — সংরক্ষিত পণ্য দেখানো হচ্ছে</span>
         </div>
