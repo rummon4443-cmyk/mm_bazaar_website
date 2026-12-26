@@ -323,12 +323,6 @@ body {
 /* Tablet and mobile art direction: keep the campaign first and controls easy to reach. */
 @media (max-width: 1023px) {
   .mmb-marketplace-header > div { min-height: 68px; }
-
-  .mmb-marketplace-hero > .grid > div:first-child,
-
-
-
-
   .mm-app-shell main > section:has(#mm-cat-strip) { padding-top: 18px; }
 }
 @media (max-width: 639px) {
@@ -484,36 +478,11 @@ body {
 
 /* Compact mobile search panel: keep the first screen focused on products below. */
 @media (max-width: 639px) {
-
-
-
-
-  .mmb-marketplace-hero .mmb-hero-search > div:first-child,
-  .mmb-marketplace-hero .mmb-hero-search input,
-
-
-
-
-
-
-
-
-
-
 }
 
 
 /* Compact the complete mobile path from campaign banner through the first product grid. */
 @media (max-width: 639px) {
-
-
-
-
-
-
-
-
-  .mmb-marketplace-hero + .mmb-discovery-section,
   .mmb-discovery-section {
     padding: 7px 12px 8px !important;
     gap: 9px !important;
@@ -731,19 +700,6 @@ body {
   .mmb-header-actions { flex: 0 0 auto; }
   .mmb-header-actions > button { min-height: 40px; padding: 8px 10px; gap: 6px; }
   .mmb-header-actions > button span { font-size: clamp(10px, 2.3vw, 13px); }
-
-
-
-
-
-
-
-
-
-
-
-
-
   .mmb-discovery-section, .mm-app-shell main > section { min-width: 0; max-width: 100%; }
   .mm-app-shell main { overflow-x: clip; }
 }
@@ -862,10 +818,6 @@ a, button, p, h1, h2, h3, span {
     white-space: nowrap;
   }
   .mmb-header-actions { flex: 0 0 auto; }
-
-
-
-
   #catalog { width: 100%; padding-left: 10px; padding-right: 10px; }
   #catalog .grid, #flash-sale .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
