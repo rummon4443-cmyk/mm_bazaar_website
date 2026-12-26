@@ -480,10 +480,10 @@ export default function App() {
 
   // Only the selected category is fetched in the dedicated catalogue view.
   useEffect(() => {
-    if (activePage !== 'catalog' || !initialProductsLoaded || !catalogHasMoreRef.current ||
-        loadingMoreProducts) return;
+    if (activePage !== 'catalog' || searchQuery.trim() || !initialProductsLoaded ||
+        !catalogHasMoreRef.current || loadingMoreProducts) return;
     void loadNextCatalogPage();
-  }, [activePage, categoryFilter, initialProductsLoaded, products.length, loadingMoreProducts, loadNextCatalogPage]);
+  }, [activePage, categoryFilter, searchQuery, initialProductsLoaded, products.length, loadingMoreProducts, loadNextCatalogPage]);
 
   const refreshUnreadChat = useCallback(async (uid: string | null) => {
     if (!uid) {
