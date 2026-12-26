@@ -34,7 +34,6 @@ export function SafeImage({
 }: SafeImageProps) {
   const cleanSrc = normalizeImageUrl(src);
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
-  const [failedAvifSrc, setFailedAvifSrc] = useState<string | null>(null);
   const failed = failedSrc === cleanSrc;
 
   if (!cleanSrc || failed) {
@@ -54,16 +53,10 @@ export function SafeImage({
     );
   }
 
-  // Catalog images are stored as WebP. Prefer the matching AVIF object in
-  // browsers that support AVIF; the img element remains the universal WebP fallback.
-  const avifSrc = cleanSrc.startsWith('https://xayxwilczioscmldqxxj.supabase.co/storage/v1/object/public/product-images/')
-    && cleanSrc.toLowerCase().endsWith('.webp')
-    ? cleanSrc.slice(0, -5) + '.avif'
-    : '';
-
+  // AVIF variants are not present in Storage yet. Use the existing WebP
+  // object directly so browsers do not make guaranteed-to-fail AVIF requests.
   return (
     <picture>
-      {avifSrc && failedAvifSrc !== cleanSrc && <source srcSet={avifSrc} type="image/avif" />}
       <img
         src={cleanSrc}
         alt={alt}
@@ -71,11 +64,7 @@ export function SafeImage({
         loading={loading}
         fetchPriority={fetchPriority}
         decoding="async"
-        onError={(event) => {
-          if (avifSrc && event.currentTarget.currentSrc === avifSrc && failedAvifSrc !== cleanSrc) {
-            setFailedAvifSrc(cleanSrc);
-            return;
-          }
+        onError={() => {
           setFailedSrc(cleanSrc);
           onError?.();
         }}
