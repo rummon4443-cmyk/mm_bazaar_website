@@ -5,6 +5,18 @@
       "firebase.json",
       "**/node_modules/**"
     ],
+    "redirects": [
+      {
+        "source": "/",
+        "destination": "https://mm-bazaar-online.web.app",
+        "type": 301
+      },
+      {
+        "source": "/:path*",
+        "destination": "https://mm-bazaar-online.web.app/:path",
+        "type": 301
+      }
+    ],
     "rewrites": [
       {
         "source": "**",
