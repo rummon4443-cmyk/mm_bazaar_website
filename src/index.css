@@ -619,17 +619,17 @@ h4,
   }
 }[class*="bg-[#172554]"],
 [class*="bg-[#1E3A8A]"],
-[class*="bg-[#1D4ED8]"]{ background-color: #172554 !important; }[class*="bg-[#4F46E5]"],
+[class*="bg-[#1D4ED8]"]{ background-color: #172554; }[class*="bg-[#4F46E5]"],
 [class*="bg-[#128C7E]"],
-[class*="bg-[#0F766E]"]{ background-color: #4F46E5 !important; }[class*="text-[#172554]"],
+[class*="bg-[#0F766E]"]{ background-color: #4F46E5; }[class*="text-[#172554]"],
 [class*="text-[#1E3A8A]"],
-[class*="text-[#1D4ED8]"]{ color: #172554 !important; }[class*="text-[#4F46E5]"],
+[class*="text-[#1D4ED8]"]{ color: #172554; }[class*="text-[#4F46E5]"],
 [class*="text-[#128C7E]"],
-[class*="text-[#0F766E]"]{ color: #4F46E5 !important; }[class*="border-[#4F46E5]"],
+[class*="text-[#0F766E]"]{ color: #4F46E5; }[class*="border-[#4F46E5]"],
 [class*="border-[#CBD5E1]"],
-[class*="border-[#B7D5C5]"]{ border-color: #C7D2FE !important; }[class*="bg-[#EEF2FF]"],
+[class*="border-[#B7D5C5]"]{ border-color: #C7D2FE; }[class*="bg-[#EEF2FF]"],
 [class*="bg-[#EAF4EE]"],
-[class*="bg-[#E0E7FF]"]{ background-color: #EEF2FF !important; }[class*="from-[#172554]"]{ --tw-gradient-from: #172554 var(--tw-gradient-from-position) !important; --tw-gradient-to: rgb(23 37 84 / 0) var(--tw-gradient-to-position) !important; }[class*="to-[#4F46E5]"]{ --tw-gradient-to: #4F46E5 var(--tw-gradient-to-position) !important; }[class*="bg-[#062F25]"]{background-color:#172554!important}[class*="text-[#062F25]"]{color:#172554!important}[class*="border-[#062F25]"]{border-color:#172554!important}[class*="ring-[#062F25]"]{--tw-ring-color:#172554!important}[class*="accent-[#062F25]"]{accent-color:#172554!important}[class*="from-[#062F25]"]{--tw-gradient-from:#172554 var(--tw-gradient-from-position)!important}[class*="to-[#062F25]"]{--tw-gradient-to:#172554 var(--tw-gradient-to-position)!important}[class*="bg-[#064E3B]"]{background-color:#1E3A8A!important}[class*="text-[#064E3B]"]{color:#1E3A8A!important}[class*="border-[#064E3B]"]{border-color:#1E3A8A!important}[class*="ring-[#064E3B]"]{--tw-ring-color:#1E3A8A!important}[class*="accent-[#064E3B]"]{accent-color:#1E3A8A!important}[class*="from-[#064E3B]"]{--tw-gradient-from:#1E3A8A var(--tw-gradient-from-position)!important}[class*="to-[#064E3B]"]{--tw-gradient-to:#1E3A8A var(--tw-gradient-to-position)!important}[class*="bg-[#065F46]"]{background-color:#1D4ED8!important}[class*="text-[#065F46]"]{color:#1D4ED8!important}[class*="border-[#065F46]"]{border-color:#1D4ED8!important}[class*="ring-[#065F46]"]{--tw-ring-color:#1D4ED8!important}[class*="accent-[#065F46]"]{accent-color:#1D4ED8!important}[class*="from-[#065F46]"]{--tw-gradient-from:#1D4ED8 var(--tw-gradient-from-position)!important}[class*="to-[#065F46]"]{--tw-gradient-to:#1D4ED8 var(--tw-gradient-to-position)!important}[class*="bg-[#087F5B]"]{background-color:#4F46E5!important}[class*="text-[#087F5B]"]{color:#4F46E5!important}[class*="border-[#087F5B]"]{border-color:#4F46E5!important}[class*="ring-[#087F5B]"]{--tw-ring-color:#4F46E5!important}[class*="accent-[#087F5B]"]{accent-color:#4F46E5!important}[class*="from-[#087F5B]"]{--tw-gradient-from:#4F46E5 var(--tw-gradient-from-position)!important}[class*="to-[#087F5B]"]{--tw-gradient-to:#4F46E5 var(--tw-gradient-to-position)!important}[class*="bg-[#066B4D]"]{background-color:#4338CA!important}[class*="text-[#066B4D]"]{color:#4338CA!important}[class*="border-[#066B4D]"]{border-color:#4338CA!important}[class*="ring-[#066B4D]"]{--tw-ring-color:#4338CA!important}[class*="accent-[#066B4D]"]{accent-color:#4338CA!important}[class*="from-[#066B4D]"]{--tw-gradient-from:#4338CA var(--tw-gradient-from-position)!important}[class*="to-[#066B4D]"]{--tw-gradient-to:#4338CA var(--tw-gradient-to-position)!important}[class*="bg-[#084436]"]{background-color:#3730A3!important}[class*="text-[#084436]"]{color:#3730A3!important}[class*="border-[#084436]"]{border-color:#3730A3!important}[class*="ring-[#084436]"]{--tw-ring-color:#3730A3!important}[class*="accent-[#084436]"]{accent-color:#3730A3!important}[class*="from-[#084436]"]{--tw-gradient-from:#3730A3 var(--tw-gradient-from-position)!important}[class*="to-[#084436]"]{--tw-gradient-to:#3730A3 var(--tw-gradient-to-position)!important}[class*="bg-[#0B5C47]"]{background-color:#4338CA!important}[class*="text-[#0B5C47]"]{color:#4338CA!important}[class*="border-[#0B5C47]"]{border-color:#4338CA!important}[class*="ring-[#0B5C47]"]{--tw-ring-color:#4338CA!important}[class*="accent-[#0B5C47]"]{accent-color:#4338CA!important}[class*="from-[#0B5C47]"]{--tw-gradient-from:#4338CA var(--tw-gradient-from-position)!important}[class*="to-[#0B5C47]"]{--tw-gradient-to:#4338CA var(--tw-gradient-to-position)!important}[class*="bg-[#0B4C36]"]{background-color:#312E81!important}[class*="text-[#0B4C36]"]{color:#312E81!important}[class*="border-[#0B4C36]"]{border-color:#312E81!important}[class*="ring-[#0B4C36]"]{--tw-ring-color:#312E81!important}[class*="accent-[#0B4C36]"]{accent-color:#312E81!important}[class*="from-[#0B4C36]"]{--tw-gradient-from:#312E81 var(--tw-gradient-from-position)!important}[class*="to-[#0B4C36]"]{--tw-gradient-to:#312E81 var(--tw-gradient-to-position)!important}[class*="bg-[#0A5138]"]{background-color:#312E81!important}[class*="text-[#0A5138]"]{color:#312E81!important}[class*="border-[#0A5138]"]{border-color:#312E81!important}[class*="ring-[#0A5138]"]{--tw-ring-color:#312E81!important}[class*="accent-[#0A5138]"]{accent-color:#312E81!important}[class*="from-[#0A5138]"]{--tw-gradient-from:#312E81 var(--tw-gradient-from-position)!important}[class*="to-[#0A5138]"]{--tw-gradient-to:#312E81 var(--tw-gradient-to-position)!important}[class*="bg-[#073D2C]"]{background-color:#172554!important}[class*="text-[#073D2C]"]{color:#172554!important}[class*="border-[#073D2C]"]{border-color:#172554!important}[class*="ring-[#073D2C]"]{--tw-ring-color:#172554!important}[class*="accent-[#073D2C]"]{accent-color:#172554!important}[class*="from-[#073D2C]"]{--tw-gradient-from:#172554 var(--tw-gradient-from-position)!important}[class*="to-[#073D2C]"]{--tw-gradient-to:#172554 var(--tw-gradient-to-position)!important}[class*="bg-[#062F23]"]{background-color:#172554!important}[class*="text-[#062F23]"]{color:#172554!important}[class*="border-[#062F23]"]{border-color:#172554!important}[class*="ring-[#062F23]"]{--tw-ring-color:#172554!important}[class*="accent-[#062F23]"]{accent-color:#172554!important}[class*="from-[#062F23]"]{--tw-gradient-from:#172554 var(--tw-gradient-from-position)!important}[class*="to-[#062F23]"]{--tw-gradient-to:#172554 var(--tw-gradient-to-position)!important}[class*="bg-[#0A563B]"]{background-color:#4338CA!important}[class*="text-[#0A563B]"]{color:#4338CA!important}[class*="border-[#0A563B]"]{border-color:#4338CA!important}[class*="ring-[#0A563B]"]{--tw-ring-color:#4338CA!important}[class*="accent-[#0A563B]"]{accent-color:#4338CA!important}[class*="from-[#0A563B]"]{--tw-gradient-from:#4338CA var(--tw-gradient-from-position)!important}[class*="to-[#0A563B]"]{--tw-gradient-to:#4338CA var(--tw-gradient-to-position)!important}[class*="bg-[#0B704B]"]{background-color:#4338CA!important}[class*="text-[#0B704B]"]{color:#4338CA!important}[class*="border-[#0B704B]"]{border-color:#4338CA!important}[class*="ring-[#0B704B]"]{--tw-ring-color:#4338CA!important}[class*="accent-[#0B704B]"]{accent-color:#4338CA!important}[class*="from-[#0B704B]"]{--tw-gradient-from:#4338CA var(--tw-gradient-from-position)!important}[class*="to-[#0B704B]"]{--tw-gradient-to:#4338CA var(--tw-gradient-to-position)!important}[class*="bg-[#176B4B]"]{background-color:#4338CA!important}[class*="text-[#176B4B]"]{color:#4338CA!important}[class*="border-[#176B4B]"]{border-color:#4338CA!important}[class*="ring-[#176B4B]"]{--tw-ring-color:#4338CA!important}[class*="accent-[#176B4B]"]{accent-color:#4338CA!important}[class*="from-[#176B4B]"]{--tw-gradient-from:#4338CA var(--tw-gradient-from-position)!important}[class*="to-[#176B4B]"]{--tw-gradient-to:#4338CA var(--tw-gradient-to-position)!important}[class*="bg-[#42C997]"]{background-color:#A5B4FC!important}[class*="text-[#42C997]"]{color:#A5B4FC!important}[class*="border-[#42C997]"]{border-color:#A5B4FC!important}[class*="ring-[#42C997]"]{--tw-ring-color:#A5B4FC!important}[class*="accent-[#42C997]"]{accent-color:#A5B4FC!important}[class*="from-[#42C997]"]{--tw-gradient-from:#A5B4FC var(--tw-gradient-from-position)!important}[class*="to-[#42C997]"]{--tw-gradient-to:#A5B4FC var(--tw-gradient-to-position)!important}[class*="bg-[#6EE7B7]"]{background-color:#C7D2FE!important}[class*="text-[#6EE7B7]"]{color:#C7D2FE!important}[class*="border-[#6EE7B7]"]{border-color:#C7D2FE!important}[class*="ring-[#6EE7B7]"]{--tw-ring-color:#C7D2FE!important}[class*="accent-[#6EE7B7]"]{accent-color:#C7D2FE!important}[class*="from-[#6EE7B7]"]{--tw-gradient-from:#C7D2FE var(--tw-gradient-from-position)!important}[class*="to-[#6EE7B7]"]{--tw-gradient-to:#C7D2FE var(--tw-gradient-to-position)!important}[class*="bg-[#D5EF91]"]{background-color:#C7D2FE!important}[class*="text-[#D5EF91]"]{color:#C7D2FE!important}[class*="border-[#D5EF91]"]{border-color:#C7D2FE!important}[class*="ring-[#D5EF91]"]{--tw-ring-color:#C7D2FE!important}[class*="accent-[#D5EF91]"]{accent-color:#C7D2FE!important}[class*="from-[#D5EF91]"]{--tw-gradient-from:#C7D2FE var(--tw-gradient-from-position)!important}[class*="to-[#D5EF91]"]{--tw-gradient-to:#C7D2FE var(--tw-gradient-to-position)!important}[class*="bg-[#D9F09B]"]{background-color:#C7D2FE!important}[class*="text-[#D9F09B]"]{color:#C7D2FE!important}[class*="border-[#D9F09B]"]{border-color:#C7D2FE!important}[class*="ring-[#D9F09B]"]{--tw-ring-color:#C7D2FE!important}[class*="accent-[#D9F09B]"]{accent-color:#C7D2FE!important}[class*="from-[#D9F09B]"]{--tw-gradient-from:#C7D2FE var(--tw-gradient-from-position)!important}[class*="to-[#D9F09B]"]{--tw-gradient-to:#C7D2FE var(--tw-gradient-to-position)!important}[class*="bg-[#E4F7B2]"]{background-color:#E0E7FF!important}[class*="text-[#E4F7B2]"]{color:#E0E7FF!important}[class*="border-[#E4F7B2]"]{border-color:#E0E7FF!important}[class*="ring-[#E4F7B2]"]{--tw-ring-color:#E0E7FF!important}[class*="accent-[#E4F7B2]"]{accent-color:#E0E7FF!important}[class*="from-[#E4F7B2]"]{--tw-gradient-from:#E0E7FF var(--tw-gradient-from-position)!important}[class*="to-[#E4F7B2]"]{--tw-gradient-to:#E0E7FF var(--tw-gradient-to-position)!important}[class*="bg-[#E8F7BD]"]{background-color:#E0E7FF!important}[class*="text-[#E8F7BD]"]{color:#E0E7FF!important}[class*="border-[#E8F7BD]"]{border-color:#E0E7FF!important}[class*="ring-[#E8F7BD]"]{--tw-ring-color:#E0E7FF!important}[class*="accent-[#E8F7BD]"]{accent-color:#E0E7FF!important}[class*="from-[#E8F7BD]"]{--tw-gradient-from:#E0E7FF var(--tw-gradient-from-position)!important}[class*="to-[#E8F7BD]"]{--tw-gradient-to:#E0E7FF var(--tw-gradient-to-position)!important}[class*="bg-[#EDF5F0]"]{background-color:#EEF2FF!important}[class*="text-[#EDF5F0]"]{color:#EEF2FF!important}[class*="border-[#EDF5F0]"]{border-color:#EEF2FF!important}[class*="ring-[#EDF5F0]"]{--tw-ring-color:#EEF2FF!important}[class*="accent-[#EDF5F0]"]{accent-color:#EEF2FF!important}[class*="from-[#EDF5F0]"]{--tw-gradient-from:#EEF2FF var(--tw-gradient-from-position)!important}[class*="to-[#EDF5F0]"]{--tw-gradient-to:#EEF2FF var(--tw-gradient-to-position)!important}[class*="bg-[#EAF4F6]"]{background-color:#4F46E5!important}[class*="text-[#EAF4F6]"]{color:#4F46E5!important}[class*="border-[#EAF4F6]"]{border-color:#4F46E5!important}[class*="ring-[#EAF4F6]"]{--tw-ring-color:#4F46E5!important}[class*="accent-[#EAF4F6]"]{accent-color:#4F46E5!important}[class*="from-[#EAF4F6]"]{--tw-gradient-from:#4F46E5 var(--tw-gradient-from-position)!important}[class*="to-[#EAF4F6]"]{--tw-gradient-to:#4F46E5 var(--tw-gradient-to-position)!important}[class*="bg-[#F4F9F6]"]{background-color:#EEF2FF!important}[class*="text-[#F4F9F6]"]{color:#EEF2FF!important}[class*="border-[#F4F9F6]"]{border-color:#EEF2FF!important}[class*="ring-[#F4F9F6]"]{--tw-ring-color:#EEF2FF!important}[class*="accent-[#F4F9F6]"]{accent-color:#EEF2FF!important}[class*="from-[#F4F9F6]"]{--tw-gradient-from:#EEF2FF var(--tw-gradient-from-position)!important}[class*="to-[#F4F9F6]"]{--tw-gradient-to:#EEF2FF var(--tw-gradient-to-position)!important}[class*="bg-[#F8FBF9]"]{background-color:#F8FAFC!important}[class*="text-[#F8FBF9]"]{color:#F8FAFC!important}[class*="border-[#F8FBF9]"]{border-color:#F8FAFC!important}[class*="ring-[#F8FBF9]"]{--tw-ring-color:#F8FAFC!important}[class*="accent-[#F8FBF9]"]{accent-color:#F8FAFC!important}[class*="from-[#F8FBF9]"]{--tw-gradient-from:#F8FAFC var(--tw-gradient-from-position)!important}[class*="to-[#F8FBF9]"]{--tw-gradient-to:#F8FAFC var(--tw-gradient-to-position)!important}[class*="bg-[#EAF4EC]"]{background-color:#EEF2FF!important}[class*="text-[#EAF4EC]"]{color:#EEF2FF!important}[class*="border-[#EAF4EC]"]{border-color:#EEF2FF!important}[class*="ring-[#EAF4EC]"]{--tw-ring-color:#EEF2FF!important}[class*="accent-[#EAF4EC]"]{accent-color:#EEF2FF!important}[class*="from-[#EAF4EC]"]{--tw-gradient-from:#EEF2FF var(--tw-gradient-from-position)!important}[class*="to-[#EAF4EC]"]{--tw-gradient-to:#EEF2FF var(--tw-gradient-to-position)!important}[class*="bg-[#EAF4EB]"]{background-color:#EEF2FF!important}[class*="text-[#EAF4EB]"]{color:#EEF2FF!important}[class*="border-[#EAF4EB]"]{border-color:#EEF2FF!important}[class*="ring-[#EAF4EB]"]{--tw-ring-color:#EEF2FF!important}[class*="accent-[#EAF4EB]"]{accent-color:#EEF2FF!important}[class*="from-[#EAF4EB]"]{--tw-gradient-from:#EEF2FF var(--tw-gradient-from-position)!important}[class*="to-[#EAF4EB]"]{--tw-gradient-to:#EEF2FF var(--tw-gradient-to-position)!important}[class*="bg-[#EAF2EB]"]{background-color:#E0E7FF!important}[class*="text-[#EAF2EB]"]{color:#E0E7FF!important}[class*="border-[#EAF2EB]"]{border-color:#E0E7FF!important}[class*="ring-[#EAF2EB]"]{--tw-ring-color:#E0E7FF!important}[class*="accent-[#EAF2EB]"]{accent-color:#E0E7FF!important}[class*="from-[#EAF2EB]"]{--tw-gradient-from:#E0E7FF var(--tw-gradient-from-position)!important}[class*="to-[#EAF2EB]"]{--tw-gradient-to:#E0E7FF var(--tw-gradient-to-position)!important}[class*="bg-[#F3F7F5]"]{background-color:#F1F5F9!important}[class*="text-[#F3F7F5]"]{color:#F1F5F9!important}[class*="border-[#F3F7F5]"]{border-color:#F1F5F9!important}[class*="ring-[#F3F7F5]"]{--tw-ring-color:#F1F5F9!important}[class*="accent-[#F3F7F5]"]{accent-color:#F1F5F9!important}[class*="from-[#F3F7F5]"]{--tw-gradient-from:#F1F5F9 var(--tw-gradient-from-position)!important}[class*="to-[#F3F7F5]"]{--tw-gradient-to:#F1F5F9 var(--tw-gradient-to-position)!important}[class*="bg-[#F3F8F5]"]{background-color:#F1F5F9!important}[class*="text-[#F3F8F5]"]{color:#F1F5F9!important}[class*="border-[#F3F8F5]"]{border-color:#F1F5F9!important}[class*="ring-[#F3F8F5]"]{--tw-ring-color:#F1F5F9!important}[class*="accent-[#F3F8F5]"]{accent-color:#F1F5F9!important}[class*="from-[#F3F8F5]"]{--tw-gradient-from:#F1F5F9 var(--tw-gradient-from-position)!important}[class*="to-[#F3F8F5]"]{--tw-gradient-to:#F1F5F9 var(--tw-gradient-to-position)!important}[class*="bg-[#F4FAF6]"]{background-color:#EEF2FF!important}[class*="text-[#F4FAF6]"]{color:#EEF2FF!important}[class*="border-[#F4FAF6]"]{border-color:#EEF2FF!important}[class*="ring-[#F4FAF6]"]{--tw-ring-color:#EEF2FF!important}[class*="accent-[#F4FAF6]"]{accent-color:#EEF2FF!important}[class*="from-[#F4FAF6]"]{--tw-gradient-from:#EEF2FF var(--tw-gradient-from-position)!important}[class*="to-[#F4FAF6]"]{--tw-gradient-to:#EEF2FF var(--tw-gradient-to-position)!important}[class*="bg-[#F7FAF8]"]{background-color:#F8FAFC!important}[class*="text-[#F7FAF8]"]{color:#F8FAFC!important}[class*="border-[#F7FAF8]"]{border-color:#F8FAFC!important}[class*="ring-[#F7FAF8]"]{--tw-ring-color:#F8FAFC!important}[class*="accent-[#F7FAF8]"]{accent-color:#F8FAFC!important}[class*="from-[#F7FAF8]"]{--tw-gradient-from:#F8FAFC var(--tw-gradient-from-position)!important}[class*="to-[#F7FAF8]"]{--tw-gradient-to:#F8FAFC var(--tw-gradient-to-position)!important}[class*="bg-[#FAFCFB]"]{background-color:#F8FAFC!important}[class*="text-[#FAFCFB]"]{color:#F8FAFC!important}[class*="border-[#FAFCFB]"]{border-color:#F8FAFC!important}[class*="ring-[#FAFCFB]"]{--tw-ring-color:#F8FAFC!important}[class*="accent-[#FAFCFB]"]{accent-color:#F8FAFC!important}[class*="from-[#FAFCFB]"]{--tw-gradient-from:#F8FAFC var(--tw-gradient-from-position)!important}[class*="to-[#FAFCFB]"]{--tw-gradient-to:#F8FAFC var(--tw-gradient-to-position)!important}[class*="bg-[#F8FAF8]"]{background-color:#F1F5F9!important}[class*="text-[#F8FAF8]"]{color:#F1F5F9!important}[class*="border-[#F8FAF8]"]{border-color:#F1F5F9!important}[class*="ring-[#F8FAF8]"]{--tw-ring-color:#F1F5F9!important}[class*="accent-[#F8FAF8]"]{accent-color:#F1F5F9!important}[class*="from-[#F8FAF8]"]{--tw-gradient-from:#F1F5F9 var(--tw-gradient-from-position)!important}[class*="to-[#F8FAF8]"]{--tw-gradient-to:#F1F5F9 var(--tw-gradient-to-position)!important}[class*="bg-[#E2E8E4]"]{background-color:#CBD5E1!important}[class*="text-[#E2E8E4]"]{color:#CBD5E1!important}[class*="border-[#E2E8E4]"]{border-color:#CBD5E1!important}[class*="ring-[#E2E8E4]"]{--tw-ring-color:#CBD5E1!important}[class*="accent-[#E2E8E4]"]{accent-color:#CBD5E1!important}[class*="from-[#E2E8E4]"]{--tw-gradient-from:#CBD5E1 var(--tw-gradient-from-position)!important}[class*="to-[#E2E8E4]"]{--tw-gradient-to:#CBD5E1 var(--tw-gradient-to-position)!important}[class*="bg-[#E2EFE8]"]{background-color:#E0E7FF!important}[class*="text-[#E2EFE8]"]{color:#E0E7FF!important}[class*="border-[#E2EFE8]"]{border-color:#E0E7FF!important}[class*="ring-[#E2EFE8]"]{--tw-ring-color:#E0E7FF!important}[class*="accent-[#E2EFE8]"]{accent-color:#E0E7FF!important}[class*="from-[#E2EFE8]"]{--tw-gradient-from:#E0E7FF var(--tw-gradient-from-position)!important}[class*="to-[#E2EFE8]"]{--tw-gradient-to:#E0E7FF var(--tw-gradient-to-position)!important}[class*="bg-[#D4DFD8]"]{background-color:#CBD5E1!important}[class*="text-[#D4DFD8]"]{color:#CBD5E1!important}[class*="border-[#D4DFD8]"]{border-color:#CBD5E1!important}[class*="ring-[#D4DFD8]"]{--tw-ring-color:#CBD5E1!important}[class*="accent-[#D4DFD8]"]{accent-color:#CBD5E1!important}[class*="from-[#D4DFD8]"]{--tw-gradient-from:#CBD5E1 var(--tw-gradient-from-position)!important}[class*="to-[#D4DFD8]"]{--tw-gradient-to:#CBD5E1 var(--tw-gradient-to-position)!important}[class*="bg-[#DCE6E0]"]{background-color:#CBD5E1!important}[class*="text-[#DCE6E0]"]{color:#CBD5E1!important}[class*="border-[#DCE6E0]"]{border-color:#CBD5E1!important}[class*="ring-[#DCE6E0]"]{--tw-ring-color:#CBD5E1!important}[class*="accent-[#DCE6E0]"]{accent-color:#CBD5E1!important}[class*="from-[#DCE6E0]"]{--tw-gradient-from:#CBD5E1 var(--tw-gradient-from-position)!important}[class*="to-[#DCE6E0]"]{--tw-gradient-to:#CBD5E1 var(--tw-gradient-to-position)!important}[class*="bg-[#DCE9E1]"]{background-color:#CBD5E1!important}[class*="text-[#DCE9E1]"]{color:#CBD5E1!important}[class*="border-[#DCE9E1]"]{border-color:#CBD5E1!important}[class*="ring-[#DCE9E1]"]{--tw-ring-color:#CBD5E1!important}[class*="accent-[#DCE9E1]"]{accent-color:#CBD5E1!important}[class*="from-[#DCE9E1]"]{--tw-gradient-from:#CBD5E1 var(--tw-gradient-from-position)!important}[class*="to-[#DCE9E1]"]{--tw-gradient-to:#CBD5E1 var(--tw-gradient-to-position)!important}[class*="bg-[#E8EEEA]"]{background-color:#E2E8F0!important}[class*="text-[#E8EEEA]"]{color:#E2E8F0!important}[class*="border-[#E8EEEA]"]{border-color:#E2E8F0!important}[class*="ring-[#E8EEEA]"]{--tw-ring-color:#E2E8F0!important}[class*="accent-[#E8EEEA]"]{accent-color:#E2E8F0!important}[class*="from-[#E8EEEA]"]{--tw-gradient-from:#E2E8F0 var(--tw-gradient-from-position)!important}[class*="to-[#E8EEEA]"]{--tw-gradient-to:#E2E8F0 var(--tw-gradient-to-position)!important}[class*="bg-[#E8EEE9]"]{background-color:#E2E8F0!important}[class*="text-[#E8EEE9]"]{color:#E2E8F0!important}[class*="border-[#E8EEE9]"]{border-color:#E2E8F0!important}[class*="ring-[#E8EEE9]"]{--tw-ring-color:#E2E8F0!important}[class*="accent-[#E8EEE9]"]{accent-color:#E2E8F0!important}[class*="from-[#E8EEE9]"]{--tw-gradient-from:#E2E8F0 var(--tw-gradient-from-position)!important}[class*="to-[#E8EEE9]"]{--tw-gradient-to:#E2E8F0 var(--tw-gradient-to-position)!important}[class*="bg-[#E1E9E3]"]{background-color:#CBD5E1!important}[class*="text-[#E1E9E3]"]{color:#CBD5E1!important}[class*="border-[#E1E9E3]"]{border-color:#CBD5E1!important}[class*="ring-[#E1E9E3]"]{--tw-ring-color:#CBD5E1!important}[class*="accent-[#E1E9E3]"]{accent-color:#CBD5E1!important}[class*="from-[#E1E9E3]"]{--tw-gradient-from:#CBD5E1 var(--tw-gradient-from-position)!important}[class*="to-[#E1E9E3]"]{--tw-gradient-to:#CBD5E1 var(--tw-gradient-to-position)!important}[class*="bg-[#D8E3DA]"]{background-color:#CBD5E1!important}[class*="text-[#D8E3DA]"]{color:#CBD5E1!important}[class*="border-[#D8E3DA]"]{border-color:#CBD5E1!important}[class*="ring-[#D8E3DA]"]{--tw-ring-color:#CBD5E1!important}[class*="accent-[#D8E3DA]"]{accent-color:#CBD5E1!important}[class*="from-[#D8E3DA]"]{--tw-gradient-from:#CBD5E1 var(--tw-gradient-from-position)!important}[class*="to-[#D8E3DA]"]{--tw-gradient-to:#CBD5E1 var(--tw-gradient-to-position)!important}[class*="bg-[#D8E3D8]"]{background-color:#CBD5E1!important}[class*="text-[#D8E3D8]"]{color:#CBD5E1!important}[class*="border-[#D8E3D8]"]{border-color:#CBD5E1!important}[class*="ring-[#D8E3D8]"]{--tw-ring-color:#CBD5E1!important}[class*="accent-[#D8E3D8]"]{accent-color:#CBD5E1!important}[class*="from-[#D8E3D8]"]{--tw-gradient-from:#CBD5E1 var(--tw-gradient-from-position)!important}[class*="to-[#D8E3D8]"]{--tw-gradient-to:#CBD5E1 var(--tw-gradient-to-position)!important}[class*="bg-[#D8E6DA]"]{background-color:#CBD5E1!important}[class*="text-[#D8E6DA]"]{color:#CBD5E1!important}[class*="border-[#D8E6DA]"]{border-color:#CBD5E1!important}[class*="ring-[#D8E6DA]"]{--tw-ring-color:#CBD5E1!important}[class*="accent-[#D8E6DA]"]{accent-color:#CBD5E1!important}[class*="from-[#D8E6DA]"]{--tw-gradient-from:#CBD5E1 var(--tw-gradient-from-position)!important}[class*="to-[#D8E6DA]"]{--tw-gradient-to:#CBD5E1 var(--tw-gradient-to-position)!important}[class*="bg-[#BFD3C5]"]{background-color:#C7D2FE!important}[class*="text-[#BFD3C5]"]{color:#C7D2FE!important}[class*="border-[#BFD3C5]"]{border-color:#C7D2FE!important}[class*="ring-[#BFD3C5]"]{--tw-ring-color:#C7D2FE!important}[class*="accent-[#BFD3C5]"]{accent-color:#C7D2FE!important}[class*="from-[#BFD3C5]"]{--tw-gradient-from:#C7D2FE var(--tw-gradient-from-position)!important}[class*="to-[#BFD3C5]"]{--tw-gradient-to:#C7D2FE var(--tw-gradient-to-position)!important}[class*="bg-[#B4D3BD]"]{background-color:#C7D2FE!important}[class*="text-[#B4D3BD]"]{color:#C7D2FE!important}[class*="border-[#B4D3BD]"]{border-color:#C7D2FE!important}[class*="ring-[#B4D3BD]"]{--tw-ring-color:#C7D2FE!important}[class*="accent-[#B4D3BD]"]{accent-color:#C7D2FE!important}[class*="from-[#B4D3BD]"]{--tw-gradient-from:#C7D2FE var(--tw-gradient-from-position)!important}[class*="to-[#B4D3BD]"]{--tw-gradient-to:#C7D2FE var(--tw-gradient-to-position)!important}[class*="bg-[#A9CDB5]"]{background-color:#A5B4FC!important}[class*="text-[#A9CDB5]"]{color:#A5B4FC!important}[class*="border-[#A9CDB5]"]{border-color:#A5B4FC!important}[class*="ring-[#A9CDB5]"]{--tw-ring-color:#A5B4FC!important}[class*="accent-[#A9CDB5]"]{accent-color:#A5B4FC!important}[class*="from-[#A9CDB5]"]{--tw-gradient-from:#A5B4FC var(--tw-gradient-from-position)!important}[class*="to-[#A9CDB5]"]{--tw-gradient-to:#A5B4FC var(--tw-gradient-to-position)!important}[class*="bg-[#91BBA0]"]{background-color:#A5B4FC!important}[class*="text-[#91BBA0]"]{color:#A5B4FC!important}[class*="border-[#91BBA0]"]{border-color:#A5B4FC!important}[class*="ring-[#91BBA0]"]{--tw-ring-color:#A5B4FC!important}[class*="accent-[#91BBA0]"]{accent-color:#A5B4FC!important}[class*="from-[#91BBA0]"]{--tw-gradient-from:#A5B4FC var(--tw-gradient-from-position)!important}[class*="to-[#91BBA0]"]{--tw-gradient-to:#A5B4FC var(--tw-gradient-to-position)!important}[class*="bg-[#8AB99A]"]{background-color:#A5B4FC!important}[class*="text-[#8AB99A]"]{color:#A5B4FC!important}[class*="border-[#8AB99A]"]{border-color:#A5B4FC!important}[class*="ring-[#8AB99A]"]{--tw-ring-color:#A5B4FC!important}[class*="accent-[#8AB99A]"]{accent-color:#A5B4FC!important}[class*="from-[#8AB99A]"]{--tw-gradient-from:#A5B4FC var(--tw-gradient-from-position)!important}[class*="to-[#8AB99A]"]{--tw-gradient-to:#A5B4FC var(--tw-gradient-to-position)!important}[class*="bg-[#668174]"]{background-color:#64748B!important}[class*="text-[#668174]"]{color:#64748B!important}[class*="border-[#668174]"]{border-color:#64748B!important}[class*="ring-[#668174]"]{--tw-ring-color:#64748B!important}[class*="accent-[#668174]"]{accent-color:#64748B!important}[class*="from-[#668174]"]{--tw-gradient-from:#64748B var(--tw-gradient-from-position)!important}[class*="to-[#668174]"]{--tw-gradient-to:#64748B var(--tw-gradient-to-position)!important}[class*="bg-[#5B7266]"]{background-color:#64748B!important}[class*="text-[#5B7266]"]{color:#64748B!important}[class*="border-[#5B7266]"]{border-color:#64748B!important}[class*="ring-[#5B7266]"]{--tw-ring-color:#64748B!important}[class*="accent-[#5B7266]"]{accent-color:#64748B!important}[class*="from-[#5B7266]"]{--tw-gradient-from:#64748B var(--tw-gradient-from-position)!important}[class*="to-[#5B7266]"]{--tw-gradient-to:#64748B var(--tw-gradient-to-position)!important}[class*="bg-[#425A4F]"]{background-color:#475569!important}[class*="text-[#425A4F]"]{color:#475569!important}[class*="border-[#425A4F]"]{border-color:#475569!important}[class*="ring-[#425A4F]"]{--tw-ring-color:#475569!important}[class*="accent-[#425A4F]"]{accent-color:#475569!important}[class*="from-[#425A4F]"]{--tw-gradient-from:#475569 var(--tw-gradient-from-position)!important}[class*="to-[#425A4F]"]{--tw-gradient-to:#475569 var(--tw-gradient-to-position)!important}[class*="bg-[#4C6358]"]{background-color:#475569!important}[class*="text-[#4C6358]"]{color:#475569!important}[class*="border-[#4C6358]"]{border-color:#475569!important}[class*="ring-[#4C6358]"]{--tw-ring-color:#475569!important}[class*="accent-[#4C6358]"]{accent-color:#475569!important}[class*="from-[#4C6358]"]{--tw-gradient-from:#475569 var(--tw-gradient-from-position)!important}[class*="to-[#4C6358]"]{--tw-gradient-to:#475569 var(--tw-gradient-to-position)!important}[class*="bg-[#53675B]"]{background-color:#475569!important}[class*="text-[#53675B]"]{color:#475569!important}[class*="border-[#53675B]"]{border-color:#475569!important}[class*="ring-[#53675B]"]{--tw-ring-color:#475569!important}[class*="accent-[#53675B]"]{accent-color:#475569!important}[class*="from-[#53675B]"]{--tw-gradient-from:#475569 var(--tw-gradient-from-position)!important}[class*="to-[#53675B]"]{--tw-gradient-to:#475569 var(--tw-gradient-to-position)!important}[class*="bg-[#718278]"]{background-color:#64748B!important}[class*="text-[#718278]"]{color:#64748B!important}[class*="border-[#718278]"]{border-color:#64748B!important}[class*="ring-[#718278]"]{--tw-ring-color:#64748B!important}[class*="accent-[#718278]"]{accent-color:#64748B!important}[class*="from-[#718278]"]{--tw-gradient-from:#64748B var(--tw-gradient-from-position)!important}[class*="to-[#718278]"]{--tw-gradient-to:#64748B var(--tw-gradient-to-position)!important}[class*="bg-[#829188]"]{background-color:#64748B!important}[class*="text-[#829188]"]{color:#64748B!important}[class*="border-[#829188]"]{border-color:#64748B!important}[class*="ring-[#829188]"]{--tw-ring-color:#64748B!important}[class*="accent-[#829188]"]{accent-color:#64748B!important}[class*="from-[#829188]"]{--tw-gradient-from:#64748B var(--tw-gradient-from-position)!important}[class*="to-[#829188]"]{--tw-gradient-to:#64748B var(--tw-gradient-to-position)!important}[class*="bg-[#8EA398]"]{background-color:#94A3B8!important}[class*="text-[#8EA398]"]{color:#94A3B8!important}[class*="border-[#8EA398]"]{border-color:#94A3B8!important}[class*="ring-[#8EA398]"]{--tw-ring-color:#94A3B8!important}[class*="accent-[#8EA398]"]{accent-color:#94A3B8!important}[class*="from-[#8EA398]"]{--tw-gradient-from:#94A3B8 var(--tw-gradient-from-position)!important}[class*="to-[#8EA398]"]{--tw-gradient-to:#94A3B8 var(--tw-gradient-to-position)!important}[class*="bg-[#7B8E84]"]{background-color:#64748B!important}[class*="text-[#7B8E84]"]{color:#64748B!important}[class*="border-[#7B8E84]"]{border-color:#64748B!important}[class*="ring-[#7B8E84]"]{--tw-ring-color:#64748B!important}[class*="accent-[#7B8E84]"]{accent-color:#64748B!important}[class*="from-[#7B8E84]"]{--tw-gradient-from:#64748B var(--tw-gradient-from-position)!important}[class*="to-[#7B8E84]"]{--tw-gradient-to:#64748B var(--tw-gradient-to-position)!important}[class*="bg-[#6D8076]"]{background-color:#64748B!important}[class*="text-[#6D8076]"]{color:#64748B!important}[class*="border-[#6D8076]"]{border-color:#64748B!important}[class*="ring-[#6D8076]"]{--tw-ring-color:#64748B!important}[class*="accent-[#6D8076]"]{accent-color:#64748B!important}[class*="from-[#6D8076]"]{--tw-gradient-from:#64748B var(--tw-gradient-from-position)!important}[class*="to-[#6D8076]"]{--tw-gradient-to:#64748B var(--tw-gradient-to-position)!important}[class*="bg-[#98B2A5]"]{background-color:#94A3B8!important}[class*="text-[#98B2A5]"]{color:#94A3B8!important}[class*="border-[#98B2A5]"]{border-color:#94A3B8!important}[class*="ring-[#98B2A5]"]{--tw-ring-color:#94A3B8!important}[class*="accent-[#98B2A5]"]{accent-color:#94A3B8!important}[class*="from-[#98B2A5]"]{--tw-gradient-from:#94A3B8 var(--tw-gradient-from-position)!important}[class*="to-[#98B2A5]"]{--tw-gradient-to:#94A3B8 var(--tw-gradient-to-position)!important}[class*="bg-[#A8BCAF]"]{background-color:#94A3B8!important}[class*="text-[#A8BCAF]"]{color:#94A3B8!important}[class*="border-[#A8BCAF]"]{border-color:#94A3B8!important}[class*="ring-[#A8BCAF]"]{--tw-ring-color:#94A3B8!important}[class*="accent-[#A8BCAF]"]{accent-color:#94A3B8!important}[class*="from-[#A8BCAF]"]{--tw-gradient-from:#94A3B8 var(--tw-gradient-from-position)!important}[class*="to-[#A8BCAF]"]{--tw-gradient-to:#94A3B8 var(--tw-gradient-to-position)!important}[class*="bg-[#B4C9BE]"]{background-color:#CBD5E1!important}[class*="text-[#B4C9BE]"]{color:#CBD5E1!important}[class*="border-[#B4C9BE]"]{border-color:#CBD5E1!important}[class*="ring-[#B4C9BE]"]{--tw-ring-color:#CBD5E1!important}[class*="accent-[#B4C9BE]"]{accent-color:#CBD5E1!important}[class*="from-[#B4C9BE]"]{--tw-gradient-from:#CBD5E1 var(--tw-gradient-from-position)!important}[class*="to-[#B4C9BE]"]{--tw-gradient-to:#CBD5E1 var(--tw-gradient-to-position)!important}[class*="bg-[#C3D5C9]"]{background-color:#CBD5E1!important}[class*="text-[#C3D5C9]"]{color:#CBD5E1!important}[class*="border-[#C3D5C9]"]{border-color:#CBD5E1!important}[class*="ring-[#C3D5C9]"]{--tw-ring-color:#CBD5E1!important}[class*="accent-[#C3D5C9]"]{accent-color:#CBD5E1!important}[class*="from-[#C3D5C9]"]{--tw-gradient-from:#CBD5E1 var(--tw-gradient-from-position)!important}[class*="to-[#C3D5C9]"]{--tw-gradient-to:#CBD5E1 var(--tw-gradient-to-position)!important}[class*="bg-[#142B22]"]{background-color:#1E293B!important}[class*="text-[#142B22]"]{color:#1E293B!important}[class*="border-[#142B22]"]{border-color:#1E293B!important}[class*="ring-[#142B22]"]{--tw-ring-color:#1E293B!important}[class*="accent-[#142B22]"]{accent-color:#1E293B!important}[class*="from-[#142B22]"]{--tw-gradient-from:#1E293B var(--tw-gradient-from-position)!important}[class*="to-[#142B22]"]{--tw-gradient-to:#1E293B var(--tw-gradient-to-position)!important}[class*="bg-[#123629]"]{background-color:#1E293B!important}[class*="text-[#123629]"]{color:#1E293B!important}[class*="border-[#123629]"]{border-color:#1E293B!important}[class*="ring-[#123629]"]{--tw-ring-color:#1E293B!important}[class*="accent-[#123629]"]{accent-color:#1E293B!important}[class*="from-[#123629]"]{--tw-gradient-from:#1E293B var(--tw-gradient-from-position)!important}[class*="to-[#123629]"]{--tw-gradient-to:#1E293B var(--tw-gradient-to-position)!important}[class*="bg-[#173A2B]"]{background-color:#1E293B!important}[class*="text-[#173A2B]"]{color:#1E293B!important}[class*="border-[#173A2B]"]{border-color:#1E293B!important}[class*="ring-[#173A2B]"]{--tw-ring-color:#1E293B!important}[class*="accent-[#173A2B]"]{accent-color:#1E293B!important}[class*="from-[#173A2B]"]{--tw-gradient-from:#1E293B var(--tw-gradient-from-position)!important}[class*="to-[#173A2B]"]{--tw-gradient-to:#1E293B var(--tw-gradient-to-position)!important}[class*="bg-[#18543A]"]{background-color:#334155!important}[class*="text-[#18543A]"]{color:#334155!important}[class*="border-[#18543A]"]{border-color:#334155!important}[class*="ring-[#18543A]"]{--tw-ring-color:#334155!important}[class*="accent-[#18543A]"]{accent-color:#334155!important}[class*="from-[#18543A]"]{--tw-gradient-from:#334155 var(--tw-gradient-from-position)!important}[class*="to-[#18543A]"]{--tw-gradient-to:#334155 var(--tw-gradient-to-position)!important}[class*="bg-[#153B29]"]{background-color:#1E293B!important}[class*="text-[#153B29]"]{color:#1E293B!important}[class*="border-[#153B29]"]{border-color:#1E293B!important}[class*="ring-[#153B29]"]{--tw-ring-color:#1E293B!important}[class*="accent-[#153B29]"]{accent-color:#1E293B!important}[class*="from-[#153B29]"]{--tw-gradient-from:#1E293B var(--tw-gradient-from-position)!important}[class*="to-[#153B29]"]{--tw-gradient-to:#1E293B var(--tw-gradient-to-position)!important}[class*="bg-[#173B25]"]{background-color:#1E293B!important}[class*="text-[#173B25]"]{color:#1E293B!important}[class*="border-[#173B25]"]{border-color:#1E293B!important}[class*="ring-[#173B25]"]{--tw-ring-color:#1E293B!important}[class*="accent-[#173B25]"]{accent-color:#1E293B!important}[class*="from-[#173B25]"]{--tw-gradient-from:#1E293B var(--tw-gradient-from-position)!important}[class*="to-[#173B25]"]{--tw-gradient-to:#1E293B var(--tw-gradient-to-position)!important}[class*="bg-[#172B20]"]{background-color:#1E293B!important}[class*="text-[#172B20]"]{color:#1E293B!important}[class*="border-[#172B20]"]{border-color:#1E293B!important}[class*="ring-[#172B20]"]{--tw-ring-color:#1E293B!important}[class*="accent-[#172B20]"]{accent-color:#1E293B!important}[class*="from-[#172B20]"]{--tw-gradient-from:#1E293B var(--tw-gradient-from-position)!important}[class*="to-[#172B20]"]{--tw-gradient-to:#1E293B var(--tw-gradient-to-position)!important}[class*="bg-[#203A2A]"]{background-color:#334155!important}[class*="text-[#203A2A]"]{color:#334155!important}[class*="border-[#203A2A]"]{border-color:#334155!important}[class*="ring-[#203A2A]"]{--tw-ring-color:#334155!important}[class*="accent-[#203A2A]"]{accent-color:#334155!important}[class*="from-[#203A2A]"]{--tw-gradient-from:#334155 var(--tw-gradient-from-position)!important}[class*="to-[#203A2A]"]{--tw-gradient-to:#334155 var(--tw-gradient-to-position)!important}[class*="bg-[#1A2B20]"]{background-color:#1E293B!important}[class*="text-[#1A2B20]"]{color:#1E293B!important}[class*="border-[#1A2B20]"]{border-color:#1E293B!important}[class*="ring-[#1A2B20]"]{--tw-ring-color:#1E293B!important}[class*="accent-[#1A2B20]"]{accent-color:#1E293B!important}[class*="from-[#1A2B20]"]{--tw-gradient-from:#1E293B var(--tw-gradient-from-position)!important}[class*="to-[#1A2B20]"]{--tw-gradient-to:#1E293B var(--tw-gradient-to-position)!important}[class*="bg-[#1B3023]"]{background-color:#1E293B!important}[class*="text-[#1B3023]"]{color:#1E293B!important}[class*="border-[#1B3023]"]{border-color:#1E293B!important}[class*="ring-[#1B3023]"]{--tw-ring-color:#1E293B!important}[class*="accent-[#1B3023]"]{accent-color:#1E293B!important}[class*="from-[#1B3023]"]{--tw-gradient-from:#1E293B var(--tw-gradient-from-position)!important}[class*="to-[#1B3023]"]{--tw-gradient-to:#1E293B var(--tw-gradient-to-position)!important}[class*="bg-[#12261F]"]{background-color:#1E293B!important}[class*="text-[#12261F]"]{color:#1E293B!important}[class*="border-[#12261F]"]{border-color:#1E293B!important}[class*="ring-[#12261F]"]{--tw-ring-color:#1E293B!important}[class*="accent-[#12261F]"]{accent-color:#1E293B!important}[class*="from-[#12261F]"]{--tw-gradient-from:#1E293B var(--tw-gradient-from-position)!important}[class*="to-[#12261F]"]{--tw-gradient-to:#1E293B var(--tw-gradient-to-position)!important}[class*="bg-[#132922]"]{background-color:#1E293B!important}[class*="text-[#132922]"]{color:#1E293B!important}[class*="border-[#132922]"]{border-color:#1E293B!important}[class*="ring-[#132922]"]{--tw-ring-color:#1E293B!important}[class*="accent-[#132922]"]{accent-color:#1E293B!important}[class*="from-[#132922]"]{--tw-gradient-from:#1E293B var(--tw-gradient-from-position)!important}[class*="to-[#132922]"]{--tw-gradient-to:#1E293B var(--tw-gradient-to-position)!important}[class*="bg-[#0F211B]"]{background-color:#111827!important}[class*="text-[#0F211B]"]{color:#111827!important}[class*="border-[#0F211B]"]{border-color:#111827!important}[class*="ring-[#0F211B]"]{--tw-ring-color:#111827!important}[class*="accent-[#0F211B]"]{accent-color:#111827!important}[class*="from-[#0F211B]"]{--tw-gradient-from:#111827 var(--tw-gradient-from-position)!important}[class*="to-[#0F211B]"]{--tw-gradient-to:#111827 var(--tw-gradient-to-position)!important}[class*="bg-[#0B1914]"]{background-color:#111827!important}[class*="text-[#0B1914]"]{color:#111827!important}[class*="border-[#0B1914]"]{border-color:#111827!important}[class*="ring-[#0B1914]"]{--tw-ring-color:#111827!important}[class*="accent-[#0B1914]"]{accent-color:#111827!important}[class*="from-[#0B1914]"]{--tw-gradient-from:#111827 var(--tw-gradient-from-position)!important}[class*="to-[#0B1914]"]{--tw-gradient-to:#111827 var(--tw-gradient-to-position)!important}[class*="bg-[#0A1813]"]{background-color:#111827!important}[class*="text-[#0A1813]"]{color:#111827!important}[class*="border-[#0A1813]"]{border-color:#111827!important}[class*="ring-[#0A1813]"]{--tw-ring-color:#111827!important}[class*="accent-[#0A1813]"]{accent-color:#111827!important}[class*="from-[#0A1813]"]{--tw-gradient-from:#111827 var(--tw-gradient-from-position)!important}[class*="to-[#0A1813]"]{--tw-gradient-to:#111827 var(--tw-gradient-to-position)!important}[class*="bg-[#091710]"]{background-color:#111827!important}[class*="text-[#091710]"]{color:#111827!important}[class*="border-[#091710]"]{border-color:#111827!important}[class*="ring-[#091710]"]{--tw-ring-color:#111827!important}[class*="accent-[#091710]"]{accent-color:#111827!important}[class*="from-[#091710]"]{--tw-gradient-from:#111827 var(--tw-gradient-from-position)!important}[class*="to-[#091710]"]{--tw-gradient-to:#111827 var(--tw-gradient-to-position)!important}[class*="bg-[#0C1712]"]{background-color:#111827!important}[class*="text-[#0C1712]"]{color:#111827!important}[class*="border-[#0C1712]"]{border-color:#111827!important}[class*="ring-[#0C1712]"]{--tw-ring-color:#111827!important}[class*="accent-[#0C1712]"]{accent-color:#111827!important}[class*="from-[#0C1712]"]{--tw-gradient-from:#111827 var(--tw-gradient-from-position)!important}[class*="to-[#0C1712]"]{--tw-gradient-to:#111827 var(--tw-gradient-to-position)!important}[class*="bg-[#0C1B15]"]{background-color:#111827!important}[class*="text-[#0C1B15]"]{color:#111827!important}[class*="border-[#0C1B15]"]{border-color:#111827!important}[class*="ring-[#0C1B15]"]{--tw-ring-color:#111827!important}[class*="accent-[#0C1B15]"]{accent-color:#111827!important}[class*="from-[#0C1B15]"]{--tw-gradient-from:#111827 var(--tw-gradient-from-position)!important}[class*="to-[#0C1B15]"]{--tw-gradient-to:#111827 var(--tw-gradient-to-position)!important}[class*="bg-[#10231A]"]{background-color:#1E293B!important}[class*="text-[#10231A]"]{color:#1E293B!important}[class*="border-[#10231A]"]{border-color:#1E293B!important}[class*="ring-[#10231A]"]{--tw-ring-color:#1E293B!important}[class*="accent-[#10231A]"]{accent-color:#1E293B!important}[class*="from-[#10231A]"]{--tw-gradient-from:#1E293B var(--tw-gradient-from-position)!important}[class*="to-[#10231A]"]{--tw-gradient-to:#1E293B var(--tw-gradient-to-position)!important}[class*="bg-[#10251E]"]{background-color:#1E293B!important}[class*="text-[#10251E]"]{color:#1E293B!important}[class*="border-[#10251E]"]{border-color:#1E293B!important}[class*="ring-[#10251E]"]{--tw-ring-color:#1E293B!important}[class*="accent-[#10251E]"]{accent-color:#1E293B!important}[class*="from-[#10251E]"]{--tw-gradient-from:#1E293B var(--tw-gradient-from-position)!important}[class*="to-[#10251E]"]{--tw-gradient-to:#1E293B var(--tw-gradient-to-position)!important}[class*="bg-[#132E24]"]{background-color:#1E293B!important}[class*="text-[#132E24]"]{color:#1E293B!important}[class*="border-[#132E24]"]{border-color:#1E293B!important}[class*="ring-[#132E24]"]{--tw-ring-color:#1E293B!important}[class*="accent-[#132E24]"]{accent-color:#1E293B!important}[class*="from-[#132E24]"]{--tw-gradient-from:#1E293B var(--tw-gradient-from-position)!important}[class*="to-[#132E24]"]{--tw-gradient-to:#1E293B var(--tw-gradient-to-position)!important}[class*="bg-[#17352B]"]{background-color:#1E293B!important}[class*="text-[#17352B]"]{color:#1E293B!important}[class*="border-[#17352B]"]{border-color:#1E293B!important}[class*="ring-[#17352B]"]{--tw-ring-color:#1E293B!important}[class*="accent-[#17352B]"]{accent-color:#1E293B!important}[class*="from-[#17352B]"]{--tw-gradient-from:#1E293B var(--tw-gradient-from-position)!important}[class*="to-[#17352B]"]{--tw-gradient-to:#1E293B var(--tw-gradient-to-position)!important}[class*="bg-[#173229]"]{background-color:#1E293B!important}[class*="text-[#173229]"]{color:#1E293B!important}[class*="border-[#173229]"]{border-color:#1E293B!important}[class*="ring-[#173229]"]{--tw-ring-color:#1E293B!important}[class*="accent-[#173229]"]{accent-color:#1E293B!important}[class*="from-[#173229]"]{--tw-gradient-from:#1E293B var(--tw-gradient-from-position)!important}[class*="to-[#173229]"]{--tw-gradient-to:#1E293B var(--tw-gradient-to-position)!important}[class*="bg-[#1C3B31]"]{background-color:#334155!important}[class*="text-[#1C3B31]"]{color:#334155!important}[class*="border-[#1C3B31]"]{border-color:#334155!important}[class*="ring-[#1C3B31]"]{--tw-ring-color:#334155!important}[class*="accent-[#1C3B31]"]{accent-color:#334155!important}[class*="from-[#1C3B31]"]{--tw-gradient-from:#334155 var(--tw-gradient-from-position)!important}[class*="to-[#1C3B31]"]{--tw-gradient-to:#334155 var(--tw-gradient-to-position)!important}[class*="bg-[#1E3A2F]"]{background-color:#334155!important}[class*="text-[#1E3A2F]"]{color:#334155!important}[class*="border-[#1E3A2F]"]{border-color:#334155!important}[class*="ring-[#1E3A2F]"]{--tw-ring-color:#334155!important}[class*="accent-[#1E3A2F]"]{accent-color:#334155!important}[class*="from-[#1E3A2F]"]{--tw-gradient-from:#334155 var(--tw-gradient-from-position)!important}[class*="to-[#1E3A2F]"]{--tw-gradient-to:#334155 var(--tw-gradient-to-position)!important}[class*="bg-[#234136]"]{background-color:#334155!important}[class*="text-[#234136]"]{color:#334155!important}[class*="border-[#234136]"]{border-color:#334155!important}[class*="ring-[#234136]"]{--tw-ring-color:#334155!important}[class*="accent-[#234136]"]{accent-color:#334155!important}[class*="from-[#234136]"]{--tw-gradient-from:#334155 var(--tw-gradient-from-position)!important}[class*="to-[#234136]"]{--tw-gradient-to:#334155 var(--tw-gradient-to-position)!important}[class*="bg-[#244437]"]{background-color:#334155!important}[class*="text-[#244437]"]{color:#334155!important}[class*="border-[#244437]"]{border-color:#334155!important}[class*="ring-[#244437]"]{--tw-ring-color:#334155!important}[class*="accent-[#244437]"]{accent-color:#334155!important}[class*="from-[#244437]"]{--tw-gradient-from:#334155 var(--tw-gradient-from-position)!important}[class*="to-[#244437]"]{--tw-gradient-to:#334155 var(--tw-gradient-to-position)!important}[class*="bg-[#29483B]"]{background-color:#334155!important}[class*="text-[#29483B]"]{color:#334155!important}[class*="border-[#29483B]"]{border-color:#334155!important}[class*="ring-[#29483B]"]{--tw-ring-color:#334155!important}[class*="accent-[#29483B]"]{accent-color:#334155!important}[class*="from-[#29483B]"]{--tw-gradient-from:#334155 var(--tw-gradient-from-position)!important}[class*="to-[#29483B]"]{--tw-gradient-to:#334155 var(--tw-gradient-to-position)!important}[class*="bg-[#2C4F41]"]{background-color:#475569!important}[class*="text-[#2C4F41]"]{color:#475569!important}[class*="border-[#2C4F41]"]{border-color:#475569!important}[class*="ring-[#2C4F41]"]{--tw-ring-color:#475569!important}[class*="accent-[#2C4F41]"]{accent-color:#475569!important}[class*="from-[#2C4F41]"]{--tw-gradient-from:#475569 var(--tw-gradient-from-position)!important}[class*="to-[#2C4F41]"]{--tw-gradient-to:#475569 var(--tw-gradient-to-position)!important}[class*="bg-[#315343]"]{background-color:#475569!important}[class*="text-[#315343]"]{color:#475569!important}[class*="border-[#315343]"]{border-color:#475569!important}[class*="ring-[#315343]"]{--tw-ring-color:#475569!important}[class*="accent-[#315343]"]{accent-color:#475569!important}[class*="from-[#315343]"]{--tw-gradient-from:#475569 var(--tw-gradient-from-position)!important}[class*="to-[#315343]"]{--tw-gradient-to:#475569 var(--tw-gradient-to-position)!important}[class*="bg-[#35523D]"]{background-color:#475569!important}[class*="text-[#35523D]"]{color:#475569!important}[class*="border-[#35523D]"]{border-color:#475569!important}[class*="ring-[#35523D]"]{--tw-ring-color:#475569!important}[class*="accent-[#35523D]"]{accent-color:#475569!important}[class*="from-[#35523D]"]{--tw-gradient-from:#475569 var(--tw-gradient-from-position)!important}[class*="to-[#35523D]"]{--tw-gradient-to:#475569 var(--tw-gradient-to-position)!important}[class*="bg-[#1D3B30]"]{background-color:#334155!important}[class*="text-[#1D3B30]"]{color:#334155!important}[class*="border-[#1D3B30]"]{border-color:#334155!important}[class*="ring-[#1D3B30]"]{--tw-ring-color:#334155!important}[class*="accent-[#1D3B30]"]{accent-color:#334155!important}[class*="from-[#1D3B30]"]{--tw-gradient-from:#334155 var(--tw-gradient-from-position)!important}[class*="to-[#1D3B30]"]{--tw-gradient-to:#334155 var(--tw-gradient-to-position)!important}[class*="bg-[#1B352B]"]{background-color:#334155!important}[class*="text-[#1B352B]"]{color:#334155!important}[class*="border-[#1B352B]"]{border-color:#334155!important}[class*="ring-[#1B352B]"]{--tw-ring-color:#334155!important}[class*="accent-[#1B352B]"]{accent-color:#334155!important}[class*="from-[#1B352B]"]{--tw-gradient-from:#334155 var(--tw-gradient-from-position)!important}[class*="to-[#1B352B]"]{--tw-gradient-to:#334155 var(--tw-gradient-to-position)!important}[class*="bg-[#F0F8F3]"]{background-color:#F1F5F9!important}[class*="text-[#F0F8F3]"]{color:#F1F5F9!important}[class*="border-[#F0F8F3]"]{border-color:#F1F5F9!important}[class*="ring-[#F0F8F3]"]{--tw-ring-color:#F1F5F9!important}[class*="accent-[#F0F8F3]"]{accent-color:#F1F5F9!important}[class*="from-[#F0F8F3]"]{--tw-gradient-from:#F1F5F9 var(--tw-gradient-from-position)!important}[class*="to-[#F0F8F3]"]{--tw-gradient-to:#F1F5F9 var(--tw-gradient-to-position)!important}[class*="bg-[#EDF4EE]"]{background-color:#EEF2FF!important}[class*="text-[#EDF4EE]"]{color:#EEF2FF!important}[class*="border-[#EDF4EE]"]{border-color:#EEF2FF!important}[class*="ring-[#EDF4EE]"]{--tw-ring-color:#EEF2FF!important}[class*="accent-[#EDF4EE]"]{accent-color:#EEF2FF!important}[class*="from-[#EDF4EE]"]{--tw-gradient-from:#EEF2FF var(--tw-gradient-from-position)!important}[class*="to-[#EDF4EE]"]{--tw-gradient-to:#EEF2FF var(--tw-gradient-to-position)!important}/* Header wordmark: use solid text for reliable contrast. */
+[class*="bg-[#E0E7FF]"]{ background-color: #EEF2FF; }[class*="from-[#172554]"]{ --tw-gradient-from: #172554 var(--tw-gradient-from-position); --tw-gradient-to: rgb(23 37 84 / 0) var(--tw-gradient-to-position); }[class*="to-[#4F46E5]"]{ --tw-gradient-to: #4F46E5 var(--tw-gradient-to-position); }[class*="bg-[#062F25]"]{background-color:#172554}[class*="text-[#062F25]"]{color:#172554}[class*="border-[#062F25]"]{border-color:#172554}[class*="ring-[#062F25]"]{--tw-ring-color:#172554}[class*="accent-[#062F25]"]{accent-color:#172554}[class*="from-[#062F25]"]{--tw-gradient-from:#172554 var(--tw-gradient-from-position)}[class*="to-[#062F25]"]{--tw-gradient-to:#172554 var(--tw-gradient-to-position)}[class*="bg-[#064E3B]"]{background-color:#1E3A8A}[class*="text-[#064E3B]"]{color:#1E3A8A}[class*="border-[#064E3B]"]{border-color:#1E3A8A}[class*="ring-[#064E3B]"]{--tw-ring-color:#1E3A8A}[class*="accent-[#064E3B]"]{accent-color:#1E3A8A}[class*="from-[#064E3B]"]{--tw-gradient-from:#1E3A8A var(--tw-gradient-from-position)}[class*="to-[#064E3B]"]{--tw-gradient-to:#1E3A8A var(--tw-gradient-to-position)}[class*="bg-[#065F46]"]{background-color:#1D4ED8}[class*="text-[#065F46]"]{color:#1D4ED8}[class*="border-[#065F46]"]{border-color:#1D4ED8}[class*="ring-[#065F46]"]{--tw-ring-color:#1D4ED8}[class*="accent-[#065F46]"]{accent-color:#1D4ED8}[class*="from-[#065F46]"]{--tw-gradient-from:#1D4ED8 var(--tw-gradient-from-position)}[class*="to-[#065F46]"]{--tw-gradient-to:#1D4ED8 var(--tw-gradient-to-position)}[class*="bg-[#087F5B]"]{background-color:#4F46E5}[class*="text-[#087F5B]"]{color:#4F46E5}[class*="border-[#087F5B]"]{border-color:#4F46E5}[class*="ring-[#087F5B]"]{--tw-ring-color:#4F46E5}[class*="accent-[#087F5B]"]{accent-color:#4F46E5}[class*="from-[#087F5B]"]{--tw-gradient-from:#4F46E5 var(--tw-gradient-from-position)}[class*="to-[#087F5B]"]{--tw-gradient-to:#4F46E5 var(--tw-gradient-to-position)}[class*="bg-[#066B4D]"]{background-color:#4338CA}[class*="text-[#066B4D]"]{color:#4338CA}[class*="border-[#066B4D]"]{border-color:#4338CA}[class*="ring-[#066B4D]"]{--tw-ring-color:#4338CA}[class*="accent-[#066B4D]"]{accent-color:#4338CA}[class*="from-[#066B4D]"]{--tw-gradient-from:#4338CA var(--tw-gradient-from-position)}[class*="to-[#066B4D]"]{--tw-gradient-to:#4338CA var(--tw-gradient-to-position)}[class*="bg-[#084436]"]{background-color:#3730A3}[class*="text-[#084436]"]{color:#3730A3}[class*="border-[#084436]"]{border-color:#3730A3}[class*="ring-[#084436]"]{--tw-ring-color:#3730A3}[class*="accent-[#084436]"]{accent-color:#3730A3}[class*="from-[#084436]"]{--tw-gradient-from:#3730A3 var(--tw-gradient-from-position)}[class*="to-[#084436]"]{--tw-gradient-to:#3730A3 var(--tw-gradient-to-position)}[class*="bg-[#0B5C47]"]{background-color:#4338CA}[class*="text-[#0B5C47]"]{color:#4338CA}[class*="border-[#0B5C47]"]{border-color:#4338CA}[class*="ring-[#0B5C47]"]{--tw-ring-color:#4338CA}[class*="accent-[#0B5C47]"]{accent-color:#4338CA}[class*="from-[#0B5C47]"]{--tw-gradient-from:#4338CA var(--tw-gradient-from-position)}[class*="to-[#0B5C47]"]{--tw-gradient-to:#4338CA var(--tw-gradient-to-position)}[class*="bg-[#0B4C36]"]{background-color:#312E81}[class*="text-[#0B4C36]"]{color:#312E81}[class*="border-[#0B4C36]"]{border-color:#312E81}[class*="ring-[#0B4C36]"]{--tw-ring-color:#312E81}[class*="accent-[#0B4C36]"]{accent-color:#312E81}[class*="from-[#0B4C36]"]{--tw-gradient-from:#312E81 var(--tw-gradient-from-position)}[class*="to-[#0B4C36]"]{--tw-gradient-to:#312E81 var(--tw-gradient-to-position)}[class*="bg-[#0A5138]"]{background-color:#312E81}[class*="text-[#0A5138]"]{color:#312E81}[class*="border-[#0A5138]"]{border-color:#312E81}[class*="ring-[#0A5138]"]{--tw-ring-color:#312E81}[class*="accent-[#0A5138]"]{accent-color:#312E81}[class*="from-[#0A5138]"]{--tw-gradient-from:#312E81 var(--tw-gradient-from-position)}[class*="to-[#0A5138]"]{--tw-gradient-to:#312E81 var(--tw-gradient-to-position)}[class*="bg-[#073D2C]"]{background-color:#172554}[class*="text-[#073D2C]"]{color:#172554}[class*="border-[#073D2C]"]{border-color:#172554}[class*="ring-[#073D2C]"]{--tw-ring-color:#172554}[class*="accent-[#073D2C]"]{accent-color:#172554}[class*="from-[#073D2C]"]{--tw-gradient-from:#172554 var(--tw-gradient-from-position)}[class*="to-[#073D2C]"]{--tw-gradient-to:#172554 var(--tw-gradient-to-position)}[class*="bg-[#062F23]"]{background-color:#172554}[class*="text-[#062F23]"]{color:#172554}[class*="border-[#062F23]"]{border-color:#172554}[class*="ring-[#062F23]"]{--tw-ring-color:#172554}[class*="accent-[#062F23]"]{accent-color:#172554}[class*="from-[#062F23]"]{--tw-gradient-from:#172554 var(--tw-gradient-from-position)}[class*="to-[#062F23]"]{--tw-gradient-to:#172554 var(--tw-gradient-to-position)}[class*="bg-[#0A563B]"]{background-color:#4338CA}[class*="text-[#0A563B]"]{color:#4338CA}[class*="border-[#0A563B]"]{border-color:#4338CA}[class*="ring-[#0A563B]"]{--tw-ring-color:#4338CA}[class*="accent-[#0A563B]"]{accent-color:#4338CA}[class*="from-[#0A563B]"]{--tw-gradient-from:#4338CA var(--tw-gradient-from-position)}[class*="to-[#0A563B]"]{--tw-gradient-to:#4338CA var(--tw-gradient-to-position)}[class*="bg-[#0B704B]"]{background-color:#4338CA}[class*="text-[#0B704B]"]{color:#4338CA}[class*="border-[#0B704B]"]{border-color:#4338CA}[class*="ring-[#0B704B]"]{--tw-ring-color:#4338CA}[class*="accent-[#0B704B]"]{accent-color:#4338CA}[class*="from-[#0B704B]"]{--tw-gradient-from:#4338CA var(--tw-gradient-from-position)}[class*="to-[#0B704B]"]{--tw-gradient-to:#4338CA var(--tw-gradient-to-position)}[class*="bg-[#176B4B]"]{background-color:#4338CA}[class*="text-[#176B4B]"]{color:#4338CA}[class*="border-[#176B4B]"]{border-color:#4338CA}[class*="ring-[#176B4B]"]{--tw-ring-color:#4338CA}[class*="accent-[#176B4B]"]{accent-color:#4338CA}[class*="from-[#176B4B]"]{--tw-gradient-from:#4338CA var(--tw-gradient-from-position)}[class*="to-[#176B4B]"]{--tw-gradient-to:#4338CA var(--tw-gradient-to-position)}[class*="bg-[#42C997]"]{background-color:#A5B4FC}[class*="text-[#42C997]"]{color:#A5B4FC}[class*="border-[#42C997]"]{border-color:#A5B4FC}[class*="ring-[#42C997]"]{--tw-ring-color:#A5B4FC}[class*="accent-[#42C997]"]{accent-color:#A5B4FC}[class*="from-[#42C997]"]{--tw-gradient-from:#A5B4FC var(--tw-gradient-from-position)}[class*="to-[#42C997]"]{--tw-gradient-to:#A5B4FC var(--tw-gradient-to-position)}[class*="bg-[#6EE7B7]"]{background-color:#C7D2FE}[class*="text-[#6EE7B7]"]{color:#C7D2FE}[class*="border-[#6EE7B7]"]{border-color:#C7D2FE}[class*="ring-[#6EE7B7]"]{--tw-ring-color:#C7D2FE}[class*="accent-[#6EE7B7]"]{accent-color:#C7D2FE}[class*="from-[#6EE7B7]"]{--tw-gradient-from:#C7D2FE var(--tw-gradient-from-position)}[class*="to-[#6EE7B7]"]{--tw-gradient-to:#C7D2FE var(--tw-gradient-to-position)}[class*="bg-[#D5EF91]"]{background-color:#C7D2FE}[class*="text-[#D5EF91]"]{color:#C7D2FE}[class*="border-[#D5EF91]"]{border-color:#C7D2FE}[class*="ring-[#D5EF91]"]{--tw-ring-color:#C7D2FE}[class*="accent-[#D5EF91]"]{accent-color:#C7D2FE}[class*="from-[#D5EF91]"]{--tw-gradient-from:#C7D2FE var(--tw-gradient-from-position)}[class*="to-[#D5EF91]"]{--tw-gradient-to:#C7D2FE var(--tw-gradient-to-position)}[class*="bg-[#D9F09B]"]{background-color:#C7D2FE}[class*="text-[#D9F09B]"]{color:#C7D2FE}[class*="border-[#D9F09B]"]{border-color:#C7D2FE}[class*="ring-[#D9F09B]"]{--tw-ring-color:#C7D2FE}[class*="accent-[#D9F09B]"]{accent-color:#C7D2FE}[class*="from-[#D9F09B]"]{--tw-gradient-from:#C7D2FE var(--tw-gradient-from-position)}[class*="to-[#D9F09B]"]{--tw-gradient-to:#C7D2FE var(--tw-gradient-to-position)}[class*="bg-[#E4F7B2]"]{background-color:#E0E7FF}[class*="text-[#E4F7B2]"]{color:#E0E7FF}[class*="border-[#E4F7B2]"]{border-color:#E0E7FF}[class*="ring-[#E4F7B2]"]{--tw-ring-color:#E0E7FF}[class*="accent-[#E4F7B2]"]{accent-color:#E0E7FF}[class*="from-[#E4F7B2]"]{--tw-gradient-from:#E0E7FF var(--tw-gradient-from-position)}[class*="to-[#E4F7B2]"]{--tw-gradient-to:#E0E7FF var(--tw-gradient-to-position)}[class*="bg-[#E8F7BD]"]{background-color:#E0E7FF}[class*="text-[#E8F7BD]"]{color:#E0E7FF}[class*="border-[#E8F7BD]"]{border-color:#E0E7FF}[class*="ring-[#E8F7BD]"]{--tw-ring-color:#E0E7FF}[class*="accent-[#E8F7BD]"]{accent-color:#E0E7FF}[class*="from-[#E8F7BD]"]{--tw-gradient-from:#E0E7FF var(--tw-gradient-from-position)}[class*="to-[#E8F7BD]"]{--tw-gradient-to:#E0E7FF var(--tw-gradient-to-position)}[class*="bg-[#EDF5F0]"]{background-color:#EEF2FF}[class*="text-[#EDF5F0]"]{color:#EEF2FF}[class*="border-[#EDF5F0]"]{border-color:#EEF2FF}[class*="ring-[#EDF5F0]"]{--tw-ring-color:#EEF2FF}[class*="accent-[#EDF5F0]"]{accent-color:#EEF2FF}[class*="from-[#EDF5F0]"]{--tw-gradient-from:#EEF2FF var(--tw-gradient-from-position)}[class*="to-[#EDF5F0]"]{--tw-gradient-to:#EEF2FF var(--tw-gradient-to-position)}[class*="bg-[#EAF4F6]"]{background-color:#4F46E5}[class*="text-[#EAF4F6]"]{color:#4F46E5}[class*="border-[#EAF4F6]"]{border-color:#4F46E5}[class*="ring-[#EAF4F6]"]{--tw-ring-color:#4F46E5}[class*="accent-[#EAF4F6]"]{accent-color:#4F46E5}[class*="from-[#EAF4F6]"]{--tw-gradient-from:#4F46E5 var(--tw-gradient-from-position)}[class*="to-[#EAF4F6]"]{--tw-gradient-to:#4F46E5 var(--tw-gradient-to-position)}[class*="bg-[#F4F9F6]"]{background-color:#EEF2FF}[class*="text-[#F4F9F6]"]{color:#EEF2FF}[class*="border-[#F4F9F6]"]{border-color:#EEF2FF}[class*="ring-[#F4F9F6]"]{--tw-ring-color:#EEF2FF}[class*="accent-[#F4F9F6]"]{accent-color:#EEF2FF}[class*="from-[#F4F9F6]"]{--tw-gradient-from:#EEF2FF var(--tw-gradient-from-position)}[class*="to-[#F4F9F6]"]{--tw-gradient-to:#EEF2FF var(--tw-gradient-to-position)}[class*="bg-[#F8FBF9]"]{background-color:#F8FAFC}[class*="text-[#F8FBF9]"]{color:#F8FAFC}[class*="border-[#F8FBF9]"]{border-color:#F8FAFC}[class*="ring-[#F8FBF9]"]{--tw-ring-color:#F8FAFC}[class*="accent-[#F8FBF9]"]{accent-color:#F8FAFC}[class*="from-[#F8FBF9]"]{--tw-gradient-from:#F8FAFC var(--tw-gradient-from-position)}[class*="to-[#F8FBF9]"]{--tw-gradient-to:#F8FAFC var(--tw-gradient-to-position)}[class*="bg-[#EAF4EC]"]{background-color:#EEF2FF}[class*="text-[#EAF4EC]"]{color:#EEF2FF}[class*="border-[#EAF4EC]"]{border-color:#EEF2FF}[class*="ring-[#EAF4EC]"]{--tw-ring-color:#EEF2FF}[class*="accent-[#EAF4EC]"]{accent-color:#EEF2FF}[class*="from-[#EAF4EC]"]{--tw-gradient-from:#EEF2FF var(--tw-gradient-from-position)}[class*="to-[#EAF4EC]"]{--tw-gradient-to:#EEF2FF var(--tw-gradient-to-position)}[class*="bg-[#EAF4EB]"]{background-color:#EEF2FF}[class*="text-[#EAF4EB]"]{color:#EEF2FF}[class*="border-[#EAF4EB]"]{border-color:#EEF2FF}[class*="ring-[#EAF4EB]"]{--tw-ring-color:#EEF2FF}[class*="accent-[#EAF4EB]"]{accent-color:#EEF2FF}[class*="from-[#EAF4EB]"]{--tw-gradient-from:#EEF2FF var(--tw-gradient-from-position)}[class*="to-[#EAF4EB]"]{--tw-gradient-to:#EEF2FF var(--tw-gradient-to-position)}[class*="bg-[#EAF2EB]"]{background-color:#E0E7FF}[class*="text-[#EAF2EB]"]{color:#E0E7FF}[class*="border-[#EAF2EB]"]{border-color:#E0E7FF}[class*="ring-[#EAF2EB]"]{--tw-ring-color:#E0E7FF}[class*="accent-[#EAF2EB]"]{accent-color:#E0E7FF}[class*="from-[#EAF2EB]"]{--tw-gradient-from:#E0E7FF var(--tw-gradient-from-position)}[class*="to-[#EAF2EB]"]{--tw-gradient-to:#E0E7FF var(--tw-gradient-to-position)}[class*="bg-[#F3F7F5]"]{background-color:#F1F5F9}[class*="text-[#F3F7F5]"]{color:#F1F5F9}[class*="border-[#F3F7F5]"]{border-color:#F1F5F9}[class*="ring-[#F3F7F5]"]{--tw-ring-color:#F1F5F9}[class*="accent-[#F3F7F5]"]{accent-color:#F1F5F9}[class*="from-[#F3F7F5]"]{--tw-gradient-from:#F1F5F9 var(--tw-gradient-from-position)}[class*="to-[#F3F7F5]"]{--tw-gradient-to:#F1F5F9 var(--tw-gradient-to-position)}[class*="bg-[#F3F8F5]"]{background-color:#F1F5F9}[class*="text-[#F3F8F5]"]{color:#F1F5F9}[class*="border-[#F3F8F5]"]{border-color:#F1F5F9}[class*="ring-[#F3F8F5]"]{--tw-ring-color:#F1F5F9}[class*="accent-[#F3F8F5]"]{accent-color:#F1F5F9}[class*="from-[#F3F8F5]"]{--tw-gradient-from:#F1F5F9 var(--tw-gradient-from-position)}[class*="to-[#F3F8F5]"]{--tw-gradient-to:#F1F5F9 var(--tw-gradient-to-position)}[class*="bg-[#F4FAF6]"]{background-color:#EEF2FF}[class*="text-[#F4FAF6]"]{color:#EEF2FF}[class*="border-[#F4FAF6]"]{border-color:#EEF2FF}[class*="ring-[#F4FAF6]"]{--tw-ring-color:#EEF2FF}[class*="accent-[#F4FAF6]"]{accent-color:#EEF2FF}[class*="from-[#F4FAF6]"]{--tw-gradient-from:#EEF2FF var(--tw-gradient-from-position)}[class*="to-[#F4FAF6]"]{--tw-gradient-to:#EEF2FF var(--tw-gradient-to-position)}[class*="bg-[#F7FAF8]"]{background-color:#F8FAFC}[class*="text-[#F7FAF8]"]{color:#F8FAFC}[class*="border-[#F7FAF8]"]{border-color:#F8FAFC}[class*="ring-[#F7FAF8]"]{--tw-ring-color:#F8FAFC}[class*="accent-[#F7FAF8]"]{accent-color:#F8FAFC}[class*="from-[#F7FAF8]"]{--tw-gradient-from:#F8FAFC var(--tw-gradient-from-position)}[class*="to-[#F7FAF8]"]{--tw-gradient-to:#F8FAFC var(--tw-gradient-to-position)}[class*="bg-[#FAFCFB]"]{background-color:#F8FAFC}[class*="text-[#FAFCFB]"]{color:#F8FAFC}[class*="border-[#FAFCFB]"]{border-color:#F8FAFC}[class*="ring-[#FAFCFB]"]{--tw-ring-color:#F8FAFC}[class*="accent-[#FAFCFB]"]{accent-color:#F8FAFC}[class*="from-[#FAFCFB]"]{--tw-gradient-from:#F8FAFC var(--tw-gradient-from-position)}[class*="to-[#FAFCFB]"]{--tw-gradient-to:#F8FAFC var(--tw-gradient-to-position)}[class*="bg-[#F8FAF8]"]{background-color:#F1F5F9}[class*="text-[#F8FAF8]"]{color:#F1F5F9}[class*="border-[#F8FAF8]"]{border-color:#F1F5F9}[class*="ring-[#F8FAF8]"]{--tw-ring-color:#F1F5F9}[class*="accent-[#F8FAF8]"]{accent-color:#F1F5F9}[class*="from-[#F8FAF8]"]{--tw-gradient-from:#F1F5F9 var(--tw-gradient-from-position)}[class*="to-[#F8FAF8]"]{--tw-gradient-to:#F1F5F9 var(--tw-gradient-to-position)}[class*="bg-[#E2E8E4]"]{background-color:#CBD5E1}[class*="text-[#E2E8E4]"]{color:#CBD5E1}[class*="border-[#E2E8E4]"]{border-color:#CBD5E1}[class*="ring-[#E2E8E4]"]{--tw-ring-color:#CBD5E1}[class*="accent-[#E2E8E4]"]{accent-color:#CBD5E1}[class*="from-[#E2E8E4]"]{--tw-gradient-from:#CBD5E1 var(--tw-gradient-from-position)}[class*="to-[#E2E8E4]"]{--tw-gradient-to:#CBD5E1 var(--tw-gradient-to-position)}[class*="bg-[#E2EFE8]"]{background-color:#E0E7FF}[class*="text-[#E2EFE8]"]{color:#E0E7FF}[class*="border-[#E2EFE8]"]{border-color:#E0E7FF}[class*="ring-[#E2EFE8]"]{--tw-ring-color:#E0E7FF}[class*="accent-[#E2EFE8]"]{accent-color:#E0E7FF}[class*="from-[#E2EFE8]"]{--tw-gradient-from:#E0E7FF var(--tw-gradient-from-position)}[class*="to-[#E2EFE8]"]{--tw-gradient-to:#E0E7FF var(--tw-gradient-to-position)}[class*="bg-[#D4DFD8]"]{background-color:#CBD5E1}[class*="text-[#D4DFD8]"]{color:#CBD5E1}[class*="border-[#D4DFD8]"]{border-color:#CBD5E1}[class*="ring-[#D4DFD8]"]{--tw-ring-color:#CBD5E1}[class*="accent-[#D4DFD8]"]{accent-color:#CBD5E1}[class*="from-[#D4DFD8]"]{--tw-gradient-from:#CBD5E1 var(--tw-gradient-from-position)}[class*="to-[#D4DFD8]"]{--tw-gradient-to:#CBD5E1 var(--tw-gradient-to-position)}[class*="bg-[#DCE6E0]"]{background-color:#CBD5E1}[class*="text-[#DCE6E0]"]{color:#CBD5E1}[class*="border-[#DCE6E0]"]{border-color:#CBD5E1}[class*="ring-[#DCE6E0]"]{--tw-ring-color:#CBD5E1}[class*="accent-[#DCE6E0]"]{accent-color:#CBD5E1}[class*="from-[#DCE6E0]"]{--tw-gradient-from:#CBD5E1 var(--tw-gradient-from-position)}[class*="to-[#DCE6E0]"]{--tw-gradient-to:#CBD5E1 var(--tw-gradient-to-position)}[class*="bg-[#DCE9E1]"]{background-color:#CBD5E1}[class*="text-[#DCE9E1]"]{color:#CBD5E1}[class*="border-[#DCE9E1]"]{border-color:#CBD5E1}[class*="ring-[#DCE9E1]"]{--tw-ring-color:#CBD5E1}[class*="accent-[#DCE9E1]"]{accent-color:#CBD5E1}[class*="from-[#DCE9E1]"]{--tw-gradient-from:#CBD5E1 var(--tw-gradient-from-position)}[class*="to-[#DCE9E1]"]{--tw-gradient-to:#CBD5E1 var(--tw-gradient-to-position)}[class*="bg-[#E8EEEA]"]{background-color:#E2E8F0}[class*="text-[#E8EEEA]"]{color:#E2E8F0}[class*="border-[#E8EEEA]"]{border-color:#E2E8F0}[class*="ring-[#E8EEEA]"]{--tw-ring-color:#E2E8F0}[class*="accent-[#E8EEEA]"]{accent-color:#E2E8F0}[class*="from-[#E8EEEA]"]{--tw-gradient-from:#E2E8F0 var(--tw-gradient-from-position)}[class*="to-[#E8EEEA]"]{--tw-gradient-to:#E2E8F0 var(--tw-gradient-to-position)}[class*="bg-[#E8EEE9]"]{background-color:#E2E8F0}[class*="text-[#E8EEE9]"]{color:#E2E8F0}[class*="border-[#E8EEE9]"]{border-color:#E2E8F0}[class*="ring-[#E8EEE9]"]{--tw-ring-color:#E2E8F0}[class*="accent-[#E8EEE9]"]{accent-color:#E2E8F0}[class*="from-[#E8EEE9]"]{--tw-gradient-from:#E2E8F0 var(--tw-gradient-from-position)}[class*="to-[#E8EEE9]"]{--tw-gradient-to:#E2E8F0 var(--tw-gradient-to-position)}[class*="bg-[#E1E9E3]"]{background-color:#CBD5E1}[class*="text-[#E1E9E3]"]{color:#CBD5E1}[class*="border-[#E1E9E3]"]{border-color:#CBD5E1}[class*="ring-[#E1E9E3]"]{--tw-ring-color:#CBD5E1}[class*="accent-[#E1E9E3]"]{accent-color:#CBD5E1}[class*="from-[#E1E9E3]"]{--tw-gradient-from:#CBD5E1 var(--tw-gradient-from-position)}[class*="to-[#E1E9E3]"]{--tw-gradient-to:#CBD5E1 var(--tw-gradient-to-position)}[class*="bg-[#D8E3DA]"]{background-color:#CBD5E1}[class*="text-[#D8E3DA]"]{color:#CBD5E1}[class*="border-[#D8E3DA]"]{border-color:#CBD5E1}[class*="ring-[#D8E3DA]"]{--tw-ring-color:#CBD5E1}[class*="accent-[#D8E3DA]"]{accent-color:#CBD5E1}[class*="from-[#D8E3DA]"]{--tw-gradient-from:#CBD5E1 var(--tw-gradient-from-position)}[class*="to-[#D8E3DA]"]{--tw-gradient-to:#CBD5E1 var(--tw-gradient-to-position)}[class*="bg-[#D8E3D8]"]{background-color:#CBD5E1}[class*="text-[#D8E3D8]"]{color:#CBD5E1}[class*="border-[#D8E3D8]"]{border-color:#CBD5E1}[class*="ring-[#D8E3D8]"]{--tw-ring-color:#CBD5E1}[class*="accent-[#D8E3D8]"]{accent-color:#CBD5E1}[class*="from-[#D8E3D8]"]{--tw-gradient-from:#CBD5E1 var(--tw-gradient-from-position)}[class*="to-[#D8E3D8]"]{--tw-gradient-to:#CBD5E1 var(--tw-gradient-to-position)}[class*="bg-[#D8E6DA]"]{background-color:#CBD5E1}[class*="text-[#D8E6DA]"]{color:#CBD5E1}[class*="border-[#D8E6DA]"]{border-color:#CBD5E1}[class*="ring-[#D8E6DA]"]{--tw-ring-color:#CBD5E1}[class*="accent-[#D8E6DA]"]{accent-color:#CBD5E1}[class*="from-[#D8E6DA]"]{--tw-gradient-from:#CBD5E1 var(--tw-gradient-from-position)}[class*="to-[#D8E6DA]"]{--tw-gradient-to:#CBD5E1 var(--tw-gradient-to-position)}[class*="bg-[#BFD3C5]"]{background-color:#C7D2FE}[class*="text-[#BFD3C5]"]{color:#C7D2FE}[class*="border-[#BFD3C5]"]{border-color:#C7D2FE}[class*="ring-[#BFD3C5]"]{--tw-ring-color:#C7D2FE}[class*="accent-[#BFD3C5]"]{accent-color:#C7D2FE}[class*="from-[#BFD3C5]"]{--tw-gradient-from:#C7D2FE var(--tw-gradient-from-position)}[class*="to-[#BFD3C5]"]{--tw-gradient-to:#C7D2FE var(--tw-gradient-to-position)}[class*="bg-[#B4D3BD]"]{background-color:#C7D2FE}[class*="text-[#B4D3BD]"]{color:#C7D2FE}[class*="border-[#B4D3BD]"]{border-color:#C7D2FE}[class*="ring-[#B4D3BD]"]{--tw-ring-color:#C7D2FE}[class*="accent-[#B4D3BD]"]{accent-color:#C7D2FE}[class*="from-[#B4D3BD]"]{--tw-gradient-from:#C7D2FE var(--tw-gradient-from-position)}[class*="to-[#B4D3BD]"]{--tw-gradient-to:#C7D2FE var(--tw-gradient-to-position)}[class*="bg-[#A9CDB5]"]{background-color:#A5B4FC}[class*="text-[#A9CDB5]"]{color:#A5B4FC}[class*="border-[#A9CDB5]"]{border-color:#A5B4FC}[class*="ring-[#A9CDB5]"]{--tw-ring-color:#A5B4FC}[class*="accent-[#A9CDB5]"]{accent-color:#A5B4FC}[class*="from-[#A9CDB5]"]{--tw-gradient-from:#A5B4FC var(--tw-gradient-from-position)}[class*="to-[#A9CDB5]"]{--tw-gradient-to:#A5B4FC var(--tw-gradient-to-position)}[class*="bg-[#91BBA0]"]{background-color:#A5B4FC}[class*="text-[#91BBA0]"]{color:#A5B4FC}[class*="border-[#91BBA0]"]{border-color:#A5B4FC}[class*="ring-[#91BBA0]"]{--tw-ring-color:#A5B4FC}[class*="accent-[#91BBA0]"]{accent-color:#A5B4FC}[class*="from-[#91BBA0]"]{--tw-gradient-from:#A5B4FC var(--tw-gradient-from-position)}[class*="to-[#91BBA0]"]{--tw-gradient-to:#A5B4FC var(--tw-gradient-to-position)}[class*="bg-[#8AB99A]"]{background-color:#A5B4FC}[class*="text-[#8AB99A]"]{color:#A5B4FC}[class*="border-[#8AB99A]"]{border-color:#A5B4FC}[class*="ring-[#8AB99A]"]{--tw-ring-color:#A5B4FC}[class*="accent-[#8AB99A]"]{accent-color:#A5B4FC}[class*="from-[#8AB99A]"]{--tw-gradient-from:#A5B4FC var(--tw-gradient-from-position)}[class*="to-[#8AB99A]"]{--tw-gradient-to:#A5B4FC var(--tw-gradient-to-position)}[class*="bg-[#668174]"]{background-color:#64748B}[class*="text-[#668174]"]{color:#64748B}[class*="border-[#668174]"]{border-color:#64748B}[class*="ring-[#668174]"]{--tw-ring-color:#64748B}[class*="accent-[#668174]"]{accent-color:#64748B}[class*="from-[#668174]"]{--tw-gradient-from:#64748B var(--tw-gradient-from-position)}[class*="to-[#668174]"]{--tw-gradient-to:#64748B var(--tw-gradient-to-position)}[class*="bg-[#5B7266]"]{background-color:#64748B}[class*="text-[#5B7266]"]{color:#64748B}[class*="border-[#5B7266]"]{border-color:#64748B}[class*="ring-[#5B7266]"]{--tw-ring-color:#64748B}[class*="accent-[#5B7266]"]{accent-color:#64748B}[class*="from-[#5B7266]"]{--tw-gradient-from:#64748B var(--tw-gradient-from-position)}[class*="to-[#5B7266]"]{--tw-gradient-to:#64748B var(--tw-gradient-to-position)}[class*="bg-[#425A4F]"]{background-color:#475569}[class*="text-[#425A4F]"]{color:#475569}[class*="border-[#425A4F]"]{border-color:#475569}[class*="ring-[#425A4F]"]{--tw-ring-color:#475569}[class*="accent-[#425A4F]"]{accent-color:#475569}[class*="from-[#425A4F]"]{--tw-gradient-from:#475569 var(--tw-gradient-from-position)}[class*="to-[#425A4F]"]{--tw-gradient-to:#475569 var(--tw-gradient-to-position)}[class*="bg-[#4C6358]"]{background-color:#475569}[class*="text-[#4C6358]"]{color:#475569}[class*="border-[#4C6358]"]{border-color:#475569}[class*="ring-[#4C6358]"]{--tw-ring-color:#475569}[class*="accent-[#4C6358]"]{accent-color:#475569}[class*="from-[#4C6358]"]{--tw-gradient-from:#475569 var(--tw-gradient-from-position)}[class*="to-[#4C6358]"]{--tw-gradient-to:#475569 var(--tw-gradient-to-position)}[class*="bg-[#53675B]"]{background-color:#475569}[class*="text-[#53675B]"]{color:#475569}[class*="border-[#53675B]"]{border-color:#475569}[class*="ring-[#53675B]"]{--tw-ring-color:#475569}[class*="accent-[#53675B]"]{accent-color:#475569}[class*="from-[#53675B]"]{--tw-gradient-from:#475569 var(--tw-gradient-from-position)}[class*="to-[#53675B]"]{--tw-gradient-to:#475569 var(--tw-gradient-to-position)}[class*="bg-[#718278]"]{background-color:#64748B}[class*="text-[#718278]"]{color:#64748B}[class*="border-[#718278]"]{border-color:#64748B}[class*="ring-[#718278]"]{--tw-ring-color:#64748B}[class*="accent-[#718278]"]{accent-color:#64748B}[class*="from-[#718278]"]{--tw-gradient-from:#64748B var(--tw-gradient-from-position)}[class*="to-[#718278]"]{--tw-gradient-to:#64748B var(--tw-gradient-to-position)}[class*="bg-[#829188]"]{background-color:#64748B}[class*="text-[#829188]"]{color:#64748B}[class*="border-[#829188]"]{border-color:#64748B}[class*="ring-[#829188]"]{--tw-ring-color:#64748B}[class*="accent-[#829188]"]{accent-color:#64748B}[class*="from-[#829188]"]{--tw-gradient-from:#64748B var(--tw-gradient-from-position)}[class*="to-[#829188]"]{--tw-gradient-to:#64748B var(--tw-gradient-to-position)}[class*="bg-[#8EA398]"]{background-color:#94A3B8}[class*="text-[#8EA398]"]{color:#94A3B8}[class*="border-[#8EA398]"]{border-color:#94A3B8}[class*="ring-[#8EA398]"]{--tw-ring-color:#94A3B8}[class*="accent-[#8EA398]"]{accent-color:#94A3B8}[class*="from-[#8EA398]"]{--tw-gradient-from:#94A3B8 var(--tw-gradient-from-position)}[class*="to-[#8EA398]"]{--tw-gradient-to:#94A3B8 var(--tw-gradient-to-position)}[class*="bg-[#7B8E84]"]{background-color:#64748B}[class*="text-[#7B8E84]"]{color:#64748B}[class*="border-[#7B8E84]"]{border-color:#64748B}[class*="ring-[#7B8E84]"]{--tw-ring-color:#64748B}[class*="accent-[#7B8E84]"]{accent-color:#64748B}[class*="from-[#7B8E84]"]{--tw-gradient-from:#64748B var(--tw-gradient-from-position)}[class*="to-[#7B8E84]"]{--tw-gradient-to:#64748B var(--tw-gradient-to-position)}[class*="bg-[#6D8076]"]{background-color:#64748B}[class*="text-[#6D8076]"]{color:#64748B}[class*="border-[#6D8076]"]{border-color:#64748B}[class*="ring-[#6D8076]"]{--tw-ring-color:#64748B}[class*="accent-[#6D8076]"]{accent-color:#64748B}[class*="from-[#6D8076]"]{--tw-gradient-from:#64748B var(--tw-gradient-from-position)}[class*="to-[#6D8076]"]{--tw-gradient-to:#64748B var(--tw-gradient-to-position)}[class*="bg-[#98B2A5]"]{background-color:#94A3B8}[class*="text-[#98B2A5]"]{color:#94A3B8}[class*="border-[#98B2A5]"]{border-color:#94A3B8}[class*="ring-[#98B2A5]"]{--tw-ring-color:#94A3B8}[class*="accent-[#98B2A5]"]{accent-color:#94A3B8}[class*="from-[#98B2A5]"]{--tw-gradient-from:#94A3B8 var(--tw-gradient-from-position)}[class*="to-[#98B2A5]"]{--tw-gradient-to:#94A3B8 var(--tw-gradient-to-position)}[class*="bg-[#A8BCAF]"]{background-color:#94A3B8}[class*="text-[#A8BCAF]"]{color:#94A3B8}[class*="border-[#A8BCAF]"]{border-color:#94A3B8}[class*="ring-[#A8BCAF]"]{--tw-ring-color:#94A3B8}[class*="accent-[#A8BCAF]"]{accent-color:#94A3B8}[class*="from-[#A8BCAF]"]{--tw-gradient-from:#94A3B8 var(--tw-gradient-from-position)}[class*="to-[#A8BCAF]"]{--tw-gradient-to:#94A3B8 var(--tw-gradient-to-position)}[class*="bg-[#B4C9BE]"]{background-color:#CBD5E1}[class*="text-[#B4C9BE]"]{color:#CBD5E1}[class*="border-[#B4C9BE]"]{border-color:#CBD5E1}[class*="ring-[#B4C9BE]"]{--tw-ring-color:#CBD5E1}[class*="accent-[#B4C9BE]"]{accent-color:#CBD5E1}[class*="from-[#B4C9BE]"]{--tw-gradient-from:#CBD5E1 var(--tw-gradient-from-position)}[class*="to-[#B4C9BE]"]{--tw-gradient-to:#CBD5E1 var(--tw-gradient-to-position)}[class*="bg-[#C3D5C9]"]{background-color:#CBD5E1}[class*="text-[#C3D5C9]"]{color:#CBD5E1}[class*="border-[#C3D5C9]"]{border-color:#CBD5E1}[class*="ring-[#C3D5C9]"]{--tw-ring-color:#CBD5E1}[class*="accent-[#C3D5C9]"]{accent-color:#CBD5E1}[class*="from-[#C3D5C9]"]{--tw-gradient-from:#CBD5E1 var(--tw-gradient-from-position)}[class*="to-[#C3D5C9]"]{--tw-gradient-to:#CBD5E1 var(--tw-gradient-to-position)}[class*="bg-[#142B22]"]{background-color:#1E293B}[class*="text-[#142B22]"]{color:#1E293B}[class*="border-[#142B22]"]{border-color:#1E293B}[class*="ring-[#142B22]"]{--tw-ring-color:#1E293B}[class*="accent-[#142B22]"]{accent-color:#1E293B}[class*="from-[#142B22]"]{--tw-gradient-from:#1E293B var(--tw-gradient-from-position)}[class*="to-[#142B22]"]{--tw-gradient-to:#1E293B var(--tw-gradient-to-position)}[class*="bg-[#123629]"]{background-color:#1E293B}[class*="text-[#123629]"]{color:#1E293B}[class*="border-[#123629]"]{border-color:#1E293B}[class*="ring-[#123629]"]{--tw-ring-color:#1E293B}[class*="accent-[#123629]"]{accent-color:#1E293B}[class*="from-[#123629]"]{--tw-gradient-from:#1E293B var(--tw-gradient-from-position)}[class*="to-[#123629]"]{--tw-gradient-to:#1E293B var(--tw-gradient-to-position)}[class*="bg-[#173A2B]"]{background-color:#1E293B}[class*="text-[#173A2B]"]{color:#1E293B}[class*="border-[#173A2B]"]{border-color:#1E293B}[class*="ring-[#173A2B]"]{--tw-ring-color:#1E293B}[class*="accent-[#173A2B]"]{accent-color:#1E293B}[class*="from-[#173A2B]"]{--tw-gradient-from:#1E293B var(--tw-gradient-from-position)}[class*="to-[#173A2B]"]{--tw-gradient-to:#1E293B var(--tw-gradient-to-position)}[class*="bg-[#18543A]"]{background-color:#334155}[class*="text-[#18543A]"]{color:#334155}[class*="border-[#18543A]"]{border-color:#334155}[class*="ring-[#18543A]"]{--tw-ring-color:#334155}[class*="accent-[#18543A]"]{accent-color:#334155}[class*="from-[#18543A]"]{--tw-gradient-from:#334155 var(--tw-gradient-from-position)}[class*="to-[#18543A]"]{--tw-gradient-to:#334155 var(--tw-gradient-to-position)}[class*="bg-[#153B29]"]{background-color:#1E293B}[class*="text-[#153B29]"]{color:#1E293B}[class*="border-[#153B29]"]{border-color:#1E293B}[class*="ring-[#153B29]"]{--tw-ring-color:#1E293B}[class*="accent-[#153B29]"]{accent-color:#1E293B}[class*="from-[#153B29]"]{--tw-gradient-from:#1E293B var(--tw-gradient-from-position)}[class*="to-[#153B29]"]{--tw-gradient-to:#1E293B var(--tw-gradient-to-position)}[class*="bg-[#173B25]"]{background-color:#1E293B}[class*="text-[#173B25]"]{color:#1E293B}[class*="border-[#173B25]"]{border-color:#1E293B}[class*="ring-[#173B25]"]{--tw-ring-color:#1E293B}[class*="accent-[#173B25]"]{accent-color:#1E293B}[class*="from-[#173B25]"]{--tw-gradient-from:#1E293B var(--tw-gradient-from-position)}[class*="to-[#173B25]"]{--tw-gradient-to:#1E293B var(--tw-gradient-to-position)}[class*="bg-[#172B20]"]{background-color:#1E293B}[class*="text-[#172B20]"]{color:#1E293B}[class*="border-[#172B20]"]{border-color:#1E293B}[class*="ring-[#172B20]"]{--tw-ring-color:#1E293B}[class*="accent-[#172B20]"]{accent-color:#1E293B}[class*="from-[#172B20]"]{--tw-gradient-from:#1E293B var(--tw-gradient-from-position)}[class*="to-[#172B20]"]{--tw-gradient-to:#1E293B var(--tw-gradient-to-position)}[class*="bg-[#203A2A]"]{background-color:#334155}[class*="text-[#203A2A]"]{color:#334155}[class*="border-[#203A2A]"]{border-color:#334155}[class*="ring-[#203A2A]"]{--tw-ring-color:#334155}[class*="accent-[#203A2A]"]{accent-color:#334155}[class*="from-[#203A2A]"]{--tw-gradient-from:#334155 var(--tw-gradient-from-position)}[class*="to-[#203A2A]"]{--tw-gradient-to:#334155 var(--tw-gradient-to-position)}[class*="bg-[#1A2B20]"]{background-color:#1E293B}[class*="text-[#1A2B20]"]{color:#1E293B}[class*="border-[#1A2B20]"]{border-color:#1E293B}[class*="ring-[#1A2B20]"]{--tw-ring-color:#1E293B}[class*="accent-[#1A2B20]"]{accent-color:#1E293B}[class*="from-[#1A2B20]"]{--tw-gradient-from:#1E293B var(--tw-gradient-from-position)}[class*="to-[#1A2B20]"]{--tw-gradient-to:#1E293B var(--tw-gradient-to-position)}[class*="bg-[#1B3023]"]{background-color:#1E293B}[class*="text-[#1B3023]"]{color:#1E293B}[class*="border-[#1B3023]"]{border-color:#1E293B}[class*="ring-[#1B3023]"]{--tw-ring-color:#1E293B}[class*="accent-[#1B3023]"]{accent-color:#1E293B}[class*="from-[#1B3023]"]{--tw-gradient-from:#1E293B var(--tw-gradient-from-position)}[class*="to-[#1B3023]"]{--tw-gradient-to:#1E293B var(--tw-gradient-to-position)}[class*="bg-[#12261F]"]{background-color:#1E293B}[class*="text-[#12261F]"]{color:#1E293B}[class*="border-[#12261F]"]{border-color:#1E293B}[class*="ring-[#12261F]"]{--tw-ring-color:#1E293B}[class*="accent-[#12261F]"]{accent-color:#1E293B}[class*="from-[#12261F]"]{--tw-gradient-from:#1E293B var(--tw-gradient-from-position)}[class*="to-[#12261F]"]{--tw-gradient-to:#1E293B var(--tw-gradient-to-position)}[class*="bg-[#132922]"]{background-color:#1E293B}[class*="text-[#132922]"]{color:#1E293B}[class*="border-[#132922]"]{border-color:#1E293B}[class*="ring-[#132922]"]{--tw-ring-color:#1E293B}[class*="accent-[#132922]"]{accent-color:#1E293B}[class*="from-[#132922]"]{--tw-gradient-from:#1E293B var(--tw-gradient-from-position)}[class*="to-[#132922]"]{--tw-gradient-to:#1E293B var(--tw-gradient-to-position)}[class*="bg-[#0F211B]"]{background-color:#111827}[class*="text-[#0F211B]"]{color:#111827}[class*="border-[#0F211B]"]{border-color:#111827}[class*="ring-[#0F211B]"]{--tw-ring-color:#111827}[class*="accent-[#0F211B]"]{accent-color:#111827}[class*="from-[#0F211B]"]{--tw-gradient-from:#111827 var(--tw-gradient-from-position)}[class*="to-[#0F211B]"]{--tw-gradient-to:#111827 var(--tw-gradient-to-position)}[class*="bg-[#0B1914]"]{background-color:#111827}[class*="text-[#0B1914]"]{color:#111827}[class*="border-[#0B1914]"]{border-color:#111827}[class*="ring-[#0B1914]"]{--tw-ring-color:#111827}[class*="accent-[#0B1914]"]{accent-color:#111827}[class*="from-[#0B1914]"]{--tw-gradient-from:#111827 var(--tw-gradient-from-position)}[class*="to-[#0B1914]"]{--tw-gradient-to:#111827 var(--tw-gradient-to-position)}[class*="bg-[#0A1813]"]{background-color:#111827}[class*="text-[#0A1813]"]{color:#111827}[class*="border-[#0A1813]"]{border-color:#111827}[class*="ring-[#0A1813]"]{--tw-ring-color:#111827}[class*="accent-[#0A1813]"]{accent-color:#111827}[class*="from-[#0A1813]"]{--tw-gradient-from:#111827 var(--tw-gradient-from-position)}[class*="to-[#0A1813]"]{--tw-gradient-to:#111827 var(--tw-gradient-to-position)}[class*="bg-[#091710]"]{background-color:#111827}[class*="text-[#091710]"]{color:#111827}[class*="border-[#091710]"]{border-color:#111827}[class*="ring-[#091710]"]{--tw-ring-color:#111827}[class*="accent-[#091710]"]{accent-color:#111827}[class*="from-[#091710]"]{--tw-gradient-from:#111827 var(--tw-gradient-from-position)}[class*="to-[#091710]"]{--tw-gradient-to:#111827 var(--tw-gradient-to-position)}[class*="bg-[#0C1712]"]{background-color:#111827}[class*="text-[#0C1712]"]{color:#111827}[class*="border-[#0C1712]"]{border-color:#111827}[class*="ring-[#0C1712]"]{--tw-ring-color:#111827}[class*="accent-[#0C1712]"]{accent-color:#111827}[class*="from-[#0C1712]"]{--tw-gradient-from:#111827 var(--tw-gradient-from-position)}[class*="to-[#0C1712]"]{--tw-gradient-to:#111827 var(--tw-gradient-to-position)}[class*="bg-[#0C1B15]"]{background-color:#111827}[class*="text-[#0C1B15]"]{color:#111827}[class*="border-[#0C1B15]"]{border-color:#111827}[class*="ring-[#0C1B15]"]{--tw-ring-color:#111827}[class*="accent-[#0C1B15]"]{accent-color:#111827}[class*="from-[#0C1B15]"]{--tw-gradient-from:#111827 var(--tw-gradient-from-position)}[class*="to-[#0C1B15]"]{--tw-gradient-to:#111827 var(--tw-gradient-to-position)}[class*="bg-[#10231A]"]{background-color:#1E293B}[class*="text-[#10231A]"]{color:#1E293B}[class*="border-[#10231A]"]{border-color:#1E293B}[class*="ring-[#10231A]"]{--tw-ring-color:#1E293B}[class*="accent-[#10231A]"]{accent-color:#1E293B}[class*="from-[#10231A]"]{--tw-gradient-from:#1E293B var(--tw-gradient-from-position)}[class*="to-[#10231A]"]{--tw-gradient-to:#1E293B var(--tw-gradient-to-position)}[class*="bg-[#10251E]"]{background-color:#1E293B}[class*="text-[#10251E]"]{color:#1E293B}[class*="border-[#10251E]"]{border-color:#1E293B}[class*="ring-[#10251E]"]{--tw-ring-color:#1E293B}[class*="accent-[#10251E]"]{accent-color:#1E293B}[class*="from-[#10251E]"]{--tw-gradient-from:#1E293B var(--tw-gradient-from-position)}[class*="to-[#10251E]"]{--tw-gradient-to:#1E293B var(--tw-gradient-to-position)}[class*="bg-[#132E24]"]{background-color:#1E293B}[class*="text-[#132E24]"]{color:#1E293B}[class*="border-[#132E24]"]{border-color:#1E293B}[class*="ring-[#132E24]"]{--tw-ring-color:#1E293B}[class*="accent-[#132E24]"]{accent-color:#1E293B}[class*="from-[#132E24]"]{--tw-gradient-from:#1E293B var(--tw-gradient-from-position)}[class*="to-[#132E24]"]{--tw-gradient-to:#1E293B var(--tw-gradient-to-position)}[class*="bg-[#17352B]"]{background-color:#1E293B}[class*="text-[#17352B]"]{color:#1E293B}[class*="border-[#17352B]"]{border-color:#1E293B}[class*="ring-[#17352B]"]{--tw-ring-color:#1E293B}[class*="accent-[#17352B]"]{accent-color:#1E293B}[class*="from-[#17352B]"]{--tw-gradient-from:#1E293B var(--tw-gradient-from-position)}[class*="to-[#17352B]"]{--tw-gradient-to:#1E293B var(--tw-gradient-to-position)}[class*="bg-[#173229]"]{background-color:#1E293B}[class*="text-[#173229]"]{color:#1E293B}[class*="border-[#173229]"]{border-color:#1E293B}[class*="ring-[#173229]"]{--tw-ring-color:#1E293B}[class*="accent-[#173229]"]{accent-color:#1E293B}[class*="from-[#173229]"]{--tw-gradient-from:#1E293B var(--tw-gradient-from-position)}[class*="to-[#173229]"]{--tw-gradient-to:#1E293B var(--tw-gradient-to-position)}[class*="bg-[#1C3B31]"]{background-color:#334155}[class*="text-[#1C3B31]"]{color:#334155}[class*="border-[#1C3B31]"]{border-color:#334155}[class*="ring-[#1C3B31]"]{--tw-ring-color:#334155}[class*="accent-[#1C3B31]"]{accent-color:#334155}[class*="from-[#1C3B31]"]{--tw-gradient-from:#334155 var(--tw-gradient-from-position)}[class*="to-[#1C3B31]"]{--tw-gradient-to:#334155 var(--tw-gradient-to-position)}[class*="bg-[#1E3A2F]"]{background-color:#334155}[class*="text-[#1E3A2F]"]{color:#334155}[class*="border-[#1E3A2F]"]{border-color:#334155}[class*="ring-[#1E3A2F]"]{--tw-ring-color:#334155}[class*="accent-[#1E3A2F]"]{accent-color:#334155}[class*="from-[#1E3A2F]"]{--tw-gradient-from:#334155 var(--tw-gradient-from-position)}[class*="to-[#1E3A2F]"]{--tw-gradient-to:#334155 var(--tw-gradient-to-position)}[class*="bg-[#234136]"]{background-color:#334155}[class*="text-[#234136]"]{color:#334155}[class*="border-[#234136]"]{border-color:#334155}[class*="ring-[#234136]"]{--tw-ring-color:#334155}[class*="accent-[#234136]"]{accent-color:#334155}[class*="from-[#234136]"]{--tw-gradient-from:#334155 var(--tw-gradient-from-position)}[class*="to-[#234136]"]{--tw-gradient-to:#334155 var(--tw-gradient-to-position)}[class*="bg-[#244437]"]{background-color:#334155}[class*="text-[#244437]"]{color:#334155}[class*="border-[#244437]"]{border-color:#334155}[class*="ring-[#244437]"]{--tw-ring-color:#334155}[class*="accent-[#244437]"]{accent-color:#334155}[class*="from-[#244437]"]{--tw-gradient-from:#334155 var(--tw-gradient-from-position)}[class*="to-[#244437]"]{--tw-gradient-to:#334155 var(--tw-gradient-to-position)}[class*="bg-[#29483B]"]{background-color:#334155}[class*="text-[#29483B]"]{color:#334155}[class*="border-[#29483B]"]{border-color:#334155}[class*="ring-[#29483B]"]{--tw-ring-color:#334155}[class*="accent-[#29483B]"]{accent-color:#334155}[class*="from-[#29483B]"]{--tw-gradient-from:#334155 var(--tw-gradient-from-position)}[class*="to-[#29483B]"]{--tw-gradient-to:#334155 var(--tw-gradient-to-position)}[class*="bg-[#2C4F41]"]{background-color:#475569}[class*="text-[#2C4F41]"]{color:#475569}[class*="border-[#2C4F41]"]{border-color:#475569}[class*="ring-[#2C4F41]"]{--tw-ring-color:#475569}[class*="accent-[#2C4F41]"]{accent-color:#475569}[class*="from-[#2C4F41]"]{--tw-gradient-from:#475569 var(--tw-gradient-from-position)}[class*="to-[#2C4F41]"]{--tw-gradient-to:#475569 var(--tw-gradient-to-position)}[class*="bg-[#315343]"]{background-color:#475569}[class*="text-[#315343]"]{color:#475569}[class*="border-[#315343]"]{border-color:#475569}[class*="ring-[#315343]"]{--tw-ring-color:#475569}[class*="accent-[#315343]"]{accent-color:#475569}[class*="from-[#315343]"]{--tw-gradient-from:#475569 var(--tw-gradient-from-position)}[class*="to-[#315343]"]{--tw-gradient-to:#475569 var(--tw-gradient-to-position)}[class*="bg-[#35523D]"]{background-color:#475569}[class*="text-[#35523D]"]{color:#475569}[class*="border-[#35523D]"]{border-color:#475569}[class*="ring-[#35523D]"]{--tw-ring-color:#475569}[class*="accent-[#35523D]"]{accent-color:#475569}[class*="from-[#35523D]"]{--tw-gradient-from:#475569 var(--tw-gradient-from-position)}[class*="to-[#35523D]"]{--tw-gradient-to:#475569 var(--tw-gradient-to-position)}[class*="bg-[#1D3B30]"]{background-color:#334155}[class*="text-[#1D3B30]"]{color:#334155}[class*="border-[#1D3B30]"]{border-color:#334155}[class*="ring-[#1D3B30]"]{--tw-ring-color:#334155}[class*="accent-[#1D3B30]"]{accent-color:#334155}[class*="from-[#1D3B30]"]{--tw-gradient-from:#334155 var(--tw-gradient-from-position)}[class*="to-[#1D3B30]"]{--tw-gradient-to:#334155 var(--tw-gradient-to-position)}[class*="bg-[#1B352B]"]{background-color:#334155}[class*="text-[#1B352B]"]{color:#334155}[class*="border-[#1B352B]"]{border-color:#334155}[class*="ring-[#1B352B]"]{--tw-ring-color:#334155}[class*="accent-[#1B352B]"]{accent-color:#334155}[class*="from-[#1B352B]"]{--tw-gradient-from:#334155 var(--tw-gradient-from-position)}[class*="to-[#1B352B]"]{--tw-gradient-to:#334155 var(--tw-gradient-to-position)}[class*="bg-[#F0F8F3]"]{background-color:#F1F5F9}[class*="text-[#F0F8F3]"]{color:#F1F5F9}[class*="border-[#F0F8F3]"]{border-color:#F1F5F9}[class*="ring-[#F0F8F3]"]{--tw-ring-color:#F1F5F9}[class*="accent-[#F0F8F3]"]{accent-color:#F1F5F9}[class*="from-[#F0F8F3]"]{--tw-gradient-from:#F1F5F9 var(--tw-gradient-from-position)}[class*="to-[#F0F8F3]"]{--tw-gradient-to:#F1F5F9 var(--tw-gradient-to-position)}[class*="bg-[#EDF4EE]"]{background-color:#EEF2FF}[class*="text-[#EDF4EE]"]{color:#EEF2FF}[class*="border-[#EDF4EE]"]{border-color:#EEF2FF}[class*="ring-[#EDF4EE]"]{--tw-ring-color:#EEF2FF}[class*="accent-[#EDF4EE]"]{accent-color:#EEF2FF}[class*="from-[#EDF4EE]"]{--tw-gradient-from:#EEF2FF var(--tw-gradient-from-position)}[class*="to-[#EDF4EE]"]{--tw-gradient-to:#EEF2FF var(--tw-gradient-to-position)}/* Header wordmark: use solid text for reliable contrast. */
 .mmb-premium-wordmark{
   color: #172554 !important;
   -webkit-text-fill-color: #172554 !important;
@@ -701,7 +701,7 @@ low-contrast legacy text colors on all customer-facing pages. */
 [class*="text-[#6E887B]"],
 [class*="text-[#4C6358]"],
 [class*="text-[#425A4F]"]{
-  color: #475569 !important;
+  color: #475569;
 }.mmb-account-page{ color: #1E293B; }.mmb-account-page p,
 .mmb-account-page label,
 .mmb-account-page span{ text-rendering: optimizeLegibility; }.mmb-account-page input,
@@ -882,8 +882,8 @@ body,
 :where(div, section, article, aside, header, footer, main)[class*="bg-indigo-950"],
 :where(div, section, article, aside, header, footer, main)[class*="bg-blue-900"],
 :where(div, section, article, aside, header, footer, main)[class*="bg-blue-950"]{
-  background-color: var(--mmb-cream-surface) !important;
-  background-image: none !important;
+  background-color: var(--mmb-cream-surface);
+  background-image: none;
   color: var(--mmb-cream-ink);
 }/* Replace deep-blue gradient surfaces without changing text/icon accents or CTA buttons. */
 :where(div, section, article, aside, header, footer, main)[class*="from-[#172554]"],
@@ -893,8 +893,8 @@ body,
 :where(div, section, article, aside, header, footer, main)[class*="from-[#4338CA]"],
 :where(div, section, article, aside, header, footer, main)[class*="from-[#3730A3]"],
 :where(div, section, article, aside, header, footer, main)[class*="from-[#312E81]"]{
-  --tw-gradient-from: var(--mmb-cream-surface) var(--tw-gradient-from-position) !important;
-  --tw-gradient-to: rgb(245 235 221 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-from: var(--mmb-cream-surface) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(245 235 221 / 0) var(--tw-gradient-to-position);
 }:where(div, section, article, aside, header, footer, main)[class*="to-[#172554]"],
 :where(div, section, article, aside, header, footer, main)[class*="to-[#1E3A8A]"],
 :where(div, section, article, aside, header, footer, main)[class*="to-[#1D4ED8]"],
@@ -902,7 +902,7 @@ body,
 :where(div, section, article, aside, header, footer, main)[class*="to-[#4338CA]"],
 :where(div, section, article, aside, header, footer, main)[class*="to-[#3730A3]"],
 :where(div, section, article, aside, header, footer, main)[class*="to-[#312E81]"]{
-  --tw-gradient-to: var(--mmb-cream-surface-soft) var(--tw-gradient-to-position) !important;
+  --tw-gradient-to: var(--mmb-cream-surface-soft) var(--tw-gradient-to-position);
 }/* MM BAZAAR unified cream palette: customer catalog,
 category filters and profile.
    This scope deliberately overrides legacy green/slate fills across these pages. */
@@ -929,27 +929,27 @@ category filters and profile.
 .mmb-catalog-page button[class*="bg-[#1F2937]"],
 .mmb-catalog-page button[class*="bg-[#334155]"],
 .mmb-catalog-page button[class*="bg-[#475569]"]{
-  background: #F0E4CF !important;
-  color: #59472D !important;
-  border: 1px solid #D8C6A7 !important;
+  background: #F0E4CF;
+  color: #59472D;
+  border: 1px solid #D8C6A7;
   box-shadow: 0 3px 10px rgba(100,75,39,.07);
 }.mmb-catalog-page button[class*="bg-[#075B40]"]:hover,
 .mmb-catalog-page button[class*="bg-[#087F5B]"]:hover,
 .mmb-catalog-page button[class*="bg-[#1F2937]"]:hover,
 .mmb-catalog-page button[class*="bg-[#334155]"]:hover,
 .mmb-catalog-page button[class*="bg-[#475569]"]:hover{
-  background: #E8D8BC !important;
+  background: #E8D8BC;
 }.mmb-catalog-page button[class*="bg-[#F0F5F1]"],
 .mmb-catalog-page button[class*="bg-[#EAF4ED]"],
 .mmb-catalog-page button[class*="bg-[#F3F4F6]"]{
-  background: #F8F2E7 !important;
-  color: #66543B !important;
-  border-color: #E5D8C2 !important;
+  background: #F8F2E7;
+  color: #66543B;
+  border-color: #E5D8C2;
 }.mmb-catalog-page [class*="text-[#087F5B]"],
 .mmb-catalog-page [class*="text-[#075B40]"],
 .mmb-catalog-page [class*="text-[#123629]"],
 .mmb-catalog-page [class*="text-[#173A2B]"]{
-  color: #665239 !important;
+  color: #665239;
 }.mmb-catalog-page .mmb-product-price > span:first-child,
 .mmb-catalog-page .mmb-product-price > span{
   color: #6E542F !important;
@@ -1047,9 +1047,9 @@ shopping bag and profile support links. */
 .mmb-cart-page [class*="bg-[#12261F]"],
 .mmb-cart-page [class*="bg-[#F4F9F6]"],
 .mmb-cart-page [class*="bg-[#F8FBF9]"]{
-  background: #FFFCF5 !important;
-  color: #493D2C !important;
-  border-color: #E6D9C3 !important;
+  background: #FFFCF5;
+  color: #493D2C;
+  border-color: #E6D9C3;
 }.mmb-wishlist-page input,
 .mmb-cart-page input,
 .mmb-cart-page textarea,
@@ -1059,12 +1059,12 @@ shopping bag and profile support links. */
   border-color: #DCCDB3 !important;
 }.mmb-wishlist-page button:not([class*="bg-[#D64545]"]),
 .mmb-cart-page button:not([class*="bg-[#D64545]"]){
-  background-color: #F0E4CF !important;
-  border-color: #D8C6A7 !important;
-  color: #59472D !important;
+  background-color: #F0E4CF;
+  border-color: #D8C6A7;
+  color: #59472D;
 }.mmb-wishlist-page button:not([class*="bg-[#D64545]"]):hover,
 .mmb-cart-page button:not([class*="bg-[#D64545]"]):hover{
-  background-color: #E8D8BC !important;
+  background-color: #E8D8BC;
 }.mmb-wishlist-page h2,
 .mmb-wishlist-page h3,
 .mmb-wishlist-page p,
@@ -1128,17 +1128,17 @@ shopping bag and profile support links. */
 .mmb-cart-page :is(button,a)[class*="bg-[#087F5B]"],
 .mmb-product-detail-page :is(button,a)[class*="bg-[#062F25]"],
 .mmb-product-detail-page :is(button,a)[class*="bg-[#087F5B]"]{
-  background: linear-gradient(135deg,#24324A 0%,#354766 100%) !important;
-  color: #FFFEFA !important;
-  border: 1px solid #B89A60 !important;
+  background: linear-gradient(135deg,#24324A 0%,#354766 100%);
+  color: #FFFEFA;
+  border: 1px solid #B89A60;
 }.mmb-catalog-page :is(button,a)[class*="bg-[#F0E4CF]"],
 .mmb-account-page--full :is(button,a)[class*="bg-[#F0E4CF]"],
 .mmb-wishlist-page :is(button,a)[class*="bg-[#F0E4CF]"],
 .mmb-cart-page :is(button,a)[class*="bg-[#F0E4CF]"],
 .mmb-product-detail-page :is(button,a)[class*="bg-[#F0E4CF]"]{
-  background: var(--mmb-store-button) !important;
-  color: var(--mmb-store-navy) !important;
-  border: 1px solid #D8C69F !important;
+  background: var(--mmb-store-button);
+  color: var(--mmb-store-navy);
+  border: 1px solid #D8C69F;
 }.mmb-catalog-page :is(button,a):hover,
 .mmb-account-page--full :is(button,a):hover,
 .mmb-wishlist-page :is(button,a):hover,
@@ -1176,9 +1176,9 @@ shopping bag and profile support links. */
 .mmb-product-detail-page [class*="bg-[#0B1914]"],
 .mmb-product-detail-page [class*="bg-[#0F211B]"],
 .mmb-product-detail-page [class*="bg-[#132922]"]{
-  background: var(--mmb-store-paper) !important;
-  color: var(--mmb-store-navy) !important;
-  border-color: var(--mmb-store-line) !important;
+  background: var(--mmb-store-paper);
+  color: var(--mmb-store-navy);
+  border-color: var(--mmb-store-line);
 }/* Catalog art direction: bring back the homepage's layered forest-green,
    fresh-sage, warm-white and citrus-lime palette instead of a cream wash. */
 .mmb-catalog-page{
@@ -1243,12 +1243,12 @@ shopping bag and profile support links. */
 }.mmb-catalog-page section > div:first-child button[aria-expanded="true"],
 .mmb-catalog-page section > div:first-child button[class*="bg-[#075B40]"],
 .mmb-catalog-page section > div:first-child button[class*="bg-[#062F25]"]{
-  background: linear-gradient(135deg, #0B6042, #087F5B) !important;
-  color: #FFFFFF !important;
-  border-color: #0B6042 !important;
+  background: linear-gradient(135deg, #0B6042, #087F5B);
+  color: #FFFFFF;
+  border-color: #0B6042;
 }.mmb-catalog-page section > div:first-child button:not([aria-expanded="true"]):not([class*="bg-[#075B40]"]):not([class*="bg-[#062F25]"]){
-  background: #EAF3E9 !important;
-  color: #315B43 !important;
+  background: #EAF3E9;
+  color: #315B43;
 }.mmb-catalog-page section > div:first-child button:hover{
   border-color: #9BBF9F !important;
 }.mmb-catalog-page section > div:first-child button svg{ color: inherit; }.mmb-catalog-page section > div:first-child button[aria-label="ভয়েস সার্চ"]{
@@ -1287,8 +1287,8 @@ shopping bag and profile support links. */
 }.mmb-catalog-page .mm-product-card .mmb-product-actions button:last-child:hover{
   background: linear-gradient(135deg, #084A34 0%, #0B6042 100%) !important;
 }.mmb-catalog-page .mm-product-card [class*="bg-[#FFF4D9]"]{
-  background: #FFF0C2 !important;
-  color: #A65A08 !important;
+  background: #FFF0C2;
+  color: #A65A08;
   border: 1px solid #F3D58C;
 }.mmb-catalog-page .mm-product-card button[aria-label*="পছন্দের"]{
   background: rgba(255,255,255,.94) !important;
@@ -1396,10 +1396,10 @@ kept light and understated. */
   color: #FFFFFF !important;
 }.mmb-daraz-grid .mm-product-card [class*="bg-[#FFF4D9]"],
 .mmb-catalog-page .mm-product-card [class*="bg-[#FFF4D9]"]{
-  background: #FFF0D8 !important;
-  border: 1px solid #F2D7A7 !important;
-  color: #A85D16 !important;
-  border-radius: 4px !important;
+  background: #FFF0D8;
+  border: 1px solid #F2D7A7;
+  color: #A85D16;
+  border-radius: 4px;
 }.mmb-daraz-grid .mm-product-card button[aria-label*="পছন্দের"],
 .mmb-catalog-page .mm-product-card button[aria-label*="পছন্দের"]{
   width: 29px !important;
@@ -1750,20 +1750,20 @@ browsable multi-product grid. */
 }.mmb-product-detail-page #mm-product-detail-title{
   color: #172B46 !important;
 }.mmb-product-detail-page [class*="text-[#"]{
-  color: #344054 !important;
+  color: #344054;
 }.mmb-product-detail-page [class*="text-[#42C997"]{
-  color: #176B4B !important;
+  color: #176B4B;
 }.mmb-product-detail-page button[class*="bg-[#062F25"],
 .mmb-product-detail-page button[class*="bg-[#087F5B"]{
-  background: #24364F !important;
-  color: #FFFEFA !important;
+  background: #24364F;
+  color: #FFFEFA;
 }.mmb-product-detail-page button[class*="bg-[#062F25"] span,
 .mmb-product-detail-page button[class*="bg-[#087F5B"] span{
-  color: #FFFEFA !important;
+  color: #FFFEFA;
 }.mmb-product-detail-page [class*="bg-[#F7FAF8"],
 .mmb-product-detail-page [class*="bg-[#FAFCFB"]{
-  background: #F5F1E8 !important;
-  color: #344054 !important;
+  background: #F5F1E8;
+  color: #344054;
 }.mmb-product-detail-page input,
 .mmb-product-detail-page textarea{
   color: #24364F !important;
@@ -1799,360 +1799,246 @@ body,
   background-color: #F8F7F0 !important;
   color: #34443A;
 }[class*="bg-[#111827]"],
-[class*="dark:bg-[#111827]"],
 [class*="from-[#111827]"],
 [class*="to-[#111827]"],
 [class*="bg-[#1E293B]"],
-[class*="dark:bg-[#1E293B]"],
 [class*="from-[#1E293B]"],
 [class*="to-[#1E293B]"],
 [class*="bg-[#0F172A]"],
-[class*="dark:bg-[#0F172A]"],
 [class*="from-[#0F172A]"],
 [class*="to-[#0F172A]"],
 [class*="bg-[#1E3A8A]"],
-[class*="dark:bg-[#1E3A8A]"],
 [class*="from-[#1E3A8A]"],
 [class*="to-[#1E3A8A]"],
 [class*="bg-[#172554]"],
-[class*="dark:bg-[#172554]"],
 [class*="from-[#172554]"],
 [class*="to-[#172554]"],
 [class*="bg-[#1D4ED8]"],
-[class*="dark:bg-[#1D4ED8]"],
 [class*="from-[#1D4ED8]"],
 [class*="to-[#1D4ED8]"],
 [class*="bg-[#312E81]"],
-[class*="dark:bg-[#312E81]"],
 [class*="from-[#312E81]"],
 [class*="to-[#312E81]"],
 [class*="bg-[#3730A3]"],
-[class*="dark:bg-[#3730A3]"],
 [class*="from-[#3730A3]"],
 [class*="to-[#3730A3]"],
 [class*="bg-[#4338CA]"],
-[class*="dark:bg-[#4338CA]"],
 [class*="from-[#4338CA]"],
 [class*="to-[#4338CA]"],
 [class*="bg-[#263449]"],
-[class*="dark:bg-[#263449]"],
 [class*="from-[#263449]"],
 [class*="to-[#263449]"],
 [class*="bg-[#24364F]"],
-[class*="dark:bg-[#24364F]"],
 [class*="from-[#24364F]"],
 [class*="to-[#24364F]"],
 [class*="bg-[#344B6B]"],
-[class*="dark:bg-[#344B6B]"],
 [class*="from-[#344B6B]"],
 [class*="to-[#344B6B]"],
 [class*="bg-[#172B46]"],
-[class*="dark:bg-[#172B46]"],
 [class*="from-[#172B46]"],
 [class*="to-[#172B46]"],
 [class*="bg-[#26364B]"],
-[class*="dark:bg-[#26364B]"],
 [class*="from-[#26364B]"],
 [class*="to-[#26364B]"],
 [class*="bg-[#334B68]"],
-[class*="dark:bg-[#334B68]"],
 [class*="from-[#334B68]"],
 [class*="to-[#334B68]"],
 [class*="bg-[#34466E]"],
-[class*="dark:bg-[#34466E]"],
 [class*="from-[#34466E]"],
 [class*="to-[#34466E]"],
 [class*="bg-[#101B3D]"],
-[class*="dark:bg-[#101B3D]"],
 [class*="from-[#101B3D]"],
 [class*="to-[#101B3D]"],
 [class*="bg-[#26385F]"],
-[class*="dark:bg-[#26385F]"],
 [class*="from-[#26385F]"],
 [class*="to-[#26385F]"],
 [class*="bg-[#111B2D]"],
-[class*="dark:bg-[#111B2D]"],
 [class*="from-[#111B2D]"],
 [class*="to-[#111B2D]"],
 [class*="bg-[#0B1220]"],
-[class*="dark:bg-[#0B1220]"],
 [class*="from-[#0B1220]"],
 [class*="to-[#0B1220]"],
 [class*="bg-[#27364B]"],
-[class*="dark:bg-[#27364B]"],
 [class*="from-[#27364B]"],
 [class*="to-[#27364B]"],
 [class*="bg-[#24324A]"],
-[class*="dark:bg-[#24324A]"],
 [class*="from-[#24324A]"],
 [class*="to-[#24324A]"],
 [class*="bg-[#1F2937]"],
-[class*="dark:bg-[#1F2937]"],
 [class*="from-[#1F2937]"],
 [class*="to-[#1F2937]"],
 [class*="bg-[#354766]"],
-[class*="dark:bg-[#354766]"],
 [class*="from-[#354766]"],
 [class*="to-[#354766]"],
 [class*="bg-[#142B4A]"],
-[class*="dark:bg-[#142B4A]"],
 [class*="from-[#142B4A]"],
 [class*="to-[#142B4A]"],
 [class*="bg-[#334155]"],
-[class*="dark:bg-[#334155]"],
 [class*="from-[#334155]"],
 [class*="to-[#334155]"],
 [class*="bg-[#0D1724]"],
-[class*="dark:bg-[#0D1724]"],
 [class*="from-[#0D1724]"],
 [class*="to-[#0D1724]"],
 [class*="bg-[#152235]"],
-[class*="dark:bg-[#152235]"],
 [class*="from-[#152235]"],
 [class*="to-[#152235]"],
 [class*="bg-[#101C2B]"],
-[class*="dark:bg-[#101C2B]"],
 [class*="from-[#101C2B]"],
 [class*="to-[#101C2B]"],
 [class*="bg-[#111E2D]"],
-[class*="dark:bg-[#111E2D]"],
 [class*="from-[#111E2D]"],
 [class*="to-[#111E2D]"],
 [class*="bg-[#1A293D]"],
-[class*="dark:bg-[#1A293D]"],
 [class*="from-[#1A293D]"],
 [class*="to-[#1A293D]"],
 [class*="bg-[#17263A]"],
-[class*="dark:bg-[#17263A]"],
 [class*="from-[#17263A]"],
 [class*="to-[#17263A]"],
 [class*="bg-[#35465B]"],
-[class*="dark:bg-[#35465B]"],
 [class*="from-[#35465B]"],
 [class*="to-[#35465B]"],
 [class*="bg-[#0F1B2B]"],
-[class*="dark:bg-[#0F1B2B]"],
 [class*="from-[#0F1B2B]"],
 [class*="to-[#0F1B2B]"],
 [class*="bg-[#34435A]"],
-[class*="dark:bg-[#34435A]"],
 [class*="from-[#34435A]"],
 [class*="to-[#34435A]"],
 [class*="bg-[#2D405A]"],
-[class*="dark:bg-[#2D405A]"],
 [class*="from-[#2D405A]"],
 [class*="to-[#2D405A]"],
 [class*="bg-[#1B2B42]"],
-[class*="dark:bg-[#1B2B42]"],
 [class*="from-[#1B2B42]"],
 [class*="to-[#1B2B42]"],
 [class*="bg-[#3C4E66]"],
-[class*="dark:bg-[#3C4E66]"],
 [class*="from-[#3C4E66]"],
 [class*="to-[#3C4E66]"]{
-  background-color: #E8F0E6 !important;
-  background-image: none !important;
-  color: #34443A !important;
+  background-color: #E8F0E6;
+  background-image: none;
+  color: #34443A;
 }[class*="border-[#111827]"],
-[class*="dark:border-[#111827]"],
 [class*="ring-[#111827]"],
 [class*="border-[#1E293B]"],
-[class*="dark:border-[#1E293B]"],
 [class*="ring-[#1E293B]"],
 [class*="border-[#0F172A]"],
-[class*="dark:border-[#0F172A]"],
 [class*="ring-[#0F172A]"],
 [class*="border-[#1E3A8A]"],
-[class*="dark:border-[#1E3A8A]"],
 [class*="ring-[#1E3A8A]"],
 [class*="border-[#172554]"],
-[class*="dark:border-[#172554]"],
 [class*="ring-[#172554]"],
 [class*="border-[#1D4ED8]"],
-[class*="dark:border-[#1D4ED8]"],
 [class*="ring-[#1D4ED8]"],
 [class*="border-[#312E81]"],
-[class*="dark:border-[#312E81]"],
 [class*="ring-[#312E81]"],
 [class*="border-[#3730A3]"],
-[class*="dark:border-[#3730A3]"],
 [class*="ring-[#3730A3]"],
 [class*="border-[#4338CA]"],
-[class*="dark:border-[#4338CA]"],
 [class*="ring-[#4338CA]"],
 [class*="border-[#263449]"],
-[class*="dark:border-[#263449]"],
 [class*="ring-[#263449]"],
 [class*="border-[#24364F]"],
-[class*="dark:border-[#24364F]"],
 [class*="ring-[#24364F]"],
 [class*="border-[#344B6B]"],
-[class*="dark:border-[#344B6B]"],
 [class*="ring-[#344B6B]"],
 [class*="border-[#172B46]"],
-[class*="dark:border-[#172B46]"],
 [class*="ring-[#172B46]"],
 [class*="border-[#26364B]"],
-[class*="dark:border-[#26364B]"],
 [class*="ring-[#26364B]"],
 [class*="border-[#334B68]"],
-[class*="dark:border-[#334B68]"],
 [class*="ring-[#334B68]"],
 [class*="border-[#34466E]"],
-[class*="dark:border-[#34466E]"],
 [class*="ring-[#34466E]"],
 [class*="border-[#101B3D]"],
-[class*="dark:border-[#101B3D]"],
 [class*="ring-[#101B3D]"],
 [class*="border-[#26385F]"],
-[class*="dark:border-[#26385F]"],
 [class*="ring-[#26385F]"],
 [class*="border-[#111B2D]"],
-[class*="dark:border-[#111B2D]"],
 [class*="ring-[#111B2D]"],
 [class*="border-[#0B1220]"],
-[class*="dark:border-[#0B1220]"],
 [class*="ring-[#0B1220]"],
 [class*="border-[#27364B]"],
-[class*="dark:border-[#27364B]"],
 [class*="ring-[#27364B]"],
 [class*="border-[#24324A]"],
-[class*="dark:border-[#24324A]"],
 [class*="ring-[#24324A]"],
 [class*="border-[#1F2937]"],
-[class*="dark:border-[#1F2937]"],
 [class*="ring-[#1F2937]"],
 [class*="border-[#354766]"],
-[class*="dark:border-[#354766]"],
 [class*="ring-[#354766]"],
 [class*="border-[#142B4A]"],
-[class*="dark:border-[#142B4A]"],
 [class*="ring-[#142B4A]"],
 [class*="border-[#334155]"],
-[class*="dark:border-[#334155]"],
 [class*="ring-[#334155]"],
 [class*="border-[#0D1724]"],
-[class*="dark:border-[#0D1724]"],
 [class*="ring-[#0D1724]"],
 [class*="border-[#152235]"],
-[class*="dark:border-[#152235]"],
 [class*="ring-[#152235]"],
 [class*="border-[#101C2B]"],
-[class*="dark:border-[#101C2B]"],
 [class*="ring-[#101C2B]"],
 [class*="border-[#111E2D]"],
-[class*="dark:border-[#111E2D]"],
 [class*="ring-[#111E2D]"],
 [class*="border-[#1A293D]"],
-[class*="dark:border-[#1A293D]"],
 [class*="ring-[#1A293D]"],
 [class*="border-[#17263A]"],
-[class*="dark:border-[#17263A]"],
 [class*="ring-[#17263A]"],
 [class*="border-[#35465B]"],
-[class*="dark:border-[#35465B]"],
 [class*="ring-[#35465B]"],
 [class*="border-[#0F1B2B]"],
-[class*="dark:border-[#0F1B2B]"],
 [class*="ring-[#0F1B2B]"],
 [class*="border-[#34435A]"],
-[class*="dark:border-[#34435A]"],
 [class*="ring-[#34435A]"],
 [class*="border-[#2D405A]"],
-[class*="dark:border-[#2D405A]"],
 [class*="ring-[#2D405A]"],
 [class*="border-[#1B2B42]"],
-[class*="dark:border-[#1B2B42]"],
 [class*="ring-[#1B2B42]"],
 [class*="border-[#3C4E66]"],
-[class*="dark:border-[#3C4E66]"],
 [class*="ring-[#3C4E66]"]{
-  border-color: #D5E1D2 !important;
-  --tw-ring-color: #C6D8C4 !important;
+  border-color: #D5E1D2;
+  --tw-ring-color: #C6D8C4;
 }[class*="text-[#111827]"],
-[class*="dark:text-[#111827]"],
 [class*="text-[#1E293B]"],
-[class*="dark:text-[#1E293B]"],
 [class*="text-[#0F172A]"],
-[class*="dark:text-[#0F172A]"],
 [class*="text-[#1E3A8A]"],
-[class*="dark:text-[#1E3A8A]"],
 [class*="text-[#172554]"],
-[class*="dark:text-[#172554]"],
 [class*="text-[#1D4ED8]"],
-[class*="dark:text-[#1D4ED8]"],
 [class*="text-[#312E81]"],
-[class*="dark:text-[#312E81]"],
 [class*="text-[#3730A3]"],
-[class*="dark:text-[#3730A3]"],
 [class*="text-[#4338CA]"],
-[class*="dark:text-[#4338CA]"],
 [class*="text-[#263449]"],
-[class*="dark:text-[#263449]"],
 [class*="text-[#24364F]"],
-[class*="dark:text-[#24364F]"],
 [class*="text-[#344B6B]"],
-[class*="dark:text-[#344B6B]"],
 [class*="text-[#172B46]"],
-[class*="dark:text-[#172B46]"],
 [class*="text-[#26364B]"],
-[class*="dark:text-[#26364B]"],
 [class*="text-[#334B68]"],
-[class*="dark:text-[#334B68]"],
 [class*="text-[#34466E]"],
-[class*="dark:text-[#34466E]"],
 [class*="text-[#101B3D]"],
-[class*="dark:text-[#101B3D]"],
 [class*="text-[#26385F]"],
-[class*="dark:text-[#26385F]"],
 [class*="text-[#111B2D]"],
-[class*="dark:text-[#111B2D]"],
 [class*="text-[#0B1220]"],
-[class*="dark:text-[#0B1220]"],
 [class*="text-[#27364B]"],
-[class*="dark:text-[#27364B]"],
 [class*="text-[#24324A]"],
-[class*="dark:text-[#24324A]"],
 [class*="text-[#1F2937]"],
-[class*="dark:text-[#1F2937]"],
 [class*="text-[#354766]"],
-[class*="dark:text-[#354766]"],
 [class*="text-[#142B4A]"],
-[class*="dark:text-[#142B4A]"],
 [class*="text-[#334155]"],
-[class*="dark:text-[#334155]"],
 [class*="text-[#0D1724]"],
-[class*="dark:text-[#0D1724]"],
 [class*="text-[#152235]"],
-[class*="dark:text-[#152235]"],
 [class*="text-[#101C2B]"],
-[class*="dark:text-[#101C2B]"],
 [class*="text-[#111E2D]"],
-[class*="dark:text-[#111E2D]"],
 [class*="text-[#1A293D]"],
-[class*="dark:text-[#1A293D]"],
 [class*="text-[#17263A]"],
-[class*="dark:text-[#17263A]"],
 [class*="text-[#35465B]"],
-[class*="dark:text-[#35465B]"],
 [class*="text-[#0F1B2B]"],
-[class*="dark:text-[#0F1B2B]"],
 [class*="text-[#34435A]"],
-[class*="dark:text-[#34435A]"],
 [class*="text-[#2D405A]"],
-[class*="dark:text-[#2D405A]"],
 [class*="text-[#1B2B42]"],
-[class*="dark:text-[#1B2B42]"],
-[class*="text-[#3C4E66]"],
-[class*="dark:text-[#3C4E66]"]{
-  color: #34443A !important;
+[class*="text-[#3C4E66]"]{
+  color: #34443A;
 }[class*="bg-[#24364F]"] :is(span,svg),
 [class*="bg-[#344B6B]"] :is(span,svg),
 [class*="bg-[#172B46]"] :is(span,svg),
 [class*="bg-[#263449]"] :is(span,svg),
 [class*="bg-[#111827]"] :is(span,svg),
 [class*="bg-[#1E293B]"] :is(span,svg){
-  color: #34443A !important;
+  color: #34443A;
   stroke: currentColor;
 }.mmb-marketplace-header > div > div:last-child > button,
 .mmb-daraz-grid .mm-product-card .mmb-product-actions button:last-child,
@@ -2238,10 +2124,10 @@ including authenticated pages. */
 body,
 #root,
 .mm-app-shell{
-  color-scheme: light !important;
+  color-scheme: light;
   background: var(--mmb-page) !important;
   color: var(--mmb-ink);
-}html{ color-scheme: light !important; }body{ background: var(--mmb-page) !important; color: var(--mmb-ink) !important; }::selection{ background: #E8D8BC; color: #44372F; }/* Main storefront surfaces and brand identity. */
+}html{ color-scheme: light; }body{ background: var(--mmb-page) !important; color: var(--mmb-ink) !important; }::selection{ background: #E8D8BC; color: #44372F; }/* Main storefront surfaces and brand identity. */
 .mm-app-shell{ background: var(--mmb-page) !important; }.mmb-marketplace-header{
   background: rgba(255,254,252,.96) !important;
   border-color: var(--mmb-line) !important;
@@ -2278,7 +2164,7 @@ body,
 .mm-product-card :is(h2,h3,p){ color: var(--mmb-ink); }#catalog .mm-product-card > div:last-child > div:nth-of-type(2) > span:first-child,
 .mm-product-card [class*="price"],
 .mmb-product-detail-page [class*="price"]{
-  color: var(--mmb-primary-strong) !important;
+  color: var(--mmb-primary-strong);
 }#catalog .mm-product-card > div:first-child,
 #mm-cat-strip > button > div:first-child{ background: #F3EBDD !important; }#catalog .mm-product-card > div:last-child > div:last-child button:first-child,
 .mmb-daraz-grid .mm-product-card .mmb-product-actions button:first-child,
@@ -2379,8 +2265,8 @@ support and all dialog surfaces. */
   color: #44372F;
   border-color: #E6DCCB;
 }.fixed.inset-0 > .fixed[class*="bg-black/"]{
-  background: rgba(68,55,47,.48) !important;
-  backdrop-filter: blur(5px) !important;
+  background: rgba(68,55,47,.48);
+  backdrop-filter: blur(5px);
 }/* Consistent controls,
 form fields,
 focus rings and readable typography. */
@@ -2453,10 +2339,10 @@ focus rings and readable typography. */
 [class*="bg-violet-700"],
 [class*="bg-violet-800"],
 [class*="bg-violet-900"]{
-  background-color: #725746 !important;
-  background-image: none !important;
-  border-color: #725746 !important;
-  color: #FFFFFF !important;
+  background-color: #725746;
+  background-image: none;
+  border-color: #725746;
+  color: #FFFFFF;
 }[class*="from-[#0"],
 [class*="to-[#0"],
 [class*="from-[#1"],
@@ -2470,9 +2356,9 @@ focus rings and readable typography. */
 [class*="from-violet-"],
 [class*="via-violet-"],
 [class*="to-violet-"]{
-  --tw-gradient-from: #725746 var(--tw-gradient-from-position) !important;
-  --tw-gradient-to: #44372F var(--tw-gradient-to-position) !important;
-  --tw-gradient-stops: var(--tw-gradient-from), #594638, var(--tw-gradient-to) !important;
+  --tw-gradient-from: #725746 var(--tw-gradient-from-position);
+  --tw-gradient-to: #44372F var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), #594638, var(--tw-gradient-to);
 }[class*="text-[#0B"],
 [class*="text-[#0C"],
 [class*="text-[#0D"],
@@ -2501,7 +2387,7 @@ focus rings and readable typography. */
 [class*="text-blue-900"],
 [class*="text-indigo-800"],
 [class*="text-indigo-900"]{
-  color: #44372F !important;
+  color: #44372F;
 }[class*="border-[#0"],
 [class*="border-[#1"],
 [class*="border-[#2"],
@@ -2510,13 +2396,13 @@ focus rings and readable typography. */
 [class*="border-gray-"],
 [class*="border-blue-"],
 [class*="border-indigo-"]{
-  border-color: #E6DCCB !important;
+  border-color: #E6DCCB;
 }[class*="ring-[#0"],
 [class*="ring-[#1"],
 [class*="ring-[#2"],
 [class*="ring-[#3"],
 [class*="ring-blue-"],
-[class*="ring-indigo-"]{ --tw-ring-color: #C5A46D !important; }/* Translate legacy green action utilities into the new champagne brand action. */
+[class*="ring-indigo-"]{ --tw-ring-color: #C5A46D; }/* Translate legacy green action utilities into the new champagne brand action. */
 [class*="bg-[#0B6042]"],
 [class*="bg-[#073D2C]"],
 [class*="bg-[#062F25]"],
@@ -2530,10 +2416,10 @@ focus rings and readable typography. */
 [class*="bg-emerald-"],
 [class*="bg-green-700"],
 [class*="bg-green-800"]{
-  background-color: #A9874F !important;
-  background-image: none !important;
-  border-color: #A9874F !important;
-  color: #FFFFFF !important;
+  background-color: #A9874F;
+  background-image: none;
+  border-color: #A9874F;
+  color: #FFFFFF;
 }[class*="text-[#0B6042]"],
 [class*="text-[#073D2C]"],
 [class*="text-[#062F25]"],
@@ -2546,12 +2432,12 @@ focus rings and readable typography. */
 [class*="text-[#0A563B]"],
 [class*="text-emerald-"],
 [class*="text-green-800"]{
-  color: #725746 !important;
+  color: #725746;
 }[class*="border-[#0B6042]"],
 [class*="border-[#073D2C]"],
 [class*="border-[#062F25]"],
 [class*="border-emerald-"],
-[class*="border-green-700"]{ border-color: #C5A46D !important; }/* Soft legacy fills become pearl,
+[class*="border-green-700"]{ border-color: #C5A46D; }/* Soft legacy fills become pearl,
 ivory or pale champagne instead of blue-green. */
 [class*="bg-[#EAF4"],
 [class*="bg-[#EAF2"],
@@ -2565,9 +2451,9 @@ ivory or pale champagne instead of blue-green. */
 [class*="bg-[#EDF4EE"],
 [class*="bg-[#EAF4EC"],
 [class*="bg-[#EAF4EB"]{
-  background-color: #F3EBDD !important;
-  color: #725746 !important;
-  border-color: #E6DCCB !important;
+  background-color: #F3EBDD;
+  color: #725746;
+  border-color: #E6DCCB;
 }[class*="text-white"]{ text-shadow: none; }.mmb-status-success,
 [data-status="success"],
 [class*="text-green-"]{ color: #85866A; }.mmb-status-error,
@@ -2623,7 +2509,7 @@ white and independent of storefront colors. */
 .mmb-product-detail-page [class*="price"],
 .mmb-cart-page [class*="price"],
 .mmb-wishlist-page [class*="price"]{
-  color: var(--mmb-primary-strong) !important;
+  color: var(--mmb-primary-strong);
 }.mm-product-card .mmb-product-actions button:last-child,
 .mmb-product-detail-page :is(.mmb-pdp-cart-button,.mmb-pdp-buy-button),
 .mmb-cart-page button[class*="bg-[#062F25"],
@@ -2633,23 +2519,23 @@ white and independent of storefront colors. */
 .mmb-account-page--full button[class*="bg-[#062F25"],
 .mmb-account-page--full button[class*="bg-[#0B"],
 .mmb-orders-light button[type="submit"]{
-  background: var(--mmb-primary) !important;
-  background-image: none !important;
-  border-color: var(--mmb-primary) !important;
-  color: #FFFFFF !important;
+  background: var(--mmb-primary);
+  background-image: none;
+  border-color: var(--mmb-primary);
+  color: #FFFFFF;
 }.mm-product-card .mmb-product-actions button:last-child:hover,
 .mmb-product-detail-page :is(.mmb-pdp-cart-button,.mmb-pdp-buy-button):hover,
 .mmb-cart-page button[class*="bg-[#062F25"]:hover,
 .mmb-wishlist-page button[class*="bg-[#062F25"]:hover{
-  background: var(--mmb-primary-strong) !important;
-  color: #FFFFFF !important;
+  background: var(--mmb-primary-strong);
+  color: #FFFFFF;
 }.mmb-product-detail-page .mmb-pdp-header-action,
 .mmb-product-detail-page .mmb-pdp-qty-button,
 .mmb-cart-page button[class*="border-[#D4DFD8"],
 .mmb-wishlist-page button[class*="border-[#D4DFD8"]{
-  background: var(--mmb-surface) !important;
-  border-color: var(--mmb-line) !important;
-  color: var(--mmb-mocha) !important;
+  background: var(--mmb-surface);
+  border-color: var(--mmb-line);
+  color: var(--mmb-mocha);
 }.mmb-cart-page > div:first-child,
 .mmb-wishlist-page > div:first-child,
 .mmb-product-detail-page > div:first-child,
@@ -2680,9 +2566,8 @@ white and independent of storefront colors. */
   background: var(--mmb-paper) !important;
   color: var(--mmb-ink) !important;
   border-color: var(--mmb-line) !important;
-}
-:root {
-  color-scheme: light !important;
+}:root{
+  color-scheme: light;
   --mmb-page: #F8F5EF;
   --mmb-paper: #FFFEFC;
   --mmb-ink: #44372F;
@@ -2713,8 +2598,7 @@ white and independent of storefront colors. */
   --mmb-wine: #713D45;
   --mmb-olive: #85866A;
   --mmb-danger: #873F3F;
-}
-html,
+}html,
 body,
 #root{ background: var(--mmb-page) !important; color: var(--mmb-ink); }body,
 .mm-app-shell{ background: var(--mmb-page) !important; color: var(--mmb-ink); }.mm-app-shell{ background-image: none !important; }::selection{ background: #EDE4D5; color: #44372F; }/* Shared surfaces: dialogs,
@@ -2756,8 +2640,8 @@ cards and form controls. */
 .mmb-bottom-nav :is(button,span,svg){ color: var(--mmb-mocha); }.mmb-marketplace-header button[class*="bg-"],
 .mmb-mobile-drawer button[class*="bg-"],
 .mmb-bottom-nav button[aria-current="page"]{
-  background: var(--mmb-primary) !important; color: #fff !important;
-  border-color: var(--mmb-primary) !important;
+  background: var(--mmb-primary); color: #fff;
+  border-color: var(--mmb-primary);
 }.mmb-bottom-nav-icon.is-active{
   background: var(--mmb-surface) !important; color: var(--mmb-mocha) !important;
   border-color: var(--mmb-line) !important;
@@ -2794,9 +2678,9 @@ mocha secondary and soft outline states. */
 }/* Remove legacy green/gradient accents from branded controls and footer wordmark. */
 .mmb-marketplace-header button[class*="bg-gradient"],
 .mmb-marketplace-header a[class*="bg-gradient"]{
-  background: var(--mmb-primary) !important;
-  background-image: none !important;
-  color: #FFFFFF !important;
+  background: var(--mmb-primary);
+  background-image: none;
+  color: #FFFFFF;
 }.mmb-footer-title{
   background: var(--mmb-surface) !important;
   background-image: none !important;
@@ -2824,25 +2708,25 @@ including rarely used states. */
 .mm-app-shell [class*="bg-teal-"],
 .mm-app-shell [class*="bg-blue-"],
 .mm-app-shell [class*="bg-indigo-"]{
-  background-color: var(--mmb-surface) !important;
-  background-image: none !important;
+  background-color: var(--mmb-surface);
+  background-image: none;
 }.mm-app-shell button[class*="bg-green-"],
 .mm-app-shell button[class*="bg-emerald-"],
 .mm-app-shell button[class*="bg-teal-"],
 .mm-app-shell button[class*="bg-blue-"],
 .mm-app-shell button[class*="bg-indigo-"]{
-  background-color: var(--mmb-primary) !important;
-  color: #FFFFFF !important;
-  border-color: var(--mmb-primary) !important;
+  background-color: var(--mmb-primary);
+  color: #FFFFFF;
+  border-color: var(--mmb-primary);
 }.mm-app-shell [class*="text-green-"],
 .mm-app-shell [class*="text-emerald-"],
 .mm-app-shell [class*="text-teal-"],
 .mm-app-shell [class*="text-blue-"],
-.mm-app-shell [class*="text-indigo-"]{ color: var(--mmb-mocha) !important; }.mm-app-shell [class*="border-green-"],
+.mm-app-shell [class*="text-indigo-"]{ color: var(--mmb-mocha); }.mm-app-shell [class*="border-green-"],
 .mm-app-shell [class*="border-emerald-"],
 .mm-app-shell [class*="border-teal-"],
 .mm-app-shell [class*="border-blue-"],
-.mm-app-shell [class*="border-indigo-"]{ border-color: var(--mmb-line) !important; }.mm-app-shell [class*="from-green-"],
+.mm-app-shell [class*="border-indigo-"]{ border-color: var(--mmb-line); }.mm-app-shell [class*="from-green-"],
 .mm-app-shell [class*="to-green-"],
 .mm-app-shell [class*="via-green-"],
 .mm-app-shell [class*="from-emerald-"],
@@ -2850,13 +2734,10 @@ including rarely used states. */
 .mm-app-shell [class*="via-emerald-"],
 .mm-app-shell [class*="from-blue-"],
 .mm-app-shell [class*="to-blue-"],
-.mm-app-shell [class*="via-blue-"]{ --tw-gradient-from: var(--mmb-primary) !important; --tw-gradient-to: var(--mmb-surface) !important; background-image: none !important; }.mm-app-shell [class*="dark:bg-"],
-.mm-app-shell [class*="dark:text-"],
-.mm-app-shell [class*="dark:border-"]{ color-scheme: light !important; }
+.mm-app-shell [class*="via-blue-"]{ --tw-gradient-from: var(--mmb-primary); --tw-gradient-to: var(--mmb-surface); background-image: none; }
 
 /* Consolidated invoice and receipt print rules. */
-@media print {
-body{
+@media print {body{
     background: #ffffff !important;
     color: #000000 !important;
   }body.mm-printing-receipt .mm-app-shell{
@@ -2904,9 +2785,7 @@ body.mm-printing-receipt .mm-app-shell{ background: #FFFFFF !important; color: #
 .mm-invoice-document header,
 .mm-invoice-document footer,
 .mm-invoice-document section{ break-inside: avoid; page-break-inside: avoid; }.mm-invoice-document table,
-.mm-invoice-document .overflow-x-auto{ width: 100% !important; overflow: visible !important; }.no-print{ display: none !important; }
-
-html,
+.mm-invoice-document .overflow-x-auto{ width: 100% !important; overflow: visible !important; }.no-print{ display: none !important; }html,
 body,
 #root,
 .mm-app-shell,
