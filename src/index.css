@@ -2608,18 +2608,18 @@ cards and form controls. */
 :where([role="dialog"], [aria-modal="true"], [data-radix-popper-content-wrapper] > *,
   .mmb-mobile-drawer, .mmb-support-chat, .mmb-cart-page, .mmb-wishlist-page,
   .mmb-product-detail-page, .mmb-account-page, .mmb-account-page--full,
-  .mmb-orders-light, .mmb-catalog-page, .mm-product-card, .mm-product-card,
-  .mmb-product-card, .mmb-premium-footer){
+  .mmb-orders-light, .mmb-catalog-page, .mm-product-card,
+  .mmb-premium-footer){
   border-color: var(--mmb-line);
 }:where(.mmb-cart-page, .mmb-wishlist-page, .mmb-product-detail-page,
   .mmb-account-page, .mmb-account-page--full, .mmb-orders-light,
-  .mmb-catalog-page, .mmb-mobile-drawer, .mmb-support-chat,
+  .mmb-catalog-page, .mmb-mobile-drawer,
   [role="dialog"]:not(.mm-print-sheet), [aria-modal="true"]:not(.mm-print-sheet)){
   background-color: var(--mmb-paper);
   color: var(--mmb-ink);
 }:where(.mmb-cart-page, .mmb-wishlist-page, .mmb-product-detail-page,
   .mmb-account-page, .mmb-account-page--full, .mmb-orders-light,
-  .mmb-catalog-page, .mmb-mobile-drawer, .mmb-support-chat,
+  .mmb-catalog-page, .mmb-mobile-drawer,
   [role="dialog"]:not(.mm-print-sheet), [aria-modal="true"]:not(.mm-print-sheet))
   :is(h1,h2,h3,h4,p,label,small,span){ color: inherit; }:where(input, select, textarea, [contenteditable="true"]){
   color: var(--mmb-ink);
@@ -2649,7 +2649,7 @@ cards and form controls. */
 mocha secondary and soft outline states. */
 :where(.mmb-cart-page, .mmb-wishlist-page, .mmb-product-detail-page,
   .mmb-account-page, .mmb-account-page--full, .mmb-orders-light,
-  .mmb-catalog-page, .mmb-support-chat) button[type="submit"],
+  .mmb-catalog-page) button[type="submit"],
 .mmb-product-detail-page :is(.mmb-pdp-cart-button,.mmb-pdp-buy-button),
 .mm-product-card .mmb-product-actions button:last-child{
   background: var(--mmb-primary) !important;
@@ -2658,7 +2658,7 @@ mocha secondary and soft outline states. */
   border-color: var(--mmb-primary) !important;
 }:where(.mmb-cart-page, .mmb-wishlist-page, .mmb-product-detail-page,
   .mmb-account-page, .mmb-account-page--full, .mmb-orders-light,
-  .mmb-catalog-page, .mmb-support-chat) button:not([type="submit"]){
+  .mmb-catalog-page) button:not([type="submit"]){
   border-color: var(--mmb-line);
 }.mmb-product-detail-page .mmb-pdp-header-action,
 .mmb-product-detail-page .mmb-pdp-qty-button{
@@ -2667,13 +2667,13 @@ mocha secondary and soft outline states. */
 }:where(button, a, input, select, textarea):focus-visible{
   outline-color: var(--mmb-accent);
 }/* Status colors retain their meaning while fitting the warm palette. */
-:where([data-status="success"], .mmb-status-success, .status-success){
+:where([data-status="success"], .status-success){
   color: var(--mmb-olive) !important;
-}:where([data-status="error"], .mmb-status-error, .status-error){
+}:where([data-status="error"], .status-error){
   color: var(--mmb-wine) !important;
-}:where([data-status="warning"], .mmb-status-warning, .status-warning){
+}:where([data-status="warning"], .status-warning){
   color: #927342 !important;
-}:where([data-status="pending"], .mmb-status-pending, .status-pending){
+}:where([data-status="pending"], .status-pending){
   color: var(--mmb-muted) !important;
 }/* Remove legacy green/gradient accents from branded controls and footer wordmark. */
 .mmb-marketplace-header button[class*="bg-gradient"],
@@ -2692,8 +2692,7 @@ mocha secondary and soft outline states. */
   background: var(--mmb-surface) !important; color: var(--mmb-mocha) !important;
   border-color: var(--mmb-line) !important;
 }.mm-app-shell footer :is(a,p,span,h2,h3),
-.mmb-premium-footer :is(a,p,span,h2,h3){ color: var(--mmb-mocha) !important; }[aria-label="কাস্টমার সাপোর্ট চ্যাট"],
-.mmb-support-chat{
+.mmb-premium-footer :is(a,p,span,h2,h3){ color: var(--mmb-mocha) !important; }[aria-label="কাস্টমার সাপোর্ট চ্যাট"]{
   background: var(--mmb-paper) !important; color: var(--mmb-ink) !important;
   border-color: var(--mmb-line) !important;
 }/* Invoice and receipt are deliberately white in preview and on paper. */
