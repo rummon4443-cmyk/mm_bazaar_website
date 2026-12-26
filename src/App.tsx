@@ -1422,7 +1422,7 @@ export default function App() {
         onToggleDarkMode={() => {}}
         onSelectCategory={(catId) => {
           setCategoryFilter(catId);
-          scrollToCatalog();
+          navigatePage('catalog');
         }}
         onGoHome={() => { setCategoryFilter('all'); navigatePage('home'); }}
         onGoCatalog={scrollToCatalog}
@@ -1497,7 +1497,7 @@ export default function App() {
                     type="button"
                     onClick={() => {
                       setCategoryFilter('all');
-                      scrollToCatalog();
+                      navigatePage('catalog');
                     }}
                     className={`mmb-category-tile group w-[112px] sm:w-[136px] shrink-0 rounded-xl border p-2 text-left transition-all ${
                       categoryFilter === 'all'
@@ -1512,7 +1512,7 @@ export default function App() {
                       সকল পণ্য
                     </p>
                     <p className="text-[11px] text-[#817970] dark:text-[#E6DCCB] tabular-nums">
-                      {products.length} টি পণ্য
+                      সম্পূর্ণ ক্যাটালগ
                     </p>
                   </button>
 
@@ -1526,7 +1526,7 @@ export default function App() {
                         type="button"
                         onClick={() => {
                           setCategoryFilter(cat.id);
-                          scrollToCatalog();
+                          navigatePage('catalog');
                         }}
                         className={`mmb-category-tile group w-[112px] sm:w-[136px] shrink-0 rounded-xl border p-2 text-left transition-all ${
                           active
