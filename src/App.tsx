@@ -382,21 +382,18 @@ export default function App() {
       });
 
       const storeRequest = fetchStoreData().then((data) => {
-        if (loadSequence !== storeLoadSequenceRef.current) return;
+        if (loadSequence !== storeLoadSequenceRef.current) return [];
         hideOutOfStock = data.toggles.f_s_hide_out_stock;
         setSettings(data.settings);
         setToggles(data.toggles);
         setCategories(data.categories);
-        // If store settings arrive after products, apply the stock visibility
-        // rule immediately without delaying the first product paint.
-        if (hideOutOfStock) {
-          setProducts((current) => current.filter((product) => getAvailableStock(product) > 0));
-        }
+        setProducts([]);
+        return data.categories;
       });
 
-      const homeShelvesRequest = storeRequest.then(async () => {
+      const homeShelvesRequest = storeRequest.then(async (loadedCategories) => {
         if (loadSequence !== storeLoadSequenceRef.current) return;
-        const activeCategories = categories.filter((category) => category.is_active !== false);
+        const activeCategories = loadedCategories.filter((category) => category.is_active !== false);
         const previews = await Promise.all(activeCategories.map((category) => fetchCategoryPreview(category.id, 4)));
         if (loadSequence !== storeLoadSequenceRef.current) return;
         const shelfProducts = previews.flat().filter((product) =>
