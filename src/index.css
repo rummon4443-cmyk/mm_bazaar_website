@@ -321,10 +321,6 @@ keyboard access and interaction polish. */
     padding: 4px 8px;
     border-radius: 8px;
     font-size: 10px;
-  }#catalog .mmb-product-card{ border-radius: 11px; }#catalog .mmb-product-card .mmb-product-media{ aspect-ratio: 1 / 1.08; }#catalog .mmb-product-card .mmb-product-details{ padding: 7px; gap: 5px; }#catalog .mmb-product-card .mmb-product-title{ min-height: 2.4em; font-size: 10px; }#catalog .mmb-product-card .mmb-product-price > span:first-child{ font-size: 12px; }#catalog .mmb-product-card .mmb-product-actions{ gap: 4px; }#catalog .mmb-product-card .mmb-product-actions button{
-    min-height: 32px;
-    border-radius: 7px;
-    font-size: 9px;
   }
 }/* Cross-browser responsive baseline: prevent viewport overflow and intrinsic-width leaks. */
 html{
@@ -2454,10 +2450,8 @@ ivory or pale champagne instead of blue-green. */
   background-color: #F3EBDD;
   color: #725746;
   border-color: #E6DCCB;
-}[class*="text-white"]{ text-shadow: none; }.mmb-status-success,
-[data-status="success"],
-[class*="text-green-"]{ color: #85866A; }.mmb-status-error,
-[data-status="error"]{ color: #713D45; }[class*="bg-rose-"],
+}[class*="text-white"]{ text-shadow: none; }[data-status="success"],
+[class*="text-green-"]{ color: #85866A; }[data-status="error"]{ color: #713D45; }[class*="bg-rose-"],
 [class*="bg-red-"]{ background-color: #F3E2DF; border-color: #E8D0CC; color: #713D45; }[class*="text-rose-"],
 [class*="text-red-"]{ color: #713D45; }[class*="bg-amber-"],
 [class*="bg-yellow-"]{ background-color: #F3EBDD; border-color: #E6DCCB; color: #725746; }[class*="text-amber-"],
@@ -2606,7 +2600,7 @@ drawers,
 popovers,
 cards and form controls. */
 :where([role="dialog"], [aria-modal="true"], [data-radix-popper-content-wrapper] > *,
-  .mmb-mobile-drawer, .mmb-support-chat, .mmb-cart-page, .mmb-wishlist-page,
+  .mmb-mobile-drawer, .mmb-cart-page, .mmb-wishlist-page,
   .mmb-product-detail-page, .mmb-account-page, .mmb-account-page--full,
   .mmb-orders-light, .mmb-catalog-page, .mm-product-card,
   .mmb-premium-footer){
