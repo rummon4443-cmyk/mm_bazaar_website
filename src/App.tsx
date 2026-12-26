@@ -394,21 +394,31 @@ export default function App() {
       const homeShelvesRequest = storeRequest.then(async (loadedCategories) => {
         if (loadSequence !== storeLoadSequenceRef.current) return;
         const activeCategories = loadedCategories.filter((category) => category.is_active !== false);
-        const previews = await Promise.all(activeCategories.map((category) => fetchCategoryPreview(category.id, 4)));
-        if (loadSequence !== storeLoadSequenceRef.current) return;
-        const shelfProducts = previews.flat().filter((product) =>
-          !hideOutOfStock || getAvailableStock(product) > 0
-        );
-        setHomeCategoryProducts(shelfProducts);
-        // The homepage keeps only the four-item category shelves in memory.
-        // The full catalogue is fetched only after its dedicated page opens.
+        // Show the category layout immediately; each shelf fills independently
+        // as its small, category-scoped request completes.
+        setHomeCategoryProducts([]);
         setProducts([]);
         setInitialProductsLoaded(true);
+        await Promise.all(activeCategories.map(async (category) => {
+          try {
+            const preview = await fetchCategoryPreview(category.id, 4);
+            if (loadSequence !== storeLoadSequenceRef.current) return;
+            const shelfProducts = preview.filter((product) =>
+              !hideOutOfStock || getAvailableStock(product) > 0
+            );
+            setHomeCategoryProducts((current) => [
+              ...current.filter((product) => product.category_id !== category.id),
+              ...shelfProducts,
+            ]);
+          } catch (error) {
+            console.warn('MM BAZAAR category preview failed:', category.id, error);
+          }
+        }));
       }).catch((error: unknown) => {
         if (loadSequence === storeLoadSequenceRef.current) {
           setInitialProductsError(error instanceof Error
             ? error.message
-            : 'পণ্য লোড করা যায়নি। আবার চেষ্টা করুন।');
+            : 'ক্যাটাগরির পণ্য লোড করা যায়নি। আবার চেষ্টা করুন।');
         }
         throw error;
       });
