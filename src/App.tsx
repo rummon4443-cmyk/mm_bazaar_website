@@ -938,7 +938,10 @@ export default function App() {
       if (match) {
         const requestedSlug = decodeURIComponent(match[1]);
         const category = categories.find((item) => categorySlug(item.name) === requestedSlug);
-        if (category) setCategoryFilter(category.id);
+        if (category) {
+          setCategoryFilter(category.id);
+          navigatePage('catalog', true);
+        }
       }
       categoryRouteSyncReady.current = true;
       return;
