@@ -159,134 +159,11 @@ body {
 .dark .mmb-marketplace-header { background: rgba(14, 29, 21, .92); border-color: var(--mmb-line); }
 .dark .mmb-marketplace-header > div > div:last-child > button { background: #176b4b; }
 
-/* Hero: editorial split layout, dark brand panel and image-led campaign. */
-.mmb-marketplace-hero {
+/* Hero: editorial split layout{
   width: 100%;
   max-width: 1500px;
   padding: clamp(18px, 3vw, 42px) clamp(14px, 3vw, 42px) clamp(22px, 3vw, 38px);
 }
-.mmb-marketplace-hero > .grid {
-  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
-  gap: clamp(14px, 2vw, 26px);
-}
-.mmb-marketplace-hero > .grid > div:first-child,
-.mmb-marketplace-hero > .grid > div:nth-child(2) { grid-column: auto; }
-.mmb-marketplace-hero > .grid > div:first-child {
-  position: relative;
-  overflow: hidden;
-  min-height: 440px;
-  padding: clamp(24px, 3.2vw, 48px);
-  border: 0;
-  border-radius: 26px;
-  color: #f4f8f3;
-  background:
-    radial-gradient(circle at 100% 0%, rgba(113, 173, 124, .25), transparent 38%),
-    linear-gradient(145deg, #0a5138 0%, #073d2c 62%, #062f23 100%);
-  box-shadow: 0 18px 44px rgba(7, 61, 44, .17);
-}
-.mmb-marketplace-hero > .grid > div:first-child::after {
-  content: "";
-  position: absolute;
-  width: 250px;
-  height: 250px;
-  right: -125px;
-  bottom: -145px;
-  border: 1px solid rgba(213, 239, 145, .2);
-  border-radius: 50%;
-  box-shadow: 0 0 0 26px rgba(213, 239, 145, .035), 0 0 0 54px rgba(213, 239, 145, .025);
-  pointer-events: none;
-}
-.mmb-marketplace-hero h1 {
-  max-width: 13ch;
-  color: #fff !important;
-  font-size: clamp(2rem, 3.4vw, 3.25rem);
-  line-height: 1.12;
-  letter-spacing: -.035em;
-}
-.mmb-marketplace-hero > .grid > div:first-child > div:first-child > p {
-  max-width: 42rem;
-  color: rgba(240, 249, 242, .78) !important;
-  font-size: clamp(.88rem, 1.1vw, 1rem);
-  line-height: 1.85;
-}
-.mmb-marketplace-hero form { gap: 8px; padding-top: 8px; }
-.mmb-marketplace-hero form > div:first-child {
-  min-height: 56px;
-  border-radius: 15px;
-  background: #fff;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, .12);
-}
-.mmb-marketplace-hero form > div:first-child > svg { left: 16px; color: #64748B; }
-.mmb-marketplace-hero form input {
-  min-height: 56px;
-  border: 0;
-  border-radius: 15px;
-  background: #fff;
-  color: #172b20;
-  padding-left: 44px;
-  font-size: 14px;
-  box-shadow: none;
-}
-.mmb-marketplace-hero form input:focus { outline: 2px solid var(--mmb-lime); outline-offset: 2px; }
-.mmb-marketplace-hero form > button[type="submit"] {
-  min-height: 56px;
-  padding: 0 20px;
-  border-radius: 15px;
-  background: var(--mmb-lime);
-  color: #173b25;
-  font-weight: 700;
-}
-.mmb-marketplace-hero form > button[type="submit"]:hover { background: #e4f7b2; }
-.mmb-marketplace-hero form > div:first-child > div:last-child button { color: #426653; }
-.mmb-marketplace-hero form > div:first-child > div:last-child button:hover { background: #eaf2eb; }
-.mmb-marketplace-hero > .grid > div:first-child .text-xs,
-.mmb-marketplace-hero > .grid > div:first-child .text-\[11px\] { color: rgba(237, 247, 239, .75) !important; }
-.mmb-marketplace-hero > .grid > div:first-child .border-t { border-color: rgba(255,255,255,.18); }
-.mmb-marketplace-hero > .grid > div:first-child button:not([type="submit"]) {
-  border-color: rgba(255,255,255,.22);
-  color: #f4f8f3;
-}
-.mmb-marketplace-hero > .grid > div:first-child button:not([type="submit"]):hover {
-  background: rgba(255,255,255,.1);
-  border-color: rgba(213,239,145,.6);
-}
-.mmb-marketplace-hero > .grid > div:nth-child(2) {
-  min-height: 440px;
-  border: 1px solid rgba(255,255,255,.55);
-  border-radius: 26px;
-  background: #102d20;
-  box-shadow: 0 18px 44px rgba(13, 39, 25, .16);
-}
-.mmb-marketplace-hero > .grid > div:nth-child(2) > button > img,
-.mmb-marketplace-hero > .grid > div:nth-child(2) > button > picture { transition: transform .7s cubic-bezier(.2,.7,.2,1); }
-.mmb-marketplace-hero > .grid > div:nth-child(2):hover > button > img { transform: scale(1.035); }
-.mmb-marketplace-hero > .grid > div:nth-child(2) > div:last-child h2 { text-shadow: 0 2px 12px rgba(0,0,0,.22); }
-.mmb-marketplace-hero > .grid + div { gap: 12px; margin-top: 14px; }
-.mmb-marketplace-hero > .grid + div > button {
-  min-height: 82px;
-  align-items: center;
-  padding: 16px 18px;
-  border: 1px solid var(--mmb-line);
-  border-radius: 17px;
-  background: var(--mmb-paper);
-  box-shadow: 0 4px 14px rgba(20, 48, 30, .035);
-}
-.mmb-marketplace-hero > .grid + div > button:hover {
-  transform: translateY(-2px);
-  border-color: #b4d3bd;
-  box-shadow: 0 10px 24px rgba(20, 48, 30, .08);
-}
-.mmb-marketplace-hero > .grid + div > button > div:first-child {
-  width: 42px;
-  height: 42px;
-  border-radius: 13px;
-  background: #eaf4ec;
-  color: var(--mmb-green);
-}
-.dark .mmb-marketplace-hero > .grid > div:first-child {
-  background: linear-gradient(145deg, #0b4c36, #062f23);
-}
-.dark .mmb-marketplace-hero > .grid + div > button { background: var(--mmb-paper); border-color: var(--mmb-line); }
 
 /* Category rail: product-led tiles with a confident active state. */
 .mm-app-shell main > section:has(#mm-cat-strip) {
@@ -426,7 +303,6 @@ body {
 .mm-app-shell footer > div { max-width: 1500px; }
 .dark .mm-app-shell footer { background: #101e16; border-color: var(--mmb-line); }
 .mmb-marketplace-header button:focus-visible,
-.mmb-marketplace-hero button:focus-visible,
 .mm-app-shell main button:focus-visible,
 .mm-app-shell footer button:focus-visible,
 .mm-app-shell footer a:focus-visible {
@@ -460,18 +336,6 @@ body {
   .mmb-marketplace-header img { width: 44px; height: 44px; }
   .mmb-marketplace-header .font-display { font-size: 1.35rem; }
   .mmb-marketplace-header > div > div:last-child > button { min-height: 40px; padding: 0 12px; border-radius: 12px; font-size: 12px; }
-  .mmb-marketplace-hero { padding: 12px 12px 22px; }
-  .mmb-marketplace-hero > .grid { gap: 12px; }
-  .mmb-marketplace-hero > .grid > div:nth-child(2) { min-height: 235px; height: 58vw; max-height: 330px; border-radius: 19px; }
-  .mmb-marketplace-hero > .grid > div:first-child { padding: 22px 18px; border-radius: 19px; }
-  .mmb-marketplace-hero h1 { font-size: clamp(1.75rem, 7vw, 2.25rem); }
-  .mmb-marketplace-hero form { gap: 6px; }
-  .mmb-marketplace-hero form > div:first-child,
-  .mmb-marketplace-hero form input,
-  .mmb-marketplace-hero form > button[type="submit"] { min-height: 50px; }
-  .mmb-marketplace-hero form > button[type="submit"] { padding: 0 13px; }
-  .mmb-marketplace-hero > .grid + div { grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
-  .mmb-marketplace-hero > .grid + div > button { min-height: 66px; padding: 12px 14px; border-radius: 14px; }
   .mm-app-shell main > section:has(#mm-cat-strip) { padding: 14px 12px 20px; gap: 20px; }
   #mm-cat-strip { gap: 10px; }
   #mm-cat-strip > button { width: 112px; padding: 8px; border-radius: 15px; }
@@ -492,147 +356,12 @@ body {
 @media (prefers-reduced-motion: reduce) {
   #catalog .mm-product-card,
   #catalog .mm-product-card *,
-  #mm-cat-strip > button,
-  .mmb-marketplace-hero > .grid > div:nth-child(2) > button > img {
+  #mm-cat-strip > button{
     transition-duration: .01ms !important;
     animation-duration: .01ms !important;
   }
 }
-
-
-/* Precision layout pass: stable component hooks instead of brittle descendant guesses. */
-.mmb-hero-shell {
-  max-width: 1520px;
-  padding: clamp(18px, 3.2vw, 46px) clamp(14px, 3.2vw, 48px) clamp(24px, 3vw, 40px);
-}
-.mmb-hero-shell > .grid {
-  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
-  gap: clamp(14px, 1.8vw, 26px);
-}
-.mmb-hero-copy,
-.mmb-hero-campaign { grid-column: auto !important; min-width: 0; }
-.mmb-hero-copy {
-  min-height: 470px;
-  padding: clamp(24px, 3.1vw, 48px);
-  border: 1px solid rgba(220, 235, 222, .16);
-  border-radius: 28px;
-  background:
-    radial-gradient(ellipse at 100% 0%, rgba(168, 209, 143, .22), transparent 42%),
-    linear-gradient(145deg, #0c6345 0%, #08432f 58%, #062f23 100%);
-  box-shadow: 0 24px 58px rgba(7, 61, 44, .17);
-}
-.mmb-hero-title {
-  max-width: 12ch;
-  font-size: clamp(2.05rem, 3.3vw, 3.45rem);
-  line-height: 1.12;
-  letter-spacing: -.045em;
-  text-wrap: balance;
-}
-.mmb-hero-copy > div:first-child > p {
-  max-width: 38rem;
-  font-size: clamp(.92rem, 1.05vw, 1.02rem);
-  line-height: 1.9;
-}
-.mmb-hero-search { margin-top: 4px; }
-.mmb-hero-search > div:first-child {
-  min-height: 58px;
-  border: 1px solid #e3ece5;
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, .14);
-}
-.mmb-hero-search input {
-  min-height: 58px;
-  border-radius: 16px;
-  font-size: 14px;
-}
-.mmb-hero-search > button[type="submit"] {
-  min-height: 58px;
-  border-radius: 16px;
-  padding-inline: clamp(16px, 1.7vw, 24px);
-  background: #d9f09b;
-  color: #173b29;
-  font-weight: 800;
-  box-shadow: 0 8px 18px rgba(0,0,0,.12);
-}
-.mmb-hero-search > button[type="submit"]:hover { background: #e8f7bd; }
-.mmb-hero-tags { flex-wrap: nowrap; padding-bottom: 3px; }
-.mmb-hero-tags > button {
-  padding: 7px 11px;
-  border-radius: 999px;
-  border-color: rgba(239, 249, 239, .22);
-  background: rgba(255,255,255,.075);
-  color: #f4f8f3;
-  font-size: 11px;
-}
-.mmb-hero-tags > button:hover { background: rgba(255,255,255,.15); border-color: rgba(217,240,155,.65); }
-.mmb-hero-actions { gap: 10px; }
-.mmb-hero-actions > button:first-child {
-  min-height: 48px;
-  padding-inline: 20px;
-  border-radius: 14px;
-  background: #d9f09b;
-  color: #153b29;
-  font-weight: 800;
-}
-.mmb-hero-actions > button:first-child:hover { background: #e8f7bd; }
-.mmb-hero-actions > button:last-child {
-  min-height: 48px;
-  border-radius: 14px;
-  border-color: rgba(255,255,255,.25);
-  color: #f5faf5;
-}
-.mmb-hero-actions > button:last-child:hover { background: rgba(255,255,255,.1); }
-.mmb-hero-stats {
-  margin-top: 28px;
-  padding-top: 18px;
-  border-color: rgba(255,255,255,.2);
-  color: rgba(242,249,243,.82);
-}
-.mmb-hero-stats svg { color: #d9f09b !important; }
-.mmb-hero-campaign {
-  min-height: 470px;
-  isolation: isolate;
-  border: 1px solid rgba(255,255,255,.6);
-  border-radius: 28px;
-  background: #102f21;
-  box-shadow: 0 24px 58px rgba(9, 43, 27, .18);
-}
-.mmb-hero-campaign > button { overflow: hidden; }
-.mmb-hero-campaign > button img {
-  transition: transform .8s cubic-bezier(.2,.7,.2,1);
-}
 @media (hover:hover) and (pointer:fine) {
-  .mmb-hero-campaign:hover > button img { transform: scale(1.035); }
-}
-.mmb-hero-campaign-overlay {
-  background: linear-gradient(180deg, rgba(5,19,12,.02) 25%, rgba(5,19,12,.18) 53%, rgba(5,19,12,.82) 100%);
-}
-.mmb-hero-campaign-content { padding: clamp(18px, 2.6vw, 36px); }
-.mmb-hero-campaign-content h2 { font-size: clamp(1.2rem, 2.1vw, 2rem); line-height: 1.2; }
-.mmb-hero-benefits { gap: 12px; margin-top: 16px; }
-.mmb-hero-benefit {
-  min-height: 88px;
-  align-items: center;
-  padding: 17px 18px;
-  border: 1px solid var(--mmb-line);
-  border-radius: 18px;
-  background: var(--mmb-paper);
-  box-shadow: 0 5px 18px rgba(15, 48, 29, .045);
-}
-.mmb-hero-benefit > div:first-child {
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  background: #eaf4eb;
-  color: #0b6042;
-}
-.mmb-hero-benefit p:first-child { font-size: 13px; font-weight: 750; }
-.mmb-hero-benefit p:last-child { white-space: normal; line-height: 1.45; }
-.mmb-hero-benefit:hover {
-  transform: translateY(-3px);
-  border-color: #b6d2bd;
-  box-shadow: 0 14px 28px rgba(15, 48, 29, .09);
 }
 
 .mmb-header-brand img { width: 54px; height: 54px; }
@@ -700,31 +429,8 @@ body {
 .dark .mmb-product-actions button:last-child { background: #176b4b; }
 
 @media (max-width: 1023px) {
-  .mmb-hero-shell > .grid { grid-template-columns: minmax(0, 1fr); }
-  .mmb-hero-copy { order: 2; min-height: 0; }
-  .mmb-hero-campaign { order: 1; min-height: clamp(260px, 50vw, 430px); }
-  .mmb-hero-title { max-width: 17ch; font-size: clamp(1.9rem, 4.6vw, 2.8rem); }
-  .mmb-hero-benefits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 639px) {
-  .mmb-hero-shell { padding: 12px 12px 22px; }
-  .mmb-hero-shell > .grid { gap: 12px; }
-  .mmb-hero-copy { padding: 22px 18px; border-radius: 20px; }
-  .mmb-hero-title { font-size: clamp(1.8rem, 7.2vw, 2.25rem); }
-  .mmb-hero-search > div:first-child,
-  .mmb-hero-search input,
-  .mmb-hero-search > button[type="submit"] { min-height: 50px; }
-  .mmb-hero-search > button[type="submit"] { padding-inline: 13px; }
-  .mmb-hero-tags { margin-inline: -2px; }
-  .mmb-hero-tags > button { padding: 6px 9px; }
-  .mmb-hero-actions > button { flex: 1 1 auto; padding-inline: 12px; }
-  .mmb-hero-stats { margin-top: 20px; padding-top: 14px; }
-  .mmb-hero-campaign { min-height: 0; height: clamp(230px, 64vw, 340px); border-radius: 20px; }
-  .mmb-hero-campaign-content { padding: 17px; }
-  .mmb-hero-campaign-content h2 { font-size: 1.2rem; }
-  .mmb-hero-benefits { grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
-  .mmb-hero-benefit { min-height: 70px; padding: 12px 14px; border-radius: 15px; }
-  .mmb-hero-benefit > div:first-child { width: 40px; height: 40px; }
   .mmb-header-brand { gap: 8px; }
   .mmb-header-brand img { width: 42px; height: 42px; }
   .mmb-header-brand > button:last-child > span > span:first-child { font-size: 1.32rem; }
@@ -743,35 +449,9 @@ body {
   .mmb-product-actions button { min-height: 40px; font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mmb-hero-campaign img,
-  .mmb-hero-benefit,
   .mmb-category-tile,
   .mmb-product-tile { transition: none !important; }
 }
-
-
-/* Specificity guard: component hooks intentionally win over the legacy utility selectors above. */
-.mmb-marketplace-hero > .grid > .mmb-hero-copy {
-  min-height: 470px;
-  padding: clamp(24px, 3.1vw, 48px);
-  border: 1px solid rgba(220, 235, 222, .16);
-  border-radius: 28px;
-  background:
-    radial-gradient(ellipse at 100% 0%, rgba(168, 209, 143, .22), transparent 42%),
-    linear-gradient(145deg, #0c6345 0%, #08432f 58%, #062f23 100%);
-  box-shadow: 0 24px 58px rgba(7, 61, 44, .17);
-}
-.mmb-marketplace-hero > .grid > .mmb-hero-campaign {
-  min-height: 470px;
-  border: 1px solid rgba(255,255,255,.6);
-  border-radius: 28px;
-  background: #102f21;
-  box-shadow: 0 24px 58px rgba(9, 43, 27, .18);
-}
-.mmb-marketplace-hero .mmb-hero-title { max-width: 12ch; font-size: clamp(2.05rem, 3.3vw, 3.45rem); }
-.mmb-marketplace-hero .mmb-hero-benefits { gap: 12px; margin-top: 16px; }
-.mmb-marketplace-hero .mmb-hero-benefit { border-radius: 18px; background: var(--mmb-paper); }
-.mmb-marketplace-hero .mmb-hero-benefit > div:first-child { background: #eaf4eb; color: #0b6042; }
 .mm-app-shell main > .mmb-discovery-section:has(#mm-cat-strip) { padding: clamp(22px, 3vw, 38px) clamp(14px, 3vw, 42px); }
 #mm-cat-strip > .mmb-category-tile {
   width: clamp(120px, 10.4vw, 154px);
@@ -790,16 +470,8 @@ body {
 #catalog .mmb-product-tile .mmb-product-actions button { min-height: 43px; border-radius: 12px; font-size: 12px; }
 .dark #catalog .mmb-product-tile .mmb-product-price > span:first-child { color: #b5dfbd; }
 @media (max-width: 1023px) {
-  .mmb-marketplace-hero > .grid > .mmb-hero-copy { min-height: 0; }
-  .mmb-marketplace-hero > .grid > .mmb-hero-campaign { min-height: clamp(260px, 50vw, 430px); }
-  .mmb-marketplace-hero .mmb-hero-title { max-width: 17ch; font-size: clamp(1.9rem, 4.6vw, 2.8rem); }
-  .mmb-marketplace-hero .mmb-hero-benefits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 639px) {
-  .mmb-marketplace-hero > .grid > .mmb-hero-copy { padding: 22px 18px; border-radius: 20px; }
-  .mmb-marketplace-hero .mmb-hero-title { font-size: clamp(1.8rem, 7.2vw, 2.25rem); }
-  .mmb-marketplace-hero > .grid > .mmb-hero-campaign { min-height: 0; height: clamp(230px, 64vw, 340px); border-radius: 20px; }
-  .mmb-marketplace-hero .mmb-hero-benefits { grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
   #mm-cat-strip > .mmb-category-tile { width: 116px; padding: 8px; border-radius: 16px; }
   #flash-sale.mmb-flash-sale { padding: 12px; border-radius: 18px; }
   #catalog .mmb-product-tile .mmb-product-details { padding: 10px; gap: 7px; }
@@ -1093,7 +765,7 @@ body {
   overflow-x: hidden;
 }
 #root, .mm-app-shell, .mm-app-shell main,
-.mmb-marketplace-header, .mmb-marketplace-hero,
+.mmb-marketplace-header,
 .mmb-discovery-section, #catalog {
   min-width: 0;
   max-width: 100%;
@@ -1104,7 +776,6 @@ body {
 .mm-app-shell main > section,
 .mm-app-shell main > div,
 .mmb-marketplace-header > div,
-.mmb-marketplace-hero > .grid,
 .mmb-discovery-section,
 #catalog {
   min-width: 0;
@@ -1189,8 +860,6 @@ body {
 @media (max-width: 520px) {
   .mmb-header-brand > button:last-child > span > span:last-child { display: none; }
   .mmb-header-actions > button { padding-inline: 8px; }
-  .mmb-hero-benefits { grid-template-columns: 1fr; }
-  .mmb-hero-benefit { min-height: 62px; padding: 10px 12px; }
 }
 
 
@@ -1238,10 +907,6 @@ a, button, p, h1, h2, h3, span {
   overflow-wrap: anywhere;
 }
 .mmb-marketplace-header,
-.mmb-hero-shell,
-.mmb-hero-campaign,
-.mmb-hero-copy,
-.mmb-hero-benefit,
 #catalog,
 #flash-sale {
   min-width: 0;
@@ -1255,12 +920,6 @@ a, button, p, h1, h2, h3, span {
 .mmb-marketplace-header img {
   flex: 0 0 auto;
   object-fit: contain;
-}
-.mmb-hero-campaign img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 #catalog .grid,
 #flash-sale .grid {
@@ -1331,9 +990,6 @@ a, button, p, h1, h2, h3, span {
   #catalog .grid, #flash-sale .grid { gap: 8px; }
 }
 @media (min-width: 640px) and (max-width: 1023px) {
-  .mmb-hero-shell { width: 100%; padding-left: 20px; padding-right: 20px; }
-  .mmb-hero-copy, .mmb-hero-campaign { width: 100%; }
-  .mmb-hero-benefits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #catalog { padding-left: 20px; padding-right: 20px; }
 }
 @media (min-width: 1024px) {
@@ -1341,8 +997,6 @@ a, button, p, h1, h2, h3, span {
   .mm-app-shell main > div { margin-left: auto; margin-right: auto; }
 }
 @media (orientation: landscape) and (max-height: 500px) {
-  .mmb-hero-campaign { min-height: 210px; height: 55vh; }
-  .mmb-hero-copy { min-height: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -1384,28 +1038,6 @@ body {
 .mmb-header-actions {
   flex: 0 0 auto;
 }
-.mmb-hero-shell,
-.mmb-hero-shell > .flex,
-.mmb-hero-copy,
-.mmb-hero-campaign,
-.mmb-hero-benefits {
-  width: 100%;
-  min-width: 0;
-}
-.mmb-hero-campaign > button {
-  display: block;
-  width: 100%;
-  min-width: 0;
-}
-.mmb-hero-campaign > button img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.mmb-hero-benefit > div:last-child {
-  min-width: 0;
-}
 #catalog .grid,
 #flash-sale .grid {
   display: grid;
@@ -1431,14 +1063,8 @@ body {
   min-width: 0;
   max-width: 100%;
 }
-
-/* Use ordinary percentage/fixed fallbacks before newer fluid sizing functions. */
-.mmb-hero-title { font-size: 2rem; }
-.mmb-hero-campaign { height: 320px; }
 @media (max-width: 1023px) {
   .mmb-header-nav { display: none; }
-  .mmb-hero-campaign { height: 48vw; min-height: 240px; max-height: 430px; }
-  .mmb-hero-copy { min-height: 0; }
 }
 @media (max-width: 767px) {
   .mmb-marketplace-header > div {
@@ -1458,15 +1084,6 @@ body {
     padding: 7px 9px;
     border-radius: 11px;
   }
-  .mmb-hero-shell { padding: 12px 12px 18px; }
-  .mmb-hero-copy { padding: 16px 14px; border-radius: 16px; }
-  .mmb-hero-title { font-size: 1.6rem; }
-  .mmb-hero-campaign { height: 58vw; min-height: 220px; max-height: 340px; border-radius: 16px; }
-  .mmb-hero-campaign-content { padding: 14px; }
-  .mmb-hero-benefits { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
-  .mmb-hero-benefit { min-height: 0; padding: 8px; gap: 6px; }
-  .mmb-hero-benefit > div:first-child { width: 30px; height: 30px; flex: 0 0 30px; }
-  .mmb-hero-benefit p { overflow-wrap: anywhere; }
   .mmb-discovery-section { padding-left: 12px; padding-right: 12px; }
   #catalog { padding-left: 10px; padding-right: 10px; }
 }
@@ -1476,8 +1093,6 @@ body {
   .mmb-header-brand > button:last-child > span > span:last-child { display: none; }
   .mmb-header-actions > button { padding-left: 8px; padding-right: 8px; }
   .mmb-header-actions > button > span { display: none; }
-  .mmb-hero-benefits { grid-template-columns: 1fr; }
-  .mmb-hero-benefit { min-height: 56px; padding: 8px 10px; }
 }
 @media (max-width: 360px) {
   .mmb-marketplace-header > div { gap: 4px; padding-left: 7px; padding-right: 7px; }
@@ -1485,17 +1100,12 @@ body {
   .mmb-header-brand img { width: 34px; height: 34px; }
   .mmb-header-brand > button:last-child > span > span:first-child { font-size: .92rem; }
   .mmb-header-actions > button { min-width: 36px; padding: 6px; }
-  .mmb-hero-shell { padding-left: 8px; padding-right: 8px; }
-  .mmb-hero-benefits { grid-template-columns: 1fr; }
   #catalog .grid, #flash-sale .grid { gap: 7px; }
 }
 @media (min-width: 768px) and (max-width: 1023px) {
-  .mmb-hero-shell { padding-left: 20px; padding-right: 20px; }
-  .mmb-hero-campaign { height: 42vw; min-height: 300px; max-height: 430px; }
 }
 @media (min-width: 1024px) {
   .mmb-marketplace-header > div,
-  .mmb-hero-shell,
   .mmb-discovery-section,
   #catalog {
     margin-left: auto;
@@ -2239,58 +1849,13 @@ h1, h2, h3, h4, .font-display { font-family: "Plus Jakarta Sans", "Noto Sans Ben
 [class*="to-[#EDF4EE]"]{--tw-gradient-to:#EEF2FF var(--tw-gradient-to-position)!important}
 
 
-/* MM BAZAAR ivory hero refresh: warm premium cream, clean contrast, no green tint. */
-.mmb-marketplace-hero > .flex.flex-col > .mmb-hero-copy,
-.mmb-marketplace-hero > .grid > .mmb-hero-copy {
+/* MM BAZAAR ivory hero refresh: warm premium cream, clean contrast{
   background:
     radial-gradient(ellipse at 100% 0%, rgba(224, 214, 190, .24), transparent 44%),
     linear-gradient(135deg, #FFFEFA 0%, #F8F5ED 58%, #F3EFE5 100%) !important;
   border: 1px solid #E7E0D2 !important;
   box-shadow: 0 16px 42px rgba(51, 45, 32, .08) !important;
 }
-.mmb-marketplace-hero .mmb-hero-title { color: #1E293B !important; }
-.mmb-marketplace-hero .mmb-hero-copy > div:first-child > p { color: #64748B !important; }
-.mmb-marketplace-hero .mmb-hero-search > button[type="submit"] {
-  background: #E9E1D0 !important; color: #263449 !important;
-  border: 1px solid #D8CEBA !important; box-shadow: none !important;
-}
-.mmb-marketplace-hero .mmb-hero-search > button[type="submit"]:hover { background: #DDD2BC !important; }
-.mmb-marketplace-hero .mmb-hero-tags > span { color: #64748B !important; }
-.mmb-marketplace-hero .mmb-hero-tags > button {
-  background: #F3EFE5 !important; color: #334155 !important;
-  border: 1px solid #DED6C6 !important;
-}
-.mmb-marketplace-hero .mmb-hero-tags > button:hover {
-  background: #E9E1D0 !important; border-color: #A5B4FC !important;
-}
-.mmb-marketplace-hero .mmb-hero-actions > button:first-child {
-  background: #263449 !important; color: #FFFFFF !important;
-}
-.mmb-marketplace-hero .mmb-hero-actions > button:first-child:hover { background: #334B68 !important; }
-.mmb-marketplace-hero .mmb-hero-actions > button:last-child {
-  background: #FFFFFF !important; color: #334155 !important;
-  border: 1px solid #D8CEBA !important;
-}
-.mmb-marketplace-hero .mmb-hero-actions > button:last-child:hover { background: #F3EFE5 !important; }
-.mmb-marketplace-hero .mmb-hero-stats {
-  color: #64748B !important; border-color: #E7E0D2 !important;
-}
-.mmb-marketplace-hero .mmb-hero-stats svg { color: #64748B !important; }
-.mmb-marketplace-hero .mmb-hero-benefit > div:first-child {
-  background: #EEF2FF !important; color: #4F46E5 !important;
-}
-.mmb-marketplace-hero > .flex.flex-col > .mmb-hero-campaign,
-.mmb-marketplace-hero > .grid > .mmb-hero-campaign { background: #172554 !important; }
-.dark .mmb-marketplace-hero > .flex.flex-col > .mmb-hero-copy,
-.dark .mmb-marketplace-hero > .grid > .mmb-hero-copy {
-  background: linear-gradient(135deg, #1E293B 0%, #263449 100%) !important;
-  border-color: #475569 !important;
-}
-.dark .mmb-marketplace-hero .mmb-hero-title { color: #F8FAFC !important; }
-.dark .mmb-marketplace-hero .mmb-hero-copy > div:first-child > p { color: #CBD5E1 !important; }
-.dark .mmb-marketplace-hero .mmb-hero-tags > button { background: #334155 !important; color: #F1F5F9 !important; border-color: #475569 !important; }
-.dark .mmb-marketplace-hero .mmb-hero-actions > button:last-child { background: #1E293B !important; color: #F1F5F9 !important; border-color: #475569 !important; }
-.dark .mmb-marketplace-hero .mmb-hero-stats { color: #CBD5E1 !important; border-color: #475569 !important; }
 
 
 /* Keep the header wordmark readable: use solid text, not clipped gradient text. */
@@ -2777,26 +2342,6 @@ body,
 .dark .mmb-account-page--full .mmb-account-support-list a:hover,
 .dark .mmb-account-page--full .mmb-account-support-list button:hover {
   background: #E8E0D1 !important;
-}
-/* Large hero copy panel stays ivory; deep green/navy remains only on compact actions. */
-.mmb-marketplace-hero > .grid > .mmb-hero-copy,
-.mmb-marketplace-hero > .flex.flex-col > .mmb-hero-copy {
-  background: linear-gradient(135deg, #FFFEFA 0%, #F8F5ED 58%, #F1EBDD 100%) !important;
-  color: #24352D !important;
-  border: 1px solid #E9E2D5 !important;
-}
-.mmb-marketplace-hero > .grid > .mmb-hero-copy h1,
-.mmb-marketplace-hero > .flex.flex-col > .mmb-hero-copy h1 {
-  color: #24352D !important;
-}
-.mmb-marketplace-hero > .grid > .mmb-hero-copy p,
-.mmb-marketplace-hero > .flex.flex-col > .mmb-hero-copy p {
-  color: #66736A !important;
-}
-.dark .mmb-marketplace-hero > .grid > .mmb-hero-copy,
-.dark .mmb-marketplace-hero > .flex.flex-col > .mmb-hero-copy {
-  background: linear-gradient(135deg, #FFFEFA 0%, #F8F5ED 58%, #F1EBDD 100%) !important;
-  color: #24352D !important;
 }
 
 
@@ -3824,43 +3369,6 @@ html, body { background-color: var(--mmb-page); }
   box-shadow: 0 5px 14px rgba(36,54,79,.18) !important;
 }
 .mmb-marketplace-header > div > div:last-child > button:hover { background: #344B6B !important; }
-.mmb-marketplace-hero .mmb-hero-copy,
-.mmb-marketplace-hero .mmb-hero-benefit {
-  background: #FFFEFA !important;
-  border-color: #E5DCC9 !important;
-  box-shadow: 0 5px 18px rgba(35,47,67,.045);
-}
-.mmb-marketplace-hero .mmb-hero-title { color: #24364F !important; }
-.mmb-marketplace-hero .mmb-hero-search input {
-  background: #FFFFFF !important;
-  border-color: #D9CEB8 !important;
-  color: #202B3C !important;
-}
-.mmb-marketplace-hero .mmb-hero-search input:focus {
-  border-color: #B89B63 !important;
-  --tw-ring-color: #D7C29A !important;
-}
-.mmb-marketplace-hero .mmb-hero-search > button,
-.mmb-marketplace-hero .mmb-hero-actions > button:first-child {
-  background: #24364F !important;
-  color: #FFFFFF !important;
-}
-.mmb-marketplace-hero .mmb-hero-search > button:hover,
-.mmb-marketplace-hero .mmb-hero-actions > button:first-child:hover {
-  background: #344B6B !important;
-}
-.mmb-marketplace-hero .mmb-hero-actions > button:last-child,
-.mmb-marketplace-hero .mmb-hero-tags button {
-  background: #F5F0E5 !important;
-  border-color: #E5DCC9 !important;
-  color: #43516A !important;
-}
-.mmb-marketplace-hero .mmb-hero-benefit > div:first-child {
-  background: #F3EBDD !important;
-  color: #7A633C !important;
-}
-.mmb-marketplace-hero .mmb-hero-benefit p { color: #344054 !important; }
-.mmb-marketplace-hero .mmb-hero-stats { color: #68716B !important; }
 .mmb-daraz-grid .mm-product-card,
 .mmb-catalog-page .mm-product-card {
   border-color: #E7E0D2 !important;
@@ -3937,29 +3445,6 @@ html, body { background-color: var(--mmb-page); }
   color: #F3EBDD !important;
   background: #26364B !important;
 }
-.dark .mmb-marketplace-hero .mmb-hero-copy,
-.dark .mmb-marketplace-hero .mmb-hero-benefit {
-  background: #17263A !important;
-  border-color: #35465B !important;
-}
-.dark .mmb-marketplace-hero .mmb-hero-title,
-.dark .mmb-marketplace-hero .mmb-hero-benefit p { color: #F1F5F9 !important; }
-.dark .mmb-marketplace-hero .mmb-hero-search input {
-  background: #0F1B2B !important;
-  border-color: #526176 !important;
-  color: #F1F5F9 !important;
-}
-.dark .mmb-marketplace-hero .mmb-hero-actions > button:last-child,
-.dark .mmb-marketplace-hero .mmb-hero-tags button {
-  background: #26364B !important;
-  border-color: #526176 !important;
-  color: #E2E8F0 !important;
-}
-.dark .mmb-marketplace-hero .mmb-hero-benefit > div:first-child {
-  background: #334155 !important;
-  color: #F3EBDD !important;
-}
-.dark .mmb-marketplace-hero .mmb-hero-stats { color: #B6C0CD !important; }
 
 
 /* Homepage category sections now show a compact, browsable multi-product grid. */
@@ -4106,29 +3591,9 @@ html, body { background-color: var(--mmb-page); }
   to { opacity: 1; transform: scale(1); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mmb-hero-campaign img { animation: none !important; }
 }
-
-
-/* Final hero carousel stacking and image-fit correction. */
-.mmb-hero-campaign { isolation: isolate; }
-.mmb-hero-campaign > button { z-index: 0; }
-.mmb-hero-campaign > button img,
-.mmb-hero-campaign img { object-fit: contain !important; object-position: center !important; }
-.mmb-hero-campaign-overlay { z-index: 10; }
-.mmb-hero-campaign-content { z-index: 20; }
 @media (max-width: 639px) {
-  .mmb-hero-campaign { height: clamp(260px, 72vw, 340px) !important; }
-  .mmb-hero-campaign-content { padding: 12px !important; gap: 8px !important; }
-  .mmb-hero-campaign-content h2 { font-size: 1rem !important; }
-  .mmb-hero-campaign-content p { font-size: 11px !important; }
 }
-
-
-/* Product images must fill the entire hero frame edge-to-edge. */
-.mmb-hero-campaign > button { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0 !important; }
-.mmb-hero-campaign > button img,
-.mmb-hero-campaign img { display: block; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover !important; object-position: center center !important; padding: 0 !important; margin: 0 !important; }
 
 
 /* Product detail readability repair: strong contrast on ivory in light and dark mode. */
@@ -4354,8 +3819,6 @@ html, body, #root, .mm-app-shell {
   stroke: currentColor;
 }
 .mmb-marketplace-header > div > div:last-child > button,
-.mmb-marketplace-hero .mmb-hero-search > button,
-.mmb-marketplace-hero .mmb-hero-actions > button:first-child,
 .mmb-daraz-grid .mm-product-card .mmb-product-actions button:last-child,
 .mmb-catalog-page .mm-product-card .mmb-product-actions button:last-child,
 .mmb-product-detail-page .mmb-pdp-header-action,
@@ -4369,8 +3832,6 @@ html, body, #root, .mm-app-shell {
   box-shadow: 0 2px 7px rgba(77, 104, 76, .08) !important;
 }
 .mmb-marketplace-header > div > div:last-child > button :is(span,svg),
-.mmb-marketplace-hero .mmb-hero-search > button :is(span,svg),
-.mmb-marketplace-hero .mmb-hero-actions > button:first-child :is(span,svg),
 .mmb-daraz-grid .mm-product-card .mmb-product-actions button:last-child :is(span,svg),
 .mmb-catalog-page .mm-product-card .mmb-product-actions button:last-child :is(span,svg),
 .mmb-product-detail-page .mmb-pdp-header-action :is(span,svg),
@@ -4391,13 +3852,6 @@ html, body, #root, .mm-app-shell {
   color: #435447 !important;
   background: #E3EDE0 !important;
   box-shadow: inset 0 0 0 1px #CFDCC8 !important;
-}
-.mmb-hero-campaign {
-  background: #F4F5EC !important;
-  border-color: #DDE5D7 !important;
-}
-.mmb-hero-campaign-overlay {
-  background: linear-gradient(0deg, rgba(66, 83, 67, .20), transparent 65%) !important;
 }
 @media (prefers-color-scheme: dark) {
   html, body, #root, .mm-app-shell { color-scheme: light; background-color: #F8F7F0 !important; }
@@ -4549,45 +4003,6 @@ body { background: var(--mmb-page) !important; color: var(--mmb-ink) !important;
   background: var(--mmb-primary-strong) !important;
   color: #FFFFFF !important;
 }
-.mmb-hero-copy,
-.mmb-marketplace-hero > .grid > div:first-child {
-  background:
-    radial-gradient(ellipse at 100% 0%, rgba(197,164,109,.22), transparent 44%),
-    linear-gradient(145deg, #725746 0%, #594638 58%, #44372F 100%) !important;
-  color: #FFFEFC !important;
-  border-color: rgba(197,164,109,.34) !important;
-  box-shadow: 0 20px 48px rgba(68,55,47,.16) !important;
-}
-.mmb-hero-copy :is(h1,h2,h3,p,span,label),
-.mmb-marketplace-hero > .grid > div:first-child :is(h1,h2,h3,p,span,label) {
-  color: #FFFEFC;
-}
-.mmb-hero-copy :is(p,span),
-.mmb-marketplace-hero > .grid > div:first-child :is(p,span) {
-  color: rgba(255,254,252,.82);
-}
-.mmb-marketplace-hero form > div:first-child,
-.mmb-marketplace-hero form input,
-.mmb-hero-search input {
-  background: #FFFEFC !important;
-  color: #44372F !important;
-  border-color: #E6DCCB !important;
-}
-.mmb-marketplace-hero form > button[type="submit"],
-.mmb-hero-search > button {
-  background: var(--mmb-primary) !important;
-  color: #FFFFFF !important;
-  border-color: var(--mmb-primary) !important;
-}
-.mmb-marketplace-hero form > button[type="submit"]:hover,
-.mmb-hero-search > button:hover { background: var(--mmb-primary-strong) !important; }
-.mmb-hero-campaign {
-  background: #F3EBDD !important;
-  border-color: #E6DCCB !important;
-}
-.mmb-hero-campaign-overlay {
-  background: linear-gradient(0deg, rgba(68,55,47,.28), transparent 68%) !important;
-}
 .mm-app-shell main > section:has(#mm-cat-strip),
 #catalog, #flash-sale,
 .mmb-catalog-page, .mmb-product-detail-page {
@@ -4737,8 +4152,7 @@ body { background: var(--mmb-page) !important; color: var(--mmb-ink) !important;
 }
 
 /* Consistent controls, form fields, focus rings and readable typography. */
-.mm-app-shell :is(input,select,textarea),
-.mmb-marketplace-hero :is(input,select,textarea) {
+.mm-app-shell :is(input,select,textarea){
   color: #44372F;
   border-color: #D8C6A7;
 }
@@ -5063,29 +4477,7 @@ body, .mm-app-shell { background: var(--mmb-page) !important; color: var(--mmb-i
   border-color: var(--mmb-line) !important;
 }
 
-/* Hero, catalog, product cards and product imagery. */
-.mmb-marketplace-hero, .mmb-hero-shell { color: var(--mmb-ink); }
-.mmb-hero-copy, .mmb-marketplace-hero > .grid > div:first-child {
-  background: var(--mmb-surface) !important; background-image: none !important;
-  color: var(--mmb-ink) !important; border: 1px solid var(--mmb-line) !important;
-  box-shadow: 0 8px 24px rgba(68,55,47,.05) !important;
-}
-.mmb-hero-copy :is(h1,h2,h3,p,span),
-.mmb-marketplace-hero > .grid > div:first-child :is(h1,h2,h3,p,span) {
-  color: var(--mmb-ink) !important;
-}
-.mmb-hero-search, .mmb-hero-search input, .mmb-marketplace-hero form > div:first-child {
-  background: var(--mmb-paper) !important; color: var(--mmb-ink) !important;
-  border-color: #D8C6A7 !important;
-}
-.mmb-hero-search button[type="submit"], .mmb-marketplace-hero form > button[type="submit"] {
-  background: var(--mmb-primary) !important; color: #fff !important;
-  border-color: var(--mmb-primary) !important;
-}
-.mmb-hero-tags button, .mmb-hero-actions button, .mmb-hero-benefit {
-  background: var(--mmb-paper) !important; color: var(--mmb-mocha) !important;
-  border-color: var(--mmb-line) !important;
-}
+/* Hero, catalog{ color: var(--mmb-ink); }
 .mmb-catalog-page, .mmb-product-detail-page, .mmb-cart-page, .mmb-wishlist-page,
 .mmb-account-page, .mmb-account-page--full, .mmb-orders-light,
 .mmb-product-card, .mm-product-card {
@@ -5162,8 +4554,6 @@ body, .mm-app-shell { background: var(--mmb-page) !important; color: var(--mmb-i
   color: var(--mmb-mocha) !important;
   border-color: var(--mmb-accent) !important;
 }
-.mmb-marketplace-hero > .grid > div:nth-child(2),
-.mmb-hero-campaign { background-color: var(--mmb-surface-soft); }
 /* Footer and support. */
 .mm-app-shell footer, .mmb-premium-footer {
   background: var(--mmb-surface) !important; color: var(--mmb-mocha) !important;
