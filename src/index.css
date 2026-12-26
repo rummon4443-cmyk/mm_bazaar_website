@@ -355,8 +355,7 @@ body {
     animation-duration: .01ms !important;
   }
 }
-@media (hover:hover) and (pointer:fine) {
-}
+
 
 .mmb-header-brand img { width: 54px; height: 54px; }
 .mmb-header-brand > button:last-child > span > span:first-child {
@@ -422,8 +421,7 @@ body {
 .dark .mmb-product-actions button:first-child { background: #203a2a; color: #d8ebdc; border-color: #35523d; }
 .dark .mmb-product-actions button:last-child { background: #176b4b; }
 
-@media (max-width: 1023px) {
-}
+
 @media (max-width: 639px) {
   .mmb-header-brand { gap: 8px; }
   .mmb-header-brand img { width: 42px; height: 42px; }
@@ -463,8 +461,7 @@ body {
 #catalog .mmb-product-tile .mmb-product-actions { gap: 8px; }
 #catalog .mmb-product-tile .mmb-product-actions button { min-height: 43px; border-radius: 12px; font-size: 12px; }
 .dark #catalog .mmb-product-tile .mmb-product-price > span:first-child { color: #b5dfbd; }
-@media (max-width: 1023px) {
-}
+
 @media (max-width: 639px) {
   #mm-cat-strip > .mmb-category-tile { width: 116px; padding: 8px; border-radius: 16px; }
   #flash-sale.mmb-flash-sale { padding: 12px; border-radius: 18px; }
@@ -476,9 +473,7 @@ body {
 }
 
 
-/* Compact mobile search panel: keep the first screen focused on products below. */
-@media (max-width: 639px) {
-}
+
 
 
 /* Compact the complete mobile path from campaign banner through the first product grid. */
@@ -839,8 +834,7 @@ a, button, p, h1, h2, h3, span {
   .mm-app-shell main > section,
   .mm-app-shell main > div { margin-left: auto; margin-right: auto; }
 }
-@media (orientation: landscape) and (max-height: 500px) {
-}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
@@ -945,8 +939,7 @@ body {
   .mmb-header-actions > button { min-width: 36px; padding: 6px; }
   #catalog .grid, #flash-sale .grid { gap: 7px; }
 }
-@media (min-width: 768px) and (max-width: 1023px) {
-}
+
 @media (min-width: 1024px) {
   .mmb-marketplace-header > div,
   .mmb-discovery-section,
@@ -3433,10 +3426,8 @@ html, body { background-color: var(--mmb-page); }
   from { opacity: .35; transform: scale(.99); }
   to { opacity: 1; transform: scale(1); }
 }
-@media (prefers-reduced-motion: reduce) {
-}
-@media (max-width: 639px) {
-}
+
+
 
 
 /* Product detail readability repair: strong contrast on ivory in light and dark mode. */
