@@ -37,7 +37,7 @@ import {
   fetchActiveCoupons,
   fetchChatUnread,
   fetchStoreData,
-  fetchInitialProducts,
+  fetchCategoryPreview,
   fetchProductsPage,
   fetchProductById,
   fetchUserProfile,
@@ -145,6 +145,7 @@ export default function App() {
   const [toggles, setToggles] = useState<FeatureToggles>(DEFAULT_TOGGLES);
   const [categories, setCategories] = useState<Category[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
+  const [homeCategoryProducts, setHomeCategoryProducts] = useState<Product[]>([]);
   const [activeCoupons, setActiveCoupons] = useState<Coupon[]>([]);
   const [loadingStore, setLoadingStore] = useState(true);
   const [loadingMoreProducts, setLoadingMoreProducts] = useState(false);
@@ -244,10 +245,10 @@ export default function App() {
 
   const catalogSectionRef = useRef<HTMLElement | null>(null);
   const homeProductsSentinelRef = useRef<HTMLDivElement | null>(null);
-  const homeCategorySentinelRef = useRef<HTMLDivElement | null>(null);
   const footerSentinelRef = useRef<HTMLDivElement | null>(null);
   const [footerVisible, setFooterVisible] = useState(false);
-  const catalogOffsetRef = useRef(12);
+  const catalogOffsetRef = useRef(0);
+  const catalogCategoryKeyRef = useRef<string | null>(null);
   const catalogHasMoreRef = useRef(true);
   const catalogPageLoadingRef = useRef(false);
   const categoryRouteSyncReady = useRef(false);
@@ -365,7 +366,7 @@ export default function App() {
   const loadStore = useCallback(async (silent = false) => {
     const loadSequence = ++storeLoadSequenceRef.current;
     if (!silent) setLoadingStore(true);
-    catalogOffsetRef.current = 12;
+    catalogOffsetRef.current = 0;
     catalogHasMoreRef.current = true;
     catalogPageLoadingRef.current = false;
     setInitialProductsLoaded(false);
@@ -393,14 +394,18 @@ export default function App() {
         }
       });
 
-      const firstProductsRequest = fetchInitialProducts().then((firstProducts) => {
+      const homeShelvesRequest = storeRequest.then(async () => {
         if (loadSequence !== storeLoadSequenceRef.current) return;
-        const visibleProducts = hideOutOfStock
-          ? firstProducts.filter((product) => getAvailableStock(product) > 0)
-          : firstProducts;
-        setProducts(visibleProducts);
-        catalogOffsetRef.current = firstProducts.length;
-        catalogHasMoreRef.current = firstProducts.length === 12;
+        const activeCategories = categories.filter((category) => category.is_active !== false);
+        const previews = await Promise.all(activeCategories.map((category) => fetchCategoryPreview(category.id, 4)));
+        if (loadSequence !== storeLoadSequenceRef.current) return;
+        const shelfProducts = previews.flat().filter((product) =>
+          !hideOutOfStock || getAvailableStock(product) > 0
+        );
+        setHomeCategoryProducts(shelfProducts);
+        // The homepage keeps only the four-item category shelves in memory.
+        // The full catalogue is fetched only after its dedicated page opens.
+        setProducts([]);
         setInitialProductsLoaded(true);
       }).catch((error: unknown) => {
         if (loadSequence === storeLoadSequenceRef.current) {
@@ -411,9 +416,7 @@ export default function App() {
         throw error;
       });
 
-      // Each request is allowed to finish independently. A slow or failed
-      // settings query must not hold back the product shelf.
-      await Promise.allSettled([storeRequest, firstProductsRequest, couponsRequest]);
+      await Promise.allSettled([storeRequest, homeShelvesRequest, couponsRequest]);
       if (loadSequence !== storeLoadSequenceRef.current) return;
     } finally {
       if (loadSequence === storeLoadSequenceRef.current && !silent) setLoadingStore(false);
@@ -429,7 +432,7 @@ export default function App() {
     try {
       // Fetch one bounded page at a time. The next page is requested only
       // when the visitor approaches the end of the current content.
-      const page = await fetchProductsPage(offset);
+      const page = await fetchProductsPage(offset, 60, categoryFilter);
       if (loadSequence !== storeLoadSequenceRef.current) return;
       catalogOffsetRef.current = offset + page.length;
       catalogHasMoreRef.current = page.length === 60;
@@ -449,28 +452,31 @@ export default function App() {
         setLoadingMoreProducts(false);
       }
     }
-  }, [initialProductsLoaded, toggles.f_s_hide_out_stock]);
+  }, [initialProductsLoaded, toggles.f_s_hide_out_stock, categoryFilter]);
 
-  // Home shelves fetch more products only as the visitor scrolls near their end.
+  // No catalogue pagination runs on the homepage. Category previews are bounded to four products each.
+
+  // Reset pagination whenever the selected catalogue category changes.
   useEffect(() => {
-    if (activePage !== 'home' || !initialProductsLoaded ||
-        searchQuery.trim() || categoryFilter !== 'all' || !catalogHasMoreRef.current) return;
-    const sentinel = homeCategorySentinelRef.current;
-    if (!sentinel || typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) void loadNextCatalogPage();
-    }, { rootMargin: '900px 0px' });
-    observer.observe(sentinel);
-    return () => observer.disconnect();
-  }, [activePage, initialProductsLoaded, searchQuery, categoryFilter,
-      products.length, loadingMoreProducts, loadNextCatalogPage]);
+    if (activePage !== 'catalog') {
+      catalogCategoryKeyRef.current = null;
+      return;
+    }
+    if (catalogCategoryKeyRef.current === categoryFilter) return;
+    catalogCategoryKeyRef.current = categoryFilter;
+    catalogOffsetRef.current = 0;
+    catalogHasMoreRef.current = true;
+    catalogPageLoadingRef.current = false;
+    setProducts([]);
+    setLoadingMoreProducts(false);
+  }, [activePage, categoryFilter]);
 
-  // The full catalogue is progressively completed when its dedicated page opens.
+  // Only the selected category is fetched in the dedicated catalogue view.
   useEffect(() => {
     if (activePage !== 'catalog' || !initialProductsLoaded || !catalogHasMoreRef.current ||
         loadingMoreProducts) return;
     void loadNextCatalogPage();
-  }, [activePage, initialProductsLoaded, products.length, loadingMoreProducts, loadNextCatalogPage]);
+  }, [activePage, categoryFilter, initialProductsLoaded, products.length, loadingMoreProducts, loadNextCatalogPage]);
 
   const refreshUnreadChat = useCallback(async (uid: string | null) => {
     if (!uid) {
@@ -725,7 +731,7 @@ export default function App() {
 
   const homeCategorySections = useMemo(() => {
     const productsByCategory = new Map<string, Product[]>();
-    for (const product of products) {
+    for (const product of homeCategoryProducts) {
       if (!product.category_id) continue;
       const bucket = productsByCategory.get(product.category_id) || [];
       if (bucket.length < 4) {
@@ -737,7 +743,7 @@ export default function App() {
       category,
       products: productsByCategory.get(category.id) || [],
     }));
-  }, [categories, products]);
+  }, [categories, homeCategoryProducts]);
 
   // Keep category landing pages distinct in search metadata and canonical URLs.
   useEffect(() => {
@@ -950,21 +956,21 @@ export default function App() {
 
   const categoryCounts = useMemo(() => {
     const map = new Map<string, number>();
-    for (const p of products) {
+    for (const p of [...homeCategoryProducts, ...products]) {
       if (p.category_id) map.set(p.category_id, (map.get(p.category_id) ?? 0) + 1);
     }
     return map;
-  }, [products]);
+  }, [homeCategoryProducts, products]);
 
   const categoryThumbMap = useMemo(() => {
     const map = new Map<string, string>();
-    for (const p of products) {
+    for (const p of [...homeCategoryProducts, ...products]) {
       if (p.category_id && p.image_url?.trim() && !map.has(p.category_id)) {
         map.set(p.category_id, p.image_url.trim());
       }
     }
     return map;
-  }, [products]);
+  }, [homeCategoryProducts, products]);
 
   const dealsCount = useMemo(
     () => products.filter((p) => getDiscountPercent(p) > 0).length,
@@ -1716,7 +1722,7 @@ export default function App() {
                 </div>
               ) : categories.length > 0 ? (
                 <div className="mmb-home-category-showcase space-y-5 sm:space-y-7">
-                  {homeCategorySections.map(({ category, products: categoryProducts }, categoryIndex) => { 
+                  {homeCategorySections.filter(({ category }) => category.is_active !== false).map(({ category, products: categoryProducts }, categoryIndex) => { 
                     return (
                       <section key={category.id} className="rounded-xl sm:rounded-2xl overflow-hidden border border-[#E8E4D9] bg-[#FBFAF6]">
                         <div className="flex items-center justify-between gap-3 px-3 sm:px-5 py-3 sm:py-4">
@@ -1729,7 +1735,7 @@ export default function App() {
                             onClick={() => { setCategoryFilter(category.id); setVisibleLimit(PAGE_SIZE); navigatePage('catalog'); }}
                             className="shrink-0 inline-flex items-center gap-1 rounded-full border border-[#D8C9A8] bg-white px-3 py-2 text-[11px] sm:text-xs font-semibold text-[#725746] hover:bg-[#F3EFE5] transition-colors"
                           >
-                            সব পণ্য <ArrowRight className="w-3.5 h-3.5" />
+                            সব পণ্য দেখুন <ArrowRight className="w-3.5 h-3.5" />
                           </button>
                         </div>
                         <div className="mmb-category-products grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-1.5 sm:gap-3 px-2 pb-2 sm:px-4 sm:pb-4">
@@ -1782,9 +1788,6 @@ export default function App() {
                     />
                   ))}
                 </div>
-              )}
-              {!searchQuery.trim() && categoryFilter === 'all' && (
-                <div ref={homeCategorySentinelRef} className="h-2" aria-hidden="true" />
               )}
               {(searchQuery.trim() || categoryFilter !== 'all') ? (
                 <>
