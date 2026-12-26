@@ -213,13 +213,21 @@ export async function fetchProductById(productId: string): Promise<Product | nul
   return rows?.[0] ?? null;
 }
 
-export async function fetchProductsPage(offset: number, limit = CATALOG_PAGE_SIZE): Promise<Product[]> {
+export async function fetchProductsPage(offset: number, limit = CATALOG_PAGE_SIZE, categoryId = 'all'): Promise<Product[]> {
   const safeOffset = Math.max(0, Math.floor(offset));
   const safeLimit = Math.min(CATALOG_PAGE_SIZE, Math.max(1, Math.floor(limit)));
-  // Filter inactive rows at the database so they never consume a page slot.
+  const categoryQuery = categoryId === 'all' ? '' : `&category_id=eq.${encodeURIComponent(categoryId)}`;
+  // Apply category filtering in the database so unrelated catalogue rows are never downloaded.
   return request<Product[]>(
-    `/rest/v1/products?select=${PRODUCT_LIST_SELECT}&is_active=eq.true&order=created_at.desc`,
+    `/rest/v1/products?select=${PRODUCT_LIST_SELECT}&is_active=eq.true${categoryQuery}&order=created_at.desc`,
     { range: `${safeOffset}-${safeOffset + safeLimit - 1}` }
+  );
+}
+
+export async function fetchCategoryPreview(categoryId: string, limit = 4): Promise<Product[]> {
+  const safeLimit = Math.min(4, Math.max(1, Math.floor(limit)));
+  return request<Product[]>(
+    `/rest/v1/products?select=${PRODUCT_LIST_SELECT}&is_active=eq.true&category_id=eq.${encodeURIComponent(categoryId)}&order=created_at.desc&limit=${safeLimit}`
   );
 }
 
