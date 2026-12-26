@@ -1701,7 +1701,7 @@ export default function App() {
                 পুনরায় চেষ্টা করুন
               </button>
             </div>
-          ) : filteredProducts.length === 0 ? (
+          ) : filteredProducts.length === 0 && (searchQuery.trim() || categoryFilter !== 'all' || onlyDeals) ? (
             <div className="rounded-2xl border border-[#E6DCCB] dark:border-[#725746] bg-white dark:bg-[#44372F] p-8 text-center space-y-2">
               <p className="text-sm font-semibold text-[#44372F] dark:text-[#FFFEFC]">এই মুহূর্তে দেখানোর মতো পণ্য পাওয়া যায়নি</p>
               <button type="button" onClick={() => navigatePage('catalog')} className="text-sm font-semibold text-[#A9874F] dark:text-[#C5A46D] underline underline-offset-4">
