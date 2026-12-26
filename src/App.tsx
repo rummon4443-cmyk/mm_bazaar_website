@@ -1438,7 +1438,7 @@ export default function App() {
           navigatePage('catalog');
         }}
         onGoHome={() => { setCategoryFilter('all'); navigatePage('home'); }}
-        onGoCatalog={scrollToCatalog}
+        onGoCatalog={() => navigatePage('catalog')}
         onGoCategories={() => navigatePage('catalog')}
         onOpenWishlist={() => navigatePage('wishlist')}
         onOpenOrders={() => {
@@ -1982,7 +1982,8 @@ export default function App() {
           setMaxPrice(max);
           setOnlyInStock(stock);
           setSortMode(sort);
-          scrollToCatalog();
+          if (activePage !== 'catalog') navigatePage('catalog');
+          else scrollToCatalog();
         }}
       />}
 
